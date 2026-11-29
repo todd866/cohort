@@ -18,15 +18,31 @@
       "name": "Mathematics",
       "kind": "curriculum-grouping"
     },
-    { "id": "track:ai", "name": "AI", "kind": "curriculum-grouping" },
+    {
+      "id": "track:ai",
+      "name": "AI",
+      "kind": "curriculum-grouping"
+    },
     {
       "id": "track:software",
       "name": "Software",
       "kind": "curriculum-grouping"
     },
-    { "id": "track:data", "name": "Data", "kind": "curriculum-grouping" },
-    { "id": "track:systems", "name": "Systems", "kind": "curriculum-grouping" },
-    { "id": "track:science", "name": "Science", "kind": "curriculum-grouping" },
+    {
+      "id": "track:data",
+      "name": "Data",
+      "kind": "curriculum-grouping"
+    },
+    {
+      "id": "track:systems",
+      "name": "Systems",
+      "kind": "curriculum-grouping"
+    },
+    {
+      "id": "track:science",
+      "name": "Science",
+      "kind": "curriculum-grouping"
+    },
     {
       "id": "track:general-education-ethics",
       "name": "General education and ethics",
@@ -37,10 +53,26 @@
       "name": "Python",
       "kind": "independent-enrichment"
     },
-    { "id": "track:rust", "name": "Rust", "kind": "independent-enrichment" },
-    { "id": "track:julia", "name": "Julia", "kind": "independent-enrichment" },
-    { "id": "track:sql", "name": "SQL", "kind": "independent-enrichment" },
-    { "id": "track:csharp", "name": "C#", "kind": "independent-enrichment" },
+    {
+      "id": "track:rust",
+      "name": "Rust",
+      "kind": "independent-enrichment"
+    },
+    {
+      "id": "track:julia",
+      "name": "Julia",
+      "kind": "independent-enrichment"
+    },
+    {
+      "id": "track:sql",
+      "name": "SQL",
+      "kind": "independent-enrichment"
+    },
+    {
+      "id": "track:csharp",
+      "name": "C#",
+      "kind": "independent-enrichment"
+    },
     {
       "id": "track:web",
       "name": "HTML/CSS/JavaScript",
@@ -82,7 +114,7 @@
       "seriesId": "series:catalog:ai-engineering",
       "assessmentType": "unknown",
       "assessmentProvenance": "unknown",
-      "contentCoverage": "planned",
+      "contentCoverage": "authored",
       "chapterCoverage": "known",
       "chapters": [
         {
@@ -110,7 +142,7 @@
             {
               "id": "section:e078:2.1",
               "title": "Approximating Areas",
-              "contentCoverage": "planned",
+              "contentCoverage": "verified",
               "competencyIds": [
                 "competency:e078:2.1:sigma-notation",
                 "competency:e078:2.1:function-substitution",
@@ -118,7 +150,9 @@
                 "competency:e078:2.1:rectangles",
                 "competency:e078:2.1:upper-lower-sums",
                 "competency:e078:2.1:riemann-sums",
-                "competency:e078:2.1:mathematical-verification"
+                "competency:e078:2.1:mathematical-verification",
+                "competency:e078:2.1:algebra",
+                "competency:e078:2.1:summation-properties"
               ],
               "resourceIds": [
                 "resource:e078:2.1:study-notes",
@@ -134,14 +168,18 @@
               "id": "section:e078:2.2",
               "title": "The definite integral",
               "contentCoverage": "planned",
-              "competencyIds": [],
+              "competencyIds": [
+                "competency:e078:2.2:definite-integral"
+              ],
               "resourceIds": []
             },
             {
               "id": "section:e078:2.3",
               "title": "Fundamental Theorem of Calculus",
               "contentCoverage": "planned",
-              "competencyIds": [],
+              "competencyIds": [
+                "competency:e078:2.3:evaluate-integrals"
+              ],
               "resourceIds": []
             },
             {
@@ -193,73 +231,375 @@
           "id": "chapter:e078:applications-of-integration",
           "title": "Applications of Integration",
           "provenance": {
-            "source": "E078 course reference outline",
-            "locator": "Issue #32; chapter outline",
+            "source": "Local E078 course outline and companion notes",
+            "locator": "Chapter 3; topic headings only",
             "url": null
           },
-          "sectionsCoverage": "unknown",
-          "sections": [],
-          "learningPaths": []
+          "sectionsCoverage": "known",
+          "sections": [
+            {
+              "id": "section:e078:3.1",
+              "title": "Areas between curves",
+              "contentCoverage": "verified",
+              "competencyIds": [
+                "competency:e078:3.1:area-between-curves"
+              ],
+              "resourceIds": [
+                "resource:e078:3.1:practice-problem"
+              ]
+            },
+            {
+              "id": "section:e078:3.2",
+              "title": "Volumes by slicing",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:3.3",
+              "title": "Volumes by shells",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:3.4",
+              "title": "Arc length and surface area",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:3.5",
+              "title": "Physical applications",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:3.6",
+              "title": "Moments and centers of mass",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            }
+          ],
+          "learningPaths": [
+            {
+              "id": "path:e078:applications-of-integration:outline",
+              "sectionIds": [
+                "section:e078:3.1",
+                "section:e078:3.2",
+                "section:e078:3.3",
+                "section:e078:3.4",
+                "section:e078:3.5",
+                "section:e078:3.6"
+              ],
+              "orderingSemantics": "source-outline"
+            }
+          ]
         },
         {
           "id": "chapter:e078:techniques-of-integration",
           "title": "Techniques of Integration",
           "provenance": {
-            "source": "E078 course reference outline",
-            "locator": "Issue #32; chapter outline",
+            "source": "Local E078 course outline and companion notes",
+            "locator": "Chapter 4; topic headings only",
             "url": null
           },
-          "sectionsCoverage": "unknown",
-          "sections": [],
-          "learningPaths": []
+          "sectionsCoverage": "known",
+          "sections": [
+            {
+              "id": "section:e078:4.1",
+              "title": "Integration by parts",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:4.2",
+              "title": "Trigonometric integrals",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:4.3",
+              "title": "Trigonometric substitution",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:4.4",
+              "title": "Partial fractions",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:4.7",
+              "title": "Improper integrals",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            }
+          ],
+          "learningPaths": [
+            {
+              "id": "path:e078:techniques-of-integration:outline",
+              "sectionIds": [
+                "section:e078:4.1",
+                "section:e078:4.2",
+                "section:e078:4.3",
+                "section:e078:4.4",
+                "section:e078:4.7"
+              ],
+              "orderingSemantics": "source-outline"
+            }
+          ]
         },
         {
           "id": "chapter:e078:differential-equations",
           "title": "Introduction to Differential Equations",
           "provenance": {
-            "source": "E078 course reference outline",
-            "locator": "Issue #32; chapter outline",
+            "source": "Local E078 course outline and companion notes",
+            "locator": "Chapter 5; topic headings only",
             "url": null
           },
-          "sectionsCoverage": "unknown",
-          "sections": [],
-          "learningPaths": []
+          "sectionsCoverage": "known",
+          "sections": [
+            {
+              "id": "section:e078:5.1",
+              "title": "Basics of differential equations",
+              "contentCoverage": "planned",
+              "competencyIds": [
+                "competency:e078:5.1:initial-conditions"
+              ],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:5.2",
+              "title": "Direction fields and numerical methods",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:5.3",
+              "title": "Separable equations",
+              "contentCoverage": "verified",
+              "competencyIds": [
+                "competency:e078:5.3:separable-ivp"
+              ],
+              "resourceIds": [
+                "resource:e078:5.3:practice-problem"
+              ]
+            },
+            {
+              "id": "section:e078:5.4",
+              "title": "The logistic equation",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            }
+          ],
+          "learningPaths": [
+            {
+              "id": "path:e078:differential-equations:outline",
+              "sectionIds": [
+                "section:e078:5.1",
+                "section:e078:5.2",
+                "section:e078:5.3",
+                "section:e078:5.4"
+              ],
+              "orderingSemantics": "source-outline"
+            }
+          ]
         },
         {
           "id": "chapter:e078:sequences-and-series",
           "title": "Sequences and Series",
           "provenance": {
-            "source": "E078 course reference outline",
-            "locator": "Issue #32; chapter outline",
+            "source": "Local E078 course outline and companion notes",
+            "locator": "Chapter 6; topic headings only",
             "url": null
           },
-          "sectionsCoverage": "unknown",
-          "sections": [],
-          "learningPaths": []
+          "sectionsCoverage": "known",
+          "sections": [
+            {
+              "id": "section:e078:6.1",
+              "title": "Sequences",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:6.2",
+              "title": "Infinite series",
+              "contentCoverage": "planned",
+              "competencyIds": [
+                "competency:e078:6.2:geometric-series"
+              ],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:6.3",
+              "title": "Divergence and integral tests",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:6.4",
+              "title": "Comparison tests",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:6.5",
+              "title": "Alternating series",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:6.6",
+              "title": "Ratio and root tests",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            }
+          ],
+          "learningPaths": [
+            {
+              "id": "path:e078:sequences-and-series:outline",
+              "sectionIds": [
+                "section:e078:6.1",
+                "section:e078:6.2",
+                "section:e078:6.3",
+                "section:e078:6.4",
+                "section:e078:6.5",
+                "section:e078:6.6"
+              ],
+              "orderingSemantics": "source-outline"
+            }
+          ]
         },
         {
           "id": "chapter:e078:power-series",
           "title": "Power Series",
           "provenance": {
-            "source": "E078 course reference outline",
-            "locator": "Issue #32; chapter outline",
+            "source": "Local E078 course outline and companion notes",
+            "locator": "Chapter 7; topic headings only",
             "url": null
           },
-          "sectionsCoverage": "unknown",
-          "sections": [],
-          "learningPaths": []
+          "sectionsCoverage": "known",
+          "sections": [
+            {
+              "id": "section:e078:7.1",
+              "title": "Power series and functions",
+              "contentCoverage": "verified",
+              "competencyIds": [
+                "competency:e078:7.1:geometric-expansion"
+              ],
+              "resourceIds": [
+                "resource:e078:7.1:practice-problem"
+              ]
+            },
+            {
+              "id": "section:e078:7.2",
+              "title": "Properties of power series",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:7.3",
+              "title": "Taylor and Maclaurin series",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:7.4",
+              "title": "Working with Taylor series",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            }
+          ],
+          "learningPaths": [
+            {
+              "id": "path:e078:power-series:outline",
+              "sectionIds": [
+                "section:e078:7.1",
+                "section:e078:7.2",
+                "section:e078:7.3",
+                "section:e078:7.4"
+              ],
+              "orderingSemantics": "source-outline"
+            }
+          ]
         },
         {
           "id": "chapter:e078:parametric-polar",
           "title": "Parametric Equations and Polar Coordinates",
           "provenance": {
-            "source": "E078 course reference outline",
-            "locator": "Issue #32; chapter outline",
+            "source": "Local E078 course outline and companion notes",
+            "locator": "Chapter 8; topic headings only",
             "url": null
           },
-          "sectionsCoverage": "unknown",
-          "sections": [],
-          "learningPaths": []
+          "sectionsCoverage": "known",
+          "sections": [
+            {
+              "id": "section:e078:8.1",
+              "title": "Parametric equations",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:8.3",
+              "title": "Calculus of parametric curves",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:8.4",
+              "title": "Polar coordinates",
+              "contentCoverage": "planned",
+              "competencyIds": [
+                "competency:e078:8.4:polar-coordinates"
+              ],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:8.5",
+              "title": "Area and arc length in polar coordinates",
+              "contentCoverage": "verified",
+              "competencyIds": [
+                "competency:e078:8.5:polar-area"
+              ],
+              "resourceIds": [
+                "resource:e078:8.5:practice-problem"
+              ]
+            }
+          ],
+          "learningPaths": [
+            {
+              "id": "path:e078:parametric-polar:outline",
+              "sectionIds": [
+                "section:e078:8.1",
+                "section:e078:8.3",
+                "section:e078:8.4",
+                "section:e078:8.5"
+              ],
+              "orderingSemantics": "source-outline"
+            }
+          ]
         },
         {
           "id": "chapter:e078:formula-sheet",
@@ -970,7 +1310,7 @@
       "id": "competency:e078:2.1:sigma-notation",
       "courseId": "course:e078",
       "title": "Sigma notation and summation properties",
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "officialAlignment": "unknown",
       "provenance": {
         "source": "Issue #31 requirements",
@@ -982,7 +1322,7 @@
       "id": "competency:e078:2.1:function-substitution",
       "courseId": "course:e078",
       "title": "Function evaluation and substitution",
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "officialAlignment": "unknown",
       "provenance": {
         "source": "Issue #31 requirements",
@@ -994,7 +1334,7 @@
       "id": "competency:e078:2.1:partitions",
       "courseId": "course:e078",
       "title": "Partitions and subintervals",
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "officialAlignment": "unknown",
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1006,7 +1346,7 @@
       "id": "competency:e078:2.1:rectangles",
       "courseId": "course:e078",
       "title": "Rectangle widths and heights",
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "officialAlignment": "unknown",
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1018,7 +1358,7 @@
       "id": "competency:e078:2.1:upper-lower-sums",
       "courseId": "course:e078",
       "title": "Upper and lower sums",
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "officialAlignment": "unknown",
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1030,7 +1370,7 @@
       "id": "competency:e078:2.1:riemann-sums",
       "courseId": "course:e078",
       "title": "Left, right, and midpoint Riemann sums",
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "officialAlignment": "unknown",
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1042,23 +1382,338 @@
       "id": "competency:e078:2.1:mathematical-verification",
       "courseId": "course:e078",
       "title": "Mathematical verification",
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "officialAlignment": "unknown",
       "provenance": {
         "source": "Issue #31 requirements",
         "locator": "E078 §2.1 scope",
         "url": null
       }
+    },
+    {
+      "id": "competency:e078:2.1:algebra",
+      "courseId": "course:e078",
+      "title": "Exponent rules and algebraic expansion",
+      "contentCoverage": "verified",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.1:summation-properties",
+      "courseId": "course:e078",
+      "title": "Linearity and limits of summation rules",
+      "contentCoverage": "verified",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:3.1:area-between-curves",
+      "courseId": "course:e078",
+      "title": "Compute the area between curves",
+      "contentCoverage": "verified",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:5.3:separable-ivp",
+      "courseId": "course:e078",
+      "title": "Solve a separable initial-value problem",
+      "contentCoverage": "verified",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:7.1:geometric-expansion",
+      "courseId": "course:e078",
+      "title": "Build a geometric power series and find its radius",
+      "contentCoverage": "verified",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:8.5:polar-area",
+      "courseId": "course:e078",
+      "title": "Compute the area of a polar region",
+      "contentCoverage": "verified",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.2:definite-integral",
+      "courseId": "course:e078",
+      "title": "Interpret definite integrals",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.3:evaluate-integrals",
+      "courseId": "course:e078",
+      "title": "Evaluate definite integrals with antiderivatives",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:5.1:initial-conditions",
+      "courseId": "course:e078",
+      "title": "Verify an initial condition and a differential equation",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:6.2:geometric-series",
+      "courseId": "course:e078",
+      "title": "Recognize and sum geometric series",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:8.4:polar-coordinates",
+      "courseId": "course:e078",
+      "title": "Interpret radius and angle in polar coordinates",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
     }
   ],
-  "prerequisiteEdges": [],
+  "prerequisiteEdges": [
+    {
+      "id": "prerequisite:e078:2.1:algebra:2.1:function-substitution",
+      "fromCompetencyId": "competency:e078:2.1:algebra",
+      "toCompetencyId": "competency:e078:2.1:function-substitution",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:sigma-notation:2.1:summation-properties",
+      "fromCompetencyId": "competency:e078:2.1:sigma-notation",
+      "toCompetencyId": "competency:e078:2.1:summation-properties",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:function-substitution:2.1:rectangles",
+      "fromCompetencyId": "competency:e078:2.1:function-substitution",
+      "toCompetencyId": "competency:e078:2.1:rectangles",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:partitions:2.1:rectangles",
+      "fromCompetencyId": "competency:e078:2.1:partitions",
+      "toCompetencyId": "competency:e078:2.1:rectangles",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:rectangles:2.1:upper-lower-sums",
+      "fromCompetencyId": "competency:e078:2.1:rectangles",
+      "toCompetencyId": "competency:e078:2.1:upper-lower-sums",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:rectangles:2.1:riemann-sums",
+      "fromCompetencyId": "competency:e078:2.1:rectangles",
+      "toCompetencyId": "competency:e078:2.1:riemann-sums",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:sigma-notation:2.1:riemann-sums",
+      "fromCompetencyId": "competency:e078:2.1:sigma-notation",
+      "toCompetencyId": "competency:e078:2.1:riemann-sums",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:riemann-sums:2.1:mathematical-verification",
+      "fromCompetencyId": "competency:e078:2.1:riemann-sums",
+      "toCompetencyId": "competency:e078:2.1:mathematical-verification",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:upper-lower-sums:2.1:mathematical-verification",
+      "fromCompetencyId": "competency:e078:2.1:upper-lower-sums",
+      "toCompetencyId": "competency:e078:2.1:mathematical-verification",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:summation-properties:2.1:mathematical-verification",
+      "fromCompetencyId": "competency:e078:2.1:summation-properties",
+      "toCompetencyId": "competency:e078:2.1:mathematical-verification",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.1:riemann-sums:2.2:definite-integral",
+      "fromCompetencyId": "competency:e078:2.1:riemann-sums",
+      "toCompetencyId": "competency:e078:2.2:definite-integral",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.2:definite-integral:2.3:evaluate-integrals",
+      "fromCompetencyId": "competency:e078:2.2:definite-integral",
+      "toCompetencyId": "competency:e078:2.3:evaluate-integrals",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.3:evaluate-integrals:3.1:area-between-curves",
+      "fromCompetencyId": "competency:e078:2.3:evaluate-integrals",
+      "toCompetencyId": "competency:e078:3.1:area-between-curves",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:5.1:initial-conditions:5.3:separable-ivp",
+      "fromCompetencyId": "competency:e078:5.1:initial-conditions",
+      "toCompetencyId": "competency:e078:5.3:separable-ivp",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.3:evaluate-integrals:5.3:separable-ivp",
+      "fromCompetencyId": "competency:e078:2.3:evaluate-integrals",
+      "toCompetencyId": "competency:e078:5.3:separable-ivp",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:6.2:geometric-series:7.1:geometric-expansion",
+      "fromCompetencyId": "competency:e078:6.2:geometric-series",
+      "toCompetencyId": "competency:e078:7.1:geometric-expansion",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:2.2:definite-integral:8.5:polar-area",
+      "fromCompetencyId": "competency:e078:2.2:definite-integral",
+      "toCompetencyId": "competency:e078:8.5:polar-area",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "prerequisite:e078:8.4:polar-coordinates:8.5:polar-area",
+      "fromCompetencyId": "competency:e078:8.4:polar-coordinates",
+      "toCompetencyId": "competency:e078:8.5:polar-area",
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    }
+  ],
   "lessons": [
     {
       "id": "lesson:e078:2.1:approximating-areas",
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
-      "competencyIds": ["competency:e078:2.1:riemann-sums"],
-      "contentCoverage": "planned",
+      "competencyIds": [
+        "competency:e078:2.1:riemann-sums"
+      ],
+      "contentCoverage": "verified",
       "provenance": {
         "source": "Issue #31 requirements",
         "locator": "E078 §2.1 first integration slice",
@@ -1071,13 +1726,23 @@
       "id": "practice:e078:2.1:approximating-areas",
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
-      "competencyIds": ["competency:e078:2.1:riemann-sums"],
+      "competencyIds": [
+        "competency:e078:2.1:sigma-notation",
+        "competency:e078:2.1:function-substitution",
+        "competency:e078:2.1:partitions",
+        "competency:e078:2.1:rectangles",
+        "competency:e078:2.1:upper-lower-sums",
+        "competency:e078:2.1:riemann-sums",
+        "competency:e078:2.1:mathematical-verification",
+        "competency:e078:2.1:algebra",
+        "competency:e078:2.1:summation-properties"
+      ],
       "independentPractice": true,
       "assistedCompletionSeparate": true,
       "graduatedHints": true,
       "misconceptionTracking": true,
       "spacedRepetition": true,
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "provenance": {
         "source": "Issue #31 requirements",
         "locator": "E078 §2.1 practice-session contract",
@@ -1090,9 +1755,11 @@
       "id": "lab:e078:2.1:riemann-sums-python",
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
-      "competencyIds": ["competency:e078:2.1:riemann-sums"],
+      "competencyIds": [
+        "competency:e078:2.1:riemann-sums"
+      ],
       "language": "python",
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "provenance": {
         "source": "Issue #31 requirements",
         "locator": "E078 §2.1 first integration slice",
@@ -1107,8 +1774,8 @@
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
       "type": "study-notes",
-      "contentCoverage": "planned",
-      "contentRef": null,
+      "contentCoverage": "verified",
+      "contentRef": "open-content/calculus/README.md",
       "mediaAssetId": null,
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1121,8 +1788,8 @@
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
       "type": "worked-example",
-      "contentCoverage": "planned",
-      "contentRef": null,
+      "contentCoverage": "verified",
+      "contentRef": "open-content/calculus/e078-v1.json#bank:e078:2.1:riemann-methods:v1",
       "mediaAssetId": null,
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1135,8 +1802,8 @@
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
       "type": "practice-problem",
-      "contentCoverage": "planned",
-      "contentRef": null,
+      "contentCoverage": "verified",
+      "contentRef": "open-content/calculus/e078-v1.json",
       "mediaAssetId": null,
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1163,8 +1830,8 @@
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
       "type": "mastery-check",
-      "contentCoverage": "planned",
-      "contentRef": null,
+      "contentCoverage": "verified",
+      "contentRef": "open-content/calculus/e078-v1.json#bank:e078:2.1:transfer:v1",
       "mediaAssetId": null,
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1177,8 +1844,8 @@
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
       "type": "programming-exercise",
-      "contentCoverage": "planned",
-      "contentRef": null,
+      "contentCoverage": "verified",
+      "contentRef": "labs/python/README.md",
       "mediaAssetId": null,
       "provenance": {
         "source": "Issue #31 requirements",
@@ -1191,12 +1858,68 @@
       "courseId": "course:e078",
       "sectionId": "section:e078:2.1",
       "type": "visualization",
-      "contentCoverage": "planned",
-      "contentRef": null,
+      "contentCoverage": "verified",
+      "contentRef": "labs/python/riemann-sums/lesson.json",
       "mediaAssetId": null,
       "provenance": {
         "source": "Issue #31 requirements",
         "locator": "E078 §2.1 resource contract",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:3.1:practice-problem",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:3.1",
+      "type": "practice-problem",
+      "contentCoverage": "verified",
+      "contentRef": "open-content/calculus/e078-v1.json",
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:5.3:practice-problem",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:5.3",
+      "type": "practice-problem",
+      "contentCoverage": "verified",
+      "contentRef": "open-content/calculus/e078-v1.json",
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:7.1:practice-problem",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:7.1",
+      "type": "practice-problem",
+      "contentCoverage": "verified",
+      "contentRef": "open-content/calculus/e078-v1.json",
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:8.5:practice-problem",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:8.5",
+      "type": "practice-problem",
+      "contentCoverage": "verified",
+      "contentRef": "open-content/calculus/e078-v1.json",
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "ebbifold original curriculum",
+        "locator": "E078 learning corpus",
         "url": null
       }
     }
@@ -1209,7 +1932,7 @@
       "assessmentType": "independent-mastery",
       "responseMode": "constructed-response",
       "independentMastery": true,
-      "contentCoverage": "planned",
+      "contentCoverage": "verified",
       "provenance": {
         "source": "Issue #31 requirements",
         "locator": "E078 §2.1 assessment contract",

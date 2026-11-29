@@ -48,7 +48,7 @@ def snapshot():
     return load_corpus(REPO_ROOT)
 
 
-def test_full_open_content_tree_loads_with_zero_schema_failures(snapshot) -> None:
+def test_frozen_corpus_loads_with_zero_schema_failures(snapshot) -> None:
     assert snapshot.audit.counts.json_files == 1357
     assert snapshot.audit.errors == []
     assert snapshot.audit.ok

@@ -38,6 +38,20 @@ uv run ebbifold-review-api --help
 The API binds to `127.0.0.1` by default. Learner memory is local runtime data:
 SQLite databases default to the user data directory and are gitignored.
 
+## Calculus II study sessions
+
+```bash
+cd python
+uv run python -m ebbifold.review.learning_cli
+uv run python -m ebbifold.review.learning_cli --mastery
+uv run python -m ebbifold.review.learning_cli --audit
+```
+
+The default session covers E078 §2.1 approximating areas. Use `--section` to
+choose one of the verified examples in later chapters. See the
+[corpus guide](open-content/calculus/README.md) for coverage, accepted answer
+formats, and the lesson and lab links.
+
 ## Interactive mathematical laboratory
 
 Run the local Python lab:
@@ -56,7 +70,7 @@ The exact-arithmetic implementation is in `python/src/ebbifold/labs/riemann.py`.
 |                                           |                                                                                                        |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Dataset #1 — USMLE Step 1**             | 556 original, citation-backed questions plus a 25-item baseline set, under `open-content/usmle/step1/` |
-| **Dataset #2 — AI Engineering blueprint** | Planned. A second exam blueprint exercising the same engine, unmodified                                |
+| **Dataset #2 — AI Engineering blueprint** | E078 Calculus II starts the math track with original, verified exercises in the same review scheduler |
 
 The corpus is frozen: the JSON files under `open-content/` are the data
 contract. Python reads them as-is — no format conversion, no re-authoring.

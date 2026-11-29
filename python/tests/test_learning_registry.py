@@ -109,8 +109,14 @@ def test_registry_navigation_reaches_e078_section_resources_and_learning_contrac
         "programming-exercise",
         "visualization",
     }
-    assert all(resource["contentCoverage"] == "planned" for resource in section["resources"])
-    assert len(section["competencies"]) == 7
+    for resource in section["resources"]:
+        if resource["type"] == "flashcards":
+            assert resource["contentCoverage"] == "planned"
+        else:
+            assert resource["contentCoverage"] == "verified"
+            path = resource["contentRef"].split("#", 1)[0]
+            assert (REPO_ROOT / path).is_file()
+    assert len(section["competencies"]) == 9
     assert section["labs"][0]["language"] == "python"
     assert section["practiceSessions"][0]["assistedCompletionSeparate"] is True
     assert section["assessments"][0]["independentMastery"] is True
@@ -201,6 +207,7 @@ def test_registry_schema_rejects_unknown_chapter_details() -> None:
 def test_registry_rejects_unusable_published_resource():
     payload = _payload()
     payload["resources"][0]["contentCoverage"] = "published"
+    payload["resources"][0]["contentRef"] = None
     with pytest.raises(RegistryValidationError, match="no content reference"):
         validate_registry(payload, repo_root=REPO_ROOT)
 

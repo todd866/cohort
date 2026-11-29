@@ -3,6 +3,10 @@
   "courseId": "course:e078",
   "sectionId": "section:e078:2.1",
   "competencyIds": ["competency:e078:2.1:riemann-sums"],
+  "corpusExamples": [
+    "bank:e078:2.1:riemann-methods:v1",
+    "bank:e078:2.1:decreasing-bounds:v1"
+  ],
   "title": "Approximating areas with Riemann sums",
   "equations": [
     "Δx = (b − a) / n",

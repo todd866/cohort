@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "courseId": "course:e078",
+  "items": [
+    {
+      "id": "bank:e078:2.1:expand-square:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:algebra",
+      "prerequisiteIds": [],
+      "mode": "practice",
+      "difficulty": "easy",
+      "stem": "Expand (3x - 2)^2. Give the coefficients of x^2, x, and 1 in that order.",
+      "answers": [
+        {
+          "label": "x^2 coefficient",
+          "value": "9"
+        },
+        {
+          "label": "x coefficient",
+          "value": "-12"
+        },
+        {
+          "label": "constant",
+          "value": "4"
+        }
+      ],
+      "misconceptionTags": ["missing-cross-term", "negative-square"],
+      "hints": [
+        "Write the square as a product of two equal binomials.",
+        "Combine the products of a linear term from one factor and a constant from the other.",
+        "The two cross products are (3x)(-2) and (-2)(3x)."
+      ],
+      "workedSolution": "Multiplying (3x - 2)(3x - 2) gives 9x^2 - 6x - 6x + 4 = 9x^2 - 12x + 4.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "expand-square"
+      }
+    },
+    {
+      "id": "bank:e078:2.1:sigma-pattern:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:sigma-notation",
+      "prerequisiteIds": [],
+      "mode": "practice",
+      "difficulty": "easy",
+      "stem": "The terms 11, 15, 19, 23 are indexed by k = 2, 3, 4, 5. Express the kth term as ak + b. Give a, b, and the sum.",
+      "answers": [
+        {
+          "label": "a",
+          "value": "4"
+        },
+        {
+          "label": "b",
+          "value": "3"
+        },
+        {
+          "label": "sum",
+          "value": "68"
+        }
+      ],
+      "misconceptionTags": ["index-start", "off-by-one"],
+      "hints": [
+        "Compare neighboring terms.",
+        "Use the common difference as the coefficient of k.",
+        "Substitute k = 2 into 4k + b and use the first term."
+      ],
+      "workedSolution": "The gap is 4, so 4(2) + b = 11 gives b = 3. The four terms add to 68.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "sigma-pattern"
+      }
+    },
+    {
+      "id": "bank:e078:2.1:sum-product-trap:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:summation-properties",
+      "prerequisiteIds": ["competency:e078:2.1:sigma-notation"],
+      "mode": "practice",
+      "difficulty": "medium",
+      "stem": "For k = 1, 2, 3, let a_k = k + 1 and b_k = 2k. Compute, in order, the sum of (a_k + 4), the sum of a_k b_k, and (sum of a_k)(sum of b_k).",
+      "answers": [
+        {
+          "label": "sum of a_k + 4",
+          "value": "21"
+        },
+        {
+          "label": "sum of paired products",
+          "value": "40"
+        },
+        {
+          "label": "product of the sums",
+          "value": "108"
+        }
+      ],
+      "misconceptionTags": ["constant-vs-changing-summand", "multiplying-sums"],
+      "hints": [
+        "List both sequences over the same index range.",
+        "A constant term contributes once per index. Products inside the sum use matching indices.",
+        "The product of the sums uses (2 + 3 + 4)(2 + 4 + 6)."
+      ],
+      "workedSolution": "Sum a_k = 9, and the constant adds 3(4), giving 21. The paired products add to 2(2) + 3(4) + 4(6) = 40. The product of the sums is 9(12) = 108, since it also includes cross-index terms.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "sum-product-trap"
+      }
+    },
+    {
+      "id": "bank:e078:2.1:substitute-fraction:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:function-substitution",
+      "prerequisiteIds": ["competency:e078:2.1:algebra"],
+      "mode": "practice",
+      "difficulty": "easy",
+      "stem": "For f(x) = 2 - (x - 1)^2, find f(3/2).",
+      "answers": [
+        {
+          "label": "f(3/2)",
+          "value": "7/4"
+        }
+      ],
+      "misconceptionTags": ["missing-parentheses", "order-of-operations"],
+      "hints": [
+        "Replace x by the whole fraction.",
+        "Find x - 1 before squaring.",
+        "Compute the square of 1/2 and subtract it from 2."
+      ],
+      "workedSolution": "The input gives 3/2 - 1 = 1/2. Its square is 1/4, so f(3/2) = 2 - 1/4 = 7/4.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "substitute-fraction"
+      }
+    },
+    {
+      "id": "bank:e078:2.1:index-and-coordinate:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:partitions",
+      "prerequisiteIds": [],
+      "mode": "practice",
+      "difficulty": "easy",
+      "stem": "Partition [2, 5] into four equal pieces, with x_0 = 2. Give the width, x_2, and the midpoint of the third subinterval.",
+      "answers": [
+        {
+          "label": "width",
+          "value": "3/4"
+        },
+        {
+          "label": "x_2",
+          "value": "7/2"
+        },
+        {
+          "label": "third midpoint",
+          "value": "31/8"
+        }
+      ],
+      "misconceptionTags": [
+        "index-vs-coordinate",
+        "nonzero-start",
+        "off-by-one"
+      ],
+      "hints": [
+        "Start by finding the interval length.",
+        "The third subinterval runs from x_2 to x_3.",
+        "Use x_i = 2 + 3i/4 and average the two endpoints."
+      ],
+      "workedSolution": "The width is 3/4. From x_0 = 2, two steps reach x_2 = 7/2 and three reach x_3 = 17/4. Their mean is 31/8.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "index-and-coordinate"
+      }
+    },
+    {
+      "id": "bank:e078:2.1:radian-rectangle:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:rectangles",
+      "prerequisiteIds": [
+        "competency:e078:2.1:function-substitution",
+        "competency:e078:2.1:partitions"
+      ],
+      "mode": "practice",
+      "difficulty": "medium",
+      "stem": "On [pi/6, pi/2], take two equal rectangles and f(theta) = theta/pi, with angles in radians. For the second rectangle using the right endpoint, give the width as a coefficient of pi, the height, and the area as a coefficient of pi.",
+      "answers": [
+        {
+          "label": "width coefficient",
+          "value": "1/6"
+        },
+        {
+          "label": "height",
+          "value": "1/2"
+        },
+        {
+          "label": "area coefficient",
+          "value": "1/12"
+        }
+      ],
+      "misconceptionTags": [
+        "width-vs-height",
+        "width-as-function-input",
+        "index-vs-coordinate"
+      ],
+      "hints": [
+        "Draw the two subintervals.",
+        "Use the angle at the second rectangle’s right edge as the input.",
+        "Its right edge is pi/2 and each width is (pi/2 - pi/6)/2."
+      ],
+      "workedSolution": "The width is pi/6. The second right endpoint is pi/2, where f is 1/2. The area is (pi/6)(1/2) = pi/12.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "radian-rectangle"
+      }
+    },
+    {
+      "id": "bank:e078:2.1:decreasing-bounds:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:upper-lower-sums",
+      "prerequisiteIds": ["competency:e078:2.1:rectangles"],
+      "mode": "practice",
+      "difficulty": "medium",
+      "stem": "On [1/4, 3/4], use two equal subintervals for f(x) = 1 - x. Give the lower sum and upper sum, in that order.",
+      "answers": [
+        {
+          "label": "lower sum",
+          "value": "3/16"
+        },
+        {
+          "label": "upper sum",
+          "value": "5/16"
+        }
+      ],
+      "misconceptionTags": ["endpoint-vs-extremum", "decreasing-flips-bounds"],
+      "hints": [
+        "Determine whether the height grows or falls across a subinterval.",
+        "Use minima for the lower sum and maxima for the upper sum.",
+        "The partition points are 1/4, 1/2, 3/4. Each rectangle has width 1/4."
+      ],
+      "workedSolution": "Heights fall from 3/4 to 1/2 to 1/4. The lower sum uses the right edges and equals (1/4)(1/2 + 1/4) = 3/16. The upper sum uses the left edges and equals (1/4)(3/4 + 1/2) = 5/16.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "decreasing-bounds"
+      }
+    },
+    {
+      "id": "bank:e078:2.1:riemann-methods:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:riemann-sums",
+      "prerequisiteIds": [
+        "competency:e078:2.1:rectangles",
+        "competency:e078:2.1:sigma-notation"
+      ],
+      "mode": "practice",
+      "difficulty": "medium",
+      "stem": "Use two equal rectangles to approximate the area under f(x) = x^2 on [1, 2]. Give L_2, R_2, and M_2 in that order.",
+      "answers": [
+        {
+          "label": "L_2",
+          "value": "13/8"
+        },
+        {
+          "label": "R_2",
+          "value": "25/8"
+        },
+        {
+          "label": "M_2",
+          "value": "37/16"
+        }
+      ],
+      "misconceptionTags": [
+        "left-vs-right",
+        "nonzero-start",
+        "width-vs-height"
+      ],
+      "hints": [
+        "Mark the starting point, ending point, and single interior boundary.",
+        "For each rule choose one sample point per rectangle, then sum width times height.",
+        "The midpoint inputs are 5/4 and 7/4, and every rectangle has width 1/2."
+      ],
+      "workedSolution": "The left inputs are 1 and 3/2, giving (1/2)(1 + 9/4) = 13/8. The right inputs are 3/2 and 2, giving (1/2)(9/4 + 4) = 25/8. The midpoint inputs give (1/2)(25/16 + 49/16) = 37/16. The exact area is 7/3, between the increasing function’s left and right estimates.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "riemann-methods"
+      }
+    },
+    {
+      "id": "bank:e078:2.1:transfer:v1",
+      "sectionId": "section:e078:2.1",
+      "competencyId": "competency:e078:2.1:mathematical-verification",
+      "prerequisiteIds": [
+        "competency:e078:2.1:riemann-sums",
+        "competency:e078:2.1:upper-lower-sums",
+        "competency:e078:2.1:summation-properties"
+      ],
+      "mode": "mastery",
+      "difficulty": "hard",
+      "stem": "For f(x) = 6 - x^2 on [1, 2], take three equal subintervals. Give the third midpoint, the upper sum, the midpoint sum, and the signed error of the midpoint sum against the exact area 11/3. A decimal rounded to four or more places is accepted for the signed error. Explain aloud why your upper sum uses the endpoints you chose.",
+      "answers": [
+        {
+          "label": "third midpoint",
+          "value": "11/6"
+        },
+        {
+          "label": "upper sum",
+          "value": "112/27"
+        },
+        {
+          "label": "midpoint sum",
+          "value": "397/108"
+        },
+        {
+          "label": "signed midpoint error",
+          "value": "1/108",
+          "absoluteTolerance": "1/20000"
+        }
+      ],
+      "misconceptionTags": [
+        "decreasing-flips-bounds",
+        "nonzero-start",
+        "absolute-vs-signed-error"
+      ],
+      "hints": [
+        "Sketch the three subintervals and locate their midpoints.",
+        "Look at how the function changes from left to right before choosing extrema.",
+        "The width is 1/3. Subtract the given exact area from the midpoint estimate."
+      ],
+      "workedSolution": "The midpoint samples are 7/6, 3/2, and 11/6. Since f falls across [1, 2], the left endpoints 1, 4/3, and 5/3 maximize the heights. The upper sum is 6 - (9 + 16 + 25)/27 = 112/27. The midpoint sum is 6 - (49 + 81 + 121)/108 = 397/108. Subtracting 11/3 gives +1/108.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 2.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "transfer"
+      }
+    },
+    {
+      "id": "bank:e078:3.1:area-between-curves:v1",
+      "sectionId": "section:e078:3.1",
+      "competencyId": "competency:e078:3.1:area-between-curves",
+      "prerequisiteIds": ["competency:e078:2.3:evaluate-integrals"],
+      "mode": "practice",
+      "difficulty": "medium",
+      "stem": "Find the area between y = 4x + 2 and y = x^2 + 1 on [1, 3].",
+      "answers": [
+        {
+          "label": "area",
+          "value": "28/3"
+        }
+      ],
+      "misconceptionTags": ["top-minus-bottom", "signed-area"],
+      "hints": [
+        "Determine which curve is higher on the whole interval.",
+        "Complete the square in the difference to check its sign.",
+        "Integrate 5 - (x - 2)^2 from 1 to 3."
+      ],
+      "workedSolution": "The gap is 5 - (x - 2)^2, which is at least 4 on [1, 3]. With u = x - 2, the area is 10 minus the integral of u^2 on [-1, 1], which is 2/3. The area is 28/3.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 3.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "area-between-curves"
+      }
+    },
+    {
+      "id": "bank:e078:5.3:separable-ivp:v1",
+      "sectionId": "section:e078:5.3",
+      "competencyId": "competency:e078:5.3:separable-ivp",
+      "prerequisiteIds": [
+        "competency:e078:5.1:initial-conditions",
+        "competency:e078:2.3:evaluate-integrals"
+      ],
+      "mode": "practice",
+      "difficulty": "medium",
+      "stem": "Let y solve dy/dt = 3t^2 y with y(1) = 2. Find the exact value of ln(y(2)/2).",
+      "answers": [
+        {
+          "label": "ln(y(2)/2)",
+          "value": "7"
+        }
+      ],
+      "misconceptionTags": ["initial-condition", "separation-of-variables"],
+      "hints": [
+        "Separate the y and t terms.",
+        "Integrate from t = 1 to t = 2 and from y = 2 to y(2).",
+        "The left integral is ln(y(2)/2); an antiderivative on the right is t^3."
+      ],
+      "workedSolution": "The positive solution is y(t) = 2 exp(t^3 - 1), which satisfies both the differential equation and y(1) = 2. Thus ln(y(2)/2) = 2^3 - 1 = 7.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 5.3 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "separable-ivp"
+      }
+    },
+    {
+      "id": "bank:e078:7.1:geometric-expansion:v1",
+      "sectionId": "section:e078:7.1",
+      "competencyId": "competency:e078:7.1:geometric-expansion",
+      "prerequisiteIds": ["competency:e078:6.2:geometric-series"],
+      "mode": "practice",
+      "difficulty": "medium",
+      "stem": "Expand 3/(1 + 2x) about x = 0. Give the coefficients of 1, x, and x^2 followed by the radius of convergence.",
+      "answers": [
+        {
+          "label": "constant",
+          "value": "3"
+        },
+        {
+          "label": "x coefficient",
+          "value": "-6"
+        },
+        {
+          "label": "x^2 coefficient",
+          "value": "12"
+        },
+        {
+          "label": "radius",
+          "value": "1/2"
+        }
+      ],
+      "misconceptionTags": ["geometric-ratio-sign", "radius-vs-diameter"],
+      "hints": [
+        "Rewrite the denominator as 1 minus a ratio.",
+        "Use 1 + r + r^2 + ... where |r| < 1.",
+        "Here r = -2x. Multiply the first three terms by 3."
+      ],
+      "workedSolution": "The geometric ratio is -2x, so the initial terms are 3 - 6x + 12x^2. Convergence requires |-2x| < 1, giving radius 1/2.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 7.1 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "geometric-expansion"
+      }
+    },
+    {
+      "id": "bank:e078:8.5:polar-sector:v1",
+      "sectionId": "section:e078:8.5",
+      "competencyId": "competency:e078:8.5:polar-area",
+      "prerequisiteIds": [
+        "competency:e078:2.2:definite-integral",
+        "competency:e078:8.4:polar-coordinates"
+      ],
+      "mode": "practice",
+      "difficulty": "medium",
+      "stem": "For r = 3 and pi/9 <= theta <= 5pi/9, find the area swept out from the pole. Give the exact coefficient of pi.",
+      "answers": [
+        {
+          "label": "area coefficient",
+          "value": "2"
+        }
+      ],
+      "misconceptionTags": ["polar-area-half-factor", "angle-width-vs-end"],
+      "hints": [
+        "This constant radius makes a sector.",
+        "Use half the radius squared times the angular width in radians.",
+        "Subtract pi/9 from 5pi/9 to get the angular sweep."
+      ],
+      "workedSolution": "The angle swept is 4pi/9, so half the squared radius times that angle is (1/2)(9)(4pi/9) = 2pi. The same answer follows by using 2/9 of the whole disk’s area, 9pi.",
+      "provenance": {
+        "origin": "original",
+        "licence": "CC-BY-4.0",
+        "attribution": "ebbifold contributors",
+        "scopeReference": "E078 8.5 topic alignment"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "reproducible-exact-check",
+        "fixture": "polar-sector"
+      }
+    }
+  ],
+  "verifiedDigests": {
+    "bank:e078:2.1:expand-square:v1": "f86f7e9425b7022a20de83b45d6d9b01b4dc65aab9e33609188cb18b3c9e5803",
+    "bank:e078:2.1:sigma-pattern:v1": "9a492c625181793a28bd5cafbf28daf697b3339955f02a0c7a29e667383d125b",
+    "bank:e078:2.1:sum-product-trap:v1": "4a3489c8d5cfdb9346313049cd4e1e863746f02e3eef45a95bbde6d4e67dfd38",
+    "bank:e078:2.1:substitute-fraction:v1": "6326e2433c61ad4a8fb52005657f09397e298053bc058a360b6c5e1b04a76232",
+    "bank:e078:2.1:index-and-coordinate:v1": "2e30a797bdf9a5d34ce7d2507e7b83b42ee049656e745a3cc78710f3732dc617",
+    "bank:e078:2.1:radian-rectangle:v1": "2145ab4f5e63a0b5df613a97dc52f345bc069be69fa98d106f9084c53f7c9453",
+    "bank:e078:2.1:decreasing-bounds:v1": "c93f0fabd69da4e3837234d5b10599509cda9b01ba9cefb2e74b1045c617c844",
+    "bank:e078:2.1:riemann-methods:v1": "4f18e7618af7c7c9469eb29e212bfd6ef8a1026c8bbd8d0b3c5d4f89e2973124",
+    "bank:e078:2.1:transfer:v1": "5e59a5d70f3ee3e81ac7384115e41f87b93d0a9715bfb519f5602277db17bc8b",
+    "bank:e078:3.1:area-between-curves:v1": "636142754e018e0912abdf42a228050886832bd9480e89512e4c471562ead493",
+    "bank:e078:5.3:separable-ivp:v1": "0f01f551a3ee2c4e8f05238ec7704d12eb8e81b2e744f7cb69dfa761869ba75a",
+    "bank:e078:7.1:geometric-expansion:v1": "917d5124dffaca42de76a93ab107efe5b98d09404865ea27d71c7e4f7a72fb5b",
+    "bank:e078:8.5:polar-sector:v1": "c775e7d5cd2b0659ef6678732467b714100f88793d23381a2a092529a4400ded"
+  }
+}

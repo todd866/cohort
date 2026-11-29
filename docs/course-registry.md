@@ -35,16 +35,13 @@ Other repository layers (dashboard, lesson authoring, scheduler integrations,
 and analytics) should consume these shared IDs and query methods rather than
 maintain another catalog.
 
-E078 §2.1 has stable project competency IDs for the skills named in issue #31.
-They are not official competency identifiers or claims of official alignment.
-Its resource, lesson, practice-session, lab, and assessment records are marked
-`planned`; resource content is absent. This contract makes the first slice
-browsable while leaving corpus content and mathematical verification to issue
-#32 and authoring to issue #41. Prerequisite edges are empty until verified
-relationships are authored. A listed section learning path follows the supplied
-course outline and is not a prerequisite graph. In a prerequisite edge,
-`fromCompetencyId` is the prerequisite and `toCompetencyId` is the competency
-that depends on it.
+E078 uses stable project competency IDs with official alignment marked
+`unknown`. Section §2.1 links to [verified exercises, study notes, and labs](../open-content/calculus/README.md).
+The later chapter paths register the course sequence. The coverage state on
+each section and resource indicates where verified material is available.
+In a prerequisite edge, `fromCompetencyId` is the prerequisite and
+`toCompetencyId` is the competency that depends on it. The edges describe
+authored project learning dependencies, independent of source-outline order.
 
 ## Adding a catalog revision or learning content
 

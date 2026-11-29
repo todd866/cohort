@@ -11,8 +11,8 @@ from .cards import load_cloze_card_corpus, load_cloze_cards
 from .loader_types import ClozeCardCorpus, CorpusSnapshot, ModuleCorpus, Step1Corpus
 from .modules import load_module_corpus, load_module_questions
 from .questions import admit_attempt_payload, admit_question_payload
-from .step1 import load_step1_bank, load_step1_baseline, load_step1_corpus
 from .schema import CorpusAdmissionError
+from .step1 import load_step1_bank, load_step1_baseline, load_step1_corpus
 from .validation import JSON_GLOB, _read_json, open_content_root
 
 __all__ = [
@@ -156,12 +156,15 @@ def _snapshot(parts: _CorpusParts, baseline_questions: tuple, audit: CorpusAudit
 def load_corpus(root: str | Path | None = None) -> CorpusSnapshot:
     """Load and audit the complete frozen corpus, fail-closed.
 
-    Every JSON file under ``open-content/`` is parsed. Question, card, manifest,
-    citation, release-membership, fingerprint, count, and answer-key gates must
-    all pass before a snapshot is returned.
+    Parse the frozen release's JSON files and run its question, card, citation,
+    membership, fingerprint, count, and answer-key gates before returning a
+    snapshot. The independently versioned calculus corpus has its own gate.
     """
     content_root = open_content_root(root)
-    json_files = sorted(content_root.rglob(JSON_GLOB))
+    json_files = sorted(
+        path for path in content_root.rglob(JSON_GLOB)
+        if path.relative_to(content_root).parts[0] != "calculus"
+    )
     parse_errors = _json_parse_errors(content_root, json_files)
     if parse_errors:
         raise CorpusAdmissionError(parse_errors)

@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
 from ebbifold.adaptive import AdaptiveHistoryRow, AdaptiveQuestion, rank_adaptive
 from ebbifold.corpus import CorpusSnapshot
+from ebbifold.corpus.learning import LearningItem
 from ebbifold.corpus.models import CorpusQuestion
 from ebbifold.scheduler.concepts import rank_concepts
 
 MS_PER_SECOND = 1000
+ReviewRecord = CorpusQuestion | LearningItem
 
 
 @dataclass(frozen=True)
@@ -22,24 +25,29 @@ class ReviewQuestion:
     difficulty: str | None
     concept_id: str
     concept_priority: float
-    record: CorpusQuestion
+    record: ReviewRecord
 
 
-def _concept_id(question: CorpusQuestion) -> str:
+def _concept_id(question: ReviewRecord) -> str:
     return question.topics[0] if question.topics else "unclassified"
 
 
-def _questions(snapshot: CorpusSnapshot) -> list[CorpusQuestion]:
-    return [*snapshot.step1_questions, *snapshot.module_questions]
+def _questions(snapshot: CorpusSnapshot | Sequence[ReviewRecord]) -> list[ReviewRecord]:
+    if isinstance(snapshot, CorpusSnapshot):
+        return [*snapshot.step1_questions, *snapshot.module_questions]
+    return list(snapshot)
 
 
-def _concept_inputs(questions: list[CorpusQuestion]) -> list[dict[str, Any]]:
+def _concept_inputs(questions: list[ReviewRecord]) -> list[dict[str, Any]]:
     concepts: dict[str, set[str]] = {}
+    prerequisites: dict[str, set[str]] = {}
     for question in questions:
         concept = _concept_id(question)
         concepts.setdefault(concept, set()).update(question.topics)
+        if isinstance(question, LearningItem):
+            prerequisites.setdefault(concept, set()).update(question.prerequisite_ids)
     return [
-        {"id": concept, "name": concept.replace("-", " "), "topics": sorted(topics), "prerequisiteIds": []}
+        {"id": concept, "name": concept.replace("-", " "), "topics": sorted(topics), "prerequisiteIds": sorted(prerequisites.get(concept, set()) & concepts.keys())}
         for concept, topics in sorted(concepts.items())
     ]
 
@@ -48,7 +56,7 @@ def _attempt_time_ms(value: str) -> float:
     return datetime.fromisoformat(value).timestamp() * MS_PER_SECOND
 
 
-def _state_map(questions: list[CorpusQuestion], attempts: list[Any]) -> dict[str, dict[str, Any]]:
+def _state_map(questions: list[ReviewRecord], attempts: list[Any]) -> dict[str, dict[str, Any]]:
     concept_by_item = {question.id: _concept_id(question) for question in questions}
     rows: dict[str, list[Any]] = {}
     for attempt in attempts:
@@ -78,7 +86,10 @@ class ReviewEngine:
     ordering. Neither layer knows what corpus or subject supplied the items.
     """
 
-    def __init__(self, snapshot: CorpusSnapshot, *, now_ms: float | None = None, days_to_exam: float = 30) -> None:
+    def __init__(
+        self, snapshot: CorpusSnapshot | Sequence[ReviewRecord], *,
+        now_ms: float | None = None, days_to_exam: float = 30,
+    ) -> None:
         self.snapshot = snapshot
         self.question_records = {question.id: question for question in _questions(snapshot)}
         self.now_ms = now_ms if now_ms is not None else datetime.now().timestamp() * MS_PER_SECOND
