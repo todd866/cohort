@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": 1,
+  "catalog": {
+    "id": "catalog:ai-engineering",
+    "version": "202607",
+    "courseCount": 40,
+    "creditUnitTotal": 121,
+    "publishedAt": "2026-04-27",
+    "provenance": {
+      "source": "Public program guide (catalog metadata)",
+      "locator": "Institutional catalog, pp. 130–131; publication 2026-04-27; catalog baseline 202607",
+      "url": null
+    }
+  },
+  "tracks": [
+    {
+      "id": "track:mathematics",
+      "name": "Mathematics",
+      "kind": "curriculum-grouping"
+    },
+    { "id": "track:ai", "name": "AI", "kind": "curriculum-grouping" },
+    {
+      "id": "track:software",
+      "name": "Software",
+      "kind": "curriculum-grouping"
+    },
+    { "id": "track:data", "name": "Data", "kind": "curriculum-grouping" },
+    { "id": "track:systems", "name": "Systems", "kind": "curriculum-grouping" },
+    { "id": "track:science", "name": "Science", "kind": "curriculum-grouping" },
+    {
+      "id": "track:general-education-ethics",
+      "name": "General education and ethics",
+      "kind": "curriculum-grouping"
+    },
+    {
+      "id": "track:python",
+      "name": "Python",
+      "kind": "independent-enrichment"
+    },
+    { "id": "track:rust", "name": "Rust", "kind": "independent-enrichment" },
+    { "id": "track:julia", "name": "Julia", "kind": "independent-enrichment" },
+    { "id": "track:sql", "name": "SQL", "kind": "independent-enrichment" },
+    { "id": "track:csharp", "name": "C#", "kind": "independent-enrichment" },
+    {
+      "id": "track:web",
+      "name": "HTML/CSS/JavaScript",
+      "kind": "independent-enrichment"
+    }
+  ],
+  "series": [
+    {
+      "id": "series:catalog:ai-engineering",
+      "name": "AI Engineering curriculum",
+      "kind": "catalog-collection"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course:e067",
+      "code": "E067",
+      "title": "Calculus I",
+      "creditUnits": 4,
+      "trackId": "track:mathematics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e078",
+      "code": "E078",
+      "title": "Calculus II for Engineers",
+      "creditUnits": 3,
+      "trackId": "track:mathematics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "known",
+      "chapters": [
+        {
+          "id": "chapter:e078:introduction",
+          "title": "Introduction",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; chapter outline",
+            "url": null
+          },
+          "sectionsCoverage": "unknown",
+          "sections": [],
+          "learningPaths": []
+        },
+        {
+          "id": "chapter:e078:integration",
+          "title": "Integration",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; chapter outline and section labels",
+            "url": null
+          },
+          "sectionsCoverage": "known",
+          "sections": [
+            {
+              "id": "section:e078:2.1",
+              "title": "Approximating Areas",
+              "contentCoverage": "planned",
+              "competencyIds": [
+                "competency:e078:2.1:sigma-notation",
+                "competency:e078:2.1:function-substitution",
+                "competency:e078:2.1:partitions",
+                "competency:e078:2.1:rectangles",
+                "competency:e078:2.1:upper-lower-sums",
+                "competency:e078:2.1:riemann-sums",
+                "competency:e078:2.1:mathematical-verification"
+              ],
+              "resourceIds": [
+                "resource:e078:2.1:study-notes",
+                "resource:e078:2.1:worked-example",
+                "resource:e078:2.1:practice-problem",
+                "resource:e078:2.1:flashcards",
+                "resource:e078:2.1:mastery-check",
+                "resource:e078:2.1:programming-exercise",
+                "resource:e078:2.1:visualization"
+              ]
+            },
+            {
+              "id": "section:e078:2.2",
+              "title": "The definite integral",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:2.3",
+              "title": "Fundamental Theorem of Calculus",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:2.4",
+              "title": "Integration formulas and the net change theorem",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:2.5",
+              "title": "Substitution",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:2.6",
+              "title": "Integrals involving exponential and logarithmic functions",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            },
+            {
+              "id": "section:e078:2.7",
+              "title": "Integrals resulting in inverse trigonometric functions",
+              "contentCoverage": "planned",
+              "competencyIds": [],
+              "resourceIds": []
+            }
+          ],
+          "learningPaths": [
+            {
+              "id": "path:e078:integration:outline",
+              "sectionIds": [
+                "section:e078:2.1",
+                "section:e078:2.2",
+                "section:e078:2.3",
+                "section:e078:2.4",
+                "section:e078:2.5",
+                "section:e078:2.6",
+                "section:e078:2.7"
+              ],
+              "orderingSemantics": "source-outline"
+            }
+          ]
+        },
+        {
+          "id": "chapter:e078:applications-of-integration",
+          "title": "Applications of Integration",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; chapter outline",
+            "url": null
+          },
+          "sectionsCoverage": "unknown",
+          "sections": [],
+          "learningPaths": []
+        },
+        {
+          "id": "chapter:e078:techniques-of-integration",
+          "title": "Techniques of Integration",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; chapter outline",
+            "url": null
+          },
+          "sectionsCoverage": "unknown",
+          "sections": [],
+          "learningPaths": []
+        },
+        {
+          "id": "chapter:e078:differential-equations",
+          "title": "Introduction to Differential Equations",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; chapter outline",
+            "url": null
+          },
+          "sectionsCoverage": "unknown",
+          "sections": [],
+          "learningPaths": []
+        },
+        {
+          "id": "chapter:e078:sequences-and-series",
+          "title": "Sequences and Series",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; chapter outline",
+            "url": null
+          },
+          "sectionsCoverage": "unknown",
+          "sections": [],
+          "learningPaths": []
+        },
+        {
+          "id": "chapter:e078:power-series",
+          "title": "Power Series",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; chapter outline",
+            "url": null
+          },
+          "sectionsCoverage": "unknown",
+          "sections": [],
+          "learningPaths": []
+        },
+        {
+          "id": "chapter:e078:parametric-polar",
+          "title": "Parametric Equations and Polar Coordinates",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; chapter outline",
+            "url": null
+          },
+          "sectionsCoverage": "unknown",
+          "sections": [],
+          "learningPaths": []
+        },
+        {
+          "id": "chapter:e078:formula-sheet",
+          "title": "Formula Sheet",
+          "provenance": {
+            "source": "E078 course reference outline",
+            "locator": "Issue #32; reference only",
+            "url": null
+          },
+          "sectionsCoverage": "unknown",
+          "sections": [],
+          "learningPaths": []
+        }
+      ],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e079",
+      "code": "E079",
+      "title": "Calculus III for Engineers",
+      "creditUnits": 3,
+      "trackId": "track:mathematics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:c955",
+      "code": "C955",
+      "title": "Applied Probability and Statistics",
+      "creditUnits": 3,
+      "trackId": "track:mathematics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e071",
+      "code": "E071",
+      "title": "Applied Discrete Mathematics",
+      "creditUnits": 3,
+      "trackId": "track:mathematics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:c960",
+      "code": "C960",
+      "title": "Discrete Mathematics II",
+      "creditUnits": 4,
+      "trackId": "track:mathematics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e082",
+      "code": "E082",
+      "title": "Linear Algebra for Engineers",
+      "creditUnits": 3,
+      "trackId": "track:mathematics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e083",
+      "code": "E083",
+      "title": "Mathematics of AI",
+      "creditUnits": 3,
+      "trackId": "track:mathematics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e077",
+      "code": "E077",
+      "title": "Introduction to AI Engineering",
+      "creditUnits": 3,
+      "trackId": "track:ai",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e081",
+      "code": "E081",
+      "title": "Azure AI Fundamentals",
+      "creditUnits": 3,
+      "trackId": "track:ai",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d499",
+      "code": "D499",
+      "title": "Machine Learning",
+      "creditUnits": 3,
+      "trackId": "track:ai",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e087",
+      "code": "E087",
+      "title": "Deep Learning for AI Engineers",
+      "creditUnits": 3,
+      "trackId": "track:ai",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e088",
+      "code": "E088",
+      "title": "Natural Language Processing for AI Engineers",
+      "creditUnits": 3,
+      "trackId": "track:ai",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e089",
+      "code": "E089",
+      "title": "Computer Vision for AI Engineers",
+      "creditUnits": 3,
+      "trackId": "track:ai",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e090",
+      "code": "E090",
+      "title": "Applied AI Engineering",
+      "creditUnits": 3,
+      "trackId": "track:ai",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e066",
+      "code": "E066",
+      "title": "Object Oriented Programming in Python",
+      "creditUnits": 3,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d276",
+      "code": "D276",
+      "title": "Web Development Foundations",
+      "creditUnits": 3,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d197",
+      "code": "D197",
+      "title": "Version Control",
+      "creditUnits": 1,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e080",
+      "code": "E080",
+      "title": "AI Engineering with C#",
+      "creditUnits": 3,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e084",
+      "code": "E084",
+      "title": "Advanced C#",
+      "creditUnits": 3,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e085",
+      "code": "E085",
+      "title": "C# .NET Back End Development",
+      "creditUnits": 3,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:c949",
+      "code": "C949",
+      "title": "Data Structures and Algorithms I",
+      "creditUnits": 4,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:c950",
+      "code": "C950",
+      "title": "Data Structures and Algorithms II",
+      "creditUnits": 4,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d284",
+      "code": "D284",
+      "title": "Software Engineering",
+      "creditUnits": 4,
+      "trackId": "track:software",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d426",
+      "code": "D426",
+      "title": "Data Management - Foundations",
+      "creditUnits": 3,
+      "trackId": "track:data",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d495",
+      "code": "D495",
+      "title": "Big Data Foundations",
+      "creditUnits": 4,
+      "trackId": "track:data",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d494",
+      "code": "D494",
+      "title": "Data and Information Governance",
+      "creditUnits": 2,
+      "trackId": "track:data",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d501",
+      "code": "D501",
+      "title": "Machine Learning DevOps",
+      "creditUnits": 2,
+      "trackId": "track:data",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d315",
+      "code": "D315",
+      "title": "Network and Security - Foundations",
+      "creditUnits": 3,
+      "trackId": "track:systems",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:c952",
+      "code": "C952",
+      "title": "Computer Architecture",
+      "creditUnits": 3,
+      "trackId": "track:systems",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d430",
+      "code": "D430",
+      "title": "Fundamentals of Information Security",
+      "creditUnits": 3,
+      "trackId": "track:systems",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e086",
+      "code": "E086",
+      "title": "Computer Systems for AI",
+      "creditUnits": 3,
+      "trackId": "track:systems",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d459",
+      "code": "D459",
+      "title": "Introduction to Systems Thinking and Applications",
+      "creditUnits": 3,
+      "trackId": "track:systems",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d843",
+      "code": "D843",
+      "title": "General Chemistry I",
+      "creditUnits": 3,
+      "trackId": "track:science",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d844",
+      "code": "D844",
+      "title": "General Chemistry I Lab",
+      "creditUnits": 1,
+      "trackId": "track:science",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:e068",
+      "code": "E068",
+      "title": "Ethical Engineering",
+      "creditUnits": 3,
+      "trackId": "track:general-education-ethics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:c458",
+      "code": "C458",
+      "title": "Health, Fitness, and Wellness",
+      "creditUnits": 4,
+      "trackId": "track:general-education-ethics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d270",
+      "code": "D270",
+      "title": "Composition: Successful Self-Expression",
+      "creditUnits": 3,
+      "trackId": "track:general-education-ethics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:d268",
+      "code": "D268",
+      "title": "Introduction to Communication: Connecting with Others",
+      "creditUnits": 3,
+      "trackId": "track:general-education-ethics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    },
+    {
+      "id": "course:c963",
+      "code": "C963",
+      "title": "American Politics and the US Constitution",
+      "creditUnits": 3,
+      "trackId": "track:general-education-ethics",
+      "seriesId": "series:catalog:ai-engineering",
+      "assessmentType": "unknown",
+      "assessmentProvenance": "unknown",
+      "contentCoverage": "planned",
+      "chapterCoverage": "unknown",
+      "chapters": [],
+      "provenance": {
+        "source": "Public program guide",
+        "locator": "Institutional catalog, pp. 130–131; catalog baseline 202607",
+        "url": null
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "id": "competency:e078:2.1:sigma-notation",
+      "courseId": "course:e078",
+      "title": "Sigma notation and summation properties",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 scope",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.1:function-substitution",
+      "courseId": "course:e078",
+      "title": "Function evaluation and substitution",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 scope",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.1:partitions",
+      "courseId": "course:e078",
+      "title": "Partitions and subintervals",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 scope",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.1:rectangles",
+      "courseId": "course:e078",
+      "title": "Rectangle widths and heights",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 scope",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.1:upper-lower-sums",
+      "courseId": "course:e078",
+      "title": "Upper and lower sums",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 scope",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.1:riemann-sums",
+      "courseId": "course:e078",
+      "title": "Left, right, and midpoint Riemann sums",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 scope",
+        "url": null
+      }
+    },
+    {
+      "id": "competency:e078:2.1:mathematical-verification",
+      "courseId": "course:e078",
+      "title": "Mathematical verification",
+      "contentCoverage": "planned",
+      "officialAlignment": "unknown",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 scope",
+        "url": null
+      }
+    }
+  ],
+  "prerequisiteEdges": [],
+  "lessons": [
+    {
+      "id": "lesson:e078:2.1:approximating-areas",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "competencyIds": ["competency:e078:2.1:riemann-sums"],
+      "contentCoverage": "planned",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 first integration slice",
+        "url": null
+      }
+    }
+  ],
+  "practiceSessions": [
+    {
+      "id": "practice:e078:2.1:approximating-areas",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "competencyIds": ["competency:e078:2.1:riemann-sums"],
+      "independentPractice": true,
+      "assistedCompletionSeparate": true,
+      "graduatedHints": true,
+      "misconceptionTracking": true,
+      "spacedRepetition": true,
+      "contentCoverage": "planned",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 practice-session contract",
+        "url": null
+      }
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab:e078:2.1:riemann-sums-python",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "competencyIds": ["competency:e078:2.1:riemann-sums"],
+      "language": "python",
+      "contentCoverage": "planned",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 first integration slice",
+        "url": null
+      }
+    }
+  ],
+  "mediaAssets": [],
+  "resources": [
+    {
+      "id": "resource:e078:2.1:study-notes",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "type": "study-notes",
+      "contentCoverage": "planned",
+      "contentRef": null,
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 resource contract",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:2.1:worked-example",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "type": "worked-example",
+      "contentCoverage": "planned",
+      "contentRef": null,
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 resource contract",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:2.1:practice-problem",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "type": "practice-problem",
+      "contentCoverage": "planned",
+      "contentRef": null,
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 resource contract",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:2.1:flashcards",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "type": "flashcards",
+      "contentCoverage": "planned",
+      "contentRef": null,
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 resource contract",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:2.1:mastery-check",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "type": "mastery-check",
+      "contentCoverage": "planned",
+      "contentRef": null,
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 resource contract",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:2.1:programming-exercise",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "type": "programming-exercise",
+      "contentCoverage": "planned",
+      "contentRef": null,
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 resource contract",
+        "url": null
+      }
+    },
+    {
+      "id": "resource:e078:2.1:visualization",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "type": "visualization",
+      "contentCoverage": "planned",
+      "contentRef": null,
+      "mediaAssetId": null,
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 resource contract",
+        "url": null
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "id": "assessment:e078:2.1:independent-mastery",
+      "courseId": "course:e078",
+      "sectionId": "section:e078:2.1",
+      "assessmentType": "independent-mastery",
+      "responseMode": "constructed-response",
+      "independentMastery": true,
+      "contentCoverage": "planned",
+      "provenance": {
+        "source": "Issue #31 requirements",
+        "locator": "E078 §2.1 assessment contract",
+        "url": null
+      }
+    }
+  ]
+}

@@ -30,6 +30,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/ebbifold"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"../curriculum/catalog-202607.json" = "ebbifold/data/curriculum/catalog-202607.json"
+"../schemas/course-competency-registry-v1.json" = "ebbifold/data/schemas/course-competency-registry-v1.json"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # Tests import the package straight from src/ so CI can skip building it

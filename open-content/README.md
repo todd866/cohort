@@ -13,6 +13,10 @@ any future source keeps its own recorded compatible FOSS terms rather than
 inheriting the current entries' public-domain status. Unresolved or
 nonredistributable terms fail the exporter.
 
+The versioned course catalog and its registry contract are documented in
+`docs/course-registry.md`; catalog metadata is separate from this corpus and
+local learner records.
+
 Presence in this directory is not enough for release. Each item must pass its
 versioned provenance contract, source-registry checks, content validation, and
 the public corpus release gate. Unknown rights fail closed.
