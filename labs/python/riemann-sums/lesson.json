@@ -1,0 +1,39 @@
+{
+  "id": "lab:e078:2.1:riemann-sums-python",
+  "courseId": "course:e078",
+  "sectionId": "section:e078:2.1",
+  "competencyIds": ["competency:e078:2.1:riemann-sums"],
+  "title": "Approximating areas with Riemann sums",
+  "equations": [
+    "Δx = (b − a) / n",
+    "R_n = Σ f(x_i*) Δx",
+    "signed error = estimate − exact area"
+  ],
+  "parameters": {
+    "function": ["x² on [0, 1]", "1 − x on [0, 1]"],
+    "partition_count": {
+      "minimum": 1,
+      "maximum": 100,
+      "default": 4
+    },
+    "sample_point": ["left", "right", "midpoint"]
+  },
+  "datasets": [
+    {
+      "function": "x²",
+      "interval": [0, 1],
+      "exact_area": "1/3"
+    },
+    {
+      "function": "1 − x",
+      "interval": [0, 1],
+      "exact_area": "1/2"
+    }
+  ],
+  "narration_cues": [
+    "Compare each rectangle's height with the function at its sample point.",
+    "Relate one rectangle's width-times-height area to the total sum.",
+    "Predict whether the estimate is above, below, or equal to the exact area.",
+    "Compare absolute error as the partition count increases."
+  ]
+}

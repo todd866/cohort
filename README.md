@@ -38,6 +38,19 @@ uv run ebbifold-review-api --help
 The API binds to `127.0.0.1` by default. Learner memory is local runtime data:
 SQLite databases default to the user data directory and are gitignored.
 
+## Interactive mathematical laboratory
+
+Run the local Python lab:
+
+```bash
+cd python
+uv run python -m ebbifold.labs.riemann_app
+```
+
+This opens a local Python desktop window using Tkinter. No browser or external service is required. Choose a function, sampling method, rectangle count and rectangle to inspect. Make a prediction to reveal the estimate, exact area, error, and convergence table; the chart can be downloaded as SVG.
+
+The exact-arithmetic implementation is in `python/src/ebbifold/labs/riemann.py`. The lesson metadata uses the registry IDs `lab:e078:2.1:riemann-sums-python` and `competency:e078:2.1:riemann-sums`; official course alignment is unknown.
+
 ## Datasets
 
 |                                           |                                                                                                        |
