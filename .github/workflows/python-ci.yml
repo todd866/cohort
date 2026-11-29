@@ -4,12 +4,14 @@ on:
   push:
     paths:
       - 'python/**'
+      - 'labs/**'
       - 'schemas/**'
       - 'open-content/**'
       - '.github/workflows/python-ci.yml'
   pull_request:
     paths:
       - 'python/**'
+      - 'labs/**'
       - 'schemas/**'
       - 'open-content/**'
       - '.github/workflows/python-ci.yml'
@@ -36,6 +38,9 @@ jobs:
       - name: Run pytest with coverage
         working-directory: python
         run: uv run --no-sync pytest -q --cov=src/ebbifold --cov-report=lcov:coverage/lcov.info --cov-report=term-missing
+      - name: Run independent Python lab tests
+        working-directory: python
+        run: uv run --no-sync python -m unittest discover -s ../labs/python/tests -v
       - name: Upload coverage to Qlty
         uses: qltysh/qlty-action/coverage@56bee2d751c94b7bd8de22f64c9b5f398048e13f # v2.8.1
         with:

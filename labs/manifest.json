@@ -1,0 +1,48 @@
+{
+  "manifest_version": 1,
+  "registry_integration": {
+    "status": "pending",
+    "source": "rmems/ebbifold#31",
+    "note": "Use canonical competency and prerequisite IDs when the registry contract is available; do not infer them from course codes."
+  },
+  "workspaces": {
+    "python": "python/",
+    "rust": "rust/",
+    "julia": "julia/",
+    "sql": "sql/",
+    "csharp": "csharp/",
+    "web": "web/"
+  },
+  "exercises": [
+    {
+      "id": "E078-SEC2.1-RIEMANN-SUM",
+      "course_code": "E078",
+      "section": "2.1",
+      "title": "Riemann sums",
+      "related_issues": [31, 32, 41],
+      "competency_ids": [],
+      "prerequisite_competency_ids": [],
+      "registry_status": "awaiting-canonical-ids",
+      "workspace": "python/",
+      "status": "pilot",
+      "tests": "python/tests/",
+      "test_command": "python -m unittest discover -s tests -v",
+      "hints": [
+        "python/exercises/e078_riemann_sum/hints/level-1.md",
+        "python/exercises/e078_riemann_sum/hints/level-2.md",
+        "python/exercises/e078_riemann_sum/hints/level-3.md"
+      ],
+      "starter": "python/exercises/e078_riemann_sum/starter.py",
+      "reference_solutions": ["python/solutions/e078_riemann_sum.py"],
+      "expected_artifacts": [
+        "handwritten-prediction",
+        "independent-implementation",
+        "test-run",
+        "delayed-review-variation",
+        "teach-back"
+      ],
+      "attempt_metadata": "python/attempt.example.json",
+      "optional_variants": ["rust", "julia"]
+    }
+  ]
+}

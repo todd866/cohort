@@ -19,6 +19,7 @@ __pycache__/
 /.tmp/
 /outputs/
 /audit/
+/labs/**/.attempts/
 
 # Embedding cache / learner memory (runtime artifacts, never committed)
 .ebbifold-cache/
