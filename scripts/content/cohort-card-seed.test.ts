@@ -14,7 +14,12 @@ const card = (n: number) => toPublicCard(
   { isOpenFigure: () => false },
 );
 const corpus = (ns: number[]): LoadedCohortCards => ({
-  files: [], errors: [], cards: ns.map((n) => ({ card: card(n), sourceFile: 'open-content/modules/cards/paeds/0.json' })),
+  files: [], errors: [],
+  cards: ns.map((n) => ({
+    card: card(n),
+    sourceFile: 'open-content/modules/cards/paeds/0.json',
+    itemText: { licence: 'CC-BY-4.0', attribution: 'MD3 contributors' },
+  })),
 });
 
 function host(live: Array<{ id: string; stableId: string }>) {

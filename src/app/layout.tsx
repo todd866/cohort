@@ -7,6 +7,7 @@ import "katex/dist/katex.min.css";
 import { sessionPreloadBootstrap } from "@/lib/review/session-preload";
 import { swRegistrationBootstrap } from "@/lib/offline/sw-registration";
 import { Providers } from "@/components/Providers";
+import { webSignInMethods } from "@/lib/web-sign-in-methods.server";
 import { AppShell } from "@/components/AppShell";
 import { OfflineShellWarm } from "@/components/OfflineShellWarm";
 import { buildWebManifest } from "@/lib/offline/manifest";
@@ -15,6 +16,7 @@ import { hasGuestUserCookie } from "@/lib/guest-user-cookie";
 import { isVercelAnalyticsEnabled } from "@/lib/analytics-config";
 import { FirstTouchCapture } from "@/components/FirstTouchCapture";
 import { StandaloneTitle } from "@/components/StandaloneTitle";
+import { embeddedAppFromHeaders } from "@/lib/embedded-app";
 import { MD3_ICON_VERSION } from "@/lib/brand/md3-mark";
 import { COHORT_ICON_VERSION } from "@/lib/brand/cohort-mark";
 
@@ -55,6 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const headersList = await headers();
   const host = headersList.get("host") ?? "";
   const institution = detectInstitutionFromHostname(host);
+  const embeddedApp = embeddedAppFromHeaders(headersList);
 
   const isCohort = institution === "usmle";
   const title = isCohort ? "cohort.md" : "md3";
@@ -69,11 +72,14 @@ export async function generateMetadata(): Promise<Metadata> {
       ? ["USMLE", "Step 1", "medical education", "spaced repetition", "USMLE prep", "clinical vignettes"]
       : ["medicine", "medical school", "clinical rotations", "spaced repetition", "medical education"],
     openGraph: { title, description, type: "website" },
-    // Installable to the homescreen. The manifest is a route handler rather than
-    // Next's static `app/manifest.ts` because one deployment answers for two
-    // brands and an installed app keeps the name it was installed with.
-    manifest: "/manifest.webmanifest",
-    appleWebApp: { capable: true, title, statusBarStyle: "default" },
+    // Installable to the homescreen on the plain website; omitted inside the
+    // native WKWebView app so the page does not advertise PWA installation.
+    ...(embeddedApp
+      ? {}
+      : {
+          manifest: "/manifest.webmanifest",
+          appleWebApp: { capable: true, title, statusBarStyle: "default" as const },
+        }),
     icons: {
       // iOS ignores the manifest for Add to Home Screen and reads this instead.
       apple: isCohort ? `/icons/cohort-apple-touch.png?v=${COHORT_ICON_VERSION}` : `/icons/md3-apple-touch.png?v=${MD3_ICON_VERSION}`,
@@ -102,20 +108,21 @@ export default async function RootLayout({
 }>) {
   const headersList = await headers();
   const isCohortHost = detectInstitutionFromHostname(headersList.get("host") ?? "") === "usmle";
+  const embeddedApp = embeddedAppFromHeaders(headersList);
   // Pure cookie read, no database work. This layout is already dynamic, so
   // answering "could anything need importing?" here costs nothing and lets the
   // client skip a no-op authenticated round trip on every steady-state load.
   const guestClaimPending = await hasGuestUserCookie();
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning data-md3-embed={embeddedApp ?? undefined} className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         {/*
           The deploy that rendered this page. When a new service worker takes
           control, the page reloads only if the worker is from a different build
           (src/lib/offline/sw-registration.ts).
         */}
-        <meta name="md3-build" content={process.env.VERCEL_GIT_COMMIT_SHA ?? ''} />
+        <meta name="md3-build" content={process.env.MD3_BUILD_SHA ?? ''} />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -134,26 +141,28 @@ export default async function RootLayout({
           rejected its response. This script only removes legacy browser state.
         */}
         <script dangerouslySetInnerHTML={{ __html: sessionPreloadBootstrap() }} />
-        <script
-          dangerouslySetInnerHTML={{ __html:
-            process.env.NODE_ENV === 'production'
-              ? swRegistrationBootstrap()
-              : "if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(reg){reg.unregister()})})}"
-          }}
-        />
+        {embeddedApp ? null : (
+          <script
+            dangerouslySetInnerHTML={{ __html:
+              process.env.NODE_ENV === 'production'
+                ? swRegistrationBootstrap()
+                : "try{var sw=navigator.serviceWorker;if(sw&&typeof sw.getRegistrations==='function'){sw.getRegistrations().then(function(r){r.forEach(function(reg){reg.unregister()})}).catch(function(){})}}catch(e){}"
+            }}
+          />
+        )}
       </head>
       <body
         className="antialiased min-h-screen"
       >
         <Providers guestClaimPending={guestClaimPending}>
-          <AppShell isCohortHost={isCohortHost}>{children}</AppShell>
+          <AppShell isCohortHost={isCohortHost} googleSignIn={webSignInMethods().google && !embeddedApp}>{children}</AppShell>
           {/* Inside Providers: it reads the session to bind the offline pack to
               an account, and useSession outside the provider is undefined. */}
-          <OfflineShellWarm isCohortHost={isCohortHost} />
+          <OfflineShellWarm isCohortHost={isCohortHost} embeddedApp={Boolean(embeddedApp)} />
           {/* Capture only after the provider has installed the identity barrier. */}
           {isCohortHost ? null : <FirstTouchCapture />}
         </Providers>
-        <StandaloneTitle brand={isCohortHost ? "cohort.md" : "md3"} />
+        <StandaloneTitle brand={isCohortHost ? "cohort.md" : "md3"} embeddedApp={Boolean(embeddedApp)} />
         {isVercelAnalyticsEnabled() ? <Analytics /> : null}
       </body>
     </html>

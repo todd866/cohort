@@ -16,7 +16,24 @@ set -e
 SW_FILE="${1:-public/sw.js}"
 
 sh scripts/ops/stamp-sw.sh "$SW_FILE"
-trap 'sh scripts/ops/restore-sw-stamp.sh "$SW_FILE"' EXIT
+
+# The stylesheet carries a stamp unique to this build, so the output can be checked against it.
+# On 30 Nov and 1 Dec 2026 the server's webpack cache handed back the previous stylesheet for a
+# release whose CSS had changed: the new JavaScript shipped without its styles and every
+# post-deploy test passed. A second warm build of the same commit was stale too; only a build
+# without the cache was right. The tracked file keeps its placeholder (restored on exit).
+CSS_FILE="${MD3_CSS_STAMP_FILE:-src/app/globals.css}"
+CSS_PLACEHOLDER='__CSS_BUILD_STAMP__'
+CSS_STAMP=''
+if [ -f "$CSS_FILE" ] && grep -q "$CSS_PLACEHOLDER" "$CSS_FILE"; then
+  CSS_STAMP="md3css-$(date +%s)-$$"
+  sed "s/$CSS_PLACEHOLDER/$CSS_STAMP/" "$CSS_FILE" > "$CSS_FILE.tmp" && mv "$CSS_FILE.tmp" "$CSS_FILE"
+fi
+restore_css_stamp() {
+  [ -n "$CSS_STAMP" ] || return 0
+  sed "s/$CSS_STAMP/$CSS_PLACEHOLDER/" "$CSS_FILE" > "$CSS_FILE.tmp" && mv "$CSS_FILE.tmp" "$CSS_FILE"
+}
+trap 'restore_css_stamp; sh scripts/ops/restore-sw-stamp.sh "$SW_FILE"' EXIT
 
 # Local release builds OOM at Node's default ~4.1 GB heap. `npm run build`
 # survives it, but `build:release` regenerates the content map, starter
@@ -49,3 +66,19 @@ if [ -z "$NODE_OPTIONS" ]; then
 fi
 
 ./node_modules/.bin/next build --webpack
+
+stylesheet_is_current() {
+  [ -z "$CSS_STAMP" ] && return 0
+  [ -d .next/static/css ] && grep -rlq -- "$CSS_STAMP" .next/static/css
+}
+if ! stylesheet_is_current; then
+  echo "build-with-sw: the built stylesheets do not carry this build's stamp ($CSS_STAMP)." >&2
+  echo "build-with-sw: the build cache returned an old stylesheet; building once more without it." >&2
+  rm -rf .next/cache/webpack
+  ./node_modules/.bin/next build --webpack
+  if ! stylesheet_is_current; then
+    echo "build-with-sw: still no stamp after a build without the cache. Refusing to ship a stale stylesheet." >&2
+    exit 1
+  fi
+  echo "build-with-sw: the second build carries the stamp." >&2
+fi

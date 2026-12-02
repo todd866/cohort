@@ -15,12 +15,15 @@ vi.mock('@/lib/prisma', () => ({
   },
 }));
 
+vi.mock('@/lib/auth', () => ({ auth: vi.fn() }));
+
 vi.mock('@/lib/logger', () => ({
   logger: { error: vi.fn() },
 }));
 
 import { GET } from './route';
 import { prisma } from '@/lib/prisma';
+import { auth } from '@/lib/auth';
 
 function request(origin: string, query = 'token=opaque-token&id=alias-1') {
   return new NextRequest(`${origin}/api/user/email-aliases/verify?${query}`);
@@ -34,6 +37,8 @@ describe('GET /api/user/email-aliases/verify', () => {
     vi.mocked(prisma.$transaction).mockImplementation(async (operations: any) => (
       Promise.all(operations)
     ));
+    // The alias owner is signed in, unless a test says otherwise.
+    vi.mocked(auth).mockResolvedValue({ user: { id: 'owner-1' } } as never);
   });
 
   afterEach(() => vi.unstubAllEnvs());
@@ -44,7 +49,7 @@ describe('GET /api/user/email-aliases/verify', () => {
       token: 'opaque-token',
       expires: new Date(Date.now() + 60_000),
     } as never);
-    vi.mocked(prisma.userEmail.findUnique).mockResolvedValue({ id: 'alias-1' } as never);
+    vi.mocked(prisma.userEmail.findUnique).mockResolvedValue({ id: 'alias-1', userId: 'owner-1' } as never);
     vi.mocked(prisma.userEmail.update).mockResolvedValue({ id: 'alias-1' } as never);
     vi.mocked(prisma.verificationToken.delete).mockResolvedValue({} as never);
 
@@ -66,6 +71,36 @@ describe('GET /api/user/email-aliases/verify', () => {
           token: 'opaque-token',
         },
       },
+    });
+  });
+
+  // Security review 21 Nov 2026: the link verified an alias with no session, so
+  // anyone could add a classmate's address and a mail scanner's prefetch (or the
+  // classmate's click) would bind that address's sign-ins to the attacker.
+  describe('only the signed-in owner of the alias can verify it', () => {
+    beforeEach(() => {
+      vi.mocked(prisma.verificationToken.findFirst).mockResolvedValue({
+        identifier: 'alias:alias-1', token: 'opaque-token', expires: new Date(Date.now() + 60_000),
+      } as never);
+      vi.mocked(prisma.userEmail.findUnique).mockResolvedValue({ id: 'alias-1', userId: 'owner-1' } as never);
+    });
+
+    it('sends a signed-out visitor to sign in, then back to the link, without verifying', async () => {
+      vi.mocked(auth).mockResolvedValue(null as never);
+      const response = await GET(request('https://cohort.md'));
+      const location = new URL(response.headers.get('location') ?? '');
+      expect(location.pathname).toBe('/auth/signin');
+      expect(location.searchParams.get('callbackUrl')).toContain('/api/user/email-aliases/verify?token=opaque-token&id=alias-1');
+      expect(prisma.userEmail.update).not.toHaveBeenCalled();
+      expect(prisma.verificationToken.delete).not.toHaveBeenCalled();
+    });
+
+    it('refuses a different signed-in account and keeps the token', async () => {
+      vi.mocked(auth).mockResolvedValue({ user: { id: 'someone-else' } } as never);
+      const response = await GET(request('https://cohort.md'));
+      expect(response.headers.get('location')).toContain('error=alias_belongs_to_another_account');
+      expect(prisma.userEmail.update).not.toHaveBeenCalled();
+      expect(prisma.verificationToken.delete).not.toHaveBeenCalled();
     });
   });
 

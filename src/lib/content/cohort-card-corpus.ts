@@ -36,6 +36,7 @@ const DISCIPLINES: ReadonlySet<string> = new Set(COHORT_DISCIPLINES);
 
 export interface LoadedCohortCard {
   card: PublicMirrorCard;
+  itemText: Pick<CohortCardShard, 'licence' | 'attribution'>;
   /** Repo-relative shard the card was read from; stored as the row's sourceFile. */
   sourceFile: string;
 }
@@ -96,8 +97,8 @@ export function loadCohortModuleCardsFromDisk(options: { moduleRoot?: string } =
     let shard: CohortCardShard;
     try {
       shard = JSON.parse(fs.readFileSync(abs, 'utf8')) as CohortCardShard;
-      if (shard.schemaVersion !== 1 || shard.licence !== 'CC-BY-4.0' || !Array.isArray(shard.cards)) {
-        throw new Error('expected schemaVersion 1, licence CC-BY-4.0 and a cards array');
+      if (shard.schemaVersion !== 1 || shard.licence !== 'CC-BY-4.0' || !shard.attribution?.trim() || !Array.isArray(shard.cards)) {
+        throw new Error('expected schemaVersion 1, CC-BY-4.0 text with attribution and a cards array');
       }
     } catch (error) {
       errors.push(`${shardPath}: invalid shard (${error instanceof Error ? error.message : String(error)})`);
@@ -105,7 +106,7 @@ export function loadCohortModuleCardsFromDisk(options: { moduleRoot?: string } =
     }
     for (const card of shard.cards) {
       for (const error of cardErrors(card, shard, shardPath)) errors.push(`${shardPath}: ${card.id}: ${error}`);
-      cards.push({ card, sourceFile: shardPath });
+      cards.push({ card, sourceFile: shardPath, itemText: { licence: shard.licence, attribution: shard.attribution } });
     }
   }
 

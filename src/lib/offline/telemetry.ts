@@ -66,11 +66,17 @@ function engineOf(ua: string): OfflineSnapshot['engine'] {
   if (/iPhone|iPad|iPod|CriOS|FxiOS/i.test(ua)) return 'webkit';
   if (/Chrome|Chromium|Edg\//i.test(ua)) return 'blink';
   if (/Firefox/i.test(ua)) return 'gecko';
-  if (/Safari/i.test(ua)) return 'webkit';
+  // macOS and iPadOS WKWebView report AppleWebKit without a Safari/ token.
+  if (/Safari|AppleWebKit/i.test(ua)) return 'webkit';
   return 'unknown';
 }
 
-export function detectDisplayMode(matcher: (q: string) => boolean, navStandalone?: boolean): string {
+export function detectDisplayMode(
+  matcher: (q: string) => boolean,
+  navStandalone?: boolean,
+  embedded = false,
+): string {
+  if (embedded) return 'embedded';
   // iOS Safari predates the display-mode media query for installed apps and
   // exposes navigator.standalone instead, so check both.
   if (navStandalone === true) return 'standalone';
@@ -110,6 +116,7 @@ export function buildSnapshot(
     ua: string;
     matchMedia: (q: string) => boolean;
     navStandalone?: boolean;
+    embedded?: boolean;
     swRegistered: boolean;
     swControlling: boolean;
     usage?: number;
@@ -133,7 +140,7 @@ export function buildSnapshot(
       ? { packRequiredImagesMissing: deps.packRequiredImagesMissing } : {}),
     ...(deps.outboxAuthBlocked !== undefined ? { outboxAuthBlocked: deps.outboxAuthBlocked } : {}),
     persistence: deps.persistence,
-    displayMode: detectDisplayMode(env.matchMedia, env.navStandalone),
+    displayMode: detectDisplayMode(env.matchMedia, env.navStandalone, env.embedded),
     outboxSize: deps.outboxSize,
     swRegistered: env.swRegistered,
     swControlling: env.swControlling,

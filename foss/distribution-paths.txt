@@ -1636,6 +1636,7 @@ prisma/migrations/20261026230000_universal_recall_objectives/migration.sql
 prisma/migrations/20261105000000_user_review_menu_known_decks/migration.sql
 prisma/migrations/20261114000000_anki_link_jobs/migration.sql
 prisma/migrations/20261114010000_course_material_passages/migration.sql
+prisma/migrations/20261123022000_drop_unused_indexes/migration.sql
 prisma/migrations/migration_lock.toml
 prisma/schema/anki-bridge.prisma
 prisma/schema/anki-export.prisma
@@ -1792,6 +1793,7 @@ src/app/api/usmle/step1/progress/route.test.ts
 src/app/api/usmle/step1/progress/route.ts
 src/app/api/usmle/step1/session/route.test.ts
 src/app/api/usmle/step1/session/route.ts
+src/app/auth/signin/SignInContent.tsx
 src/app/auth/signin/page.tsx
 src/app/error.tsx
 src/app/favicon.ico/route.ts
@@ -1822,6 +1824,7 @@ src/app/profile/profile-reserved-slot.tsx
 src/app/profile/profile-sections.tsx
 src/app/profile/profile-settings-sections.tsx
 src/app/profile/profile-slot-classes.ts
+src/app/profile/profile-study-readout-client.tsx
 src/app/profile/profile-visit-section.tsx
 src/app/profile/review-menu-section.tsx
 src/app/profile/settings/ProfileSettingsClient.tsx
@@ -1934,6 +1937,7 @@ src/components/offline/connection-indicator-model.ts
 src/components/practice/ClozeCard.tsx
 src/components/practice/PracticeSession.tsx
 src/components/practice/QuestionPractice.tsx
+src/components/profile/AiSetupCard.tsx
 src/components/profile/RefreshOnReturn.tsx
 src/components/profile/ReviewHeatmap.tsx
 src/components/profile/TopicHeatmap.tsx
@@ -1984,6 +1988,7 @@ src/components/review/UnifiedReview.test.tsx
 src/components/review/UnifiedReview.tsx
 src/components/review/UniversalRecallCard.tsx
 src/components/review/VideoItemView.tsx
+src/components/review/Year4CheckIn.tsx
 src/components/review/YearPicker.tsx
 src/components/review/clip-autoplay.ts
 src/components/review/clip-frame.ts
@@ -2061,6 +2066,7 @@ src/components/shared/keyboardTarget.ts
 src/components/shared/review-content-types.ts
 src/components/shared/review-gamepad.ts
 src/components/shared/review-pane-layout.ts
+src/components/shared/useIsPhoneViewport.ts
 src/components/shared/useReviewGamepad.ts
 src/components/shared/useReviewKeyboard.ts
 src/components/stats/AreaGapChart.tsx
@@ -2072,11 +2078,13 @@ src/components/stats/SortingHatCard.tsx
 src/components/stats/StatsDashboard.tsx
 src/components/stats/StatsInstruments.tsx
 src/components/stats/StatsLayoutShell.tsx
+src/components/stats/Year4CareerHat.tsx
 src/components/stats/instrument-chrome.ts
 src/components/stats/stats-layout-context.tsx
 src/components/study/ContentBrowser.tsx
 src/components/study/ContentBrowserDialog.tsx
 src/components/study/StudyFilters.tsx
+src/components/study/StudyReadouts.tsx
 src/components/tech/TechDeck.tsx
 src/components/ui/Accordion.tsx
 src/components/ui/Button.tsx
@@ -2109,6 +2117,7 @@ src/lib/acquisition/first-touch.ts
 src/lib/admin-shared.ts
 src/lib/admin.ts
 src/lib/ai-access.ts
+src/lib/ai-setup.ts
 src/lib/analytics-config.test.ts
 src/lib/analytics-config.ts
 src/lib/analytics/community-pulse.ts
@@ -2134,6 +2143,7 @@ src/lib/audit/walk-types.ts
 src/lib/auth-alias.ts
 src/lib/auth-callback.ts
 src/lib/auth-new-column-tolerance.ts
+src/lib/auth-oauth-linking.ts
 src/lib/auth-session-config.ts
 src/lib/auth-session-payload.ts
 src/lib/auth-session-retry.ts
@@ -2144,6 +2154,7 @@ src/lib/bounded-request-body.ts
 src/lib/brand/cohort-mark.ts
 src/lib/brand/md3-mark.ts
 src/lib/brand/standalone-title.ts
+src/lib/build-sha.ts
 src/lib/calc/evaluate.ts
 src/lib/card-extractors.ts
 src/lib/card-generator.ts
@@ -2253,6 +2264,9 @@ src/lib/db/bulk-upsert.ts
 src/lib/db/statement-budget.ts
 src/lib/due-helpers.ts
 src/lib/effective-institution.ts
+src/lib/email-match.ts
+src/lib/embedded-app.server.ts
+src/lib/embedded-app.ts
 src/lib/empirical-difficulty.ts
 src/lib/exam-target/activation.ts
 src/lib/exam-target/allocator.ts
@@ -2316,6 +2330,7 @@ src/lib/figures/withdrawn-figures.ts
 src/lib/flag-diagnostics.ts
 src/lib/flag-submit.ts
 src/lib/flags/classify-lane.ts
+src/lib/flags/create-content-flag.server.ts
 src/lib/flags/fit-flag-image.ts
 src/lib/flags/image-contract.ts
 src/lib/flags/image-delivery-notice.ts
@@ -2466,6 +2481,7 @@ src/lib/manifold/concept-topk.ts
 src/lib/manifold/config.ts
 src/lib/manifold/difficulty.ts
 src/lib/manifold/dimensionality.ts
+src/lib/manifold/dual-map.ts
 src/lib/manifold/embeddings.ts
 src/lib/manifold/exam-calibration.ts
 src/lib/manifold/exam-readiness.ts
@@ -2500,12 +2516,14 @@ src/lib/mcq-to-cloze.ts
 src/lib/md1-ahct-syllabus.ts
 src/lib/md1-program.ts
 src/lib/md2-program.ts
+src/lib/md4-program.ts
 src/lib/medical-cockpit/index.ts
 src/lib/medical-cockpit/manifold.ts
 src/lib/mimic/aggregate.ts
 src/lib/modules/matching.ts
 src/lib/neon-connection-timeout.ts
 src/lib/normalize-angle-bracket-escapes.ts
+src/lib/nsw-policy-links.tsx
 src/lib/observability/query-counter.ts
 src/lib/offline/connectivity-log.ts
 src/lib/offline/connectivity.ts
@@ -2592,6 +2610,7 @@ src/lib/rate-limit.ts
 src/lib/remark-strip-frontmatter.ts
 src/lib/remark-wiki-links.ts
 src/lib/report-client-error.ts
+src/lib/request-url.ts
 src/lib/review-queue.ts
 src/lib/review-stats-query.ts
 src/lib/review-stats.ts
@@ -2678,6 +2697,7 @@ src/lib/stats/stats-model.ts
 src/lib/stats/stats-page.server.ts
 src/lib/stats/stats-query.server.ts
 src/lib/stats/stats-surfaces.ts
+src/lib/stats/year4-career-hat.ts
 src/lib/study-day.ts
 src/lib/study-queue.ts
 src/lib/study/__fixtures__/session-fixtures.ts
@@ -2771,6 +2791,8 @@ src/lib/study/simulation-response.ts
 src/lib/study/source-corpus.ts
 src/lib/study/statement-scaffold-delivery.ts
 src/lib/study/statement-scaffolds.ts
+src/lib/study/study-plan.ts
+src/lib/study/study-readout.ts
 src/lib/study/teaching-pace-context.ts
 src/lib/study/topic-coverage.ts
 src/lib/study/track-projection-validation.ts
@@ -2863,6 +2885,7 @@ src/lib/video/sensitive-clips.json
 src/lib/video/sensitive-clips.ts
 src/lib/video/video-embedding.ts
 src/lib/video/video-pedagogy.ts
+src/lib/web-sign-in-methods.server.ts
 src/lib/with-guards.ts
 src/lib/write-retry-policy.ts
 src/lib/zod-browser.ts

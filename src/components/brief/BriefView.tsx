@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { eventScheduleState, leaveByOptions, resolveDayEvents, sydneyNowTime, sydneyToday } from '@/lib/personal-brief';
+import { briefClock, eventScheduleState, leaveByOptions, resolveDayEvents } from '@/lib/personal-brief';
 import type {
   BriefEvent,
   CourseBrief,
   DayView,
   DeadlineView,
+  PlacementPeriod,
   WbaView,
   WatchItem,
 } from '@/lib/personal-brief';
@@ -22,6 +23,7 @@ function fmt(iso: string): string {
 
 function UpcomingEventsSection({ brief, day }: { brief: CourseBrief; day: DayView }) {
   const upcoming = resolveDayEvents(brief, day.date, { includeActions: false });
+  const clock = briefClock(brief.placementPlan);
 
   if (upcoming.length === 0) return null;
 
@@ -32,7 +34,7 @@ function UpcomingEventsSection({ brief, day }: { brief: CourseBrief; day: DayVie
     >
       <ul className="space-y-2">
         {upcoming.map((e) => (
-          <EventRow key={e.id} event={e} today={sydneyToday()} now={sydneyNowTime()} />
+          <EventRow key={e.id} event={e} today={clock.date} now={clock.time} />
         ))}
       </ul>
     </Section>
@@ -264,7 +266,91 @@ function DeadlineRow({ deadline }: { deadline: DeadlineView }) {
 }
 
 export function BriefView({ brief, day }: { brief: CourseBrief; day: DayView }) {
+  const plan = brief.placementPlan;
+  if (!plan) return <BlockBriefView brief={brief} day={day} />;
+  const remaining = plan.periods.filter(period => period.endDate >= day.date);
+  const next = remaining[0];
+  const deadlines = day.upcomingDeadlines.filter(deadline => deadline.programmeYear === plan.year);
+  const future = deadlines.filter(d => d.daysUntilDue >= 0);
+  const soon = future.filter(d => d.daysUntilDue <= 14);
+  const nextTasks = soon.length ? soon : future.slice(0, 1);
+  const laterTasks = future.slice(nextTasks.length);
+  const pastTasks = deadlines.filter(d => d.daysUntilDue < 0);
+  const priorPeriods = plan.periods.filter(period => period.endDate < day.date);
+  const pastBlock = day.phase === 'after';
+  return (
+    <>
+      {!pastBlock && <BlockBriefView brief={brief} day={day} />}
+      <div id="placement-plan" className="mx-auto max-w-2xl px-4 py-6">
+        <h2 className="mb-4 text-2xl font-bold text-[var(--md-on-surface)]">{plan.title}</h2>
+        {next && (
+          <p className="mb-4 text-sm">
+            <strong>{next.startDate <= day.date ? 'Current placement or teaching period' : 'Next placement or teaching period'}</strong>
+            {' · '}{next.label} · {fmt(next.startDate)} – {fmt(next.endDate)}
+          </p>
+        )}
+        {pastBlock && <UpcomingEventsSection brief={brief} day={day} />}
+        {deadlines.length > 0 && (
+          <Section title="Placement tasks and deadlines">
+            <ul>{nextTasks.map(d => <DeadlineRow key={d.title} deadline={d} />)}</ul>
+            {pastTasks.length > 0 && (
+              <details className="mt-3">
+                <summary className="cursor-pointer text-sm">Earlier tasks to check ({pastTasks.length})</summary>
+                <ul>{pastTasks.map(d => <DeadlineRow key={d.title} deadline={d} />)}</ul>
+              </details>
+            )}
+            {laterTasks.length > 0 && (
+              <details className="mt-3">
+                <summary className="cursor-pointer text-sm">Later deadlines ({laterTasks.length})</summary>
+                <ul>{laterTasks.map(d => <DeadlineRow key={d.title} deadline={d} />)}</ul>
+              </details>
+            )}
+          </Section>
+        )}
+        <Section title="Placements and teaching">
+          <PlacementRows periods={remaining} />
+          {priorPeriods.length > 0 && (
+            <details className="mt-3">
+              <summary className="cursor-pointer text-sm">Past placements and teaching ({priorPeriods.length})</summary>
+              <PlacementRows periods={priorPeriods} />
+            </details>
+          )}
+          <p className="mt-3 text-sm">{plan.assessmentNote}</p>
+        </Section>
+        {pastBlock && (
+          <details>
+            <summary className="cursor-pointer text-sm">Previous block · {brief.block.name}</summary>
+            <BlockBriefView brief={brief} day={day} />
+          </details>
+        )}
+      </div>
+    </>
+  );
+}
+
+function PlacementRows({ periods }: { periods: PlacementPeriod[] }) {
+  return (
+    <ul className="space-y-3">
+      {periods.map(period => (
+        <li key={period.startDate} className="border-b border-[var(--md-outline-soft)] pb-2">
+          <p className="font-semibold">{period.label}</p>
+          <p className="text-sm">{fmt(period.startDate)} – {fmt(period.endDate)}</p>
+          <p className="text-sm text-[var(--md-on-surface-variant)]">{period.detail}</p>
+          {period.source && <p className="text-xs text-[var(--md-on-surface-variant)]">{period.source}</p>}
+          {period.reviewRotation && (
+            <Link href={buildReviewHref({ rotation: period.reviewRotation })} className="text-xs text-[var(--md-primary)] underline">
+              Review for this attachment
+            </Link>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function BlockBriefView({ brief, day }: { brief: CourseBrief; day: DayView }) {
   const { block } = brief;
+  const blockDeadlines = day.upcomingDeadlines.filter(d => !brief.placementPlan || d.programmeYear !== brief.placementPlan.year);
   const leaveBy = leaveByOptions(day.attachment, brief.commute);
   const actionNeeded = day.openWatchlist.filter((w) => w.status === 'action-required');
   const followUp = day.openWatchlist.filter(
@@ -286,6 +372,9 @@ export function BriefView({ brief, day }: { brief: CourseBrief; day: DayView }) 
           What&apos;s next · {block.term}
         </p>
         <h1 className="text-2xl font-bold text-[var(--md-on-surface)]">{block.name}</h1>
+        {brief.placementPlan && day.phase !== 'after' && (
+          <a href="#placement-plan" className="text-sm text-[var(--md-primary)] underline">{brief.placementPlan.title} placements and deadlines</a>
+        )}
         <p className="mt-1 text-sm text-[var(--md-on-surface-variant)]">
           {block.site.name} ({block.site.shortName})
           {block.homeClinicalSchool ? ` · home school ${block.homeClinicalSchool}` : ''}
@@ -716,10 +805,10 @@ export function BriefView({ brief, day }: { brief: CourseBrief; day: DayView }) 
       </Section>
 
       {/* Deadlines */}
-      {day.upcomingDeadlines.length > 0 && (
+      {blockDeadlines.length > 0 && (
         <Section title="Deadlines">
           <ul>
-            {day.upcomingDeadlines.map((d) => (
+            {blockDeadlines.map((d) => (
               <DeadlineRow key={`${d.title}-${d.dueDate}`} deadline={d} />
             ))}
           </ul>

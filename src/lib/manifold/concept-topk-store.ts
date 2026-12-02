@@ -38,6 +38,7 @@
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
 import { findFirstCard, ownerPrivateOrSharedCardScope } from '@/lib/cards/read-repository.server';
+import { sessionCandidateItemWhere } from '@/lib/knowledge/session-candidate-scope';
 import { describeTriggers, missingConceptTopKTriggers } from './concept-topk-triggers';
 import {
   conceptTopKPartitionsFor,
@@ -68,6 +69,12 @@ type StoreClient = Pick<typeof prisma, '$queryRaw'>;
 
 export type ConceptTopKScores = Map<string, Map<string, number>>;
 
+export interface PrivateCardScope {
+  sessionRotation: string;
+  allowedCrossSourceRotations?: readonly string[];
+  crossSourceMappingMode?: ConceptTopKMappingMode;
+}
+
 export interface ResolveConceptTopKInput {
   itemType: ConceptTopKItemType;
   sessionRotation: string;
@@ -83,6 +90,15 @@ export interface ResolveConceptTopKInput {
   ownerUserId?: string | null;
   /** The live query for a subset of the concepts. */
   live: (conceptIds: readonly string[]) => Promise<ConceptTopKScores>;
+  /**
+   * Optional scorer for ONLY this learner's private cards (`ownerUserId = userId`).
+   * Because shared catalog cards (`ownerUserId IS NULL`) and owner-private cards
+   * are disjoint sets, topK(shared ∪ private) = mergeTopKLists([topK(shared), topK(private)], topK).
+   * When supplied and the shared precompute is valid, resolveConceptTopK merges the
+   * shared precomputed lists with livePrivate instead of scanning the entire shared
+   * catalog live.
+   */
+  livePrivate?: (conceptIds: readonly string[]) => Promise<ConceptTopKScores>;
   client?: StoreClient;
 }
 
@@ -219,8 +235,11 @@ function lastSnapshot(scopes: readonly string[], now: number): StoreSnapshot | n
  * store is backing off, an answer read within the stale-if-error window stands
  * in; with none, it throws and the caller treats the learner as live.
  */
-export async function learnerOwnsPrivateCards(ownerUserId: string): Promise<boolean> {
-  return ownerHasPrivateCards(ownerUserId, Date.now());
+export async function learnerOwnsPrivateCards(
+  ownerUserId: string,
+  scope?: PrivateCardScope,
+): Promise<boolean> {
+  return ownerHasPrivateCards(ownerUserId, Date.now(), scope);
 }
 
 /**
@@ -241,8 +260,22 @@ export async function candidatePoolEpochTag(
   }
 }
 
-async function ownerHasPrivateCards(ownerUserId: string, now: number): Promise<boolean> {
-  const known = privateCardCache.get(ownerUserId);
+function privateCardCacheKey(ownerUserId: string, scope?: PrivateCardScope): string {
+  if (!scope) return ownerUserId;
+  const cross = [...new Set(scope.allowedCrossSourceRotations ?? [])]
+    .filter((rotation) => rotation !== scope.sessionRotation)
+    .sort()
+    .join(',');
+  return `${ownerUserId}|${scope.sessionRotation}|${cross}|${scope.crossSourceMappingMode ?? 'adjacent'}`;
+}
+
+async function ownerHasPrivateCards(
+  ownerUserId: string,
+  now: number,
+  scope?: PrivateCardScope,
+): Promise<boolean> {
+  const cacheKey = privateCardCacheKey(ownerUserId, scope);
+  const known = privateCardCache.get(cacheKey);
   if (known?.has && now - known.at <= CONCEPT_TOPK_PRIVATE_CARD_TTL_MS) return true;
   const recent = known && now - known.at <= CONCEPT_TOPK_STALE_IF_ERROR_MS ? known.has : null;
   if (now < storeBackoffUntil) {
@@ -250,12 +283,23 @@ async function ownerHasPrivateCards(ownerUserId: string, now: number): Promise<b
     throw new Error('concept top-K store is backing off after a failed read');
   }
   try {
+    const scopeWhere = scope
+      ? sessionCandidateItemWhere(
+          scope.sessionRotation,
+          scope.allowedCrossSourceRotations ?? [],
+          scope.crossSourceMappingMode ?? 'adjacent',
+        )
+      : null;
     const card = await findFirstCard(ownerPrivateOrSharedCardScope(ownerUserId), {
-      where: { ownerUserId, deletedAt: null },
+      where: {
+        ...(scopeWhere ? { AND: [scopeWhere] } : {}),
+        ownerUserId,
+        deletedAt: null,
+      },
       select: { id: true },
     });
     const has = card !== null;
-    privateCardCache.set(ownerUserId, { has, at: now });
+    privateCardCache.set(cacheKey, { has, at: now });
     return has;
   } catch (error) {
     storeBackoffUntil = now + CONCEPT_TOPK_STORE_BACKOFF_MS;
@@ -503,11 +547,19 @@ export async function resolveConceptTopK(input: ResolveConceptTopKInput): Promis
   if (configuredMode() === 'live') return goLive('configured-live');
   if (input.clusterId) return goLive('cluster-scope');
 
+  let ownsPrivate = false;
   let outcome: PrecomputedOutcome;
   try {
     // A failed probe with no recent answer throws: unknown ownership is live.
-    if (input.itemType === 'card' && input.ownerUserId && await ownerHasPrivateCards(input.ownerUserId, startedAt)) {
-      return goLive('private-cards');
+    if (input.itemType === 'card' && input.ownerUserId) {
+      ownsPrivate = await ownerHasPrivateCards(input.ownerUserId, startedAt, {
+        sessionRotation: input.sessionRotation,
+        allowedCrossSourceRotations: input.allowedCrossSourceRotations,
+        crossSourceMappingMode: input.crossSourceMappingMode,
+      });
+      if (ownsPrivate && !input.livePrivate) {
+        return goLive('private-cards');
+      }
     }
     outcome = await readPrecomputed(input, startedAt);
   } catch (error) {
@@ -517,13 +569,33 @@ export async function resolveConceptTopK(input: ResolveConceptTopKInput): Promis
   if (outcome.kind === 'fallback') return goLive(outcome.reason);
 
   const { scores, missingConceptIds, staleIfError } = outcome;
+  const precomputedConceptIds = [...scores.keys()];
+  if (ownsPrivate && input.livePrivate && precomputedConceptIds.length > 0) {
+    let privateScores: ConceptTopKScores;
+    try {
+      privateScores = await input.livePrivate(precomputedConceptIds);
+    } catch (error) {
+      logger.warn('manifold.concept_topk private-card merge failed; serving live', { error: String(error) });
+      return goLive('private-cards-error');
+    }
+    const toList = (map: Map<string, number>): ConceptTopKList => ({
+      itemIds: [...map.keys()],
+      similarities: [...map.values()],
+    });
+    for (const conceptId of precomputedConceptIds) {
+      const privMap = privateScores.get(conceptId);
+      if (!privMap || privMap.size === 0) continue;
+      const sharedMap = scores.get(conceptId) ?? new Map<string, number>();
+      scores.set(conceptId, mergeTopKLists([toList(sharedMap), toList(privMap)], input.topK));
+    }
+  }
   if (missingConceptIds.length > 0) {
     const liveScores = await input.live(missingConceptIds);
     for (const conceptId of missingConceptIds) {
       scores.set(conceptId, liveScores.get(conceptId) ?? new Map());
     }
   }
-  const source = missingConceptIds.length > 0 ? 'mixed' : 'precomputed';
+  const source = missingConceptIds.length > 0 || ownsPrivate ? 'mixed' : 'precomputed';
   logger.info('manifold.concept_topk', {
     itemType: input.itemType,
     rotation: input.sessionRotation,

@@ -80,10 +80,46 @@ export interface TopicReadinessCounts {
   total: number;
 }
 
+export interface TopicReadinessDetail {
+  clusterId: string;
+  rotation: string;
+  label: string;
+  band: TopicBand;
+  score: number;
+  seenCount: number;
+  itemCount: number;
+  dueCount?: number;
+}
+
+export type TopicWorkReason = 'weakest' | 'due' | 'gain';
+
+export interface NextWorkTopic {
+  clusterId: string;
+  rotation: string;
+  label: string;
+  reason: TopicWorkReason;
+  /** Compact disambiguating phrase for the row, e.g. "Weakest · 18%" or "Due · 9 due". */
+  reasonLabel: string;
+  /** Expanded detail for tooltips and accessibility labels. */
+  reasonDetail: string;
+  seenCount: number;
+  itemCount: number;
+  recallPct: number | null;
+  dueCount: number;
+}
+
 export interface TopicReadinessSummary extends TopicReadinessCounts {
   rotation: string;
   rotationLabel: string;
   horizonDays: number;
+  /** Honest min–max recall range (%) across measured topics, or null when too few answers. */
+  measuredRangePct?: [number, number] | null;
+  /** Count of topics with enough answers to estimate recall. */
+  measuredTopics?: number;
+  /** Up to 3 weakest measured topics (lowest estimated recall). */
+  weakestAreas?: TopicReadinessDetail[];
+  /** Next 3–5 topics prioritised for upcoming study, each with a one-line reason. */
+  nextWork?: NextWorkTopic[];
 }
 
 /**

@@ -61,15 +61,25 @@ import {
 import {
   MEMORY_PROJECTOR_VERSION,
   MEMORY_SEQUENCE_MAX,
+  type ReviewMemoryWeight,
 } from '@/lib/review/memory-projector';
+import { calculateDecayedStrength } from '@/lib/knowledge/topic-heat';
+import { targetStrengthFor } from './grade-strength';
 
 const CARD_DUE_THRESHOLD = 0.4;
+const LIGHT_RECOGNITION_TARGET_QUALITY = 2.5;
+const LIGHT_RECOGNITION_ALPHA_FACTOR = 0.5;
+const LIGHT_RECOGNITION_STABILITY_MULTIPLIER = 1.15;
+
+export type CardReviewWeight = ReviewMemoryWeight;
 
 export type RecordCardReviewInput = {
   userId: string;
   cardId: string;
   clientRequestId: string;
   quality: number;
+  /** Light recognition (e.g. watch yes/no pass) applies a damped maintenance nudge without graduating. */
+  reviewWeight?: CardReviewWeight;
   responseTimeMs?: number | null;
   confusedWith?: string | null;
   now?: Date;
@@ -129,6 +139,10 @@ export async function recordCardReview(
   if (objective && !recallEvidence) return { ok: false, status: 400, error: 'A whole-list recall attempt is required' };
   const quality = recallEvidence && (recallEvidence.assisted || recallEvidence.omittedComponentIds.length)
     ? Math.min(input.quality, 1) : input.quality;
+  const isLightRecognition =
+    input.reviewWeight === 'light_recognition' && quality >= LIGHT_RECOGNITION_TARGET_QUALITY;
+  const isSuccess = isLightRecognition || quality >= 3;
+  const persistedQuality = Math.round(quality);
   const responseTimeMs = input.responseTimeMs ?? undefined;
   const confusedWith = input.confusedWith ?? undefined;
 
@@ -215,6 +229,7 @@ export async function recordCardReview(
   };
   const requestFingerprint = buildRequestFingerprint('card_review', cardId, {
     quality,
+    ...(isLightRecognition ? { reviewWeight: 'light_recognition' } : {}),
     ...(recallEvidence ? { universalRecall: recallEvidence } : {}),
     responseTimeMs: responseTimeMs ?? null,
     confusedWith: confusedWith ?? null,
@@ -230,7 +245,7 @@ export async function recordCardReview(
     clusterId: card.clusterId,
     variantGroupId: card.variantGroupId,
     variantIndex: card.variantIndex,
-    quality,
+    quality: persistedQuality,
     responseMs: responseTimeMs ?? null,
     timestamp: now,
     externalMetadata: mergeDecisionContext({ ...input.metadata, ...(recallEvidence ? { universalRecall: recallEvidence } : {}) }, {
@@ -293,14 +308,14 @@ export async function recordCardReview(
           where: { userId_date: { userId, date: day } },
           update: {
             cardsReviewed: { increment: 1 },
-            cardsCorrect: quality >= 3 ? { increment: 1 } : undefined,
+            cardsCorrect: isSuccess ? { increment: 1 } : undefined,
             studyTimeMs: responseTimeMs ? { increment: responseTimeMs } : undefined,
           },
           create: {
             userId,
             date: day,
             cardsReviewed: 1,
-            cardsCorrect: quality >= 3 ? 1 : 0,
+            cardsCorrect: isSuccess ? 1 : 0,
             pagesViewed: 0,
             studyTimeMs: responseTimeMs ?? 0,
             studyTimeMin: 0,
@@ -340,6 +355,7 @@ export async function recordCardReview(
             selfAssessmentOnly: Boolean(objective),
             studyDayBoundaryOffsetMinutes: courseDayOffsetMinutes(now),
             liked: existingProgress.liked,
+            ...(isLightRecognition ? { reviewWeight: 'light_recognition' as const } : {}),
           },
         );
         await recordDailyStatsForReview();
@@ -383,6 +399,7 @@ export async function recordCardReview(
         cardId,
         card,
         quality,
+        reviewWeight: isLightRecognition ? 'light_recognition' : 'standard',
         responseTimeMs,
         confusedWith,
         now,
@@ -432,6 +449,7 @@ export async function recordCardReview(
           selfAssessmentOnly: Boolean(objective),
           studyDayBoundaryOffsetMinutes: courseDayOffsetMinutes(now),
           liked: existingProgress?.liked ?? false,
+          ...(isLightRecognition ? { reviewWeight: 'light_recognition' as const } : {}),
         },
       );
 
@@ -446,9 +464,9 @@ export async function recordCardReview(
           stabilityDays: nextStabilityDays,
           nextDueAt: finalNextDueAt,
           lastReview: now,
-          lastQuality: quality,
+          lastQuality: persistedQuality,
           totalReviews: { increment: 1 },
-          correctCount: quality >= 3 ? { increment: 1 } : undefined,
+          correctCount: isSuccess ? { increment: 1 } : undefined,
           retrievalStrength: newRetrievalStrength,
           confusedWith: confusedWithUpdated,
           reviewContext: responseTimeMs ? { responseTimeMs } : undefined,
@@ -472,9 +490,9 @@ export async function recordCardReview(
           stabilityDays: nextStabilityDays,
           nextDueAt: finalNextDueAt,
           lastReview: now,
-          lastQuality: quality,
+          lastQuality: persistedQuality,
           totalReviews: 1,
-          correctCount: quality >= 3 ? 1 : 0,
+          correctCount: isSuccess ? 1 : 0,
           retrievalStrength: newRetrievalStrength,
           confusedWith: confusedWithUpdated,
           reviewContext: responseTimeMs ? { responseTimeMs } : undefined,
@@ -623,7 +641,7 @@ export async function recordCardReview(
         userId,
         cardId,
         card.rotation,
-        quality,
+        isLightRecognition ? 3 : quality,
         struggleUpdate.recentFailCount,
         responseTimeMs ?? undefined,
       ),
@@ -631,7 +649,7 @@ export async function recordCardReview(
   );
 
   // When wrong, show similar cards instead of same card again
-  if (quality < 3) {
+  if (!isSuccess) {
     postCommitTasks.push({
       name: 'scaffolding-queue',
       run: () => queueScaffoldingCards(
@@ -743,6 +761,7 @@ export function computeCardReviewTransition(input: {
   cardId: string;
   card: { complexity: number; rotation: string };
   quality: number;
+  reviewWeight?: CardReviewWeight;
   responseTimeMs?: number;
   confusedWith?: string;
   now: Date;
@@ -750,6 +769,9 @@ export function computeCardReviewTransition(input: {
   examDate: Date | null;
 }): CardReviewTransition {
   const { existingProgress, cardId, card, quality, responseTimeMs, confusedWith, now, examDate } = input;
+  const isLightRecognition =
+    input.reviewWeight === 'light_recognition' && quality >= LIGHT_RECOGNITION_TARGET_QUALITY;
+  const isSuccess = isLightRecognition || quality >= 3;
   const daysSinceLastReview = existingProgress?.lastReview
     ? (now.getTime() - existingProgress.lastReview.getTime()) / (1000 * 60 * 60 * 24)
     : 0;
@@ -760,25 +782,49 @@ export function computeCardReviewTransition(input: {
     coreSkillCap ?? 60,
     getDaysUntilExam(card.rotation, now, examDate),
   );
-  const nextStabilityDays = updateStabilityDays(
-    currentStabilityDays,
-    quality,
-    card.rotation,
-    now,
-    coreSkillCap,
-    examDate,
-    card.complexity,
-  );
+  const baselineStability = Number.isFinite(currentStabilityDays) && currentStabilityDays > 0
+    ? currentStabilityDays
+    : 3;
+  const nextStabilityDays = isLightRecognition
+    ? Math.min(maximumStabilityDays, baselineStability * LIGHT_RECOGNITION_STABILITY_MULTIPLIER)
+    : updateStabilityDays(
+      currentStabilityDays,
+      quality,
+      card.rotation,
+      now,
+      coreSkillCap,
+      examDate,
+      card.complexity,
+    );
 
   const currentStrength = existingProgress?.retrievalStrength ?? 0;
-  const newRetrievalStrength = updateRetrievalStrength(
-    currentStrength,
-    quality,
-    existingProgress?.totalReviews ?? 0,
-    daysSinceLastReview,
-    currentStabilityDays,
-    card.complexity,
-  );
+  const priorTotalReviews = existingProgress?.totalReviews ?? 0;
+  let newRetrievalStrength: number;
+  if (isLightRecognition) {
+    const decayedStrength = calculateDecayedStrength(
+      currentStrength,
+      daysSinceLastReview,
+      currentStabilityDays,
+    );
+    const targetStrength = Math.max(
+      decayedStrength,
+      targetStrengthFor(LIGHT_RECOGNITION_TARGET_QUALITY),
+    );
+    const baseAlpha = priorTotalReviews === 0
+      ? 0.9
+      : Math.min(0.7, Math.max(0.3, 0.7 / Math.sqrt(Math.max(1, priorTotalReviews))));
+    newRetrievalStrength = decayedStrength
+      + (targetStrength - decayedStrength) * (baseAlpha * LIGHT_RECOGNITION_ALPHA_FACTOR);
+  } else {
+    newRetrievalStrength = updateRetrievalStrength(
+      currentStrength,
+      quality,
+      priorTotalReviews,
+      daysSinceLastReview,
+      currentStabilityDays,
+      card.complexity,
+    );
+  }
   const computedNextDueAt = computeNextDueAt(
     newRetrievalStrength,
     now,
@@ -786,25 +832,42 @@ export function computeCardReviewTransition(input: {
     CARD_DUE_THRESHOLD,
     now,
   );
-  const totalReviewsAfter = (existingProgress?.totalReviews ?? 0) + 1;
+  const totalReviewsAfter = priorTotalReviews + 1;
 
   let confusedWithUpdated = existingProgress?.confusedWith ?? [];
-  if (confusedWith && quality < 3 && !confusedWithUpdated.includes(confusedWith)) {
+  if (confusedWith && !isSuccess && !confusedWithUpdated.includes(confusedWith)) {
     confusedWithUpdated = [...confusedWithUpdated, confusedWith];
   }
 
-  const masteryUpdate = updateMasteryState(
-    {
+  let masteryUpdate: ReturnType<typeof updateMasteryState>;
+  if (isLightRecognition) {
+    let avgResponseTimeMs = existingProgress?.avgResponseTimeMs ?? null;
+    if (responseTimeMs !== undefined) {
+      avgResponseTimeMs = avgResponseTimeMs === null
+        ? responseTimeMs
+        : Math.round(0.3 * responseTimeMs + 0.7 * avgResponseTimeMs);
+    }
+    masteryUpdate = {
       status: (existingProgress?.status as CardStatus) || 'learning',
       consecutiveCorrectFast: existingProgress?.consecutiveCorrectFast ?? 0,
-      avgResponseTimeMs: existingProgress?.avgResponseTimeMs ?? null,
-      totalReviews: existingProgress?.totalReviews ?? 0,
+      avgResponseTimeMs,
       masteredAt: existingProgress?.masteredAt ?? null,
-    },
-    { quality, responseTimeMs: responseTimeMs ?? null, reviewedAt: now },
-    { complexity: card.complexity },
-    { totalReviews: totalReviewsAfter, retrievalStrength: newRetrievalStrength },
-  );
+      nextDueInDays: undefined,
+    };
+  } else {
+    masteryUpdate = updateMasteryState(
+      {
+        status: (existingProgress?.status as CardStatus) || 'learning',
+        consecutiveCorrectFast: existingProgress?.consecutiveCorrectFast ?? 0,
+        avgResponseTimeMs: existingProgress?.avgResponseTimeMs ?? null,
+        totalReviews: existingProgress?.totalReviews ?? 0,
+        masteredAt: existingProgress?.masteredAt ?? null,
+      },
+      { quality, responseTimeMs: responseTimeMs ?? null, reviewedAt: now },
+      { complexity: card.complexity },
+      { totalReviews: totalReviewsAfter, retrievalStrength: newRetrievalStrength },
+    );
+  }
   if (universalRecallObjective(cardId)) {
     masteryUpdate.status = 'reviewing';
     masteryUpdate.masteredAt = null;
@@ -812,7 +875,7 @@ export function computeCardReviewTransition(input: {
     masteryUpdate.nextDueInDays = undefined;
   }
   const struggleUpdate = updateStruggleTracking(
-    quality,
+    isLightRecognition ? 3 : quality,
     existingProgress?.recentFailCount ?? 0,
     existingProgress?.recentFailWindowStart ?? null,
     now,
@@ -827,10 +890,10 @@ export function computeCardReviewTransition(input: {
     : 0;
   const newViewsToday = existingViewsToday + 1;
 
-  const newCorrectCount = (existingProgress?.correctCount ?? 0) + (quality >= 3 ? 1 : 0);
+  const newCorrectCount = (existingProgress?.correctCount ?? 0) + (isSuccess ? 1 : 0);
   let leechUpdate: Record<string, unknown> = {};
   let leechInfo: CardReviewTransition['leechInfo'] = null;
-  if (quality < 3 && isLeech(totalReviewsAfter, newCorrectCount)) {
+  if (!isSuccess && isLeech(totalReviewsAfter, newCorrectCount)) {
     const priorSuppressions = existingProgress?.leechSuppressionCount ?? 0;
     const suppressionCount = priorSuppressions + 1;
     const suppressionHours = computeLeechSuppressionHours(priorSuppressions);
@@ -860,13 +923,13 @@ export function computeCardReviewTransition(input: {
   if (newViewsToday >= 2 && finalNextDueAt < tomorrowStart) {
     finalNextDueAt = tomorrowStart;
   }
-  if (quality < 3) {
+  if (!isSuccess) {
     const failCount = struggleUpdate.recentFailCount;
     const failPushbackDays = failCount >= 3 ? 3 : failCount >= 2 ? 2 : 1;
     const failFloor = new Date(tomorrowStart.getTime() + (failPushbackDays - 1) * 24 * 60 * 60 * 1000);
     if (finalNextDueAt < failFloor) finalNextDueAt = failFloor;
   }
-  if (existingProgress?.liked && quality >= 3) {
+  if (existingProgress?.liked && isSuccess) {
     const intervalMs = finalNextDueAt.getTime() - now.getTime();
     finalNextDueAt = new Date(now.getTime() + intervalMs * 0.7);
     if (finalNextDueAt < tomorrowStart) finalNextDueAt = tomorrowStart;
@@ -924,6 +987,7 @@ function withMemoryProjectionIdentity(
     selfAssessmentOnly?: boolean;
     studyDayBoundaryOffsetMinutes: number;
     liked: boolean;
+    reviewWeight?: 'light_recognition';
   },
 ): PreparedLearningEvent {
   return {
@@ -944,6 +1008,7 @@ function withMemoryProjectionIdentity(
           studyDayBoundaryOffsetMinutes: input.studyDayBoundaryOffsetMinutes,
         },
         preferenceSnapshot: { liked: input.liked },
+        ...(input.reviewWeight ? { reviewWeight: input.reviewWeight } : {}),
       },
       memoryDisposition: input.disposition,
       memorySequence: input.memorySequence,

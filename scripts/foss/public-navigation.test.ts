@@ -476,8 +476,10 @@ describe('public navigation and static assets', () => {
       'src/components/review/McqItemView.tsx -> /questions/${item.id}',
       'src/components/review/RotationOnboarding.tsx -> /api/user/curriculum-request',
       'src/components/review/RotationOnboarding.tsx -> /api/user/rotation',
-      // The first-run year band is not rendered on the Cohort host (review-page-client gates it).
+      // The first-run and Year 4 rollover bands are not rendered on the Cohort host (review-page-client gates them).
       'src/components/review/YearPicker.tsx -> /api/user/rotation',
+      'src/components/review/Year4CheckIn.tsx -> /api/user/year4-intake',
+      'src/components/review/Year4CheckIn.tsx -> /onboarding',
       'src/components/review/StationChip.tsx -> /clinical/station-topics.json',
       'src/components/review/StationDrawer.tsx -> /clinical/${stationId}',
       'src/components/review/StationDrawer.tsx -> /api/clinical/stations/${encodeURIComponent(id)}',
@@ -676,13 +678,13 @@ describe('public navigation and static assets', () => {
     );
     for (const name of [
       'ANTHROPIC_API_KEY',
+      'APPLE_SECRET',
       'BLOB_READ_WRITE_TOKEN',
       'CLOUDFLARE_API_TOKEN',
       'CLOUDFLARE_R2_ACCESS_KEY_ID',
       'CLOUDFLARE_R2_SECRET_ACCESS_KEY',
       'CRON_SECRET',
       'GEMINI_API_KEY',
-      'GITHUB_SECRET',
       'GOOGLE_CLIENT_SECRET',
       'MD3_PAPERSCOPE_TOKEN',
       'NEXTAUTH_SECRET',

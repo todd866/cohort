@@ -58,11 +58,13 @@ export function swRegistrationBootstrap(): string {
   // Inlined into a <script> tag, so it must be self-contained ES5-ish source.
   return `
 (function(){
-  if(!('serviceWorker' in navigator))return;
+  try{
+  var sw=typeof navigator!=='undefined'&&navigator.serviceWorker;
+  if(!sw||typeof sw.register!=='function')return;
   var reloading=false;
   // Captured NOW, before any change: inside the handler the controller is
   // already the new worker, so it cannot tell an update from a first install.
-  var hadController=!!navigator.serviceWorker.controller;
+  var hadController=!!sw.controller;
   var meta=document.querySelector('meta[name="md3-build"]');
   var pageBuild=meta?(meta.getAttribute('content')||''):'';
   var reload=function(){
@@ -72,26 +74,28 @@ export function swRegistrationBootstrap(): string {
     reloading=true;
     window.location.reload();
   };
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(reloading||!hadController)return;
-    var ctl=navigator.serviceWorker.controller;
-    if(!pageBuild||!ctl||typeof MessageChannel==='undefined'){reload();return;}
-    var answered=false;
-    var channel=new MessageChannel();
-    var timer=setTimeout(function(){if(!answered){answered=true;reload();}},${SW_BUILD_REPLY_MS});
-    channel.port1.onmessage=function(event){
-      if(answered)return;
-      answered=true;
-      clearTimeout(timer);
-      var build=event&&event.data&&event.data.build;
-      if(typeof build==='string'&&build&&pageBuild.indexOf(build)===0)return;
-      reload();
-    };
-    try{ctl.postMessage({type:'md3-build'},[channel.port2]);}
-    catch(err){if(!answered){answered=true;clearTimeout(timer);reload();}}
-  });
+  if(typeof sw.addEventListener==='function'){
+    sw.addEventListener('controllerchange',function(){
+      if(reloading||!hadController)return;
+      var ctl=sw.controller;
+      if(!pageBuild||!ctl||typeof MessageChannel==='undefined'){reload();return;}
+      var answered=false;
+      var channel=new MessageChannel();
+      var timer=setTimeout(function(){if(!answered){answered=true;reload();}},${SW_BUILD_REPLY_MS});
+      channel.port1.onmessage=function(event){
+        if(answered)return;
+        answered=true;
+        clearTimeout(timer);
+        var build=event&&event.data&&event.data.build;
+        if(typeof build==='string'&&build&&pageBuild.indexOf(build)===0)return;
+        reload();
+      };
+      try{ctl.postMessage({type:'md3-build'},[channel.port2]);}
+      catch(err){if(!answered){answered=true;clearTimeout(timer);reload();}}
+    });
+  }
   var repairStaleWorker=function(reg){
-    var ctl=navigator.serviceWorker.controller;
+    var ctl=sw.controller;
     if(!ctl||typeof MessageChannel==='undefined')return;
     try{if(sessionStorage.getItem('${STALE_WORKER_FLAG}'))return;}catch(e){return;}
     var answered=false;
@@ -107,7 +111,7 @@ export function swRegistrationBootstrap(): string {
     },${SW_STALE_WORKER_REPLY_MS});
     try{ctl.postMessage({type:'md3-build'},[channel.port2]);}catch(e){}
   };
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(reg){
+  Promise.resolve(sw.register('/sw.js',{updateViaCache:'none'})).then(function(reg){
     var check=function(){ try{reg.update();}catch(e){} };
     check();
     repairStaleWorker(reg);
@@ -117,6 +121,7 @@ export function swRegistrationBootstrap(): string {
     window.addEventListener('focus',check);
     setInterval(check,${SW_UPDATE_POLL_MS});
   }).catch(function(){});
+  }catch(e){}
 })();
 `.trim();
 }

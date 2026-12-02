@@ -47,6 +47,62 @@ describe('isLocalDatabaseUrl', () => {
   it('treats a Neon prod host as NOT local', () => {
     expect(isLocalDatabaseUrl('postgresql://ep-cool-name-123.us-east-2.aws.neon.tech/db?sslmode=require')).toBe(false);
   });
+
+  it('never treats the reviewed production tunnel target as local, even on 127.0.0.1', async () => {
+    // VPS migration 895858ec0: production reaches this Mac through local
+    // SSH-tunnel ports. A hostname-only check would let `db push
+    // --force-reset` through against production. The pinned fingerprints must
+    // outrank the hostname.
+    const { EXPECTED_PRODUCTION_DATABASE_TARGET_SHA256, EXPECTED_PRODUCTION_DATABASE_UNPOOLED_TARGET_SHA256 } =
+      await import('../ops/verify-production-db-target.mjs');
+    const { checkDestructiveSafety } = await import('./destructive-guard.mjs');
+    const pooled = 'postgresql://md3:somepassword@127.0.0.1:15432/md3?sslmode=disable';
+    const unpooled = 'postgresql://md3:somepassword@127.0.0.1:15433/md3?sslmode=disable';
+    // the fixtures above must actually attest as production; otherwise the
+    // test is proving nothing about the pinned target.
+    const { fingerprintDatabaseTarget } = await import('../ops/verify-production-db-target.mjs');
+    expect(fingerprintDatabaseTarget(pooled)).toBe(EXPECTED_PRODUCTION_DATABASE_TARGET_SHA256);
+    expect(fingerprintDatabaseTarget(unpooled)).toBe(EXPECTED_PRODUCTION_DATABASE_UNPOOLED_TARGET_SHA256);
+    expect(isLocalDatabaseUrl(pooled)).toBe(false);
+    expect(isLocalDatabaseUrl(unpooled)).toBe(false);
+    expect(checkDestructiveSafety({ args: ['db', 'push', '--force-reset'], databaseUrl: pooled }).blocked).toBe(true);
+    expect(checkDestructiveSafety({ args: ['migrate', 'reset'], databaseUrl: unpooled }).blocked).toBe(true);
+    // a DIFFERENT local port is still a disposable local database.
+    expect(isLocalDatabaseUrl('postgresql://iantodd@127.0.0.1:5432/md3_mirror')).toBe(true);
+  });
+  // Security review 28 Nov and 2 Dec 2026: production is reached through SSH
+  // tunnels on loopback ports (15432/15433 on the M5, 15434/15435 on the M2).
+  // A hostname-only check, or one keyed to the fingerprint's exact spelling,
+  // let `db push --force-reset` through against production.
+  it.each([
+    'postgres://md3:somepassword@127.0.0.1:15432/md3', // the other scheme spelling
+    'postgres://md3:somepassword@127.0.0.1:15433/md3',
+    'postgresql://md3:somepassword@localhost:15432/md3', // the other host spelling
+    'postgresql://md3:somepassword@localhost:15433/md3',
+    'postgres://[::1]:15433/md3',
+    'postgres://someoneelse@127.0.0.1:15432/otherdb', // another role or database on the tunnel
+    'postgresql://md3@127.0.0.1:15434/md3', // the M2's tunnels to the same server
+    'postgresql://md3@127.0.0.1:15435/md3',
+    'postgres://LOCALHOST:15433/md3',
+    'postgresql://127.0.0.1:6432/md3', // the server's own pooled port, forwarded
+  ])('treats every loopback port other than 5432 as NOT local: %s', (url) => {
+    expect(isLocalDatabaseUrl(url)).toBe(false);
+    expect(checkDestructiveSafety({ args: ['db', 'push', '--force-reset'], databaseUrl: url, override: false }).blocked).toBe(true);
+  });
+
+  it('keeps a genuinely local database on 5432 local, in either scheme spelling', () => {
+    expect(isLocalDatabaseUrl('postgres://iantodd@127.0.0.1:5432/md3_mirror')).toBe(true);
+    expect(isLocalDatabaseUrl('postgresql://localhost:5432/md3_mirror')).toBe(true);
+    expect(isLocalDatabaseUrl('postgres://[::1]/md3_mirror')).toBe(true);
+  });
+
+  it('keeps the tunnel target attested as production however the scheme is spelled', async () => {
+    const { isReviewedProductionDatabaseUrl } = await import('./destructive-guard.mjs');
+    expect(isReviewedProductionDatabaseUrl('postgresql://md3:somepassword@127.0.0.1:15432/md3?sslmode=disable')).toBe(true);
+    expect(isReviewedProductionDatabaseUrl('postgres://md3:somepassword@127.0.0.1:15432/md3?sslmode=disable')).toBe(true);
+    expect(isReviewedProductionDatabaseUrl('postgres://md3:somepassword@127.0.0.1:15433/md3?sslmode=disable')).toBe(true);
+  });
+
   it('treats an undefined/garbage URL as NOT local (fail safe)', () => {
     expect(isLocalDatabaseUrl(undefined)).toBe(false);
     expect(isLocalDatabaseUrl('')).toBe(false);

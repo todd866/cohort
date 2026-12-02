@@ -2,6 +2,8 @@
 
 import { PadGlyph } from './PadGlyph';
 import { confidenceToPadFace } from './review-gamepad';
+import { REVIEW_MOBILE_FOOTER_CLASSES } from './ReviewActionBar';
+import { useIsPhoneViewport } from './useIsPhoneViewport';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'queued' | 'error';
 
@@ -72,7 +74,7 @@ function Keycap({ n }: { n: number }) {
 }
 
 interface ConfidenceButtonsProps {
-  mode: 'inline' | 'footer';
+  mode: 'inline' | 'footer' | 'mobile-footer';
   onSelect: (confidence: number) => void;
   selected?: number | null;
   status?: SaveState;
@@ -87,6 +89,7 @@ export function ConfidenceButtons({
   wrapperRef,
 }: ConfidenceButtonsProps) {
   const disabled = status === 'saving' || status === 'saved' || status === 'queued';
+  const isPhone = useIsPhoneViewport();
 
   if (mode === 'footer') {
     return (
@@ -118,6 +121,48 @@ export function ConfidenceButtons({
               </button>
             );
           })}
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'mobile-footer') {
+    return (
+      <div
+        data-review-footer={isPhone ? '' : undefined}
+        ref={wrapperRef}
+        className={REVIEW_MOBILE_FOOTER_CLASSES}
+        style={{ bottom: 'var(--md-review-footer-bottom, 0px)' }}
+      >
+        <div
+          role="group"
+          aria-label={GROUP_LABEL}
+          className="max-md:max-w-2xl max-md:mx-auto max-md:flex max-md:flex-wrap max-md:gap-2 md:flex md:items-center md:gap-1.5 md:pt-2"
+        >
+          {LEVELS.map((level) => {
+            const isSelected = selected === level.confidence;
+            return (
+              <button
+                key={level.confidence}
+                type="button"
+                disabled={disabled}
+                onClick={() => onSelect(level.confidence)}
+                data-shortcut={disabled ? undefined : level.confidence}
+                aria-label={confidenceButtonName(level.confidence)}
+                className={`review-choice flex items-center justify-center border font-semibold transition-colors hover:brightness-[0.97] max-md:flex-1 max-md:min-w-max max-md:flex-[1_1_calc(25%_-_0.375rem)] max-md:h-[52px] max-md:gap-2 max-md:rounded-[10px] max-md:text-sm md:min-h-11 md:min-w-11 md:gap-1.5 md:rounded-lg md:px-2.5 md:text-xs ${disabled && !isSelected ? 'opacity-40' : ''}`}
+                style={tileStyle(level.color, isSelected)}
+              >
+                {CONFIDENCE_LABELS[level.confidence]}
+                <Keycap n={level.confidence} />
+                {confidenceToPadFace(level.confidence) && (
+                  <PadGlyph mark={confidenceToPadFace(level.confidence)!} />
+                )}
+              </button>
+            );
+          })}
+          {status === 'error' && (
+            <span className="text-[10px] ml-1" style={{ color: 'var(--md-error)' }}>retry</span>
+          )}
         </div>
       </div>
     );

@@ -73,7 +73,7 @@ export async function withReviewLearningPolicy(response: NextResponse, ctx: Sess
   }
   const items = (payload.items as UnifiedItem[]).filter(item => itemMatchesReviewLearning(item, level, gap?.questionIds));
   const removed = payload.items.length - items.length;
-  if (removed > 0) logger.error('Review difficulty boundary removed ineligible items', { rotation: ctx.rotation, level, removed });
+  if (removed > 0) logger.error('Review difficulty boundary removed ineligible items', { rotation: ctx.rotation, challengeLevel: level, removed });
   // A filtered invalid batch is a delivery defect, not proof that the bank ran out.
   if (removed > 0 && items.length === 0) {
     return NextResponse.json({ error: 'Could not prepare matching questions. Please retry.', code: 'session_unavailable' }, { status: 503 });

@@ -28,17 +28,50 @@ type ClaimNotEligibleReason =
   | 'guest-not-anonymous'
   | 'same-user';
 
-/** `feedProfile` data carrying the guest's first-run year onto an account that has none. */
-function guestOnboardingYearUpdate(
+const GUEST_PROFILE_FILL_IF_EMPTY_KEYS = [
+  'tapOnboarding',
+  'year4Setup',
+  'year4Mix',
+  'careerHat',
+  'learnerEstimate',
+] as const;
+
+/**
+ * `feedProfile` data carrying guest onboarding & learner-profile keys onto an
+ * account that does not already have them (strictly fill-if-empty per key).
+ */
+function guestProfileCarryUpdate(
   guestProfile: unknown,
   accountProfile: unknown,
+  carryOnboardingYear: boolean,
 ): { feedProfile?: PrismaRuntime.InputJsonValue } {
-  const year = readOnboardingYear(guestProfile);
-  if (!year || readOnboardingYear(accountProfile)) return {};
-  const base = accountProfile && typeof accountProfile === 'object' && !Array.isArray(accountProfile)
-    ? accountProfile as Record<string, PrismaRuntime.InputJsonValue>
-    : {};
-  return { feedProfile: { ...base, onboardingYear: year } };
+  const guestObj =
+    guestProfile && typeof guestProfile === 'object' && !Array.isArray(guestProfile)
+      ? (guestProfile as Record<string, PrismaRuntime.InputJsonValue>)
+      : null;
+  if (!guestObj) return {};
+
+  const accountObj =
+    accountProfile && typeof accountProfile === 'object' && !Array.isArray(accountProfile)
+      ? (accountProfile as Record<string, PrismaRuntime.InputJsonValue>)
+      : {};
+
+  const patch: Record<string, PrismaRuntime.InputJsonValue> = {};
+  if (carryOnboardingYear) {
+    const year = readOnboardingYear(guestProfile);
+    if (year && !readOnboardingYear(accountProfile)) {
+      patch.onboardingYear = year;
+    }
+  }
+  for (const key of GUEST_PROFILE_FILL_IF_EMPTY_KEYS) {
+    const guestVal = guestObj[key];
+    const accountVal = accountObj[key];
+    if (guestVal !== undefined && guestVal !== null && (accountVal === undefined || accountVal === null)) {
+      patch[key] = guestVal;
+    }
+  }
+  if (Object.keys(patch).length === 0) return {};
+  return { feedProfile: { ...accountObj, ...patch } };
 }
 
 export interface GuestClaimCounts {
@@ -47,6 +80,7 @@ export interface GuestClaimCounts {
   learningEvents: number;
   dailyStats: number;
   studyQueues: number;
+  userRotations: number;
   syncOperations: number;
   conceptStates: number;
   clusterStates: number;
@@ -714,6 +748,7 @@ function emptyCounts(): GuestClaimCounts {
     learningEvents: 0,
     dailyStats: 0,
     studyQueues: 0,
+    userRotations: 0,
     syncOperations: 0,
     conceptStates: 0,
     clusterStates: 0,
@@ -781,7 +816,10 @@ export async function claimGuestProgressRecords(
       lastActiveAt: true,
       activeModules: true,
       track: true,
+      ccSubrotation: true,
       institution: true,
+      jurisdiction: true,
+      studyGoal: true,
       accounts: { select: { id: true }, take: 1 },
     },
   });
@@ -794,7 +832,10 @@ export async function claimGuestProgressRecords(
       lastActiveAt: true,
       activeModules: true,
       track: true,
+      ccSubrotation: true,
       institution: true,
+      jurisdiction: true,
+      studyGoal: true,
       feedProfile: true,
     },
   });
@@ -982,24 +1023,39 @@ export async function claimGuestProgressRecords(
   // buys nothing. Strictly fill-if-empty: a returning user who happened to
   // study anonymously keeps the enrolment already on their account.
   const accountHasEnrolment = (authenticatedUser.activeModules ?? []).length > 0;
-  const guestEnrolment = accountHasEnrolment
-    ? {}
-    : {
-        ...((guest.activeModules ?? []).length > 0
-          ? { activeModules: guest.activeModules }
-          : {}),
-        ...(authenticatedUser.track === null && guest.track !== null
-          ? { track: guest.track }
-          : {}),
-        // The first-run year travels with the enrolment it produced. A year-only
-        // choice (MD1, MD2) lives in the institution, so that is carried too;
-        // both fill only what the account has not set. The rows are locked, so
-        // the profile read above cannot be stale.
-        ...(!authenticatedUser.institution && guest.institution
-          ? { institution: guest.institution }
-          : {}),
-        ...guestOnboardingYearUpdate(guest.feedProfile, authenticatedUser.feedProfile),
-      };
+  const guestEnrolment = {
+    ...(accountHasEnrolment
+      ? {}
+      : {
+          ...((guest.activeModules ?? []).length > 0
+            ? { activeModules: guest.activeModules }
+            : {}),
+          ...(authenticatedUser.track === null && guest.track !== null
+            ? { track: guest.track }
+            : {}),
+          ...(!authenticatedUser.ccSubrotation && guest.ccSubrotation
+            ? { ccSubrotation: guest.ccSubrotation }
+            : {}),
+          // The first-run year travels with the enrolment it produced. A year-only
+          // choice (MD1, MD2) lives in the institution, so that is carried too;
+          // both fill only what the account has not set. The rows are locked, so
+          // the profile read above cannot be stale.
+          ...(!authenticatedUser.institution && guest.institution
+            ? { institution: guest.institution }
+            : {}),
+        }),
+    ...(!authenticatedUser.jurisdiction && guest.jurisdiction
+      ? { jurisdiction: guest.jurisdiction }
+      : {}),
+    ...(authenticatedUser.studyGoal == null && guest.studyGoal != null
+      ? { studyGoal: guest.studyGoal }
+      : {}),
+    ...guestProfileCarryUpdate(
+      guest.feedProfile,
+      authenticatedUser.feedProfile,
+      !accountHasEnrolment,
+    ),
+  };
 
   await tx.user.update({
     where: { id: authenticatedUserId },
@@ -1017,6 +1073,45 @@ export async function claimGuestProgressRecords(
       ),
     },
   });
+
+  // Carry non-conflicting guest UserRotation exam dates onto the account so
+  // onboarding dates survive sign-in without overwriting existing account dates.
+  if (tx.userRotation) {
+    const guestRotations = await tx.userRotation.findMany({
+      where: { userId: guestUserId },
+      select: { id: true, rotation: true },
+    });
+    const accountRotations = guestRotations.length > 0
+      ? await tx.userRotation.findMany({
+          where: {
+            userId: authenticatedUserId,
+            rotation: { in: guestRotations.map((row) => row.rotation) },
+          },
+          select: { id: true, rotation: true },
+        })
+      : [];
+    const accountRotationSlugs = new Set(accountRotations.map((row) => row.rotation));
+    const conflictingGuestRotationIds = guestRotations
+      .filter((row) => accountRotationSlugs.has(row.rotation))
+      .map((row) => row.id);
+    if (conflictingGuestRotationIds.length > 0) {
+      await tx.userRotation.deleteMany({
+        where: { id: { in: conflictingGuestRotationIds } },
+      });
+    }
+    if (guestRotations.length > conflictingGuestRotationIds.length) {
+      await tx.userRotation.updateMany({
+        where: {
+          userId: guestUserId,
+          ...(conflictingGuestRotationIds.length > 0
+            ? { id: { notIn: conflictingGuestRotationIds } }
+            : {}),
+        },
+        data: { userId: authenticatedUserId },
+      });
+    }
+    counts.userRotations = guestRotations.length - conflictingGuestRotationIds.length;
+  }
 
   const guestQueues = await tx.userStudyQueue.findMany({
     where: { userId: guestUserId },

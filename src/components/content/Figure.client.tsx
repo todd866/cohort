@@ -11,6 +11,7 @@ import {
   shouldGateClientImageMeta,
   type ClientImageMeta,
 } from '@/lib/figures/types';
+import { rewriteLitflFigureUrl } from '@/lib/figures/open-figure-access';
 import { SensitiveMediaGate } from '@/components/media/SensitiveMediaGate';
 
 type FigureSrc = string | StaticImageData;
@@ -34,7 +35,7 @@ interface FigureClientProps {
 }
 
 function resolveSrc(src: FigureSrc): string {
-  return typeof src === 'string' ? src : src.src;
+  return typeof src === 'string' ? rewriteLitflFigureUrl(src) : src.src;
 }
 
 export function FigureClient({
@@ -149,7 +150,7 @@ export function FigureClient({
         {typeof src === 'string' ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
-            src={src}
+            src={resolvedSrc}
             alt={alt}
             loading="lazy"
             onError={onImageError}

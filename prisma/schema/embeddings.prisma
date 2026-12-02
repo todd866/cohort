@@ -54,6 +54,67 @@ model ConceptEmbedding {
   @@ignore
 }
 
+// =============================================================================
+// LITE EMBEDDING MODELS (EmbeddingGemma 2, 768-d, local MLX fallback map)
+// Sibling tables keep the 3072-d Gemini tables untouched while allowing every
+// item (including items without a 3072-d vector) to hold an embedding_lite.
+// =============================================================================
+
+model CardEmbeddingLite {
+  id            String                      @id
+  cardId        String                      @unique @map("card_id")
+  embeddingLite Unsupported("vector(768)")? @map("embedding_lite")
+  createdAt     DateTime                    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime                    @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  @@map("card_embeddings_lite")
+  @@ignore
+}
+
+model QuestionEmbeddingLite {
+  id            String                      @id
+  questionId    String                      @unique @map("question_id")
+  embeddingLite Unsupported("vector(768)")? @map("embedding_lite")
+  createdAt     DateTime                    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime                    @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  @@map("question_embeddings_lite")
+  @@ignore
+}
+
+model VideoEmbeddingLite {
+  id            String                      @id
+  videoId       String                      @unique @map("video_id")
+  embeddingLite Unsupported("vector(768)")? @map("embedding_lite")
+  createdAt     DateTime                    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime                    @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  @@map("video_embeddings_lite")
+  @@ignore
+}
+
+model CitationEmbeddingLite {
+  id            String                      @id
+  citationId    String                      @unique @map("citation_id")
+  embeddingLite Unsupported("vector(768)")? @map("embedding_lite")
+  createdAt     DateTime                    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime                    @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  @@map("citation_embeddings_lite")
+  @@ignore
+}
+
+model ConceptEmbeddingLite {
+  id            String                      @id
+  conceptId     String                      @unique @map("concept_id")
+  embeddingLite Unsupported("vector(768)")? @map("embedding_lite")
+  createdAt     DateTime                    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime                    @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  @@map("concept_embeddings_lite")
+  @@ignore
+}
+
 model CoursewareEmbedding {
   id         String                       @id
   chunkId    String                       @unique @map("chunk_id")

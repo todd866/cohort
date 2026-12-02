@@ -195,6 +195,7 @@ async function admitStatementScaffolds(ctx: SessionContext, tag: string, now: Da
       crossSourceRotations: [],
       crossSourceMappingMode: 'adjacent',
       learnerItemPrediction: learnerItemPredictionFor(ctx),
+      servingJurisdiction: ctx.servingJurisdiction ?? null,
     },
   });
   const trust = ctx.imageTier === 'copyright'

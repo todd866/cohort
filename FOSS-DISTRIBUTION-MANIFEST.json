@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "boundaryPolicy": "foss/distribution-policy.json",
-  "boundaryPolicySha256": "42b6aee822a070d53cf7685e2a22293bbe05ac14b8224d177e02620c1b4c7dac",
-  "reviewedPathsSha256": "5709b9fdebde95aff5f5725ef4378521bc17c942b3525837b54c77bfcbf8ec89",
-  "fileCount": 2976,
-  "totalBytes": 266330322,
+  "boundaryPolicySha256": "43c751d7a3e3a220263f6709950d3e82ca4e4c117472fec9c3c197abcd9b3efd",
+  "reviewedPathsSha256": "3fe2cd7588527a6d405e9705e2193e7b8125534de87e91127af7170db9391518",
+  "fileCount": 3001,
+  "totalBytes": 266710042,
   "files": [
     {
       "path": ".env.example",
-      "bytes": 5065,
-      "sha256": "40a90b50377356b2aff54967cba5bdd46fee35777807371e8c7568526b67e0d3",
+      "bytes": 5470,
+      "sha256": "d9a4061636424fccf7f99671d39f180dcbf67b576d9efa2db52d684776b49520",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -22,8 +22,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 3820,
-      "sha256": "409bde456a4532690d8184f7d12268b60290a616317e0f43ead6660b00a4fb08",
+      "bytes": 4045,
+      "sha256": "992006a457f81d9ba5d16ce22bf8fb3131ca689c9fcd62d12002a56a578c595b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -99,15 +99,15 @@
     },
     {
       "path": "docs/ops/GENERATED_CONTENT_BUILDS.md",
-      "bytes": 5627,
-      "sha256": "f6c6004089d81dd54571730182e33df2edd1ca8cd83e6071b8e830902a208527",
+      "bytes": 5703,
+      "sha256": "92a7ed66e6d95443919dfd07485f6f12ca8c3d1616441a4625a741fdb7ccb895",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "docs/ops/USMLE_PUBLIC_CORPUS.md",
-      "bytes": 12989,
-      "sha256": "ba9ee7ce3a3527abfba65ab908755244e95a5868121b88b2a3eeca1fc279732f",
+      "bytes": 13012,
+      "sha256": "fe4c47e435060dca1d6b9fdc382d34bf89d47374d2850bde1e91365cf45706e0",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -120,15 +120,15 @@
     },
     {
       "path": "foss/distribution-paths.txt",
-      "bytes": 158935,
-      "sha256": "5709b9fdebde95aff5f5725ef4378521bc17c942b3525837b54c77bfcbf8ec89",
+      "bytes": 159718,
+      "sha256": "3fe2cd7588527a6d405e9705e2193e7b8125534de87e91127af7170db9391518",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "foss/distribution-policy.json",
-      "bytes": 368482,
-      "sha256": "42b6aee822a070d53cf7685e2a22293bbe05ac14b8224d177e02620c1b4c7dac",
+      "bytes": 372370,
+      "sha256": "43c751d7a3e3a220263f6709950d3e82ca4e4c117472fec9c3c197abcd9b3efd",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11075,15 +11075,15 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 515046,
-      "sha256": "9737756fd2cf88717e14081285311979a69f79c9ebbcc00e1e97914774a8b90d",
+      "bytes": 515248,
+      "sha256": "88e428bda3be8ba011f78ab415646669dfd620d556c96cebfcac98529ed210ab",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "package.json",
-      "bytes": 12776,
-      "sha256": "727bb3d687a0d33d9dab8e194cbf4c62e5b3ffdbc2321e2e56a69314af7979a0",
+      "bytes": 12828,
+      "sha256": "2bf8dc2a0c149eb06d64c413aa1529c969572894a0e1df2fd42abc6281db2573",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11501,6 +11501,13 @@
       "licence": "MIT"
     },
     {
+      "path": "prisma/migrations/20261123022000_drop_unused_indexes/migration.sql",
+      "bytes": 389,
+      "sha256": "a5c86a09c6e9c94eb20f388b676f997bebb5b0ae43451eb864fdf42792f930fe",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "prisma/migrations/migration_lock.toml",
       "bytes": 127,
       "sha256": "d6bae7899f05da956e1070ba5703455503208ef79e161acb18c93bfe3c6cd236",
@@ -11593,8 +11600,8 @@
     },
     {
       "path": "prisma/schema/embeddings.prisma",
-      "bytes": 4464,
-      "sha256": "6cb2d3b15f7f78e44d5a1d9e5945c121e20674baa8eb4a7b159e65e0d05bab6e",
+      "bytes": 7154,
+      "sha256": "e17bd04aca56c52f2aafe238f630c6def661a0c2d4e5a5f79784e8f4b4960575",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11614,8 +11621,8 @@
     },
     {
       "path": "prisma/schema/progress.prisma",
-      "bytes": 18093,
-      "sha256": "c01d0d317a503e03ca45db80e5ab05ccd68d3a301e0ebf7553d581e55a0a3fa9",
+      "bytes": 18069,
+      "sha256": "ad5074699dfd1c691c5046d8c61bbad028d5ab17bbf04dd0a27551424356ce63",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11719,8 +11726,8 @@
     },
     {
       "path": "public/sw.js",
-      "bytes": 7233,
-      "sha256": "d29cd6a84331dbf5e89e61a18a69a84e4192a41ed716707e6a5753aa37d460a7",
+      "bytes": 7700,
+      "sha256": "52ec78adb3097abf0f54e5cc0dfa51ed181bb4cd5131e19dadb0ed4b09a30816",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11761,8 +11768,8 @@
     },
     {
       "path": "scripts/content/cohort-card-seed.test.ts",
-      "bytes": 3100,
-      "sha256": "74c888cb79a9559d4ee2a07475c267945f51a12b5048402b0ffb1a8935f34b3e",
+      "bytes": 3186,
+      "sha256": "677c2a99984b757a5111e903f902e2891dc5ea7bff0af18b89ddd269dabb0f01",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11880,15 +11887,15 @@
     },
     {
       "path": "scripts/db/destructive-guard.mjs",
-      "bytes": 2643,
-      "sha256": "b3fda27133ce0df83ed55bb6c6fc028b9f46af8b620f57fb95d1d02af0ddfac8",
+      "bytes": 4728,
+      "sha256": "60477835bc0fefc73143d3bd5975e7de7b6bd7f134af23b54fe3b78b4ccca01a",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "scripts/db/destructive-guard.test.ts",
-      "bytes": 4013,
-      "sha256": "6844465e35b6cedee1a829bf5771baeedf5c5d7ebbbc684427edb34c45b4e6c9",
+      "bytes": 7876,
+      "sha256": "490e838140e0877ee0fee0fe73cc93096cce1545332d5801f4b95618667cc6b0",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11915,8 +11922,8 @@
     },
     {
       "path": "scripts/foss/distribution.ts",
-      "bytes": 111679,
-      "sha256": "dd2c1de2f46515fecb7d5d8b361cd094a83cc71dcb4dfcf567578a1d77b33483",
+      "bytes": 112288,
+      "sha256": "2d2a55faef957ef0f0648e52bc11e54cf49a9c6bec737a41418c53ede100497f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11950,8 +11957,8 @@
     },
     {
       "path": "scripts/foss/public-navigation.test.ts",
-      "bytes": 33660,
-      "sha256": "1bbca008e94422bb7ea1f81de4f8324d1e893f0a1f9b08733b8fda263f74f646",
+      "bytes": 33815,
+      "sha256": "a131b0b8b10d57c22f97b41ab190d06a1879ce179be1fd002df9a8f49bb3eaf8",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12090,8 +12097,8 @@
     },
     {
       "path": "scripts/lib/db-transport.ts",
-      "bytes": 5074,
-      "sha256": "ec81d8b341249314762dc611d4ceb0dd89cc58b246209b709a90ab3518203ea2",
+      "bytes": 6689,
+      "sha256": "7893d81628a630589ea11319a490fcbf25d0e697b185c6782cdefb0a86eb82d0",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12146,8 +12153,8 @@
     },
     {
       "path": "scripts/ops/build-with-sw.sh",
-      "bytes": 2448,
-      "sha256": "307db820c2a5672020c8ef8da2d97ae6d1a04404154029a74453a3a84d8c8a47",
+      "bytes": 4083,
+      "sha256": "78cedba05bc60ad141c597bddc28da0d90dd7ad3878dc65d48a5d8a876c9325b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12167,8 +12174,8 @@
     },
     {
       "path": "scripts/ops/restore-sw-stamp.sh",
-      "bytes": 736,
-      "sha256": "f9cb3026a80276013d35ac1f07aafaabad5823a72ee5f59c485e9ffbe9a77421",
+      "bytes": 964,
+      "sha256": "9fa09ea327c253e3f77683fa0408cc2ac4b4b66f3f04e23cdb4ab6112b3b24b7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12195,22 +12202,22 @@
     },
     {
       "path": "scripts/ops/stamp-sw.test.ts",
-      "bytes": 8799,
-      "sha256": "eda8c357cfac7938c8afc647a862d94522f9d3a996571c10695b34e105ad6f2c",
+      "bytes": 9514,
+      "sha256": "29e955ad4d4bb0a9702b03def2664cc1bd5d862cd74bc1a89b479311fc500f97",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "scripts/ops/sw-offline-navigation.test.ts",
-      "bytes": 12118,
-      "sha256": "d05bfc70aa7894222163c9e06b3de411b5877bd5c30507f987e4b1928f1813f4",
+      "bytes": 13440,
+      "sha256": "71b668920a2ca5c20d2462f2fa396470a88f7d1bfbabafcf03d3d10a00bb5930",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "scripts/ops/verify-production-db-target.mjs",
-      "bytes": 3311,
-      "sha256": "c102d2611bb6f23fb32e75dda8e02ac2495e73458769b0fd87bff8e0572bf0f9",
+      "bytes": 4085,
+      "sha256": "ca3f57560203320b965d367f40591e4341ae4030465d08090b6a1f7009c23ad9",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12342,8 +12349,8 @@
     },
     {
       "path": "src/app/api/anatomy/abducens/route.ts",
-      "bytes": 1575,
-      "sha256": "935dd6bb3f04f4db2aa882d439fd92837d3061a867f919c91dce55c6d3b5fa59",
+      "bytes": 1604,
+      "sha256": "234e68e50690fd8cac8eb52d1d6cdc0266bd2563a6cf4d97419790752213190b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12356,8 +12363,8 @@
     },
     {
       "path": "src/app/api/anatomy/figure/route.ts",
-      "bytes": 1902,
-      "sha256": "80af6b5364d275c678d576933153372675a5bce59ce5a41c232f381903f624ee",
+      "bytes": 1931,
+      "sha256": "6c60ffee84f870b4e308b8b8c3ce1c18a2a1f19411fe2078cab7a7fd9e19c6de",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12377,8 +12384,8 @@
     },
     {
       "path": "src/app/api/cohort/answer/route.ts",
-      "bytes": 3527,
-      "sha256": "0dc48bea4a9215200bfa9e30f843a25597797e2c71debb3e25d8c71d2a234c73",
+      "bytes": 3587,
+      "sha256": "7d68be230eb2f4c82b28cc857781d00cb1e61689c8c6be5fd19a52a6f5f6f38a",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12391,15 +12398,15 @@
     },
     {
       "path": "src/app/api/cohort/card-grade/route.ts",
-      "bytes": 4340,
-      "sha256": "80f44df7ebb80e575caa9220a2b595d27b2dc5e15101b406e097553ba0fe59ba",
+      "bytes": 4400,
+      "sha256": "f39d3aef708f1ebb5b6221de378044010ad9ca26f78d7e835c95f7307711f475",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/cohort/difficulty/route.ts",
-      "bytes": 3781,
-      "sha256": "b5380f5172af018aad0158d74336185f84172d03ce4c16dfcfae33df7c8972f6",
+      "bytes": 3841,
+      "sha256": "ac005e25a6239c570be9b4a5d4663a96f9904bb61b87277419d989120893361d",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12412,29 +12419,29 @@
     },
     {
       "path": "src/app/api/cohort/feedback/route.ts",
-      "bytes": 2125,
-      "sha256": "1911e8fcda847b065b66f9324a2eabdce41282807ce93591e9e5c4cd02554a00",
+      "bytes": 2185,
+      "sha256": "97744e69fa7c4598b414b6e8560b8a952baaec7e5a4c81f7fabe21bb91e0b671",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/cohort/profile/route.ts",
-      "bytes": 7137,
-      "sha256": "89f7a01f283899e1995c24d5c512135b88f72d1ebff8a2e4b97904b44999a0f7",
+      "bytes": 7197,
+      "sha256": "dda9e504036a0c57b22651f4e2ee7a107c696aec7fcfe4b71a2d80502d4a44e8",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/cohort/turn/route.test.ts",
-      "bytes": 8958,
-      "sha256": "6faabdf7ae5767834dabdbede7e7b190a24dd7bc8f3bbdccd677b6faef1dd6f2",
+      "bytes": 9116,
+      "sha256": "686a7aabf38bb224f461dc475857cd0955eddc0107664fd433a69f926131be4a",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/cohort/turn/route.ts",
-      "bytes": 3328,
-      "sha256": "b9d8081b88d2d044a75edec3fce9d24c5b28bd15bcdaf22e3d2e6e6615ae1e6b",
+      "bytes": 3424,
+      "sha256": "ea7bd2b1b66daafe9e57ed5b9ec8b7395fd4fe22f38394ee0d1398b3621e9f0e",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12447,8 +12454,8 @@
     },
     {
       "path": "src/app/api/content/flag/route.ts",
-      "bytes": 27693,
-      "sha256": "eeffd39ffcd989f80dd40dfeb54bda6fe0658fff2e82ce9cdba3831f0c468307",
+      "bytes": 6173,
+      "sha256": "019976ba9e365d917eeac69e2fcc57f7466d8be67a7ed2f67a5b7ed608411e78",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12538,43 +12545,43 @@
     },
     {
       "path": "src/app/api/user/email-aliases/route.ts",
-      "bytes": 10729,
-      "sha256": "f9abb72edf685326f6ee731590dec6a913f84632405c20289de7a86ed3050665",
+      "bytes": 10814,
+      "sha256": "a4619fa3d710014a252120eb015b1503bba49af0b17b14e3f002b57c76715970",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/user/email-aliases/verify/route.test.ts",
-      "bytes": 4163,
-      "sha256": "e4ad1df393bd1583830573d45887384d071328b46841cdd38aab3c0684ad5f04",
+      "bytes": 6157,
+      "sha256": "5fff68b6e1f64439fbe38c79052bdedae75c24ddda3227455491d6a1230cb932",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/user/email-aliases/verify/route.ts",
-      "bytes": 3037,
-      "sha256": "da2802ad801da722797ecb8cba16901c592780f5bf0cc44e941d4815663e620e",
+      "bytes": 4122,
+      "sha256": "2f85cc21b4f6caed59458fdf98b20cdc2db7e658a36879db5e582ed18f7658dd",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/user/minimal/route.ts",
-      "bytes": 4700,
-      "sha256": "5975d925e4fb38cbd0339f13801ed493bb0b4a83f67cb6c17939296bb4a2bf59",
+      "bytes": 5038,
+      "sha256": "4a96368e64f555f12305bea603d782e418920adb065c06155e23ecc7e47de102",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/user/rotation/route.ts",
-      "bytes": 13652,
-      "sha256": "038557c3319bc6bf313d47d6c472b7a026bcb6424a3e18c89d39e4cd008a6b27",
+      "bytes": 13773,
+      "sha256": "4bfa59308e3f3cc995a7158cd3051e5b2cff1e2addf3daf75963b7d1e8f6ed56",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/api/user/route.ts",
-      "bytes": 12300,
-      "sha256": "0e9214ca726a03b9cc2abcffdbb477196ee6ea96a33ee9203556ebee502cea5f",
+      "bytes": 13576,
+      "sha256": "4a96793bbd4a0c57c3fd77c795807e883de3503d0b8eb9e5f6e10f4207602574",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12622,8 +12629,15 @@
     },
     {
       "path": "src/app/auth/signin/page.tsx",
-      "bytes": 10965,
-      "sha256": "1085a3fb290d53d29686c857abfc4d88a8467ff0f91720c5ecbe433bc89337d6",
+      "bytes": 2540,
+      "sha256": "d8e04ac584fb078806c934a26bdd5f96fe8862ab51bc10a4812751827a48e062",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/app/auth/signin/SignInContent.tsx",
+      "bytes": 8739,
+      "sha256": "11f1904d99a2fdc9fe3a63be4830ba76fac95d0694d526cd13a937e7cb7d36b9",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12671,8 +12685,8 @@
     },
     {
       "path": "src/app/gamsat/GamsatSessionClient.tsx",
-      "bytes": 15442,
-      "sha256": "88d93b30072c0dbba548608edb5e29a979d2f6844ddf42a25cb5baee04ac2944",
+      "bytes": 16051,
+      "sha256": "f31cd20b6e0ab0e7bc69cd6629c40fde95036a4497185d47e6ef7d05a955c719",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12699,8 +12713,8 @@
     },
     {
       "path": "src/app/globals.css",
-      "bytes": 41586,
-      "sha256": "ee086d5dfa94c01e080553a699fd01f2274ddf81ba2d5dbc2538a0b13d715f8a",
+      "bytes": 43524,
+      "sha256": "4a6acaffecb0bf78830b0d96b51b225d9b357c74a7005a6e3a94b789c00b821f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12713,8 +12727,8 @@
     },
     {
       "path": "src/app/layout.tsx",
-      "bytes": 7100,
-      "sha256": "8ffbeb60fbcc3431d9e6f2003b7e06a2caae8f526727e063916101b42601c457",
+      "bytes": 7622,
+      "sha256": "3402347b5034bb64cf8d69dc7e92cd79ae318252cfc2d03080966b4d75e53aae",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12783,8 +12797,8 @@
     },
     {
       "path": "src/app/profile/profile-deferred-sections.tsx",
-      "bytes": 5327,
-      "sha256": "fd526541dfa03a023e878d2ada7d728cfa2c609bae44c006bea383d55a316a87",
+      "bytes": 7938,
+      "sha256": "4ab0dbb3277d2a6117fb50a4542a4ad8b5d8c5d4509b458d325e861c5b4fe0f6",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12846,8 +12860,15 @@
     },
     {
       "path": "src/app/profile/profile-slot-classes.ts",
-      "bytes": 436,
-      "sha256": "431a2fde80f374c479f139223fe85ed4758a63c476c767363017af80c4229942",
+      "bytes": 493,
+      "sha256": "ee5aa9db0e3f8ada215902546de574b2f5300c6db0c81fbd3c19eb425fe45634",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/app/profile/profile-study-readout-client.tsx",
+      "bytes": 3196,
+      "sha256": "ecdd69d7bae8900af7fd42af66dbeaeee70efc1c971a6389e92254bf295d8a7a",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12880,23 +12901,30 @@
       "licence": "MIT"
     },
     {
+      "path": "src/app/profile/settings/ai-setup-loader.server.ts",
+      "bytes": 327,
+      "sha256": "f26e317e96a7b5805e98a7ea315fa6c824cfdae115572a958cbede0b7159b7a5",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "src/app/profile/settings/exam-date-rows.ts",
-      "bytes": 1715,
-      "sha256": "90aa509b3abcd784a60bcf7039f9a09bc94992914349ab34bd542c8d7bfc4d67",
+      "bytes": 1988,
+      "sha256": "454761842bd4654f963436bfab36dc01f6de0f498affe7d0204640ae2418a681",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/profile/settings/McpTokenRow.tsx",
-      "bytes": 122,
-      "sha256": "cc6a2017c5f83ef54102c14d880cd239e9c36fa18c94a3bc50ddda61217468f8",
+      "bytes": 195,
+      "sha256": "7094d9781f5f9a7b038054bb3df41d1eda56e8fa82405b7ab794c471902c1fd5",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/profile/settings/page.tsx",
-      "bytes": 1763,
-      "sha256": "4a3944e03fe291c333274731d4b39f183da46279701536f9c3aebf9ce2625538",
+      "bytes": 2237,
+      "sha256": "e71cb31e20ed6020f3c1ac8e115acb28f85bd2d82948706c49c3fb0314b48f5a",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12909,8 +12937,8 @@
     },
     {
       "path": "src/app/profile/settings/ProfileSettingsClient.tsx",
-      "bytes": 2190,
-      "sha256": "f7d0a5cfb32a98ce0cc71c9e321d15d2f9a76da64abff8235f19e8c41e5337a9",
+      "bytes": 3060,
+      "sha256": "e05736a062e41f0f10f5bd49677281151f10c999211c16390e8d0b25e3a4dfcb",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13042,8 +13070,8 @@
     },
     {
       "path": "src/components/AppShell.tsx",
-      "bytes": 4637,
-      "sha256": "510b25d59b50ec62114de16e01cdb328101e077c9b289ff081f8e7e51094ef0d",
+      "bytes": 4773,
+      "sha256": "f0eab9aaa0d6700ce1c84f93463f32812b7980456c1b9a943b4f3b8fbca61706",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13056,8 +13084,8 @@
     },
     {
       "path": "src/components/brief/BriefView.tsx",
-      "bytes": 32244,
-      "sha256": "489c68ca8b22c84a22d4c2ab6a648ba6cf436551c41ef1ae47b6d8bbee616575",
+      "bytes": 36511,
+      "sha256": "b0baefea7bb780a4431c07073c37944133d631f67be9e4bc11d23353eb1634c8",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13259,15 +13287,15 @@
     },
     {
       "path": "src/components/content/Figure.client.tsx",
-      "bytes": 7093,
-      "sha256": "60993f41dd3789645328e56e39e6499ec593dd74d9523e90ea3f59b2cddbf3aa",
+      "bytes": 7198,
+      "sha256": "e72536c604ced3c47c63b55c535e8ea80ba0f0cb06e6ec86f148fc06f95f8269",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/content/Figure.server.tsx",
-      "bytes": 1083,
-      "sha256": "0078f5c5c49bf5e56e820e2de63cf9143c113276959fb6043990b92cad5c22b0",
+      "bytes": 1371,
+      "sha256": "f7f425f49a8a7f8a06d83f444082b1b285c4d9bc9efd478923aaaa2fd84155df",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13315,8 +13343,8 @@
     },
     {
       "path": "src/components/content/GlossaryText.tsx",
-      "bytes": 2580,
-      "sha256": "ebfa2012be910c438164b961233d5781d68b041626a0c03e357d54667c3bdf06",
+      "bytes": 3124,
+      "sha256": "64a415ad1b79e9d7018aa9f899789ff19e09aafdfdc979d2ef3a2dcbee2080d2",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13329,8 +13357,8 @@
     },
     {
       "path": "src/components/content/ImageOcclusion.tsx",
-      "bytes": 15916,
-      "sha256": "b644926ba479bf4f2eb012c35e85bdaec16f5d0005e977f00f0111afe061b324",
+      "bytes": 16333,
+      "sha256": "039b77b0cc1d541c69987882280809c5ad547d120af845e07e605bd1c37c3e0b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13378,15 +13406,15 @@
     },
     {
       "path": "src/components/content/MCQ.client.tsx",
-      "bytes": 22201,
-      "sha256": "44a5a3d85948f7bc468ed8e4f4a15612f09792be56e97a522917165b417cb340",
+      "bytes": 22529,
+      "sha256": "304a768070bfad1f410ea9537971d2b2eb5456156b37067b54f5412b2daf1ba9",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/content/MCQ.server.tsx",
-      "bytes": 1433,
-      "sha256": "f818db171258b33ec5a02af7cd29491a4e09a1ea4fd6675b513a03b02af31206",
+      "bytes": 1850,
+      "sha256": "efecd1d83e6496de96b33ac665ea01c5b43dbf5ae5e72cb538cb8103aa618abe",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13637,8 +13665,8 @@
     },
     {
       "path": "src/components/Navigation.tsx",
-      "bytes": 1491,
-      "sha256": "c5ee7f9371461efde920bc14b201b46836716667bfbf7bd15a9e90aeb589a55f",
+      "bytes": 1515,
+      "sha256": "7fcdbbfe4667d7d0552ffb055a1c4101d7769e5547663a8fb55a053834de7942",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13665,8 +13693,8 @@
     },
     {
       "path": "src/components/OfflineShellWarm.tsx",
-      "bytes": 5012,
-      "sha256": "1889afd594bbd932ad3db02ffcdafbd779d6a6b916a4618e42716497687378e0",
+      "bytes": 5984,
+      "sha256": "ebb0ddfce5dd9d0d2d35f0b382f35becff5f17b5c2b1acfbe0924109fe632342",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13686,8 +13714,8 @@
     },
     {
       "path": "src/components/practice/ClozeCard.tsx",
-      "bytes": 7911,
-      "sha256": "79539b53c2d6bdc08363dcf753e8c2f9d4cfe3abd0b9c738a4f0086af179721f",
+      "bytes": 8791,
+      "sha256": "39f4fb4fdc41d8010b5dd215365f3c53d3688d009a726af06420f717718a069c",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13700,8 +13728,15 @@
     },
     {
       "path": "src/components/practice/QuestionPractice.tsx",
-      "bytes": 17595,
-      "sha256": "168ad78b03a80903b3590c21aab815aa16d5f7c3f41c89e15c58811d8f0566af",
+      "bytes": 18162,
+      "sha256": "ccef11228f6d912d92e98fd6e32a48193c25541079a6ba1aa782a01cd65e280a",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/components/profile/AiSetupCard.tsx",
+      "bytes": 7513,
+      "sha256": "21bb9280128305869ab5ec1904c613f84bb9029baf8102d9b6ea7cb3d4363998",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13763,8 +13798,8 @@
     },
     {
       "path": "src/components/review/CardImage.tsx",
-      "bytes": 49185,
-      "sha256": "60c9bc73e003cd9f4ccb77dcc0bb7b4510fdeaede7c5f72ade3eac5c23724623",
+      "bytes": 48879,
+      "sha256": "4a4505c2d80c4d0546d87b44ae3bc2da0ff9a404a02d6dab88ec65c1c2cbca78",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13861,8 +13896,8 @@
     },
     {
       "path": "src/components/review/FlagOverlay.tsx",
-      "bytes": 2930,
-      "sha256": "cfcb6b23bfbe39398abba3ce5e98abe2a092a98f312d4f3aeb384cece10aedbe",
+      "bytes": 3578,
+      "sha256": "945d3b828fbfcb9e009c179dd3e2ff74f841d345e9c3cc93712e92eefebfd62f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13882,8 +13917,8 @@
     },
     {
       "path": "src/components/review/GroupReview.tsx",
-      "bytes": 6035,
-      "sha256": "c80d5e64a258268bb7196f5ae597fff37235670febf7250ec7f412f74bf5805f",
+      "bytes": 5813,
+      "sha256": "e6afceb555f7e4ab03863231404f0385f94abf62315254fb1fc2031d4eb9e27e",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13896,8 +13931,8 @@
     },
     {
       "path": "src/components/review/GroupReviewParts.tsx",
-      "bytes": 14668,
-      "sha256": "5574e8f425bf7fbf12b1bf8b9412c3b831a7060a6dd66d6585c66cacc0e1a207",
+      "bytes": 14822,
+      "sha256": "4c446e4d44f2c83e2f8550ccfbffdd746dc3d2497c1aeb9addf10516f22751dd",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14015,8 +14050,8 @@
     },
     {
       "path": "src/components/review/hooks/useMcqReview.ts",
-      "bytes": 37161,
-      "sha256": "64f2ab885af65a8585b7cb937ced20edbdfb1819e16a2910fb306b8890d092af",
+      "bytes": 37527,
+      "sha256": "db7997dd49b9d55217254d6b9d274e5cf316cc3f91f16d37abdd90f1babcc88b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14036,8 +14071,8 @@
     },
     {
       "path": "src/components/review/hooks/useReviewKeyboard.test.ts",
-      "bytes": 29797,
-      "sha256": "5291cf6107bb17d2507e314391af42723ce2f90ad292f661419fd74b828475af",
+      "bytes": 30917,
+      "sha256": "1e5502b4dd705a7086a99d6d9a590135a4a01e34cb115ceb88e7bc4c42df5aff",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14064,8 +14099,8 @@
     },
     {
       "path": "src/components/review/hooks/useSessionProgress.ts",
-      "bytes": 24255,
-      "sha256": "88de594c8fe05c2fc4f293379a958cb88489a718cba6a80e1e9268618950111c",
+      "bytes": 24454,
+      "sha256": "15c38a8c2171438eca080687075522924c75153a39792d9dcdc6c6caf90e0d24",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14155,15 +14190,15 @@
     },
     {
       "path": "src/components/review/ProgressDrawer.tsx",
-      "bytes": 11291,
-      "sha256": "313c36428a58bc45fe049578e09042163f044e7d728d7b93a0b897d1859b9549",
+      "bytes": 14893,
+      "sha256": "429d9b17e504d001bc32f7b6b80c5aa3b8770af455fe09eb27af28119bcfb374",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/review/ProgressPill.tsx",
-      "bytes": 2995,
-      "sha256": "aca26e09618811dceb36ccd5f733a56835660f1b3d2fd686bba9f3e2aa400d78",
+      "bytes": 6283,
+      "sha256": "0ea117caed1f44b3f317ef15f23534b8914a434a9e9b807e33d0799aa59cc89c",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14204,15 +14239,15 @@
     },
     {
       "path": "src/components/review/ReviewKeyboardHelp.test.tsx",
-      "bytes": 4334,
-      "sha256": "b2076079b33cbbee93a348a0e358a7bdd9206a28fd65fc05178bc424e9e3c45b",
+      "bytes": 5178,
+      "sha256": "efc1b0e5d077f5f07b04a4adce31e6e6ba42871592650928d841f3d5dfad3b18",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/review/ReviewKeyboardHelp.tsx",
-      "bytes": 6454,
-      "sha256": "434d19e09f60261b75e580317402e86c59aad17ad63a89310a66cdef507466de",
+      "bytes": 6708,
+      "sha256": "8474f5b1b98cadc3e0e3050acaf771da61f97fa2b341e113a2d91595293bc247",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14274,8 +14309,8 @@
     },
     {
       "path": "src/components/review/StatementSetView.tsx",
-      "bytes": 8920,
-      "sha256": "74093031e1ad62d2d30716c0f39a619355333a9ec37a87c6434407279e41c2cb",
+      "bytes": 9215,
+      "sha256": "60746db6c9e8e339765738ee0ba3ff681363520e9fecc290dbbd4c8cff6d61ce",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14302,22 +14337,22 @@
     },
     {
       "path": "src/components/review/UnifiedReview.test.tsx",
-      "bytes": 52767,
-      "sha256": "432d7a10072b963fbf2751e071c20a307aaca4f808ed591fe86de47e5f4b92cf",
+      "bytes": 52971,
+      "sha256": "75a7061019a7ab8c57bd8656b32890c3d5f6c36268641d1b3fe8310e7857a17f",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/review/UnifiedReview.tsx",
-      "bytes": 104221,
-      "sha256": "8113a1a0e8c1be7f0e2b8cf5159e60f2bba56bd81a7d183ed5a0cc066f732be0",
+      "bytes": 107848,
+      "sha256": "f66aa9e80ab3426e3a751a663ccac10e2c429582e8b97afc2a542210246581cb",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/review/UniversalRecallCard.tsx",
-      "bytes": 4137,
-      "sha256": "469ae89aa5bb3af1095624a1a5ff7b59b89f6e8520d7ff19e978e9ba9e4dce74",
+      "bytes": 4777,
+      "sha256": "9415fbffac9f506be0a2da71e2a47509003bc154e5df428fecef113c348be757",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14350,9 +14385,16 @@
       "licence": "MIT"
     },
     {
+      "path": "src/components/review/Year4CheckIn.tsx",
+      "bytes": 10637,
+      "sha256": "bd98b7e389f2e68b87d642e14c0731c3048f6d1f8cdf90339c652fe38e0368e9",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "src/components/review/YearPicker.tsx",
-      "bytes": 5812,
-      "sha256": "ee8b7b4e62f354a9d2cd2cb35b92315f686690f4924d4383ae7f07a4534184de",
+      "bytes": 5891,
+      "sha256": "661534d92199e8f09d6ce3614e852960c19e291cdeb2d0e91a3051142ba98308",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14449,8 +14491,8 @@
     },
     {
       "path": "src/components/shared/ConfidenceButtons.tsx",
-      "bytes": 6569,
-      "sha256": "1f31acb940f53d2f8ae1d6a3bfc9ef155741ae7ab2f8ff0e3bf399852af3120f",
+      "bytes": 8640,
+      "sha256": "c1a15298c093185faca50638bb3fa90ff0494db5800adbdccfb481cd8a86336f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14533,8 +14575,8 @@
     },
     {
       "path": "src/components/shared/ReviewActionBar.tsx",
-      "bytes": 1140,
-      "sha256": "07a69dc557d5fb6100b211e47a0f6587c96a0d3ee2f398efa4339844712dfd74",
+      "bytes": 2605,
+      "sha256": "67f52aef888c4ea5c9220ff906345960c00d1f8cc0076b837da8f6281b23dfaf",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14568,8 +14610,8 @@
     },
     {
       "path": "src/components/shared/ReviewNavigation.tsx",
-      "bytes": 6722,
-      "sha256": "f9b08674e36918ea934491e11f9e70ac0d52cb7a0b8fade14beaebc5ca615549",
+      "bytes": 19778,
+      "sha256": "6e16bff10f3d8a27459e3a1fbc3cd900ba23ecac4c8092d4ffbc1727586691f9",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14582,15 +14624,15 @@
     },
     {
       "path": "src/components/shared/ReviewQuestionContent.test.tsx",
-      "bytes": 2973,
-      "sha256": "40afd7763cf067813e33802afa34449a144e5170e9db30ce6ccdf0fd724f875e",
+      "bytes": 4508,
+      "sha256": "63c6ea508c2bf3aed634c69d32e4876655c4e5f105daf2094378239e77a95b1f",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/shared/ReviewQuestionContent.tsx",
-      "bytes": 8633,
-      "sha256": "a0e6dfae2b5ba7e170ea34098a6d2df66f709f003abc6ee8a6ed0bf459d5ba0d",
+      "bytes": 9333,
+      "sha256": "e96c31c6798f6295bdcbd6d22aa4b292cd248adc3ebc5a4ab93d8ed561b803a1",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14623,6 +14665,13 @@
       "licence": "MIT"
     },
     {
+      "path": "src/components/shared/useIsPhoneViewport.ts",
+      "bytes": 1186,
+      "sha256": "d6828c4eac72b556a60b6c4cf34d01fcf4ff0bc2d42daea1b733435be938e92f",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "src/components/shared/useReviewGamepad.ts",
       "bytes": 8772,
       "sha256": "3b70681a2032b68368cd63dd1355821362cc9c3a8bc2cdab585903d05d687b7f",
@@ -14631,15 +14680,15 @@
     },
     {
       "path": "src/components/shared/useReviewKeyboard.ts",
-      "bytes": 12538,
-      "sha256": "fdc39b5fb114846726c5e7d98832e7b8dfdfda59a6fb3b8401f456d84651d23a",
+      "bytes": 12947,
+      "sha256": "cb608accd280e8115f59fa960e4de0a4edc9f4b9a0f922489719ef49d860c219",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/StandaloneTitle.tsx",
-      "bytes": 1070,
-      "sha256": "0bcf913009de7c6069020cf0db36e23674b15f7c296ea00ea5ff3467a65f66d4",
+      "bytes": 1356,
+      "sha256": "36aa7fc0d588fbde4cfdbf1637b5f8f6f639f25c54cd4e672c10e35dbd125b20",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14687,8 +14736,8 @@
     },
     {
       "path": "src/components/stats/SortingHatCard.tsx",
-      "bytes": 6750,
-      "sha256": "380c6052374b96bc5b6863e012dd7e8ca343500c67f83abc4b654f7eeddb1311",
+      "bytes": 7919,
+      "sha256": "c258cfabc7379c307f8b711aac738348b57b19a90eff802e2f51e0668d779c01",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14721,6 +14770,13 @@
       "licence": "MIT"
     },
     {
+      "path": "src/components/stats/Year4CareerHat.tsx",
+      "bytes": 33337,
+      "sha256": "4f79ba3026dde0ac939a6e985f3b5a63162c31e0eecdf160f724e8676705b178",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "src/components/study/ContentBrowser.tsx",
       "bytes": 14706,
       "sha256": "3cc6b3c1eeb0f2253deff1c61f10b80beb5eaba4513976e0d1ad4ac4efcf9910",
@@ -14738,6 +14794,13 @@
       "path": "src/components/study/StudyFilters.tsx",
       "bytes": 7770,
       "sha256": "b4fbdf91fab1233586f4ddd03d20671bdfe28a55056aff58de8e1cd731485c72",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/components/study/StudyReadouts.tsx",
+      "bytes": 9994,
+      "sha256": "e3aecfb4a989dab3dbc188996b216b1725fefa046c40ae1234229e939e7e1894",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14911,8 +14974,8 @@
     },
     {
       "path": "src/hooks/useInstitution.ts",
-      "bytes": 8041,
-      "sha256": "e4ec8af56d539145bd8257c46d91e1e1d944a11c9504ed0d1a6d9a83909969e6",
+      "bytes": 8106,
+      "sha256": "177acb804ac2e579e83e333b0cee39a4cf36e656028a9d6b4029dd79b5aa9159",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14981,15 +15044,15 @@
     },
     {
       "path": "src/hooks/useUserMinimal.ts",
-      "bytes": 2603,
-      "sha256": "dd3aec44aac6b05bcdc94cc53692c905277dd697d5ed9e47b249121626378db5",
+      "bytes": 2842,
+      "sha256": "c97506cf86c288c7d21fe4615676a5d14fb60d75d48897fedf3c14feb99ebc34",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/hooks/useUserRotation.ts",
-      "bytes": 5098,
-      "sha256": "b5793d0637dc1ab77392c8d46fa7b2439b254142355cf3838b68e29621849c39",
+      "bytes": 5298,
+      "sha256": "4805b888b2af8a6a0d2f990d4f7f9b9a76d7c5503d2fb5906e06261863ab2574",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15018,6 +15081,13 @@
       "path": "src/lib/ai-access.ts",
       "bytes": 658,
       "sha256": "66245bf961df516f88dbf96a85cfb4ab762d6dc86e70e79de4d6ea7ded4a7beb",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/ai-setup.ts",
+      "bytes": 2138,
+      "sha256": "ab280fe650ca27eb4d202bd1fae56ef3b6f3e29e0c3c3f363a96aeb09ec1449a",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15177,8 +15247,8 @@
     },
     {
       "path": "src/lib/auth-alias.ts",
-      "bytes": 1630,
-      "sha256": "ecb05c22798aff7029562553b6eeb7d700663d504e51827c5496c9a9328f4ec1",
+      "bytes": 1657,
+      "sha256": "827e72845c20e7068e5a7630bbbd95e67283f7b904c4f1df94a48da16e9543a7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15204,6 +15274,13 @@
       "licence": "MIT"
     },
     {
+      "path": "src/lib/auth-oauth-linking.ts",
+      "bytes": 1500,
+      "sha256": "cdabac7426c734f27ed3a472abee95b95d8f2ede093cea40f86c1e75f928a3a9",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "src/lib/auth-session-config.ts",
       "bytes": 1186,
       "sha256": "8a56fbb5b3344fa6bdd3beb5d256b8e9cc1b58e7c2014a135c0f0505681ddfe1",
@@ -15219,8 +15296,8 @@
     },
     {
       "path": "src/lib/auth-session-retry.ts",
-      "bytes": 2801,
-      "sha256": "4cedd46fae95c85f856a1a69ebb9ca074b7776d5a6a1030109db39d42b68d0b3",
+      "bytes": 3480,
+      "sha256": "af47406ba9e08a305d14eae2343e8fd95e56f6b77fa4244402dabc150eedf4c7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15240,8 +15317,8 @@
     },
     {
       "path": "src/lib/auth.ts",
-      "bytes": 9741,
-      "sha256": "20f18f48a6f6675f00d1710c6101398604584369ca754c35dd7b1bf29c9cdab9",
+      "bytes": 10593,
+      "sha256": "36266f926ce53ad1d57fc37e15b83b8668826bfc0cd6e346ea351902839946bd",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15277,6 +15354,13 @@
       "path": "src/lib/brand/standalone-title.ts",
       "bytes": 621,
       "sha256": "94c45b0bedb35fd9dcc8bbab2c71871112b664a380acce1d344406bb7e3903c5",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/build-sha.ts",
+      "bytes": 932,
+      "sha256": "32c670a4722045e2eaa34f8f5636d5e5f6beff5dec70b423a2008e88778b08c7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15352,8 +15436,8 @@
     },
     {
       "path": "src/lib/check-ins/policy.ts",
-      "bytes": 8074,
-      "sha256": "95d28c61890289448a5dff1769e3ef3479189f3851cef148de79116e74ceec76",
+      "bytes": 8994,
+      "sha256": "caf9d5deee875fb7f32abd161a3a9b96eeb7b3dc3efc455ad5d25bfe971131dc",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15604,8 +15688,8 @@
     },
     {
       "path": "src/lib/cohort/module-card-corpus.server.ts",
-      "bytes": 8353,
-      "sha256": "253404f53370dbcc983812fcff82e788cc9dbad9908de965791a63a144a36d59",
+      "bytes": 8938,
+      "sha256": "ddb86ad7be41168a24faa2e2a15bc1dde382f56bb70b5656820a0fd2b8a61cd0",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15618,8 +15702,8 @@
     },
     {
       "path": "src/lib/cohort/module-question-corpus.server.ts",
-      "bytes": 8941,
-      "sha256": "1146532693b86fd37359cd2cf0f8ff9dfa73f97d06e3ec3822540baff2344a07",
+      "bytes": 9134,
+      "sha256": "bb4c62a584c71db0c1067658bb4fbe15d53f4e9260f23cdda8c2859def657927",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15744,8 +15828,8 @@
     },
     {
       "path": "src/lib/content-gen/liked-variants.ts",
-      "bytes": 5506,
-      "sha256": "bff2569cb152ab4c7b94213934dd8ff22c52597423273ba12ed4001cafe4c05c",
+      "bytes": 6875,
+      "sha256": "5ea1d32c480667c87f385747aa4b7a7996f16603291b5fdb1ad714cca19b12a1",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15842,8 +15926,8 @@
     },
     {
       "path": "src/lib/content/cohort-card-corpus.ts",
-      "bytes": 7110,
-      "sha256": "6314938461c1f792a9c53c949c0d8524877971663a2c1d704dc6526228296842",
+      "bytes": 7286,
+      "sha256": "55927f85104b23916dbce9a078385173083fc27473256c9b65fa416be86542d3",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15975,8 +16059,8 @@
     },
     {
       "path": "src/lib/cross-source-rotations.ts",
-      "bytes": 11640,
-      "sha256": "4b56bda32a2bb8217056e10129639c77283dbba116a5cc1e3a4257e1ccbd74f9",
+      "bytes": 12726,
+      "sha256": "98f05178d938e43ef5dcfb2210c7bc701ecc86e0ed545425745f010ec61a56ea",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16059,15 +16143,15 @@
     },
     {
       "path": "src/lib/database-target.test.ts",
-      "bytes": 8754,
-      "sha256": "d4666fa7da58c76e68e48ad390f146f4c46e50c69a09ed428604b4c058b8abee",
+      "bytes": 8825,
+      "sha256": "3809113d0f9e6c74a6d6f0cdb511e34fdbbe64db1ce9e937207320457abc43eb",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/database-target.ts",
-      "bytes": 945,
-      "sha256": "86461325b9701fcf6a72fe9011cc95015f3625fc7a8fa14059fc178215483c7c",
+      "bytes": 1222,
+      "sha256": "6f20a466ee629d5e2bb2466b9b60727874e559993d61771733105ae347369278",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16131,6 +16215,27 @@
       "path": "src/lib/effective-institution.ts",
       "bytes": 2542,
       "sha256": "35209ef98e16b88581e1d3be0a55a39c9784336656b5a2d78e80f4e6e6d6b4c1",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/email-match.ts",
+      "bytes": 1589,
+      "sha256": "54bf06aab422eee588d0208d33774a10a3eecf0a014794f41556cc44b3739c46",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/embedded-app.server.ts",
+      "bytes": 456,
+      "sha256": "ef886c99b20900784aa10494d3103cb185e63ba9cf808850f44f5924826d9671",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/embedded-app.ts",
+      "bytes": 4579,
+      "sha256": "bcb7f30ded661eb33e6908196e7a110fb8f7fd429bf011108bca66fa2d681240",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16423,15 +16528,15 @@
     },
     {
       "path": "src/lib/figures/open-figure-access.test.ts",
-      "bytes": 2631,
-      "sha256": "3d503ed18c3a16382dbbd1b70cc5890983726e7882f1eb81ab6ac4fada0e6b6d",
+      "bytes": 4105,
+      "sha256": "5786727c57d49c435426ab986191230a9ef7241c853144308a14edbc2130b636",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/figures/open-figure-access.ts",
-      "bytes": 3184,
-      "sha256": "705d5470805a152aa2058cbdd9400857de2970be730da055969960655a2104a0",
+      "bytes": 5505,
+      "sha256": "9c0cf2bcd4145f00cf2764575eaa08ee0dd8d39449269064c1c833cd19a62864",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16521,8 +16626,8 @@
     },
     {
       "path": "src/lib/figures/resolve.ts",
-      "bytes": 6109,
-      "sha256": "0d49284272f1ac0c30a4a300ad924a516a20b8f6735431a6afb156a2d89ecfd4",
+      "bytes": 6582,
+      "sha256": "177d646d36be11d56362ebc1159d1006cd8c262442bccb4f5314b8090d080768",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16584,8 +16689,15 @@
     },
     {
       "path": "src/lib/flags/classify-lane.ts",
-      "bytes": 11943,
-      "sha256": "b1048e2d5594893c07334ee4070e8f273668e313de0b54662d221bb239cf763e",
+      "bytes": 12339,
+      "sha256": "0631c68576cdf0b16e77da3e1cfacee79eb9458ebf47c2e79ebf03e7ea18ca60",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/flags/create-content-flag.server.ts",
+      "bytes": 25197,
+      "sha256": "0f531c53220518eeb3996f6ebc8ec0817e39616215de15950b54c4d34c48be7f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16598,8 +16710,8 @@
     },
     {
       "path": "src/lib/flags/image-contract.ts",
-      "bytes": 869,
-      "sha256": "b13600a893fbde7e6714abf30e32beaadfa059aa03e60e6ee7c739b9c9e43d0c",
+      "bytes": 928,
+      "sha256": "5b330e8d42ccfc04a1701bae657bf2f6a7f867baf5da11148aaa713adf9a4689",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16787,8 +16899,8 @@
     },
     {
       "path": "src/lib/guest-progress-claim.ts",
-      "bytes": 55953,
-      "sha256": "c7ce4a9cc984bff9bb4fb396d2a644772335d0a171fcecbd6547eefecf53aa7c",
+      "bytes": 59067,
+      "sha256": "0830400859ab6ad0e584d18b94145669da66affbe92bbe518b064d7556814879",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16801,8 +16913,8 @@
     },
     {
       "path": "src/lib/guest-user.ts",
-      "bytes": 3991,
-      "sha256": "ed42acd0db25b56e2858b1a3189a71298c65ce4977290f44f4a273083148c0bb",
+      "bytes": 4263,
+      "sha256": "adb64b6b2746d9fa8643e3dc0ca78d4bcd7d21e70e503ae5db6aee586f1aa9e5",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16864,22 +16976,29 @@
     },
     {
       "path": "src/lib/inline-markdown.tsx",
-      "bytes": 15951,
-      "sha256": "3857b2ac15c2b6933d1e4b87dbd6694fa45be3eebf8a0007f6539856b1ae89dc",
+      "bytes": 16392,
+      "sha256": "68e29e6ca4bbe278ddb325454768ff240686161917bbd7bdb3a4fc5763bd5226",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/institution-rotations.ts",
-      "bytes": 1085,
-      "sha256": "89af618fafa28c4d934adcc48cf04e02619915ff75cebb029bfdb64d66bcf044",
+      "bytes": 1103,
+      "sha256": "3de6b2d95d3d3149b308860f6b55666ef954923f38b0e5e0b440422e54e9209f",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/institution.ts",
-      "bytes": 2874,
-      "sha256": "f7ccf616d8493dd75b9939eff090e741fcf68336ced7ac5f7db110009c9ac3ef",
+      "bytes": 2887,
+      "sha256": "f387a9b1456aed127b13490ca26ae7f6e7229243f805e146813b386abf9cda1c",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/jurisdiction-variant-serving.ts",
+      "bytes": 1236,
+      "sha256": "b1b2887189c02433b8cbc7fcf3d316abad37c5690e2afe79d549446c225392e1",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16906,8 +17025,8 @@
     },
     {
       "path": "src/lib/knowledge/bulk-candidates.ts",
-      "bytes": 49716,
-      "sha256": "8a700b2bc1b3d2bfe818b548e1a94df40e7087d24cc0c27f4344f9baa1681458",
+      "bytes": 52829,
+      "sha256": "1ad332b443206bf4eb37a79ab257aa783de16ba585dd9ff5c5311f8816f573c7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17039,8 +17158,8 @@
     },
     {
       "path": "src/lib/knowledge/extract.ts",
-      "bytes": 3076,
-      "sha256": "f230dd117ad6437c817979d58a69cfc6edefb4c39436d4f9cf443430c3d1f4e6",
+      "bytes": 4735,
+      "sha256": "a07ff7ad5d3c3e533801e72ef69fc84eae06b6415095e81ae59ed5d4de9240c2",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17256,8 +17375,8 @@
     },
     {
       "path": "src/lib/knowledge/session-candidate-scope.ts",
-      "bytes": 3874,
-      "sha256": "0619476392d92e689ed756f050fdea876d6aa49fa2c2832e6695cacacbbcc4bb",
+      "bytes": 4121,
+      "sha256": "07b414ab33e6cb061dead186a161cdc687c5f057d359297a28a3c2f5205a8e4a",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17319,15 +17438,15 @@
     },
     {
       "path": "src/lib/knowledge/topic-heat.server.ts",
-      "bytes": 21009,
-      "sha256": "b0dc8cfa2a7d6e7275a1b9e1607850b8e3c1195ec12270495888e056fad7534f",
+      "bytes": 21907,
+      "sha256": "a90d5a3e8933e0f245cd4951b4c31de1b263f7dccdd0eb7e98e6b37b957329b7",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/knowledge/topic-heat.ts",
-      "bytes": 8807,
-      "sha256": "6bdc7bd78ab2e521d6e933de7dde62cc32bf9315421f1034df58dba0d6d11269",
+      "bytes": 9943,
+      "sha256": "f7607d57eb43eaf4e63fe866801c0d93a675ee2e754e5ca401fcbf7beeff07ef",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17340,8 +17459,8 @@
     },
     {
       "path": "src/lib/knowledge/unified-scheduler-cluster-session.ts",
-      "bytes": 26456,
-      "sha256": "7c1508de8d62db6b884c6bc4446f9a718cfaef547e7205c93a93afee19a86cca",
+      "bytes": 43827,
+      "sha256": "6ad0e5e36772c3ea74f1cc742fae48b4790a594589ab532bd021a543f9ef83bc",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17424,8 +17543,8 @@
     },
     {
       "path": "src/lib/knowledge/unified-scheduler-queries.ts",
-      "bytes": 15100,
-      "sha256": "7036ab98831d9187f090d62a601e1ca029c4ebc7a8d86ed3c5a4e118b1763f17",
+      "bytes": 23243,
+      "sha256": "28092eb4b91beee2813ea8807577d41b0e9feb46e626d87d82a8cbe8f5f92674",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17445,15 +17564,15 @@
     },
     {
       "path": "src/lib/knowledge/unified-scheduler-types.ts",
-      "bytes": 18739,
-      "sha256": "f0de1cffbcf651ca35bfcbb97a598ad66fb5a7a7d457625c45760a7a00f54160",
+      "bytes": 18883,
+      "sha256": "68808a566e535df42d365add3f53fbb6a861cacdb6e98c7c4399a8d73862ddca",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/knowledge/unified-scheduler.ts",
-      "bytes": 11350,
-      "sha256": "c93a5f6b05922576b24bf6b0c154d9c8aad8b4834fdc4c5b4e09192ec9f5dce7",
+      "bytes": 11523,
+      "sha256": "e6434235f68c1ce481660aa8f7f61abcc0eb5421d6f4f55630851cedf31252a8",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17501,8 +17620,8 @@
     },
     {
       "path": "src/lib/learning/record-event.ts",
-      "bytes": 30107,
-      "sha256": "78319b6adf8d217579ffbc48846aa5dbc63798de045840fdc037c0c571c2bffb",
+      "bytes": 30843,
+      "sha256": "8cee9fef15ac11785df3c1c217b585b7ef1bcc96166aadd8a7d27f6f15bf65b7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17634,8 +17753,8 @@
     },
     {
       "path": "src/lib/manifold/concept-topk-store.ts",
-      "bytes": 22287,
-      "sha256": "d41f81e844185d5c57dbc62c2ff664fd994e22f47d50226ebfb27158f3ef225c",
+      "bytes": 25143,
+      "sha256": "b1fb67b73b04f84314a529ef289cd6022c2e8bab14e518eaae6ba10fd8159770",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17655,8 +17774,8 @@
     },
     {
       "path": "src/lib/manifold/config.ts",
-      "bytes": 1180,
-      "sha256": "58f4a5c974d46dc1c9c49fe69e4999ab983c5a6cd29eba27285b07cbcd40811a",
+      "bytes": 1637,
+      "sha256": "57a78385afbbdbd05e885ea7c0865c748171e6210d10a8e6d74df45f40043be0",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17671,6 +17790,13 @@
       "path": "src/lib/manifold/dimensionality.ts",
       "bytes": 6967,
       "sha256": "e7837e3a8eddf696aee4237ef9d7ea2b69d97e8b8a0d744db8dbc1eee2ea9333",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/manifold/dual-map.ts",
+      "bytes": 6384,
+      "sha256": "876bb211819c65479498e2ab221bce1baa64a0f12643475c54d4bb8ee5b92e56",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17746,8 +17872,8 @@
     },
     {
       "path": "src/lib/manifold/index.ts",
-      "bytes": 1343,
-      "sha256": "6baa594d98a5cce52b8463db68bfdd16e79f8e51cf2308f05a86f262bfbbfe70",
+      "bytes": 1734,
+      "sha256": "762629d8414a0cc70042fd2fe559f073f79362663dca97605a355aab0b9e6d34",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17795,8 +17921,8 @@
     },
     {
       "path": "src/lib/manifold/question-complexity-llm.ts",
-      "bytes": 12565,
-      "sha256": "ab9af7dbc8a9e3cec09190d159debbc7e3ab5a2236b24aa642ed3058fcb7c4c8",
+      "bytes": 13316,
+      "sha256": "c0fd38904e8b4993beb89b98d77d9fb38cc42edd7bf6fa8ef4aef0eab2530ce9",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17809,8 +17935,8 @@
     },
     {
       "path": "src/lib/manifold/scoring.ts",
-      "bytes": 33862,
-      "sha256": "88e63d29bec5275d8813e04640732ed38c8b635406cf2a610b4adf1761984e34",
+      "bytes": 57861,
+      "sha256": "131ee2a1239c9119e70a79a6a81daf2b2d1b3038fb32d9cd5b52e31583dfb5f3",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17823,8 +17949,8 @@
     },
     {
       "path": "src/lib/manifold/similarity.ts",
-      "bytes": 23100,
-      "sha256": "50b1b2d86aa86f13983db9e7a59b525dadb62fcada09d10b148f885f31e2b3f3",
+      "bytes": 27085,
+      "sha256": "89cb8fa9ef3615469f791fc6f20371d91598573cf3e95d15d3a72e6eff18e9d9",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17893,8 +18019,8 @@
     },
     {
       "path": "src/lib/mcq-to-cloze.ts",
-      "bytes": 32257,
-      "sha256": "597c8b8fa61ee97018fe1515c36c4cd6169b393a3cc5ec5a267725c5665d92af",
+      "bytes": 32667,
+      "sha256": "dcc677bf504cbd01bb92f446d401e4ca2560c7e0e83f001d0770a55a39c477bb",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17916,6 +18042,13 @@
       "path": "src/lib/md2-program.ts",
       "bytes": 6033,
       "sha256": "87b614228a5596842c4bdb6872ca80e2f87f324200ab3deb58cca9fead6ca4ce",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/md4-program.ts",
+      "bytes": 7066,
+      "sha256": "4492694867fc357b5b194cadc9a9ea511759d97399a4f00fb15190dbc6af8020",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17958,6 +18091,13 @@
       "path": "src/lib/normalize-angle-bracket-escapes.ts",
       "bytes": 721,
       "sha256": "4048749e90773edd81349d1edf271168d3086a96ceb9f6f85ceff3c53eb4d786",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/nsw-policy-links.tsx",
+      "bytes": 4808,
+      "sha256": "eeab31a8720b527e1fdc6ace387deadf6baa15ac303d3180e0e2b1f4ead5de67",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18096,8 +18236,8 @@
     },
     {
       "path": "src/lib/offline/sw-registration.ts",
-      "bytes": 5491,
-      "sha256": "6386c839d4f245dc2cd28c338c2b290551c5c39202cb658df323bdab33a1ef40",
+      "bytes": 5582,
+      "sha256": "9e44daafbf8a6fce4a5899792a92b93fe7f5c8ef7c70d5bd703acf2cbcb2743d",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18110,8 +18250,8 @@
     },
     {
       "path": "src/lib/offline/telemetry.ts",
-      "bytes": 6536,
-      "sha256": "fbd320662edb18ff00feed017a20720d4fbacb3dd8104f9eae48168a74e5f701",
+      "bytes": 6724,
+      "sha256": "e1e9fff8a97ed4a72b8a8b48494fdea989a691181502594bf6bef430aedc8000",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18138,8 +18278,8 @@
     },
     {
       "path": "src/lib/onboarding/study-year.ts",
-      "bytes": 2648,
-      "sha256": "3b0c9b502947eae62c3db8517ccae66cad653d1d850aa2cf180e149e9bac0065",
+      "bytes": 3585,
+      "sha256": "528b1e68eb530b0545aef7c4e30fdd0f687c485a688bc9bfc3c94ad80dc3658f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18194,15 +18334,15 @@
     },
     {
       "path": "src/lib/personal-brief-offline.ts",
-      "bytes": 6691,
-      "sha256": "9975ecb82214f3c63549aba199d05123d1385caa4ab51def3333221399a17f97",
+      "bytes": 7261,
+      "sha256": "21e8f21144e8a1183094f39a57a7989d941d721f59ebc2b2144a0a303c9234e3",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/personal-brief.ts",
-      "bytes": 28598,
-      "sha256": "e2eaa1d7c27393936ebeceb4d9b57865be98a8214df00a49cc5a40deddef65bb",
+      "bytes": 30132,
+      "sha256": "b74aa870ae6206a9b9a409273ac92612bdec0f3fbf57cfec3528755c551f9be0",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18271,8 +18411,8 @@
     },
     {
       "path": "src/lib/prisma.ts",
-      "bytes": 6668,
-      "sha256": "3cb5a7039570f3ecfc45b814c9f85fa8b5866134216da073396feb94f1fae95f",
+      "bytes": 6979,
+      "sha256": "4e2f658bb7371c4c91954142201db0b8b030200834d53ad1d88188bdfbce24e6",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18439,8 +18579,8 @@
     },
     {
       "path": "src/lib/question-bank/results-table-policy.ts",
-      "bytes": 8836,
-      "sha256": "7765e8222b5ead992e8d0f9431cf6f852bfa2e60079a2d6fc1f4764e12fe44eb",
+      "bytes": 9641,
+      "sha256": "fe2c46a8018d3ff47d1f8eed3d9d46d988c6f07e4985ef19eb48c5d32fec5283",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18516,8 +18656,8 @@
     },
     {
       "path": "src/lib/question-bank/validate.ts",
-      "bytes": 27526,
-      "sha256": "f783244dce3fe054bcd2cd465280639c827c4a550898056d3d4ea3e8841bced8",
+      "bytes": 30783,
+      "sha256": "4c3ee1d567f490d4aba79563f0a2bc1bee7248d4c232f1af773b6968d0a75d5a",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18665,6 +18805,13 @@
       "path": "src/lib/report-client-error.ts",
       "bytes": 1520,
       "sha256": "79c41ba7197582bfaa1253f299aa0a431518ffa6f9bb9fafa182ac683faf8e21",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/request-url.ts",
+      "bytes": 3528,
+      "sha256": "d6cf9dc92705bd191ca841138565f0fa5b79d136f4ee63e995aec86081452c67",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18824,8 +18971,8 @@
     },
     {
       "path": "src/lib/review/memory-projector.ts",
-      "bytes": 37554,
-      "sha256": "f431490d46f665f7435c8c55fd588d5ac13f1e7b35486a738acbb72efa2e5d4c",
+      "bytes": 40473,
+      "sha256": "643c5f0f440c594edf336945685f71e8fcf6e47f8d5e451ea70342a0b3ec2863",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18901,15 +19048,15 @@
     },
     {
       "path": "src/lib/review/record-card-review.ts",
-      "bytes": 43227,
-      "sha256": "c55e17eea2ebf7e0048f58284ff9692872dcbf189e9e913fc9def09260594d46",
+      "bytes": 46276,
+      "sha256": "39cbbdc6aa759a58c0edc3700c9735a19fb8b11bb3f068271354044bd26f66fc",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/review/record-question-attempt.ts",
-      "bytes": 40595,
-      "sha256": "ab2c212093d837bab5438c6f39699d7fd1c314dd6a537f0d3ef7e9a6b15d4a70",
+      "bytes": 41396,
+      "sha256": "1f85e02e76caa53ba9d94ca88000df3e5c7dcc85149cf6d306c259bef6cec5a2",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18929,8 +19076,8 @@
     },
     {
       "path": "src/lib/review/review-actions.ts",
-      "bytes": 6227,
-      "sha256": "ea2a227907fd70ae59fa66e6a8bd8abe4c778130edb9b7f60bbda1852aecbd13",
+      "bytes": 7322,
+      "sha256": "0d06bfa778c5f262b102f200008a3dc22071c96952702fe5f7a276b551e955bc",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18950,8 +19097,8 @@
     },
     {
       "path": "src/lib/review/review-load-telemetry.ts",
-      "bytes": 11729,
-      "sha256": "963eedbd9bc8d51df8979c7a2d3df8b5d6d59a5fb93172dad3377489157edf61",
+      "bytes": 11820,
+      "sha256": "f79f0942d47e2ad71dc3b33d95b726e8fec5979dbd8d433cca06150d0be5e3c3",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19006,8 +19153,8 @@
     },
     {
       "path": "src/lib/review/server-bootstrap.ts",
-      "bytes": 13215,
-      "sha256": "3ec1b4b0f12f9edfe0f1c70e39d4bcb694c6371827cc6c025eb671efb305b190",
+      "bytes": 13229,
+      "sha256": "f63e2c852c02999649cb1c96550818f9e9b0f7d10dcf354d6c8cfa1aff02954d",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19090,8 +19237,8 @@
     },
     {
       "path": "src/lib/rotations.ts",
-      "bytes": 4391,
-      "sha256": "5d0e5f3c035bdd58255063cee3639d39a04d57cfd366aeb92df724bc715e40d8",
+      "bytes": 4592,
+      "sha256": "d4d62311abfa13d1f7e837a777f533202118389fb01ca37719e690013ac78837",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19300,8 +19447,8 @@
     },
     {
       "path": "src/lib/stats/sorting-hat.ts",
-      "bytes": 3883,
-      "sha256": "98b72c60094b39ac02f942ab3566615bda962f73a3087498d31950acee2ca222",
+      "bytes": 4541,
+      "sha256": "9fe599bd1ab111399f3da6c8ee773b8070cdf393d9e871aea4250d0aa30e6069",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19337,6 +19484,13 @@
       "path": "src/lib/stats/stats-surfaces.ts",
       "bytes": 878,
       "sha256": "3f307959f8c798f90dbc0b579e651ff9a8216585cdc08441610cdcf1d1c710e5",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/stats/year4-career-hat.ts",
+      "bytes": 42384,
+      "sha256": "64d5572fb4106a8ebb9a763fe521380c3b7c33e8cbc5f2a61f9c53fb61b022d0",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19398,8 +19552,8 @@
     },
     {
       "path": "src/lib/study/current-session-content.ts",
-      "bytes": 12997,
-      "sha256": "084a8b88de7fce78b0e1ce86fe944bf8eeb9be00b4ba27209b2d452b8f53a50e",
+      "bytes": 14305,
+      "sha256": "b7e148152148b34fb283e4df5211dc39e5c6cf16136b5e268e4a7ce22dce64ad",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19426,8 +19580,8 @@
     },
     {
       "path": "src/lib/study/deck-strand-mix.ts",
-      "bytes": 13973,
-      "sha256": "457034dbfdad126e23cf11aa0958faa578a319199e7d96ab03d8692029bb6642",
+      "bytes": 16921,
+      "sha256": "d52d3a82146ffd2b6d728ad09a059d27a3a8a50a161d9c198bddedf9aa6c478d",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19454,8 +19608,8 @@
     },
     {
       "path": "src/lib/study/due-backlog.ts",
-      "bytes": 9526,
-      "sha256": "09f21e540058fae3fe1bbd8552d1c1ada384a9a201b439f837bf4b20e6f14900",
+      "bytes": 9647,
+      "sha256": "8368573de6b885fd3ad40bc70b4ece098327bd127f8b725d325eb934bde91a9b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19496,8 +19650,8 @@
     },
     {
       "path": "src/lib/study/first-review-highlights.server.ts",
-      "bytes": 10573,
-      "sha256": "546e3e10627f011b5083a9052586aa3c9d5ddf04e30c15771a8da65cdf32a8c6",
+      "bytes": 10627,
+      "sha256": "af96f11e94f37e51460d0c507bb3ef963a7d7bea4dfb043abf73e9a9fa511441",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19510,8 +19664,8 @@
     },
     {
       "path": "src/lib/study/focus-option-order.ts",
-      "bytes": 3338,
-      "sha256": "acaef029b51ea2425706ceeb261f6a903b48870ff94c04632b1dea8fe8f4e0f7",
+      "bytes": 3141,
+      "sha256": "2770353e36852e4da2d8bb9e803dc1eb068f1a23e031d7ce641058bbeb66dc06",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19720,8 +19874,8 @@
     },
     {
       "path": "src/lib/study/relearn.ts",
-      "bytes": 10839,
-      "sha256": "1dc918dbed3f7fe34d8792b13fdf5e614041cea965a827be29b4e27fe9762608",
+      "bytes": 10960,
+      "sha256": "33859378d461232a932a47164e9e4d3c62bdeeea89bde1382d71032c735fb05d",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19783,8 +19937,8 @@
     },
     {
       "path": "src/lib/study/review-learning-delivery.ts",
-      "bytes": 5512,
-      "sha256": "282082108ac1b366659cd121f9990e79c531935da207ce541201e4d344cff4e9",
+      "bytes": 5528,
+      "sha256": "26941f154fc1eaca872cc14debe5549fc0440ed5231440636ada32f14a9f3634",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19832,15 +19986,15 @@
     },
     {
       "path": "src/lib/study/review-menu.server.ts",
-      "bytes": 5136,
-      "sha256": "c5c4be3ae0df0edb559e2ba0f0d925a355ed0c30feb5dd89b23850585b68f3be",
+      "bytes": 5522,
+      "sha256": "c89e2c82e8c340594032570d042870b6891968fee0700f33d12d42682f9b1d06",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/study/review-menu.ts",
-      "bytes": 4142,
-      "sha256": "46dc79da61d2dd19c5c624e867244abe744d99fa516eca5b8c9a991d6780bb25",
+      "bytes": 4575,
+      "sha256": "a4df2bdca697a6d77d99b5c2389c671c3c53d0386cecba915ce009b239f21685",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19860,8 +20014,8 @@
     },
     {
       "path": "src/lib/study/rotation-daily-target.ts",
-      "bytes": 15718,
-      "sha256": "02dedd1d42d82eb8e3c5127764820cc836d8a89d5a7ae9c71d259998a40e9934",
+      "bytes": 21109,
+      "sha256": "a37a98cc97458f13a55a1f7b508de54dd9bcc5422c49ed8d6d6c9aad46bb4648",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19895,8 +20049,8 @@
     },
     {
       "path": "src/lib/study/serve-decision-write.ts",
-      "bytes": 33532,
-      "sha256": "5014f6569a0cf22fca05f61275f1d50e1b250b19b25fe5200e31a280467faede",
+      "bytes": 34222,
+      "sha256": "31e81a9f14b2fa1cd6ab12b4656967f16caae4a309c14ce6f488eac7287702c0",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19930,8 +20084,8 @@
     },
     {
       "path": "src/lib/study/session-cache-warm.ts",
-      "bytes": 5558,
-      "sha256": "369c73e44b50886cc1104b4d188cf115eac347ecc0064049b73dae5ee192a370",
+      "bytes": 6274,
+      "sha256": "df2c2dee3268ea2acbf8e1f121ee8d48f6989d30c0cd614def229fa6734a096e",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20042,8 +20196,8 @@
     },
     {
       "path": "src/lib/study/statement-scaffold-delivery.ts",
-      "bytes": 13467,
-      "sha256": "71d18378bb082dae053fda92371a692eeb1ff8cabff1b8d349ad04069095c00d",
+      "bytes": 13527,
+      "sha256": "689a4ee9d1804ac3991238514fd768a64d7005b7048f7c43ca9cf4cdce6e1ac8",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20051,6 +20205,20 @@
       "path": "src/lib/study/statement-scaffolds.ts",
       "bytes": 14151,
       "sha256": "946efbf0f872aef6ef4e61236983df5d72823269375dcd846d49a4af06fed37f",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/study/study-plan.ts",
+      "bytes": 15380,
+      "sha256": "fc22f0bd32297113d3d512ec29ade186edb11ead0e641b46a6ef2e8b37e3d901",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/study/study-readout.ts",
+      "bytes": 21668,
+      "sha256": "fe3d08771cb59140e8ca9d57272d56eb6c851a1410ad95d847d970c616d01585",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20119,8 +20287,8 @@
     },
     {
       "path": "src/lib/study/unified-session-cache.ts",
-      "bytes": 44380,
-      "sha256": "4f36157eb77ad989084d53c158b6b040b99e07109b2d0f1e69c6cfefb9a0e4cb",
+      "bytes": 44969,
+      "sha256": "ef7e0919bc2827d33d71ad38bfab6da3d93b2d17b33f3f2eb0c7bb596b3e60ff",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20140,15 +20308,15 @@
     },
     {
       "path": "src/lib/study/unified-session-hydration.ts",
-      "bytes": 19061,
-      "sha256": "911e251834e89b3f1e3751be288f1d40c594120450f0ce2b71abb658952517af",
+      "bytes": 19416,
+      "sha256": "47f6fa16f0dbb215f46f2c143ca5af137c57668ed2b3ef982d1d31580f2dbe64",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/study/unified-session-instant.ts",
-      "bytes": 66180,
-      "sha256": "d65a5a85812ae96e188aadbc5e19d37804bc6c69785d5a41efee9feaecad9d0b",
+      "bytes": 66478,
+      "sha256": "157d710c35ef9976233fed8d387c4711c393e778cf31247f3f249f1ada427ed5",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20161,15 +20329,15 @@
     },
     {
       "path": "src/lib/study/unified-session-manifold-items.ts",
-      "bytes": 12383,
-      "sha256": "15fd99ac981196f169f21e69f384f87346a22e9e14a49b2d84eeabe78d14f7ac",
+      "bytes": 12628,
+      "sha256": "751401f76fb62d7610d574d666be771575beaaa2eb6ad1865b5d1e6e7d5de7f4",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/study/unified-session-manifold.ts",
-      "bytes": 62457,
-      "sha256": "f2a0dd998831e21117b7c30b44f24ff425fc05445fd109a03afc9e96307a7478",
+      "bytes": 63566,
+      "sha256": "d0a146566b584067f306c1e006c3861f63a3d32c38c96c284ed64f16a0cd8c8c",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20182,8 +20350,8 @@
     },
     {
       "path": "src/lib/study/unified-session-pending-questions.ts",
-      "bytes": 11164,
-      "sha256": "cad3305b508091ab00f6ddec04ecc006be19eeb64beb27f1d21fdd2f22e676a7",
+      "bytes": 11693,
+      "sha256": "2b95124252e2465eec6f1c74306068b78dacfdc7f95028c8375ec14d7684332b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20217,8 +20385,8 @@
     },
     {
       "path": "src/lib/study/unified-session-service.ts",
-      "bytes": 52936,
-      "sha256": "0cb3633a8b9d74bd6453f1ad93f6c5714658ca106526e2c61c4fe2f3c6a3238e",
+      "bytes": 53671,
+      "sha256": "1f247df910ea4482ee8fdf74312a24c7ba6b825eee7f9aebeb23ab2710449ec4",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20231,8 +20399,8 @@
     },
     {
       "path": "src/lib/study/unified-session-types.ts",
-      "bytes": 18671,
-      "sha256": "25114c640ed18ac095023a4423b9c11a3a549c313f17f3c750e6c00891126699",
+      "bytes": 19645,
+      "sha256": "b54d4733efff09a534a30b7f4dc1d4032d0f86d39b01da9e321b5046058c550f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20420,8 +20588,8 @@
     },
     {
       "path": "src/lib/usmle/public-question-corpus.server.ts",
-      "bytes": 8643,
-      "sha256": "2de8e212967d856b6b5ed11eeb5dabeb41cb36b2a84a0967c976fed307e55646",
+      "bytes": 8899,
+      "sha256": "5c85e0fcf40308d42c815566cf1dd5b20cb728805068a9a045672d5160526234",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20532,8 +20700,8 @@
     },
     {
       "path": "src/lib/usmle/reinforcement-card-egress-contract.test.ts",
-      "bytes": 6306,
-      "sha256": "94f6ac01a772be7c4411ddd774b2e635e6da438240f137e9e57eb6609dd8550e",
+      "bytes": 6729,
+      "sha256": "505f9b2cdc7c4861059f69e71538bfb08072904196378c2aa2b0b56be8ca77bc",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20744,6 +20912,13 @@
       "path": "src/lib/voice-secret-cache.ts",
       "bytes": 115,
       "sha256": "df92247e34b3d93ae285d2307d7ffd14d192dc634258fd0b18793f1bfde1efe3",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/web-sign-in-methods.server.ts",
+      "bytes": 392,
+      "sha256": "6b04b125d8abdc4616cd85548238c1c0b30b13aa8d1681580a83534441d61d11",
       "mode": "0644",
       "licence": "MIT"
     },

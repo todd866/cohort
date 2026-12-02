@@ -5,6 +5,7 @@ import { GlossaryText } from '../content/GlossaryText';
 import { CheckIcon, XIcon, ChevronIcon } from '../content/mcq-icons';
 import { InlineMarkdown } from '@/lib/inline-markdown';
 import { encodeTypeXAnswer, K_TYPE_KEY, missedStatementsForKType } from '@/lib/question-bank/statement-items';
+import { MobileReviewFooter } from '@/components/shared/ReviewActionBar';
 
 /**
  * A Type X / NSA Type 1 statement set: four statements, each judged true or
@@ -89,18 +90,20 @@ export function StatementSetView({ options, result, selectedOption, onSubmit, di
             </span>
           </div>
         ))}
-        <button
-          type="button"
-          disabled={disabled || submitted || answer === null}
-          onClick={() => {
-            if (answer === null || submitted) return;
-            setSubmitted(true);
-            onSubmit(answer);
-          }}
-          className="min-h-11 w-full rounded-lg bg-[var(--md-primary)] px-3 py-2 text-sm font-medium text-[var(--md-on-primary)] disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Check answers
-        </button>
+        <MobileReviewFooter>
+          <button
+            type="button"
+            disabled={disabled || submitted || answer === null}
+            onClick={() => {
+              if (answer === null || submitted) return;
+              setSubmitted(true);
+              onSubmit(answer);
+            }}
+            className="review-choice max-md:max-w-2xl max-md:mx-auto max-md:flex max-md:min-h-[52px] max-md:items-center max-md:justify-center min-h-11 w-full rounded-lg bg-[var(--md-primary)] px-3 py-2 text-sm font-medium text-[var(--md-on-primary)] transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Check answers
+          </button>
+        </MobileReviewFooter>
       </div>
     );
   }

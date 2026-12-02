@@ -8,6 +8,7 @@ import { parseTurnBody } from '@/lib/cohort/turn-request.server';
 import { isCohortHostname } from '@/lib/institution';
 import { checkUserRateLimit } from '@/lib/rate-limit';
 import { STEP1_ANSWER_LIMIT, STEP1_RATE_WINDOW_MS, STEP1_SESSION_LIMIT, step1RateLimit } from '@/lib/usmle/step1-rate-limits';
+import { publicRequestHostname } from '@/lib/request-url';
 
 /**
  * Grade a Cohort module card (Increment 3, docs/designs/2026-09-23-cohort-mirror.md).
@@ -30,7 +31,7 @@ const gradeSchema = z.object({
 }).strict();
 
 export async function POST(request: NextRequest) {
-  if (!isCohortHostname(new URL(request.url).hostname)) return json({ error: 'Not found' }, 404);
+  if (!isCohortHostname(publicRequestHostname(request))) return json({ error: 'Not found' }, 404);
 
   const auth = await requireAuthOrExistingGuest();
   if (auth.response) {

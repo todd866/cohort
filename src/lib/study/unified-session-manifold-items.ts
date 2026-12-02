@@ -15,6 +15,7 @@ import {
   tierFromQuestionDifficulty,
 } from '@/lib/audit/walk-metadata';
 import { filterServableRotationCardList } from './servable-pool';
+import { reviewLearningPolicy } from './review-learning-policy';
 
 export const ROTATION_TO_MODULES: Record<string, string[]> = {
   'critical-care': ['cc', 'cc/em', 'cc/icu', 'cc/anaes'],
@@ -35,7 +36,8 @@ export function ensureNonEmptyManifoldSession(
   // request. applyManifoldFilters would strip every rescued card later anyway;
   // declining here keeps the card-free mode card-free at the point of
   // construction rather than relying on a downstream filter staying put.
-  if (ctx.media || ctx.typeFilter === 'question' || ctx.typeFilter === 'group') return null;
+  const learningPolicy = reviewLearningPolicy(ctx.reviewChallenge?.level);
+  if (ctx.media || ctx.typeFilter === 'question' || ctx.typeFilter === 'group' || learningPolicy.questionsOnly) return null;
 
   // Rescue must share the servable-pool predicate or it can resurrect cards
   // the scheduler intentionally filtered out (open-issue, _needs-image, etc).
@@ -45,7 +47,7 @@ export function ensureNonEmptyManifoldSession(
     rotation: ctx.rotation,
     weekFilter: ctx.weekFilter,
     excludedCardIds,
-  });
+  }).filter((card) => !learningPolicy.scaffoldsOnly || card.complexity === 1);
   if (rotationCards.length === 0) return null;
 
   const shuffled = (selectionDeterminism

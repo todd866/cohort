@@ -12,6 +12,7 @@ import { isLinkedProfileEmail } from '@/lib/profiles/linked-profile-identity';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/api-utils';
 import { prisma } from '@/lib/prisma';
+import { emailMatches } from '@/lib/email-match';
 import { Resend } from 'resend';
 import crypto from 'crypto';
 import { z } from 'zod';
@@ -19,6 +20,7 @@ import { logger } from '@/lib/logger';
 import { resolveTrustedAppOrigin } from '@/lib/auth-verification-email';
 import { checkUserRateLimit } from '@/lib/rate-limit';
 import { getOutboundEmailConfig } from '@/lib/outbound-email-config';
+import { publicRequestUrl } from '@/lib/request-url';
 
 const emailAliasPostSchema = z.object({
   // Zod 4 words type errors differently; keep the strings clients already see.
@@ -111,7 +113,7 @@ export async function POST(request: NextRequest) {
 
     let appOrigin: string;
     try {
-      appOrigin = resolveTrustedAppOrigin(request.url);
+      appOrigin = resolveTrustedAppOrigin(publicRequestUrl(request).href);
     } catch {
       return NextResponse.json(
         { error: 'Email verification is unavailable for this request origin' },
@@ -154,7 +156,7 @@ export async function POST(request: NextRequest) {
 
     // Check if email is already used by another user or alias
     const existingUser = await prisma.user.findFirst({
-      where: { email: { equals: normalizedEmail, mode: 'insensitive' } },
+      where: { email: emailMatches(normalizedEmail) },
     });
 
     if (existingUser && existingUser.id !== userId) {
@@ -165,7 +167,7 @@ export async function POST(request: NextRequest) {
     }
 
     const existingAlias = await prisma.userEmail.findFirst({
-      where: { email: { equals: normalizedEmail, mode: 'insensitive' } },
+      where: { email: emailMatches(normalizedEmail) },
     });
 
     if (existingAlias) {

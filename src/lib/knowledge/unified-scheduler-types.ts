@@ -310,6 +310,8 @@ export interface UnifiedSessionOptions {
    * struggle-intervention and final item-embedding reads remain per branch.
    */
   sharedReadContext?: UnifiedSchedulerSharedReadContext;
+  /** Per-learner strand weights for `year4` (`User.feedProfile.year4Mix`). */
+  year4Mix?: import('@/lib/md4-program').Year4MixWeights | null;
 }
 
 export interface ConceptState {

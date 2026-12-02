@@ -111,6 +111,12 @@ export interface DeliveryCtx {
    */
   repetitionSlot?: UnifiedItem['repetitionSlot'];
   /**
+   * The state variant applied to the item actually handed over. A cache build
+   * runs without the learner's state, so only the delivery-time value is
+   * recorded; the record handler grades against it.
+   */
+  jurisdictionVariant?: UnifiedItem['jurisdictionVariant'];
+  /**
    * The prediction computed for this delivery (delivery-prediction.ts). The
    * cache-build row's own prediction is stale by now: it is recorded beside
    * this one with its build time, and never stands in for it.
@@ -301,10 +307,12 @@ function deliveredPayload(
   parentPayload: Prisma.JsonValue | null,
   repetitionSlot: UnifiedItem['repetitionSlot'],
   extra: Prisma.InputJsonObject,
+  jurisdictionVariant?: UnifiedItem['jurisdictionVariant'],
 ): Prisma.InputJsonObject {
   const inheritedSlot = repetitionSlotFromPayload(parentPayload);
   const slot = repetitionSlot ?? inheritedSlot;
   return {
+    ...(jurisdictionVariant ? { jurisdictionVariant: { ...jurisdictionVariant } } : {}),
     ...inheritedConceptThreadPayload(parentPayload),
     // A preference receipt is immutable selection provenance, not a recall estimate.
     ...(parentPayload && typeof parentPayload === 'object' && !Array.isArray(parentPayload)
@@ -401,7 +409,10 @@ function buildRow(
     || item.repetitionSlot
     || item.reviewChallenge
     || item.media
+    || item.jurisdictionVariant
     ? {
+      // Which reviewed state variant the learner saw; the grade reads it back.
+      ...(item.jurisdictionVariant ? { jurisdictionVariant: { ...item.jurisdictionVariant } } : {}),
       // Grade-conditioner context, read back by the record handler alongside
       // predictedRecall so the grade path needs no history read.
       ...(item.conditioning ? { conditioning: item.conditioning } : {}),
@@ -663,7 +674,7 @@ export async function applyCacheDelivery(
         payload: deliveredPayload(parent.payload, ctx.repetitionSlot, {
           cachePredictionDiscarded: true,
           ...predictions.payload,
-        }),
+        }, ctx.jurisdictionVariant),
       },
     });
     return { serveDecisionId: parent.id };
@@ -738,7 +749,7 @@ export async function applyCacheDelivery(
         inheritedFrom: parent.id,
         cachePredictionDiscarded: true,
         ...predictions.payload,
-      }),
+      }, ctx.jurisdictionVariant),
     },
   });
   return { serveDecisionId: child.id };

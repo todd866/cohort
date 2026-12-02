@@ -4,6 +4,10 @@ import { logger } from '@/lib/logger';
 import { randomUUID } from 'crypto';
 import { filterDeliverableReinforcementCardRows } from '@/lib/usmle/reinforcement-card-delivery';
 
+// Inlined so the distributed module does not import private src/lib/tutor modules.
+const WELLBEING_CARD_RE =
+  /\b(?:suicid(?:e|al|ality)|self[- ]harm(?:ing)?|harm(?:ing)?\s+(?:herself|himself|the\s+baby|her\s+baby)|infanticid(?:e|al)|(?:postpartum|puerperal|postnatal)\s+psychos(?:is|es)|epds|edinburgh\s+postnatal\s+depression|heeadsss|(?:intentional|deliberate|staggered|paracetamol|acetaminophen|tricyclic|lithium|opioid)\s+(?:overdos(?:e|ing)|self[- ]poisoning)|non[- ]accidental\s+injury|domestic\s+violence|sexual\s+assault)\b/i;
+
 const MAX_QUESTIONS_PER_CONCEPT = 8;
 
 const GENERATION_PROMPT = `You are a medical education expert creating MCQ questions for spaced repetition.
@@ -41,6 +45,15 @@ interface GeneratedMCQ {
 }
 
 export async function generateLikedVariants(cardId: string): Promise<string[]> {
+  // This generator speaks only to the Anthropic API. While the app's reasoning
+  // provider is OpenAI (Claude account suspended, 20 Nov 2026) there is no key
+  // to spend and no circuit for this SDK client: skip rather than pay a doomed
+  // request on every like. Same predicate as tutorReasoningProvider(), inlined
+  // so the distributed module does not import the server-only provider module.
+  if (process.env.MD3_TUTOR_REASONING_PROVIDER !== 'anthropic') {
+    logger.info('Skipping liked variant generation: reasoning provider is not anthropic', { cardId });
+    return [];
+  }
   const card = await prisma.card.findUnique({
     where: { id: cardId },
     select: {
@@ -61,6 +74,10 @@ export async function generateLikedVariants(cardId: string): Promise<string[]> {
     logContext: { transport: 'liked-variant-generation' },
   });
   if (!deliverableCard) return [];
+  if (WELLBEING_CARD_RE.test(`${deliverableCard.front}\n${deliverableCard.back}\n${deliverableCard.context ?? ''}`)) {
+    logger.info('Skipping Anthropic liked variant generation on wellbeing-sensitive card', { cardId });
+    return [];
+  }
 
   if (!deliverableCard.conceptId) {
     logger.info('Skipping liked variant generation: no conceptId', { cardId });

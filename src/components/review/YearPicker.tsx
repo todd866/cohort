@@ -37,9 +37,9 @@ export function YearPicker({ onDone, onDismiss, rotations = SCHEDULED_ROTATIONS.
   const [elsewhere, setElsewhere] = useState(false);
   const [saving, setSaving] = useState<StudyYear | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // Guest MD1: the year is saved, the main deck needs a signed-in account.
+  // Guest MD1/MD4: the year is saved, the main deck needs a signed-in account.
   // One line, Sign in and Continue.
-  const [notice, setNotice] = useState(false);
+  const [noticeYear, setNoticeYear] = useState<StudyYear | null>(null);
 
   const choose = async (next: StudyYear) => {
     if (saving) return;
@@ -58,7 +58,7 @@ export function YearPicker({ onDone, onDismiss, rotations = SCHEDULED_ROTATIONS.
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const body = await res.json().catch(() => null) as { missingDeck?: unknown } | null;
       if (body?.missingDeck) {
-        setNotice(true);
+        setNoticeYear(next);
         setSaving(null);
         return;
       }
@@ -74,10 +74,10 @@ export function YearPicker({ onDone, onDismiss, rotations = SCHEDULED_ROTATIONS.
       aria-label="Which year are you in?"
       className={`mx-auto flex w-full max-w-5xl flex-col justify-center border-b border-[var(--md-outline-variant)] px-4 py-2 ${YEAR_BAND_MIN_H}`}
     >
-      {notice ? (
+      {noticeYear ? (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="flex-1 text-sm text-[var(--md-on-surface)]">
-            MD1 saved. Sign in to unlock the main MD1 deck.
+            {YEAR_LABEL[noticeYear]} saved. Sign in to unlock the main {YEAR_LABEL[noticeYear]} deck.
           </span>
           <a
             href="/auth/signin"

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { InlineMarkdown } from '@/lib/inline-markdown';
 import { ConfidenceButtons } from '@/components/shared/ConfidenceButtons';
+import { MobileReviewFooter } from '@/components/shared/ReviewActionBar';
 import { CONFIDENCE_TO_QUALITY } from '@/hooks/useGrading';
 
 interface ClozeCardProps {
@@ -157,8 +158,10 @@ export function ClozeCard({
     'MCQ': 'MCQ',
   }[sourceComponent] || sourceComponent.toUpperCase();
 
+  const showingFeedbackPanel = showFeedback && Boolean(context || learnMore);
+
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-2xl mx-auto max-md:pb-48">
       {/* Card */}
       <div className="rounded-2xl bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)] overflow-hidden">
         {/* Header */}
@@ -185,13 +188,14 @@ export function ClozeCard({
           </p>
         </div>
 
-        {/* Actions */}
-        <div className="px-6 py-4 border-t border-[var(--md-outline-variant)]">
+        {/* Actions: pinned above the tab bar on phones (< md), inline inside the card on desktop. */}
+        <div className="md:px-6 md:py-4 md:border-t md:border-[var(--md-outline-variant)]">
           {!allRevealed ? (
-            <div className="text-center">
+            <MobileReviewFooter className="text-center">
               <button
+                type="button"
                 onClick={isMultiCloze ? handleRevealNext : handleRevealAll}
-                className="px-8 py-3 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] font-medium hover:brightness-110 transition-all"
+                className="review-choice max-md:max-w-2xl max-md:mx-auto max-md:w-full max-md:flex max-md:min-h-[52px] max-md:items-center max-md:justify-center max-md:rounded-lg px-8 py-3 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] font-medium hover:brightness-110 transition-colors"
               >
                 {isMultiCloze
                   ? revealedCount === 0
@@ -199,19 +203,22 @@ export function ClozeCard({
                     : `Show Next (${revealedCount}/${answers.length})`
                   : 'Show Answer'}
               </button>
-              <p className="mt-2 text-xs text-[var(--md-on-surface-variant)]">
+              <p className="mt-2 text-xs text-[var(--md-on-surface-variant)] max-md:hidden">
                 {isMultiCloze ? 'press N or Space' : 'or press Space'}
               </p>
-            </div>
+            </MobileReviewFooter>
           ) : (
-            <div>
-              <ConfidenceButtons mode="inline" onSelect={handleConfidenceSelect} />
+            <div className={showingFeedbackPanel ? 'max-md:px-6 max-md:py-4' : undefined}>
+              <ConfidenceButtons
+                mode={showingFeedbackPanel ? 'inline' : 'mobile-footer'}
+                onSelect={handleConfidenceSelect}
+              />
             </div>
           )}
         </div>
 
         {/* Feedback (shown after incorrect) */}
-        {showFeedback && (context || learnMore) && (
+        {showingFeedbackPanel && (
           <div className="px-6 py-4 bg-[var(--md-surface-container-lowest)] border-t border-[var(--md-outline-variant)] space-y-2">
             {context && (
               <p className="text-sm text-[var(--md-on-surface-variant)] leading-relaxed">
@@ -226,12 +233,15 @@ export function ClozeCard({
                 Learn more →
               </a>
             )}
-            <button
-              onClick={handleContinue}
-              className="w-full mt-1 py-2 rounded-lg bg-[var(--md-primary)] text-[var(--md-on-primary)] font-medium"
-            >
-              Continue
-            </button>
+            <MobileReviewFooter>
+              <button
+                type="button"
+                onClick={handleContinue}
+                className="review-choice max-md:max-w-2xl max-md:mx-auto max-md:flex max-md:min-h-[52px] max-md:items-center max-md:justify-center w-full md:mt-1 py-2 rounded-lg bg-[var(--md-primary)] text-[var(--md-on-primary)] font-medium transition-colors"
+              >
+                Continue
+              </button>
+            </MobileReviewFooter>
           </div>
         )}
       </div>

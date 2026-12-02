@@ -2,6 +2,7 @@ import { orderFocusOptions } from '@/lib/study/focus-option-order';
 import { ROTATION_LABELS } from '@/lib/rotation-labels';
 import { USMLE_STEP1_OPEN_ROTATION } from '@/lib/usmle/raw-question-boundary';
 import { MD1_DECK, MD1_REVIEW_MENU_SUBJECTS } from '@/lib/md1-program';
+import { MD4_DECK, MD4_REVIEW_MENU_SUBJECTS } from '@/lib/md4-program';
 
 /**
  * Subject decks in the review menu before a learner customises it.
@@ -20,6 +21,10 @@ export const DEFAULT_REVIEW_MENU_SUBJECTS = [
   'ortho',
   'derm',
   'neurosurg',
+  'year4',
+  'geriatrics',
+  'neurology',
+  'urology',
   'radiology',
   'neuroradiology',
   'obgyn',
@@ -75,8 +80,10 @@ export function reviewMenuRotations(args: {
    * 'md1': a first-year learner. Their deck stands in for the booked block,
    * pinned only when the deck registry authorizes it, and their default is the
    * first-year subject list rather than the Year 3 one.
+   * 'md4': a fourth-year learner. Their mixed deck (`year4`) stands in for
+   * the booked block, and their default is the Year 4 subject list.
    */
-  program?: 'md1' | null;
+  program?: 'md1' | 'md4' | null;
   /**
    * Default decks the learner had been offered when they saved (User.reviewMenuKnownDecks).
    * Empty means a menu saved before that was recorded. A default deck missing
@@ -88,10 +95,17 @@ export function reviewMenuRotations(args: {
 }): string[] {
   const allowed = new Set(args.authorized.filter((slug) => slug !== 'usmle-step1'));
   const md1 = args.program === 'md1';
+  const md4 = args.program === 'md4';
   const pin = md1
     ? (allowed.has(MD1_DECK) ? MD1_DECK : null)
-    : args.calendarRotation;
-  const defaults = md1 ? MD1_REVIEW_MENU_SUBJECTS : DEFAULT_REVIEW_MENU_SUBJECTS;
+    : md4
+      ? (allowed.has(MD4_DECK) ? MD4_DECK : null)
+      : args.calendarRotation;
+  const defaults = md1
+    ? MD1_REVIEW_MENU_SUBJECTS
+    : md4
+      ? MD4_REVIEW_MENU_SUBJECTS
+      : DEFAULT_REVIEW_MENU_SUBJECTS;
   const wanted = args.saved === null ? defaults : args.saved;
   const chosen: string[] = [];
   const seen = new Set<string>();

@@ -64,16 +64,24 @@ export interface WarmCandidate {
    * old behaviour rather than silently halting every rebuild.
    */
   enrolledRotations?: readonly string[];
+  /**
+   * True when the stored queue was computed under an older course-calendar
+   * teaching-pace fingerprint (`buildDatedTeachingPace`), so `readSessionCache`
+   * rejects it as `fingerprint-stale` and cannot serve a batch even though
+   * `itemCount >= QUEUE_DRAIN_FLOOR_ITEMS`.
+   */
+  paceStale?: boolean;
 }
 
 export interface WarmPlan {
   userId: string;
   rotation: string;
   /**
-   * No queue row at all, a row an invalidation emptied, or a row drained
-   * below one client batch.
+   * No queue row at all, a row an invalidation emptied, a row drained
+   * below one client batch, or a row whose teaching-pace fingerprint rolled
+   * over across a course-calendar day boundary.
    */
-  reason: 'missing' | 'empty' | 'drained';
+  reason: 'missing' | 'empty' | 'drained' | 'pace-stale';
 }
 
 /** A queue that cannot fill a batch is built for learners active within this. */
@@ -109,12 +117,18 @@ export function planCacheWarming(
     if (nowMs - lastActiveMs > WARM_MISSING_WINDOW_MS) continue;
 
     // A queue that can fill a batch is the request path's to refresh, however
-    // old it is.
+    // old it is — UNLESS its teaching-pace fingerprint rolled over across a
+    // course-calendar day boundary (`paceStale`), in which case readSessionCache
+    // rejects it as `fingerprint-stale` and cannot serve it at all.
     const reason: WarmPlan['reason'] | null = !c.validUntil
       ? 'missing'
       : c.itemCount === 0
         ? 'empty'
-        : typeof c.itemCount === 'number' && c.itemCount < QUEUE_DRAIN_FLOOR_ITEMS ? 'drained' : null;
+        : typeof c.itemCount === 'number' && c.itemCount < QUEUE_DRAIN_FLOOR_ITEMS
+          ? 'drained'
+          : c.paceStale === true
+            ? 'pace-stale'
+            : null;
     if (!reason) continue;
 
     due.push({ plan: { userId: c.userId, rotation: c.rotation, reason }, lastActiveMs });

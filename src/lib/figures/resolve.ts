@@ -14,6 +14,7 @@ import {
   imageKeyIsPromptWithLookup,
   questionImageIsPromptWithLookup,
 } from './prompt-policy';
+import { isLitflFigurePath, rewriteLitflFigureUrl } from './open-figure-access';
 import { isWithdrawnFigure } from './withdrawn-figures';
 
 const FIGURES_PREFIX = '/figures/';
@@ -87,21 +88,26 @@ export async function resolveImage(
   if (!imageKey) return null;
   if (isWithdrawnFigure(imageKey)) return null;
 
-  if (!imageKey.startsWith(FIGURES_PREFIX)) {
-    return { imageKey, imageUrl: imageKey, imageMeta: undefined };
+  const normalizedKey = rewriteLitflFigureUrl(imageKey);
+  if (isLitflFigurePath(normalizedKey)) {
+    return { imageKey: normalizedKey, imageUrl: normalizedKey, imageMeta: undefined };
   }
 
-  const sidecar = sidecarForKey(imageKey);
+  if (!normalizedKey.startsWith(FIGURES_PREFIX)) {
+    return { imageKey: normalizedKey, imageUrl: normalizedKey, imageMeta: undefined };
+  }
+
+  const sidecar = sidecarForKey(normalizedKey);
   if (!sidecar) return null;
 
   const user = trustOverride ?? userTrust(session);
   if (!canView(sidecar, user)) return null;
 
-  const imageUrl = getOriginalFigure(imageKey)
-    ? imageKey
-    : await signFigureUrl(toR2Key(imageKey));
-  const imageMeta = pickClientMeta(sidecar, imageKey);
-  return { imageKey, imageUrl, imageMeta };
+  const imageUrl = getOriginalFigure(normalizedKey)
+    ? normalizedKey
+    : await signFigureUrl(toR2Key(normalizedKey));
+  const imageMeta = pickClientMeta(sidecar, normalizedKey);
+  return { imageKey: normalizedKey, imageUrl, imageMeta };
 }
 
 /**
@@ -146,8 +152,10 @@ export function resolveImageFailureReason(
 ): ResolveFailureReason {
   if (!imageKey) return 'no-key';
   if (isWithdrawnFigure(imageKey)) return 'withdrawn';
-  if (!imageKey.startsWith(FIGURES_PREFIX)) return 'not-a-figure-key';
-  const sidecar = sidecarForKey(imageKey);
+  const normalizedKey = rewriteLitflFigureUrl(imageKey);
+  if (isLitflFigurePath(normalizedKey)) return 'resolved-after-all';
+  if (!normalizedKey.startsWith(FIGURES_PREFIX)) return 'not-a-figure-key';
+  const sidecar = sidecarForKey(normalizedKey);
   if (!sidecar) return 'missing-sidecar';
   const user = trustOverride ?? userTrust(session);
   if (!canView(sidecar, user)) return 'insufficient-tier';

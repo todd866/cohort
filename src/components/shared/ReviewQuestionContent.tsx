@@ -8,6 +8,7 @@ import { ReviewExplanation } from './ReviewCardContent';
 import { GlossaryText } from '@/components/content/GlossaryText';
 import { CheckIcon, ChevronIcon, XIcon } from '@/components/content/mcq-icons';
 import { PadGlyph } from './PadGlyph';
+import { MobileReviewFooter } from './ReviewActionBar';
 
 // Explanations carry the item's own abbreviation decodes, like the stem and options.
 const glossaryLeaf = (text: string) => <GlossaryText text={text} />;
@@ -75,9 +76,26 @@ export function ReviewQuestionOptions({
         {padHighlight ? <PadGlyph mark="bottom" /> : null}
       </button>;
     })}
-    <div className="text-sm text-[var(--md-on-surface-variant)] text-center mt-2">
-      {selectedPending ? 'how sure are you?' : onReveal ? <button type="button" onClick={onReveal} disabled={revealDisabled} className="review-choice min-h-11 w-full rounded-xl border border-transparent bg-[var(--md-primary-container)]/40 px-3 py-2 font-medium text-[var(--md-on-primary-container)] hover:bg-[var(--md-primary-container)]/70 disabled:cursor-wait disabled:opacity-60">{revealLabel}</button> : revealLabel}
-    </div>
+    {selectedPending ? (
+      <div className="text-sm text-[var(--md-on-surface-variant)] text-center mt-2">
+        how sure are you?
+      </div>
+    ) : onReveal ? (
+      <MobileReviewFooter className="text-sm text-[var(--md-on-surface-variant)] text-center md:mt-2">
+        <button
+          type="button"
+          onClick={onReveal}
+          disabled={revealDisabled}
+          className="review-choice max-md:max-w-2xl max-md:mx-auto max-md:flex max-md:min-h-[52px] max-md:items-center max-md:justify-center max-md:rounded-lg max-md:border max-md:border-[var(--md-outline-soft)] max-md:bg-[var(--md-surface-container-high)] max-md:text-[var(--md-on-surface)] min-h-11 w-full rounded-xl border border-transparent bg-[var(--md-primary-container)]/40 px-3 py-2 font-medium text-[var(--md-on-primary-container)] hover:bg-[var(--md-primary-container)]/70 transition-colors disabled:cursor-wait disabled:opacity-60"
+        >
+          {revealLabel}
+        </button>
+      </MobileReviewFooter>
+    ) : revealLabel ? (
+      <div className="text-sm text-[var(--md-on-surface-variant)] text-center mt-2">
+        {revealLabel}
+      </div>
+    ) : null}
   </div>;
 
   return <div className="space-y-2">{options.map((option, idx) => {

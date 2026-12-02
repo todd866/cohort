@@ -52,8 +52,12 @@ export const FOCUS_OPTION_ORDER: readonly string[] = [
   // Dermatology, added 2026-10-08 with the self-contained Dermki deck.
   'derm',
   'neurosurg',
-  // Attachment decks, grouped as one display family. NSx sits just above
-  // because it is also the GSSE/anatomy family's tail.
+  // Attachment decks, grouped as one display family. Year 4 Mix sits at the
+  // top, with NSx as the GSSE/anatomy family's tail.
+  'year4',
+  'gp',
+  'obgyn',
+  'trauma',
   'geriatrics',
   'neurology',
   'urology',
@@ -62,12 +66,6 @@ export const FOCUS_OPTION_ORDER: readonly string[] = [
   // before the exam decks: imaging is read alongside a rotation, not sat.
   'radiology',
   'neuroradiology',
-  // O&G, added 2026-10-28 for an elective attachment: with the other
-  // attachment views, read alongside a rotation rather than sat.
-  'obgyn',
-  // Trauma and GP, added 2026-11-18 for the first two 2027 attachments.
-  'trauma',
-  'gp',
   'mnd',
 ];
 

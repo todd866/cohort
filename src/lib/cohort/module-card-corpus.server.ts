@@ -1,9 +1,10 @@
 import 'server-only';
 
 import { createHash } from 'node:crypto';
+import type { Prisma } from '@prisma/client';
 
 import checkedInRelease from '../../../open-content/modules/cards-release-v1.json';
-import { loadCohortModuleCardsFromDisk } from '@/lib/content/cohort-card-corpus';
+import { loadCohortModuleCardsFromDisk, type LoadedCohortCard } from '@/lib/content/cohort-card-corpus';
 import { prisma, type ExtendedPrismaClient } from '@/lib/prisma';
 import {
   COHORT_MODULE_ROTATION,
@@ -39,6 +40,8 @@ export interface CohortServableCard {
   contentHash: string;
   /** Public authored scaffold rung; never exposes private concept metadata. */
   complexity?: number;
+  itemText?: LoadedCohortCard['itemText'];
+  reference?: LoadedCohortCard['card']['reference'];
 }
 
 export type CohortCardRefusal =
@@ -49,7 +52,9 @@ export type CohortCardRefusal =
 
 const CHECKED_IN_RELEASE = checkedInRelease as CohortCardRelease;
 const CHECKED_IN_CARDS = loadCohortModuleCardsFromDisk();
-const RELEASE_COMPLEXITY = new Map(CHECKED_IN_CARDS.cards.map(({ card }) => [card.id, card.complexity]));
+const RELEASE_METADATA = new Map(CHECKED_IN_CARDS.cards.map(({ card, itemText }) => [
+  card.id, { complexity: card.complexity, itemText, reference: card.reference },
+]));
 export const COHORT_CARD_RELEASE_LOADABLE = CHECKED_IN_CARDS.errors.length === 0;
 const CARD_ID = /^cohort:([a-z-]+):c-[0-9a-f]{12}:v1$/;
 const CARD_SELECT = {
@@ -92,7 +97,7 @@ export function buildCohortModuleCardCorpus(
       variantGroupId: row.variantGroupId,
       releaseFingerprint: fingerprint,
       contentHash: cohortCardContentHash(row),
-      complexity: RELEASE_COMPLEXITY.get(row.stableId),
+      ...RELEASE_METADATA.get(row.stableId),
     });
   }
   return { cards, refused };
@@ -100,20 +105,25 @@ export function buildCohortModuleCardCorpus(
 
 type CardStore = Pick<ExtendedPrismaClient, 'card'>;
 
-/** One discipline's servable cards. One indexed read; no history. */
+/** Servable cards for one discipline, a group, or the full release. One read; no history. */
 export async function loadCohortModuleCardCorpus(
   store: CardStore = prisma,
-  discipline?: string,
+  discipline?: string | readonly string[],
   release: CohortCardRelease = CHECKED_IN_RELEASE,
+  subset?: { where: Prisma.CardWhereInput; take: number },
 ): Promise<{ cards: CohortServableCard[]; refused: Array<{ stableId: string; reason: CohortCardRefusal }> }> {
   const rows = await store.card.findMany({
     where: {
       rotation: COHORT_MODULE_ROTATION,
       deletedAt: null,
       shelvedAt: null,
-      stableId: { startsWith: discipline ? `cohort:${discipline}:c-` : 'cohort:' },
+      ...(subset && { AND: [subset.where] }),
+      ...(typeof discipline === 'string' || discipline === undefined
+        ? { stableId: { startsWith: discipline ? `cohort:${discipline}:c-` : 'cohort:' } }
+        : { OR: discipline.map((slug) => ({ stableId: { startsWith: `cohort:${slug}:c-` } })) }),
     },
     select: CARD_SELECT,
+    ...(subset && { take: subset.take }),
     orderBy: { stableId: 'asc' },
   });
   return buildCohortModuleCardCorpus(rows as CohortCardRow[], release);

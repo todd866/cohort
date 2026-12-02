@@ -6,6 +6,7 @@ import { shuffle } from '@/lib/utils/shuffle';
 import { genClientRequestId } from '@/lib/client-request-id';
 import { useImageOcclusionTracking } from '@/hooks/useTracking';
 import { ContentFlag } from './ContentFlag';
+import { MobileReviewFooter } from '@/components/shared/ReviewActionBar';
 import { normalizeSnapshot } from './content-flag-utils';
 import {
   CLIENT_FETCH_DEADLINE_MS,
@@ -267,8 +268,10 @@ export function ImageOcclusion({
 
   if (regions.length === 0) return null;
 
+  const hasActiveGrading = !quizComplete && Boolean(activeRegion);
+
   return (
-    <div className="my-8 rounded-2xl bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)] overflow-hidden">
+    <div className={`my-8 rounded-2xl bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)] overflow-hidden${hasActiveGrading ? ' max-md:pb-40' : ''}`}>
       <div className="px-6 py-4 bg-[var(--md-surface-container)] border-b border-[var(--md-outline-variant)]">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
@@ -371,32 +374,34 @@ export function ImageOcclusion({
         </div>
 
         {!quizComplete && activeRegion && (
-          <div className="mt-4 p-4 rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface-container)]">
-            <div className="text-sm text-[var(--md-on-surface-variant)] mb-1">
-              What was hidden here?
+          <MobileReviewFooter className="md:mt-4 md:p-4 md:rounded-xl md:border md:border-[var(--md-outline-variant)] md:bg-[var(--md-surface-container)]">
+            <div className="max-md:max-w-2xl max-md:mx-auto">
+              <div className="text-sm text-[var(--md-on-surface-variant)] mb-1">
+                What was hidden here?
+              </div>
+              <div className="font-medium text-[var(--md-on-surface)] mb-3">
+                {activeRegion.label}
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => markActive(true)}
+                  disabled={submitting}
+                  className="review-choice flex-1 min-h-[52px] px-3 py-2 rounded-xl bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 hover:bg-green-200 dark:hover:bg-green-900/60 transition-colors font-medium"
+                >
+                  Knew it
+                </button>
+                <button
+                  type="button"
+                  onClick={() => markActive(false)}
+                  disabled={submitting}
+                  className="review-choice flex-1 min-h-[52px] px-3 py-2 rounded-xl bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-900/60 transition-colors font-medium"
+                >
+                  Missed
+                </button>
+              </div>
             </div>
-            <div className="font-medium text-[var(--md-on-surface)] mb-3">
-              {activeRegion.label}
-            </div>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => markActive(true)}
-                disabled={submitting}
-                className="flex-1 px-3 py-2 rounded-xl bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 hover:bg-green-200 dark:hover:bg-green-900/60 transition-colors font-medium"
-              >
-                Knew it
-              </button>
-              <button
-                type="button"
-                onClick={() => markActive(false)}
-                disabled={submitting}
-                className="flex-1 px-3 py-2 rounded-xl bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-900/60 transition-colors font-medium"
-              >
-                Missed
-              </button>
-            </div>
-          </div>
+          </MobileReviewFooter>
         )}
       </div>
 

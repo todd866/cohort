@@ -1,5 +1,6 @@
 import { isMd1Program, MD1_EXAMS } from '@/lib/md1-program';
 import { isMd2Program, MD2_EXAMS } from '@/lib/md2-program';
+import { isMd4Program, MD4_EXAMS } from '@/lib/md4-program';
 import { ROTATIONS, defaultExamDateFor } from '@/lib/rotations';
 
 export interface ExamDateRow {
@@ -34,6 +35,12 @@ export function examDateRows(
     return MD2_EXAMS.map((exam) => {
       const date = personal.get(exam.id);
       return { id: exam.id, shortName: exam.short, examDate: date ? iso(date) : exam.examDate };
+    });
+  }
+  if (isMd4Program(institution)) {
+    return MD4_EXAMS.map((exam) => {
+      const date = personal.get(exam.id);
+      return { id: exam.id, shortName: exam.short, examDate: date ? iso(date) : '' };
     });
   }
   return ROTATIONS.map((rotation) => ({

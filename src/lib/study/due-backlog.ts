@@ -55,6 +55,7 @@ export interface FetchDueBacklogOptions {
   /** Server-authorized external source partitions eligible for this objective. */
   allowedCrossSourceRotations?: readonly string[];
   weekFilter: number | null;
+  exactComplexity?: number;
   /** Card ids already selected / recently seen / open-issue — never re-serve. */
   excludeIds: Set<string>;
   limit: number;
@@ -117,6 +118,7 @@ export async function fetchDueBacklogCards(
         deletedAt: null,
         shelvedAt: null,
         ...(weekFilter !== null ? { week: weekFilter } : {}),
+        ...(options.exactComplexity != null ? { complexity: options.exactComplexity } : {}),
         ...(excludeIds.size > 0 ? { id: { notIn: [...excludeIds] } } : {}),
       },
     ),

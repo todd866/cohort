@@ -93,12 +93,14 @@ describe('POST /api/cohort/turn', () => {
     });
   });
 
-  it('fails a non-Cohort URL host before topic lookup, auth, or writes, even with spoof headers', async () => {
+  it('fails an md3.info public host before topic lookup, auth, or writes, even with spoof headers', async () => {
+    // The proxy names the site the client asked for. On the public server the
+    // URL holds the loopback bind address, so only its forwarded host routes.
     const response = await POST(request(validBody, {
       host: 'md3.info',
       headers: {
-        host: 'cohort.md',
-        'x-forwarded-host': 'cohort.md',
+        host: 'md3.info',
+        'x-forwarded-host': 'md3.info',
         'x-md3-surface': 'cohort',
       },
     }));

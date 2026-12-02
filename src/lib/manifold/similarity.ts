@@ -14,6 +14,11 @@ import {
 import { logger } from '@/lib/logger';
 import { withHnswRuntime } from './hnsw-runtime';
 import { STORED_MANIFOLD_DIM, toRuntimeVector } from './config';
+import {
+  resolveEmbeddingTarget,
+  type DualMapBaseTable,
+  type EmbeddingMap,
+} from './dual-map';
 
 export interface SimilarCard {
   cardId: string;
@@ -54,16 +59,34 @@ async function checkEmbeddings(): Promise<boolean> {
  * error in the comparing query.
  */
 async function loadEmbeddingsByIds(
-  table: string,
+  table: DualMapBaseTable,
   idColumn: string,
   ids: string[],
   truncate: boolean = true,
+  map: EmbeddingMap = 'high',
 ): Promise<Map<string, number[]>> {
   const result = new Map<string, number[]>();
   if (ids.length === 0) return result;
 
-  const tbl = Prisma.raw(table);
   const col = Prisma.raw(idColumn);
+
+  if (map === 'lite') {
+    const target = resolveEmbeddingTarget(table, 'lite');
+    if (!target) return result;
+    const liteTbl = Prisma.raw(target.table);
+    const rows = await prisma.$queryRaw<Array<{ id: string; embedding: string }>>`
+      SELECT ${col} AS id, embedding_lite::text AS embedding
+      FROM ${liteTbl}
+      WHERE ${col} = ANY(${ids}::text[])
+        AND embedding_lite IS NOT NULL
+    `;
+    for (const row of rows) {
+      result.set(row.id, JSON.parse(row.embedding) as number[]);
+    }
+    return result;
+  }
+
+  const tbl = Prisma.raw(table);
 
   // Slice to the runtime dimension INSIDE Postgres. `embedding::text` is
   // about 39 KB per row at 3072 dims, and slicing after the fact meant every
@@ -201,6 +224,48 @@ export function findSimilarSql(options: {
 }
 
 /**
+ * Same nearest-first HNSW shape as findSimilarSql, but in the 768-d
+ * EmbeddingGemma lite space (`card_embeddings_lite`). Used only when the
+ * source card has no 3072-d Gemini vector.
+ */
+export function findSimilarLiteSql(options: {
+  sourceVector: string;
+  cardId: string;
+  limit: number;
+  minSimilarity: number;
+}): Prisma.Sql {
+  const lim = Number(options.limit);
+  const minSim = Number(options.minSimilarity);
+  return Prisma.sql`
+    SELECT
+      nn."cardId",
+      nn.rotation,
+      nn.front,
+      nn.complexity,
+      nn."variantGroupId",
+      (1 - nn.distance)::float AS similarity
+    FROM (
+      SELECT
+        c.id AS "cardId",
+        c.rotation,
+        c.front,
+        c.complexity,
+        c."variantGroupId" AS "variantGroupId",
+        e.embedding_lite <=> ${options.sourceVector}::vector AS distance
+      FROM card_embeddings_lite e
+      JOIN "Card" c ON c.id = e.card_id
+      WHERE e.embedding_lite IS NOT NULL
+      ORDER BY distance
+      LIMIT ${lim + 1}::int
+    ) nn
+    WHERE nn."cardId" <> ${options.cardId}
+      AND (1 - nn.distance) >= ${minSim}::float
+    ORDER BY nn.distance
+    LIMIT ${lim}::int
+  `;
+}
+
+/**
  * How a neighbour search ran. Only 'embedding' makes an empty result mean "nothing near this card":
  * - 'embedding': the card's own vector was searched;
  * - 'topics': the topic fallback ran, because embeddings are unavailable or the vector query failed;
@@ -252,25 +317,45 @@ export async function searchSimilar(
   // pgvector can use the HNSW index only when the ORDER BY search vector is a
   // literal/parameter. The previous e1.embedding <=> e2.embedding join made
   // PostgreSQL scan and sort the entire embedding table for every failed card.
+  // Prefers Gemini 3072-d; falls back to EmbeddingGemma 768-d in the same query
+  // when no high-res vector exists.
   try {
-    const sourceRows = await prisma.$queryRaw<Array<{ embedding: string }>>`
-      SELECT embedding::text AS embedding
+    const sourceRows = await prisma.$queryRaw<Array<{ embedding: string | null; embedding_lite?: string | null }>>`
+      SELECT embedding::text AS embedding, NULL::text AS embedding_lite
       FROM card_embeddings
       WHERE card_id = ${cardId}
+      UNION ALL
+      SELECT NULL::text AS embedding, embedding_lite::text AS embedding_lite
+      FROM card_embeddings_lite
+      WHERE card_id = ${cardId}
+        AND embedding_lite IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM card_embeddings WHERE card_id = ${cardId})
       LIMIT 1
     `;
 
     if (sourceRows.length === 0) return { neighbours: [], source: 'none' };
-    const sourceVector = sourceRows[0].embedding;
-    const results = await withHnswRuntime(
-      (transaction) => transaction.$queryRaw<SimilarCard[]>(
-        findSimilarSql({ sourceVector, cardId, limit, minSimilarity }),
-      ),
-      undefined,
-      { efSearch: FIND_SIMILAR_EF_SEARCH },
-    );
-
-    return { neighbours: results, source: 'embedding' };
+    const row = sourceRows[0];
+    if (row.embedding) {
+      const results = await withHnswRuntime(
+        (transaction) => transaction.$queryRaw<SimilarCard[]>(
+          findSimilarSql({ sourceVector: row.embedding!, cardId, limit, minSimilarity }),
+        ),
+        undefined,
+        { efSearch: FIND_SIMILAR_EF_SEARCH },
+      );
+      return { neighbours: results, source: 'embedding' };
+    }
+    if (row.embedding_lite) {
+      const results = await withHnswRuntime(
+        (transaction) => transaction.$queryRaw<SimilarCard[]>(
+          findSimilarLiteSql({ sourceVector: row.embedding_lite!, cardId, limit, minSimilarity }),
+        ),
+        undefined,
+        { efSearch: FIND_SIMILAR_EF_SEARCH },
+      );
+      return { neighbours: results, source: 'embedding' };
+    }
+    return { neighbours: [], source: 'none' };
   } catch (error) {
     // Embedding query failed, fall back to topics
     logger.warn('Embedding query failed, using topic fallback', { error: String(error) });
@@ -535,12 +620,13 @@ export async function loadConceptEmbedding(
 export async function batchLoadConceptEmbeddings(
   conceptIds: string[],
   truncate: boolean = true,
+  map: EmbeddingMap = 'high',
 ): Promise<Map<string, number[]>> {
   const now = Date.now();
   const result = new Map<string, number[]>();
   const missing: string[] = [];
   for (const conceptId of conceptIds) {
-    const hit = conceptEmbeddingMemo.get(memoKey(conceptId, truncate));
+    const hit = conceptEmbeddingMemo.get(memoKey(conceptId, truncate, map));
     if (hit && now - hit.loadedAt <= CONCEPT_EMBEDDING_MEMO_TTL_MS) {
       result.set(conceptId, hit.vector);
     } else {
@@ -549,10 +635,10 @@ export async function batchLoadConceptEmbeddings(
   }
   if (missing.length === 0) return result;
   try {
-    const loaded = await loadEmbeddingsByIds('concept_embeddings', 'concept_id', missing, truncate);
+    const loaded = await loadEmbeddingsByIds('concept_embeddings', 'concept_id', missing, truncate, map);
     for (const [conceptId, vector] of loaded) {
       result.set(conceptId, vector);
-      rememberConceptEmbedding(memoKey(conceptId, truncate), vector, now);
+      rememberConceptEmbedding(memoKey(conceptId, truncate, map), vector, now);
     }
     return result;
   } catch {
@@ -588,7 +674,8 @@ export const CONCEPT_EMBEDDING_MEMO_TTL_MS = 60 * 60 * 1000;
 const CONCEPT_EMBEDDING_MEMO_MAX_ENTRIES = 4_000;
 const conceptEmbeddingMemo = new Map<string, { vector: number[]; loadedAt: number }>();
 
-function memoKey(conceptId: string, truncate: boolean): string {
+function memoKey(conceptId: string, truncate: boolean, map: EmbeddingMap = 'high'): string {
+  if (map === 'lite') return `l:${conceptId}`;
   return `${truncate ? 'r' : 'f'}:${conceptId}`;
 }
 
@@ -615,7 +702,8 @@ export function resetConceptEmbeddingMemo(): void {
 export async function batchLoadItemEmbeddings(
   cardIds: string[],
   questionIds: string[],
-  videoIds: string[] = []
+  videoIds: string[] = [],
+  map: EmbeddingMap = 'high',
 ): Promise<Map<string, number[]>> {
   if (cardIds.length === 0 && questionIds.length === 0 && videoIds.length === 0) {
     return new Map();
@@ -623,15 +711,15 @@ export async function batchLoadItemEmbeddings(
 
   try {
     const maps = await Promise.all([
-      loadEmbeddingsByIds('card_embeddings', 'card_id', cardIds),
-      loadEmbeddingsByIds('question_embeddings', 'question_id', questionIds),
-      loadEmbeddingsByIds('video_embeddings', 'video_id', videoIds),
+      loadEmbeddingsByIds('card_embeddings', 'card_id', cardIds, true, map),
+      loadEmbeddingsByIds('question_embeddings', 'question_id', questionIds, true, map),
+      loadEmbeddingsByIds('video_embeddings', 'video_id', videoIds, true, map),
     ]);
 
     // Merge all maps into one
     const result = new Map<string, number[]>();
-    for (const map of maps) {
-      for (const [id, emb] of map) {
+    for (const loaded of maps) {
+      for (const [id, emb] of loaded) {
         result.set(id, emb);
       }
     }
@@ -640,6 +728,32 @@ export async function batchLoadItemEmbeddings(
     logger.error('Failed to load item embeddings', { error: String(error) });
     return new Map();
   }
+}
+
+/**
+ * Batch-load item embeddings preferring Gemini ('high') and falling back to
+ * EmbeddingGemma ('lite') only for IDs missing a high vector.
+ * Returns the two spaces separately so callers never mix 1024-d and 768-d vectors.
+ */
+export async function batchLoadItemEmbeddingsWithFallback(
+  cardIds: string[],
+  questionIds: string[],
+  videoIds: string[] = [],
+): Promise<{
+  high: Map<string, number[]>;
+  lite: Map<string, number[]>;
+}> {
+  const high = await batchLoadItemEmbeddings(cardIds, questionIds, videoIds, 'high');
+  const missingCardIds = cardIds.filter((id) => !high.has(id));
+  const missingQuestionIds = questionIds.filter((id) => !high.has(id));
+  const missingVideoIds = videoIds.filter((id) => !high.has(id));
+
+  if (missingCardIds.length === 0 && missingQuestionIds.length === 0 && missingVideoIds.length === 0) {
+    return { high, lite: new Map() };
+  }
+
+  const lite = await batchLoadItemEmbeddings(missingCardIds, missingQuestionIds, missingVideoIds, 'lite');
+  return { high, lite };
 }
 
 /**

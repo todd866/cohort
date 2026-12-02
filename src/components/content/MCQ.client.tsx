@@ -48,6 +48,7 @@ import {
   CLIENT_FETCH_DEADLINE_MS,
   fetchWithDeadline,
 } from '@/lib/fetch-with-deadline';
+import { rewriteLitflFigureUrl } from '@/lib/figures/open-figure-access';
 import { SensitiveMediaGate } from '@/components/media/SensitiveMediaGate';
 
 interface MCQClientExtraProps {
@@ -106,7 +107,7 @@ export function MCQClient({
   const stem = useVariant ? variant.stem : staticStem;
   const explanation = useVariant ? (variant.context || staticExplanation) : staticExplanation;
   const difficulty = useVariant ? variant.difficulty : staticDifficulty;
-  const resolvedImage = image || imageUrl;
+  const resolvedImage = rewriteLitflFigureUrl(image || imageUrl);
 
   // Process options with proper shuffling
   const { shuffledOptions, correctLabel } = useMemo(() => {
@@ -524,7 +525,7 @@ export function MCQClient({
       )}
 
       {showResult && (
-        <footer className={`result ${isCorrect ? 'correct' : 'incorrect'}`}>
+        <footer className={`result ${isCorrect ? 'correct' : 'incorrect'}${confidenceSelected == null && confidenceStatus === 'idle' ? ' max-md:pb-32' : ''}`}>
           <p className="verdict">
             {isCorrect ? (
               <>
@@ -544,7 +545,12 @@ export function MCQClient({
             ))}
           </div>
           <div className="mt-4">
-            <ConfidenceButtons mode="inline" onSelect={gradeConfidence} selected={confidenceSelected} status={confidenceStatus} />
+            <ConfidenceButtons
+              mode={confidenceSelected == null && confidenceStatus === 'idle' ? 'mobile-footer' : 'inline'}
+              onSelect={gradeConfidence}
+              selected={confidenceSelected}
+              status={confidenceStatus}
+            />
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button onClick={handleReset} className="btn btn-outlined btn-sm">Try Again</button>

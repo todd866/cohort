@@ -11,7 +11,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
-import { ROTATIONS, getCurrentRotation } from '@/lib/rotations';
+import { ROTATIONS, getCurrentRotation, isRegisteredRotation } from '@/lib/rotations';
+import { MD1_EXAMS } from '@/lib/md1-program';
+import { MD4_EXAMS } from '@/lib/md4-program';
+
+// Exam-date keys: registered rotations, plus the MD1/MD4 programmes' own exam ids
+// (md1-mmca, md1-ahct, md4-medicine, md4-surgery, md4-viva), which the settings page saves.
+const PROGRAM_EXAM_IDS = new Set([
+  ...MD1_EXAMS.map((exam) => exam.id),
+  ...MD4_EXAMS.map((exam) => exam.id),
+]);
+const isExamDateKey = (id: string) => isRegisteredRotation(id) || PROGRAM_EXAM_IDS.has(id);
 import { requireAuth } from '@/lib/api-utils';
 import { checkUserRateLimit } from '@/lib/rate-limit';
 import { userIdInaccessiblePersonalRotations } from '@/lib/personal-rotation-access';
@@ -43,7 +53,11 @@ const profilePatchSchema = z.object({
   institution: z.string().trim().max(50).nullable().optional(),
   enabledModules: z.array(z.string().trim().min(1)).optional(),
   jurisdiction: z.string().trim().max(20).nullable().optional(),
-  examDates: z.record(z.string(), z.string().trim().min(1)).optional(),
+  // Bounded and checked against real rotations below (security review 21 Nov 2026):
+  // each key is one upsert, so an unbounded record let one PATCH fan out.
+  examDates: z.record(z.string().max(80), z.string().trim().min(1).max(40))
+    .refine((r) => Object.keys(r).length <= 32, 'Too many exam dates')
+    .optional(),
   feedProfileExplicit: feedProfileExplicitSchema.optional(),
   resetProgressOnInstitutionChange: z.boolean().optional(),
   reviewMenuModules: z.array(z.string().trim().min(1).max(80)).max(64).nullable().optional(),
@@ -186,6 +200,14 @@ export async function PATCH(request: NextRequest) {
   if (auth.response) return auth.response;
   const userId = auth.userId;
 
+  const rl = await checkUserRateLimit(userId, 'user-patch', 30, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: 'Too many requests' },
+      { status: 429, headers: { 'Retry-After': String(Math.ceil(rl.retryAfterMs / 1000)) } },
+    );
+  }
+
   try {
     const rawBody = await request.json();
     const parseResult = profilePatchSchema.safeParse(rawBody);
@@ -214,6 +236,10 @@ export async function PATCH(request: NextRequest) {
 
     if (updates.examDates && typeof updates.examDates === 'object') {
       const examDateEntries = Object.entries(updates.examDates);
+      const unknownRotations = examDateEntries.map(([id]) => id).filter((id) => !isExamDateKey(id));
+      if (unknownRotations.length > 0) {
+        return NextResponse.json({ error: 'Unknown rotation', unknown: unknownRotations }, { status: 400 });
+      }
       for (const [rotationId, dateStr] of examDateEntries) {
         const parsedDate = new Date(dateStr);
         if (Number.isNaN(parsedDate.getTime())) {

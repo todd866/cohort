@@ -1,13 +1,19 @@
 import { loadTopicHeatmapForRequest } from './topic-heat-for-request';
 import { loadReviewCalendar } from '@/lib/knowledge/review-calendar.server';
 import { loadLeaderboard } from '@/lib/leaderboard/leaderboard.server';
+import { summarizeTopicReadiness } from '@/lib/knowledge/topic-heat';
+import { peekRotationDailyTarget } from '@/lib/study/rotation-daily-target-memo';
+import { getStudyDayStart } from '@/lib/study-day';
 import { TopicHeatmap } from '@/components/profile/TopicHeatmap';
+import { StudyReadouts } from '@/components/study/StudyReadouts';
+import { ProfileStudyReadoutClient } from './profile-study-readout-client';
 import { ProfileLeaderboard, type BoardResponse } from './profile-leaderboard';
 import { ReviewHeatmap } from '@/components/profile/ReviewHeatmap';
 import { ProfileReservedSlot } from './profile-reserved-slot';
 import { SECTION_HEADER } from '@/components/stats/instrument-chrome';
 import {
   REVIEW_CALENDAR_SLOT_CLASS,
+  STUDY_READOUT_SLOT_CLASS,
   TOPIC_READINESS_SLOT_CLASS,
 } from './profile-slot-classes';
 
@@ -36,6 +42,89 @@ import {
  */
 
 const COULD_NOT_LOAD = "Couldn't load";
+
+/**
+ * Compact three-readout surface at the top of Profile.
+ * Reuses the request-cached topic heatmap (zero extra DB queries) and peeks
+ * the warm in-memory daily-target memo for StudyPlan; never runs a new history
+ * query on the request path.
+ */
+export async function ProfileStudyReadoutSection({
+  userId,
+  hasHistory,
+  fallbackRotation = null,
+}: {
+  userId: string;
+  hasHistory: boolean;
+  fallbackRotation?: string | null;
+}) {
+  if (!hasHistory) {
+    return (
+      <div className="mb-4">
+        <StudyReadouts
+          rotation={fallbackRotation}
+          rotationLabel={fallbackRotation ? fallbackRotation.toUpperCase() : 'Study status'}
+        />
+      </div>
+    );
+  }
+
+  const topicHeat = await loadTopicHeatmapForRequest(userId).then(
+    (value) => ({ value, failed: false }),
+    () => ({ value: null, failed: true }),
+  );
+  if (topicHeat.failed) {
+    return (
+      <ProfileReservedSlot
+        label="Study status"
+        className={STUDY_READOUT_SLOT_CLASS}
+        message={COULD_NOT_LOAD}
+      />
+    );
+  }
+  if (!topicHeat.value) {
+    return (
+      <div className="mb-4">
+        <StudyReadouts
+          rotation={fallbackRotation}
+          rotationLabel={fallbackRotation ? fallbackRotation.toUpperCase() : 'Study status'}
+        />
+      </div>
+    );
+  }
+
+  const data = topicHeat.value;
+  const now = new Date();
+  const cachedTarget = peekRotationDailyTarget(
+    userId,
+    data.rotation,
+    getStudyDayStart(now, undefined),
+    now.getTime(),
+  );
+  const readiness = {
+    rotation: data.rotation,
+    rotationLabel: data.rotationLabel,
+    horizonDays: data.horizonDays,
+    ...summarizeTopicReadiness(data.squares),
+  };
+
+  return (
+    <ProfileStudyReadoutClient
+      rotation={data.rotation}
+      rotationLabel={data.rotationLabel}
+      daysToExam={
+        cachedTarget?.target.daysToExam
+          ?? (data.examDated === false ? null : Math.max(0, Math.round(data.horizonDays)))
+      }
+      examDate={cachedTarget?.target.examDate ?? null}
+      passSet={data.passSet ?? null}
+      readiness={readiness}
+      squares={data.squares}
+      initialPlan={cachedTarget?.target.plan ?? null}
+      initialTodayReviewed={cachedTarget?.target.todayReviewed ?? 0}
+    />
+  );
+}
 
 export async function ProfileReviewCalendarSection(
   { userId, rotations, track = null }: { userId: string; rotations: string[]; track?: number | null },

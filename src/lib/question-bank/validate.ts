@@ -1,6 +1,6 @@
 import { responseFormatOfOptions } from './statement-items';
 import type { CuratedQuestion, CuratedQuestionOption } from './types';
-import { labTableNeedsReferenceColumn, needsResultsTable } from './results-table-policy';
+import { labTableNeedsReferenceColumn, needsResultsTable, wideResultsTables } from './results-table-policy';
 import { figureWithdrawal } from '../figures/withdrawn-figures';
 
 function isNonEmptyString(value: unknown): value is string {
@@ -480,6 +480,78 @@ export function checkBareSubscripts(
 }
 
 /**
+ * Corpus-level formatting-tell check: a lexical marker in option text that
+ * separates key from distractors beyond chance is exploitable by
+ * pattern-seeking even when every individual question is clean.
+ *
+ * The founding case (2026-11-20, learner report confirmed): of 938 bank
+ * questions with an "alone" option, the key was the "alone" option only 5% of
+ * the time, so "never pick alone" beat every guessing baseline we police.
+ * Per-question checks cannot see this; only the batch can.
+ */
+export interface MarkerTellIssue {
+  marker: string;
+  markedOptions: number;
+  markedKeyRate: number;
+  overallKeyRate: number;
+  message: string;
+}
+
+const MARKER_TELL_PATTERNS: { marker: string; regex: RegExp }[] = [
+  { marker: 'alone', regex: /\balone\b/ },
+];
+
+export function checkMarkerTell(
+  questions: CuratedQuestion[],
+  { minMarkedOptions = 50 }: { minMarkedOptions?: number } = {}
+): MarkerTellIssue[] {
+  const issues: MarkerTellIssue[] = [];
+
+  for (const { marker, regex } of MARKER_TELL_PATTERNS) {
+    let totalOptions = 0;
+    let totalKeys = 0;
+    let markedOptions = 0;
+    let markedKeys = 0;
+
+    for (const q of questions) {
+      if (!Array.isArray(q.options) || q.options.length === 0) continue;
+      for (const option of q.options) {
+        totalOptions += 1;
+        if (option.isCorrect) totalKeys += 1;
+        if (regex.test(option.text)) {
+          markedOptions += 1;
+          if (option.isCorrect) markedKeys += 1;
+        }
+      }
+    }
+
+    if (markedOptions < minMarkedOptions || totalOptions === 0) continue;
+
+    const overallKeyRate = totalKeys / totalOptions;
+    const markedKeyRate = markedKeys / markedOptions;
+    // Beyond chance: the marker at least halves or doubles the key rate.
+    const exploitLow = overallKeyRate > 0 && markedKeyRate <= overallKeyRate / 2;
+    const exploitHigh = markedKeyRate > 0 && markedKeyRate >= overallKeyRate * 2;
+    if (exploitLow || exploitHigh) {
+      const direction = exploitLow ? 'almost never' : 'disproportionately';
+      issues.push({
+        marker,
+        markedOptions,
+        markedKeyRate,
+        overallKeyRate,
+        message:
+          `"${marker}" options are ${direction} the key (${(markedKeyRate * 100).toFixed(1)}% of ` +
+          `${markedOptions} marked options vs ${(overallKeyRate * 100).toFixed(1)}% overall): ` +
+          `"never${exploitLow ? '' : ' always'} pick ${marker}" beats chance. ` +
+          'Rebalance so the marker sits on keys at roughly its distractor rate.',
+      });
+    }
+  }
+
+  return issues;
+}
+
+/**
  * Check for negative stem patterns (NOT, EXCEPT, LEAST likely).
  * These are pedagogically weak — they test elimination rather than knowledge.
  */
@@ -531,10 +603,10 @@ export function checkMissingTerminalQuestion(
 
 export function checkExamStyleCalibration(
   questions: CuratedQuestion[]
-): { id: string; issue: 'missing-question-paragraph' | 'long-setup-before-question' | 'lab-stem-without-table' | 'lab-table-without-reference-ranges'; detail: string }[] {
+): { id: string; issue: 'missing-question-paragraph' | 'long-setup-before-question' | 'lab-stem-without-table' | 'lab-table-without-reference-ranges' | 'wide-results-table'; detail: string }[] {
   const flagged: {
     id: string;
-    issue: 'missing-question-paragraph' | 'long-setup-before-question' | 'lab-stem-without-table' | 'lab-table-without-reference-ranges';
+    issue: 'missing-question-paragraph' | 'long-setup-before-question' | 'lab-stem-without-table' | 'lab-table-without-reference-ranges' | 'wide-results-table';
     detail: string;
   }[] = [];
 
@@ -595,6 +667,19 @@ export function checkExamStyleCalibration(
         id: q.id,
         issue: 'lab-table-without-reference-ranges',
         detail: 'lab table should include a Normal/Reference range column',
+      });
+    }
+
+    // Four-column results panels overflow the phone review region and hide
+    // the Reference column behind a horizontal scroll (owner flag
+    // cmx2ev3ap01m67rk8g6z4jy5j). Narrow to per-group three-column tables;
+    // serial panels stay wide only as reviewed exceptions.
+    const wideTables = wideResultsTables(stem);
+    if (wideTables > 0) {
+      flagged.push({
+        id: q.id,
+        issue: 'wide-results-table',
+        detail: `${wideTables} results table${wideTables > 1 ? 's' : ''} with four or more columns; use one three-column table per group (group label as first header), or record a reviewed exception`,
       });
     }
   }

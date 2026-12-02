@@ -112,6 +112,7 @@ export interface UseInstitutionReturn {
   isUsyd: boolean;
   isUsydMd1: boolean;
   isUsydMd2: boolean;
+  isUsydMd4: boolean;
   isUsmle: boolean;
   /** Universal modules enabled by user */
   enabledModules: string[];
@@ -245,6 +246,7 @@ export function useInstitution(enabled = true): UseInstitutionReturn {
     isUsyd: institution === 'usyd',
     isUsydMd1: institution === 'usyd-md1',
     isUsydMd2: institution === 'usyd-md2',
+    isUsydMd4: institution === 'usyd-md4',
     isUsmle: institution === 'usmle',
     enabledModules,
     setInstitution,

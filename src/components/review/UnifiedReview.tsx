@@ -85,13 +85,14 @@ import { LearningCheckIn } from './LearningCheckIn';
 import { FIRST_REVIEW_ROTATIONS } from '@/lib/study/first-review-highlights';
 import { RotationOnboarding } from './RotationOnboarding';
 import { YearPicker, YearPickerSpace } from './YearPicker';
+import { Year4CheckIn } from './Year4CheckIn';
 import { FlagOverlay } from './FlagOverlay';
 import { FlagButton } from '@/components/ui/FlagButton';
 import { ReviewKeyboardHelp, type ReviewShortcutContext } from './ReviewKeyboardHelp';
 import { CohortPrompt } from './CohortPrompt';
 import { CohortSearchOverlay } from './CohortSearchOverlay';
 import { ProgressPill } from './ProgressPill';
-import { ProgressDrawer } from './ProgressDrawer';
+import { ProgressDrawer, PROGRESS_SHEET_ID, type FocusTopicTarget } from './ProgressDrawer';
 import { reviewProgressPresentation } from './progress-presentation';
 import { progressRotationsForObjective } from './progress-rotation-filter';
 import { dailyGoalMetadata } from '@/lib/study/daily-goals';
@@ -148,6 +149,8 @@ interface UnifiedReviewProps {
   exploring?: boolean;
   /** First run with no year chosen: show the "which year are you in" band. */
   showYearPicker?: boolean;
+  /** Returning Year 4 learner who has not yet set their starting block/specialties. */
+  showYear4CheckIn?: boolean;
   /** Exploring, but whether a year was already answered is still loading: hold the band's space. */
   yearPickerPending?: boolean;
   /** The scheduled block whose exam is booked — rendered first in the focus menu. */
@@ -155,6 +158,10 @@ interface UnifiedReviewProps {
   /** Currently focused rotation (null = All / blended feed). */
   focusRotation?: string | null;
   onFocusRotationChange?: (next: string | null) => void;
+  /** Opens the daily study plan editor (cards a day) from the progress sheet. */
+  onEditPlan?: () => void;
+  /** Focuses review on a topic tapped in the progress sheet. */
+  onFocusTopic?: (topic: FocusTopicTarget) => void;
   /** Set by the offline fallback page — see useReviewSession's option of the same name. */
   allowUnverifiedPack?: boolean;
   /** Authenticated first batch assembled for this exact server render. */
@@ -424,7 +431,7 @@ export function UnifiedReview(props: UnifiedReviewProps) {
     : <UnifiedReviewBody {...props} />;
 }
 
-function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMode = 'mixed', reviewFilter, itemType, media, topics, cluster = null, prepDisabled = false, clusterScope = null, onFeedModeChange, onReviewModeChange, studyableRotations = [], enrollableRotations = [], exploring = false, showYearPicker = false, yearPickerPending = false, examRotation = null, focusRotation = null, onFocusRotationChange, allowUnverifiedPack = false, initialBatch = null, loadTimer = null, cohortSingleTurn = false, boundedQueue = false, replayKey = null, initialCohortSnapshot = null, initialCohortTopicId = null, cohortModuleScoped = false, onCohortTopicNavigate }: UnifiedReviewProps & { initialCohortSnapshot?: CohortProfileSnapshot | null }) {
+function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMode = 'mixed', reviewFilter, itemType, media, topics, cluster = null, prepDisabled = false, clusterScope = null, onFeedModeChange, onReviewModeChange, studyableRotations = [], enrollableRotations = [], exploring = false, showYearPicker = false, showYear4CheckIn = false, yearPickerPending = false, examRotation = null, focusRotation = null, onFocusRotationChange, onEditPlan, onFocusTopic, allowUnverifiedPack = false, initialBatch = null, loadTimer = null, cohortSingleTurn = false, boundedQueue = false, replayKey = null, initialCohortSnapshot = null, initialCohortTopicId = null, cohortModuleScoped = false, onCohortTopicNavigate }: UnifiedReviewProps & { initialCohortSnapshot?: CohortProfileSnapshot | null }) {
   const { data: authSession, status: authStatus } = useSession();
   const isCohortHost = useCohortHost();
   const isGuest = authStatus === 'unauthenticated';
@@ -1116,16 +1123,22 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
     // bar. A rewind of the same id is a different key, so its grade is new.
   }, [presentationKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Drawer state (progress details panel)
+  // Drawer state (overlay progress sheet anchored under the progress chip)
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const progressPillRef = useRef<HTMLButtonElement>(null);
   const [contentBrowserOpen, setContentBrowserOpen] = useState(false);
   const [contentBrowserMounted, setContentBrowserMounted] = useState(false);
   const [showRotationChooser, setShowRotationChooser] = useState(false);
   const [yearPickerDismissed, setYearPickerDismissed] = useState(false);
+  const [year4CheckInDismissed, setYear4CheckInDismissed] = useState(false);
   const [mobileOptionsOpen, setMobileOptionsOpen] = useState(false);
   const mobileOptionsRef = useRef<HTMLDivElement>(null);
   const mobileOptionsPanelRef = useRef<HTMLDivElement>(null);
   const mobileOptionsTriggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [presentationKey, rewindScope]);
 
   useEffect(() => {
     if (!mobileOptionsOpen) return;
@@ -1161,6 +1174,15 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
     flagMode, flagged, flagPending, flagMessage, authExpired, setFlagMode, setFlagMessage, handleFlagSubmit, closeFlag,
     submissionGeneration, submissionStatus, submissionError, image: flagImage,
   } = flagging;
+  const flagReturnRef = useRef<HTMLElement | null>(null);
+  const openFlag = useCallback(() => {
+    flagReturnRef.current = document.activeElement as HTMLElement | null;
+    setFlagMode(true);
+  }, [setFlagMode]);
+  const setFlagModeWithFocus = useCallback((open: boolean) => {
+    if (open) openFlag();
+    else setFlagMode(false);
+  }, [openFlag, setFlagMode]);
   const captureLive = () => {
     if (rewindRef.current.offset !== 0) return;
     liveResume.current = {
@@ -1210,9 +1232,15 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
     setShortcutsOpen(true);
   }, [mobileOptionsOpen]);
 
+  useEffect(() => {
+    const onOpenShortcuts = () => openShortcuts();
+    window.addEventListener('md3:open-shortcuts', onOpenShortcuts);
+    return () => window.removeEventListener('md3:open-shortcuts', onOpenShortcuts);
+  }, [openShortcuts]);
+
   // Keyboard shortcuts
   useReviewKeyboard({
-    disabled: contentBrowserOpen || cohortPromptBlocked,
+    disabled: contentBrowserOpen || cohortPromptBlocked || drawerOpen,
     // The required onboarding dialog owns the keyboard. Passing no item makes
     // Space/Enter/number shortcuts inert while its controls retain native
     // keyboard activation.
@@ -1220,7 +1248,7 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
     cardFullyRevealed,
     mcqResult,
     flagMode,
-    setFlagMode,
+    setFlagMode: setFlagModeWithFocus,
     handleReveal,
     handleCardGrade: activeCardGrading.grade,
     handleCardContinue: () => {
@@ -1313,9 +1341,16 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
     };
     const cardGradeBlocked = !cohortCardDeliveryId && (cardGrading.status === 'saving' || cardGrading.status === 'saved' || cardGrading.status === 'queued');
     const feedbackDraft = flagMessage.slice(0, 1000);
+    const recallObjective = isCard ? universalRecallObjective(item.id) : undefined;
+    const recallAttempt = (response: string, assisted: boolean) => {
+      if (!recallObjective || card.recallEvidence) return;
+      card.commitRecallAttempt({ version: 1, response: response.trim().slice(0, 2000), assisted, assessment: 'learner-reported',
+        omittedComponentIds: recallObjective.components.map(component => component.id) });
+    };
     registerReviewActions({
       state: () => ({
         kind: isCard ? 'card' : 'question', itemId: item.id, presentationId: presentationKey, flagOpen: flagMode, revealed,
+        ...(recallObjective ? { listRecall: true } : {}),
         optionCount: visibleOptions.length, remaining: target === null ? undefined : Math.max(0, target - reviewed),
         feedback: {
           open: flagMode,
@@ -1354,9 +1389,12 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
       },
       reveal: () => {
         if (revealed) return;
-        if (isCard) handleRevealAll();
+        // A list-recall card shows its list only against an attempt: an empty one is its "I don't know" button.
+        if (recallObjective && !card.recallEvidence) recallAttempt('', false);
+        else if (isCard) handleRevealAll();
         else handleMcqSkip();
       },
+      ...(recallObjective && !card.recallEvidence ? { recallAttempt } : {}),
       grade: (confidence) => {
         if (!revealed) return;
         if (isCard) {
@@ -1376,10 +1414,10 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
         if (isCard) continueCard();
         else handleNext();
       },
-      flag: () => setFlagMode(true),
+      flag: () => openFlag(),
       draftFeedback: (text: string) => {
         if (flagPending || (isCohortHost && flagImage.error)) return;
-        if (!flagMode) setFlagMode(true);
+        if (!flagMode) openFlag();
         setFlagMessage(text.slice(0, 1000));
       },
       cancelFeedback: () => closeFlag(),
@@ -1397,7 +1435,7 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
     cardFullyRevealed,
     mcqResult,
     flagMode,
-    setFlagMode,
+    setFlagMode: setFlagModeWithFocus,
     handleReveal,
     handleCardGrade: activeCardGrading.grade,
     handleCardContinue: () => {
@@ -1606,9 +1644,18 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
   // it), which is still what 640-767px needs since the nav only disappears at
   // `md`. From `md` the bar is alone, so 7rem clears it and hands the ~5rem
   // difference back to the figure pane.
-  const bottomPaddingClass =
-    (showCardReveal || showCardGrading || showMcqConfidence || showMcqContinue || showVideoRating || scaffoldWriteStatus !== 'idle' || opaqueWriteStatus !== 'idle')
-      ? 'pb-48 sm:pb-48 md:pb-28'
+  const hasAlwaysFixedFooter =
+    showCardReveal || showCardGrading || showMcqConfidence || showMcqContinue || showVideoRating || scaffoldWriteStatus !== 'idle' || opaqueWriteStatus !== 'idle';
+  const hasPhoneOnlyFooter =
+    !hasAlwaysFixedFooter
+    && (
+      (item.type === 'question' && !mcqResult && !cohortPromptBlocked)
+      || (item.type === 'card' && Boolean(universalRecallObjective(item.id)) && !cardFullyRevealed)
+    );
+  const bottomPaddingClass = hasAlwaysFixedFooter
+    ? 'pb-48 sm:pb-48 md:pb-28'
+    : hasPhoneOnlyFooter
+      ? 'pb-48 sm:pb-48 md:pb-0'
       : '';
 
   // Mirrors RotationFocusSelector's own render gate, so the bar falls back to
@@ -1635,6 +1682,9 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
       {showYearPicker && !yearPickerDismissed && (
         <YearPicker onDone={() => window.location.reload()} onDismiss={() => setYearPickerDismissed(true)} />
       )}
+      {showYear4CheckIn && !year4CheckInDismissed && (!showYearPicker || yearPickerDismissed) && (
+        <Year4CheckIn onDone={() => window.location.reload()} onDismiss={() => setYear4CheckInDismissed(true)} />
+      )}
       {showRotationChooser && (
         <RotationChooserDialog
           rotations={enrollableRotations}
@@ -1651,7 +1701,8 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
           2026-09-10 as the bar visibly thickening mid-session; the FOSS
           distribution scan rejects a learner name here, so the report is
           summarised. Guarded by e2e/review-toolbar-height.spec.ts. */}
-      <ReviewToolbar>
+      <div data-review-toolbar-shell className="sticky top-0 z-30">
+        <ReviewToolbar>
         {/* No Home affordance here: `/` IS this review screen, so a header link
             to it was a guaranteed no-op — and it wore a hamburger glyph, which
             reads as "open a menu". Home stays reachable from the nav rail
@@ -1763,7 +1814,15 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
         {reviewed != null && !isCohortHost && (
             <ProgressPill
               {...displayedProgress}
-              onTap={() => setDrawerOpen(o => !o)}
+              buttonRef={progressPillRef}
+              expanded={drawerOpen}
+              controlsId={PROGRESS_SHEET_ID}
+              plan={displayedProgress.kind === 'daily' ? (sessionProgress.plan ?? null) : null}
+              daysToExam={sessionProgress.daysToExam}
+              onTap={() => {
+                setMobileOptionsOpen(false);
+                setDrawerOpen((o) => !o);
+              }}
             />
         )}
 
@@ -1835,7 +1894,7 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
           <FlagButton
             onClick={() => {
               setMobileOptionsOpen(false);
-              setFlagMode(true);
+              openFlag();
             }}
             disabled={flagPending}
             aria-keyshortcuts="F"
@@ -1852,13 +1911,39 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
               aria-haspopup="dialog"
               aria-expanded={mobileOptionsOpen}
               aria-controls="review-mobile-options"
-              onClick={() => setMobileOptionsOpen((open) => !open)}
+              onClick={() => {
+                setDrawerOpen(false);
+                setMobileOptionsOpen((open) => !open);
+              }}
               className="relative inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--md-outline-variant)] text-base text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)]"
             >
               <span aria-hidden>⋯</span>
             </button>
         </div>
-      </ReviewToolbar>
+        </ReviewToolbar>
+
+        {reviewed != null && !isCohortHost && (
+          <ProgressDrawer
+            open={drawerOpen}
+            onClose={() => setDrawerOpen(false)}
+            anchorRef={progressPillRef}
+            isGuest={isGuest}
+            reviewed={displayedProgress.kind === 'daily' ? displayedProgress.reviewed : serverReviewed}
+            target={target}
+            plan={displayedProgress.kind === 'daily' ? (sessionProgress.plan ?? null) : null}
+            perRotation={perRotation}
+            bookedExam={bookedExam}
+            feedMode={feedMode}
+            scoped={displayedProgress.kind === 'session'}
+            sessionReviewed={stats.total}
+            sessionCorrect={stats.correct}
+            sessionAccuracy={stats.total > 0 ? Math.round(stats.correct / stats.total * 100) : 0}
+            currentRotation={focusRotation}
+            onEditPlan={onEditPlan}
+            onFocusTopic={onFocusTopic}
+          />
+        )}
+      </div>
       {reviewDialogs}
 
       {isAuthenticated && !isCohortHost && process.env.NEXT_PUBLIC_PRACTICE_EXAMS_ENABLED === 'true' && (
@@ -1900,22 +1985,6 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
         <div className="px-4">
           <SessionExpiredPrompt />
         </div>
-      )}
-
-      {/* Expandable drawer below header — per-rotation readiness rows */}
-      {perRotation && perRotation.length > 0 && (
-        <ProgressDrawer
-          open={drawerOpen}
-          reviewed={serverReviewed}
-          target={target}
-          perRotation={perRotation}
-          bookedExam={bookedExam}
-          feedMode={feedMode}
-          scoped={displayedProgress.kind === 'session'}
-          sessionReviewed={stats.total}
-          sessionAccuracy={stats.total > 0 ? Math.round(stats.correct / stats.total * 100) : 0}
-          currentRotation={focusRotation}
-        />
       )}
 
       {/* Submission error banner */}
@@ -1981,6 +2050,7 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
         onSubmit={handleFlagSubmit}
         onClose={closeFlag}
         onFlagMessageChange={setFlagMessage}
+        returnFocusRef={flagReturnRef}
       />
 
       {showExperiencePrompt && (

@@ -40,6 +40,11 @@ export const CONTENT_ROTATION_IDS = [
 ];
 export const EXAM_PREP_ROTATION_IDS: string[] = [];
 
+/** A slug the open distribution serves: its content rotations. */
+export function isRegisteredRotation(slug: string): boolean {
+  return (CONTENT_ROTATION_IDS as readonly string[]).includes(slug);
+}
+
 export function resolveModuleRotation(_year: string, _discipline: string): string {
   void _year;
   void _discipline;

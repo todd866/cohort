@@ -24,11 +24,19 @@ import { hashString } from '@/lib/utils/hash';
 import {
   AHCT_BASELINE_SHARE, ahctShare, isAhctSyllabusSource,
 } from '@/lib/md1-ahct-syllabus';
+import {
+  DEFAULT_YEAR4_MIX,
+  MD4_CORE_STRANDS,
+  MD4_DECK,
+  type Year4MixWeights,
+  type Year4Strand,
+} from '@/lib/md4-program';
 
-/** The fields strand membership may read. Both already ride on every candidate. */
+/** The fields strand membership may read. Already ride on every candidate. */
 export interface StrandIdentity {
   rotation?: string | null;
   sourceFile?: string | null;
+  moduleNodes?: readonly string[] | null;
 }
 
 export interface DeckStrand {
@@ -117,6 +125,69 @@ export interface DeckStrandMixOptions {
   now?: Date;
   /** The learner's own AHCT 4 date (UserRotation 'md1-ahct'); else the provisional date. */
   ahctExamDate?: string | null;
+  /** Optional per-learner weights for `year4` (`User.feedProfile.year4Mix`). */
+  year4Mix?: Year4MixWeights | null;
+}
+
+const YEAR4_ANATOMY_ROTATIONS: ReadonlySet<string> = new Set(['anatomy', 'surgical-sciences']);
+
+function isYear4AnatomyPlateItem(item: StrandIdentity): boolean {
+  return YEAR4_ANATOMY_ROTATIONS.has(item.rotation ?? '');
+}
+
+function classifyYear4Strand(item: StrandIdentity): Year4Strand {
+  const rotation = item.rotation ?? '';
+  if (rotation === 'gp') return 'gp';
+  if (rotation === 'trauma') return 'trauma';
+  if (rotation === 'neurosurg') return 'neurosurg';
+
+  const nodes = item.moduleNodes;
+  const has = (slug: string) => Boolean(nodes?.includes(slug));
+  if (rotation === 'pwh' && has('obgyn')) return 'obgyn';
+  if (has('geriatrics')) return 'geriatrics';
+  if (has('urology')) return 'urology';
+  if (has('trauma')) return 'trauma';
+  if (has('neurosurg')) return 'neurosurg';
+  if (has('neurology')) return 'neurology';
+  if (has('obgyn')) return 'obgyn';
+  return 'gp';
+}
+
+function year4MixFor(weights?: Year4MixWeights | null): DeckStrandMix {
+  const raw = MD4_CORE_STRANDS.map((strand) => {
+    const custom = weights?.[strand];
+    const value = typeof custom === 'number' && Number.isFinite(custom) && custom > 0
+      ? custom
+      : weights
+        ? 0
+        : DEFAULT_YEAR4_MIX[strand];
+    return [strand, value] as const;
+  });
+  const total = raw.reduce((sum, [, value]) => sum + value, 0);
+  const effective = total > 0
+    ? raw
+    : MD4_CORE_STRANDS.map((strand) => [strand, DEFAULT_YEAR4_MIX[strand]] as const);
+  const norm = effective.reduce((sum, [, value]) => sum + value, 0);
+
+  return Object.freeze({
+    strands: Object.freeze([
+      // Raw textbook/cadaver anatomy plates carry 0 target seats so clinical
+      // Year 4 strands take 100% of seats whenever clinical items exist.
+      Object.freeze({ id: 'anatomy', share: 0, matches: isYear4AnatomyPlateItem }),
+      ...effective.slice(0, -1).map(([strand, value]) =>
+        Object.freeze({
+          id: strand,
+          share: value / norm,
+          matches: (item: StrandIdentity) => classifyYear4Strand(item) === strand,
+        }),
+      ),
+      Object.freeze({
+        id: effective[effective.length - 1][0],
+        share: effective[effective.length - 1][1] / norm,
+        matches: () => true,
+      }),
+    ]),
+  });
 }
 
 /**
@@ -140,7 +211,9 @@ export function deckStrandMixFor(
   deck: string | null | undefined,
   options: DeckStrandMixOptions = {},
 ): DeckStrandMix | null {
-  if (!deck || !Object.hasOwn(DECK_STRAND_MIX, deck)) return null;
+  if (!deck) return null;
+  if (deck === MD4_DECK) return year4MixFor(options.year4Mix);
+  if (!Object.hasOwn(DECK_STRAND_MIX, deck)) return null;
   if (deck === MD1_DECK) return md1MixAt(ahctShare(options.now ?? new Date(), options.ahctExamDate));
   return DECK_STRAND_MIX[deck];
 }
@@ -152,15 +225,21 @@ export function deckStrandOf(mix: DeckStrandMix, item: StrandIdentity): string {
   return mix.strands[mix.strands.length - 1].id;
 }
 
-/** Whole seats per strand for `seats` items, by largest remainder (earlier strands win ties). */
-export function strandSeatTargets(mix: DeckStrandMix, seats: number): Map<string, number> {
+/** Whole seats per strand for `seats` items, by largest remainder (seeded or index ties). */
+export function strandSeatTargets(mix: DeckStrandMix, seats: number, seed?: string): Map<string, number> {
   const total = Math.max(0, Math.floor(seats));
   const exact = mix.strands.map((strand, index) => ({ id: strand.id, index, value: strand.share * total }));
   const targets = new Map(exact.map((entry) => [entry.id, Math.floor(entry.value)]));
   let assigned = [...targets.values()].reduce((sum, value) => sum + value, 0);
-  const byRemainder = [...exact].sort((left, right) => (
-    (right.value - Math.floor(right.value)) - (left.value - Math.floor(left.value)) || left.index - right.index
-  ));
+  const byRemainder = [...exact].sort((left, right) => {
+    const remDiff = (right.value - Math.floor(right.value)) - (left.value - Math.floor(left.value));
+    if (Math.abs(remDiff) >= 1e-9) return remDiff;
+    if (seed) {
+      const tie = hashString(`${seed}\0${left.id}`) - hashString(`${seed}\0${right.id}`);
+      if (tie !== 0) return tie;
+    }
+    return left.index - right.index;
+  });
   for (const entry of byRemainder) {
     if (assigned >= total) break;
     targets.set(entry.id, (targets.get(entry.id) ?? 0) + 1);
@@ -286,6 +365,8 @@ export function orderByDeckStrands<T>(items: readonly T[], options: OrderByDeckS
 export interface SelectByDeckStrandsOptions<T> extends DeckStrandMixOptions {
   deck: string | null | undefined;
   identify: (item: T) => StrandIdentity;
+  /** Optional tie-break seed when strands share identical fractional remainders. */
+  seed?: string;
   /** Items that are always kept (a due review), whatever their strand. */
   isPinned?: (item: T) => boolean;
 }
@@ -303,7 +384,7 @@ export function selectByDeckStrands<T>(items: readonly T[], limit: number, optio
   if (items.length <= seats) return [...items];
 
   const chosen = new Set<number>();
-  const targets = strandSeatTargets(mix, seats);
+  const targets = strandSeatTargets(mix, seats, options.seed);
   const strandAt = items.map((item) => deckStrandOf(mix, options.identify(item)));
   for (let index = 0; index < items.length && chosen.size < seats; index += 1) {
     if (!options.isPinned?.(items[index])) continue;

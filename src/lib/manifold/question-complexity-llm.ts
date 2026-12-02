@@ -25,6 +25,10 @@ import { logger } from '@/lib/logger';
 const cache = new Map<string, { profile: LLMComplexityResult; timestamp: number }>();
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
+// Keep User Well-Being clinical triggers on deterministic regex scoring rather than Anthropic egress.
+const WELLBEING_COMPLEXITY_RE =
+  /\b(?:suicid\w*|self[- ]harm\w*|harming\s+(?:herself|himself|themselves|yourself|the\s+baby|her\s+baby)|infanticid\w*|postnatal\s+psychosis|puerperal\s+psychosis|edinburgh\s+postnatal|epds\b|heeadsss\b|intentional\s+overdose|paracetamol\s+overdose|domestic\s+violence|intimate\s+partner\s+violence|sexual\s+assault|non[- ]accidental\s+injur\w*)\b/i;
+
 export interface LLMComplexityResult {
   // Core dimensions (same as ComplexityProfile for compatibility)
   vignetteComplexity: number;
@@ -164,6 +168,14 @@ export async function analyzeComplexityLLM(
     if (cached) {
       return cached;
     }
+  }
+
+  if (WELLBEING_COMPLEXITY_RE.test(`${stem}\n${options.map((o) => o.text).join('\n')}`)) {
+    const regexResult = convertRegexToLLMResult(regexAnalyze(stem, options));
+    if (useCache) {
+      setCache(cacheKey, regexResult);
+    }
+    return regexResult;
   }
 
   try {

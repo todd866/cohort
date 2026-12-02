@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useRef, type RefObject } from 'react';
 import { FlagImageInput, flagImageEvents, type FlagImageController } from '@/components/content/FlagImageInput';
 import { REVIEW_FEEDBACK_DIALOG_MARKER } from '@/lib/review/review-actions';
 
@@ -14,6 +15,7 @@ interface FlagOverlayProps {
   onSubmit: () => void;
   onClose: () => void;
   onFlagMessageChange: (message: string) => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
 export function FlagOverlay({
@@ -25,7 +27,24 @@ export function FlagOverlay({
   onSubmit,
   onClose,
   onFlagMessageChange,
+  returnFocusRef,
 }: FlagOverlayProps) {
+  const wasOpenRef = useRef(false);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true;
+      previousFocusRef.current = returnFocusRef?.current ?? (document.activeElement as HTMLElement | null);
+      return;
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      const target = returnFocusRef?.current ?? previousFocusRef.current;
+      if (target?.isConnected) target.focus();
+    }
+  }, [isOpen, returnFocusRef]);
+
   if (!isOpen) return null;
 
   return (

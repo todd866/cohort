@@ -1,3 +1,4 @@
+import { isEmbeddedApp } from '@/lib/embedded-app';
 import type { ReviewMedia } from './review-intent';
 
 /**
@@ -316,7 +317,8 @@ export class ReviewLoadTimer {
     const standalone =
       typeof window !== 'undefined'
       && (
-        window.matchMedia('(display-mode: standalone)').matches
+        isEmbeddedApp()
+        || Boolean(window.matchMedia?.('(display-mode: standalone)')?.matches)
         || (navigator as { standalone?: boolean }).standalone === true
       );
     reportReviewLoad(

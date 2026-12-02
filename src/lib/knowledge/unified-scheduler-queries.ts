@@ -13,6 +13,7 @@ import { withDefaultQuestionServingPolicy } from '@/lib/questions/source-policy'
 import { userIdCanAccessPrivateSources } from '@/lib/questions/private-access';
 import { withoutRawPublicUsmleQuestions } from '@/lib/usmle/raw-question-boundary';
 import { sessionCandidateItemWhere } from '@/lib/knowledge/session-candidate-scope';
+import { targetModuleNodesForRotation } from '@/lib/cross-source-rotations';
 import { imagePromptCardWhere, clipPromptCardWhere } from '@/lib/study/servable-pool';
 import { mediaCandidateWhere } from '@/lib/study/media-review';
 import type { ReviewMedia } from '@/lib/review/review-intent';
@@ -37,9 +38,93 @@ import { cardDueForSelectionWhere } from '@/lib/knowledge/card-due-eligibility';
 import type { UnifiedSessionSelectionDeterminism } from './unified-scheduler-types';
 import { shuffleForSelection } from './unified-scheduler-config';
 import { deckStrandMixFor, selectByDeckStrands } from '@/lib/study/deck-strand-mix';
+import type { Year4MixWeights } from '@/lib/md4-program';
 
-/** Question rows read for a strand-mixed deck: more than such a deck holds today. */
-const STRAND_MIX_QUESTION_POOL = 1000;
+/** Question rows read for a strand-mixed deck: covers multi-source Year 4 pools. */
+const STRAND_MIX_QUESTION_POOL = 3000;
+
+export type ComposedDeckStrandCard = CardCandidate & {
+  rotation: string;
+  moduleNodes: string[];
+  firstSightAtSelection: boolean;
+};
+
+const CLUSTER_CARD_SELECT = {
+  id: true,
+  rotation: true,
+  moduleNodes: true,
+  clusterId: true,
+  similarCards: true,
+  topics: true,
+  sourceFile: true,
+  importance: true,
+  complexity: true,
+  variantGroupId: true,
+  variantIndex: true,
+  variantType: true,
+} as const;
+
+type ClusterCardRow = {
+  id: string;
+  rotation: string;
+  moduleNodes: string[];
+  clusterId: string | null;
+  similarCards: unknown;
+  topics: string[];
+  sourceFile: string | null;
+  importance: number;
+  complexity: number;
+  variantGroupId: string | null;
+  variantIndex: number | null;
+  variantType: string | null;
+};
+
+function buildCardFilterGates(options: {
+  onlyCardIds?: readonly string[];
+  practiceLocale?: 'au' | 'us';
+  isCopyrightTier?: boolean;
+  media?: ReviewMedia;
+  imageTrust?: AccessTier;
+}) {
+  const locale = options.practiceLocale ?? 'au';
+  const localeWhere = practiceLocaleWhere(locale);
+  const tierGates = [
+    imagePromptCardWhere(options.isCopyrightTier === true),
+    clipPromptCardWhere(options.isCopyrightTier === true),
+    mediaCandidateWhere(options.media, options.isCopyrightTier === true, options.imageTrust),
+  ].filter((gate) => Object.keys(gate).length > 0);
+  return {
+    andFilters: [
+      localeWhere,
+      ...tierGates,
+      ...(options.onlyCardIds ? [{ id: { in: [...options.onlyCardIds] } }] : []),
+    ],
+    excludedTopicsNot: { topics: { hasSome: [...EXCLUDED_TOPICS] } },
+  };
+}
+
+function toClusterCardCandidate(
+  card: ClusterCardRow,
+  firstSightAtSelection: boolean,
+): ComposedDeckStrandCard {
+  return {
+    id: card.id,
+    // The card's own source partition: a composed deck's companion cards
+    // carry their home rotation, which strand membership reads.
+    rotation: card.rotation,
+    moduleNodes: card.moduleNodes,
+    clusterId: card.clusterId,
+    similarCards: card.similarCards,
+    topics: card.topics,
+    sourceFile: card.sourceFile,
+    importance: card.importance,
+    complexity: card.complexity,
+    variantGroupId: card.variantGroupId,
+    variantIndex: card.variantIndex,
+    variantType: card.variantType,
+    firstSightAtSelection,
+  };
+}
 
 // =============================================================================
 // Helper Functions
@@ -58,6 +143,7 @@ export async function getCardsForCluster(
     onlyCardIds?: readonly string[];
     preferWeak?: boolean;
     minComplexity?: number;
+    exactComplexity?: number;
     now?: Date;
     selectionDeterminism?: UnifiedSessionSelectionDeterminism;
     media?: ReviewMedia;
@@ -69,22 +155,15 @@ export async function getCardsForCluster(
     /** A week-scoped session (`?week=N`) reads only that week's cards. */
     week?: number;
   },
-): Promise<Array<CardCandidate & { rotation: string; firstSightAtSelection: boolean }>> {
+): Promise<Array<CardCandidate & { rotation: string; moduleNodes: string[]; firstSightAtSelection: boolean }>> {
   const excludedIds = options.selectedCardIds.size > 0 ? [...options.selectedCardIds] : undefined;
   // Same topics gate every other read path applies — without it the cluster
   // fallback can serve _needs-image / _incomplete-data cards.
-  const excludedTopicsNot = { topics: { hasSome: [...EXCLUDED_TOPICS] } };
-  const locale = options.practiceLocale ?? 'au';
-  const localeWhere = practiceLocaleWhere(locale);
-  const selectionNow = options.now ?? new Date();
   // Prompt-media gates, the same ones the concept path applies in
   // bulkFetchCandidates. They live in the AND arm because each returns its own
   // `OR` key, which would clobber the rotation scope's `OR` if spread alongside.
-  const tierGates = [
-    imagePromptCardWhere(options.isCopyrightTier === true),
-    clipPromptCardWhere(options.isCopyrightTier === true),
-    mediaCandidateWhere(options.media, options.isCopyrightTier === true, options.imageTrust),
-  ].filter((gate) => Object.keys(gate).length > 0);
+  const { andFilters, excludedTopicsNot } = buildCardFilterGates(options);
+  const selectionNow = options.now ?? new Date();
 
   const [newCards, weakCards] = await Promise.all([
     findManyCards(ownerPrivateOrSharedCardScope(userId), {
@@ -101,27 +180,17 @@ export async function getCardsForCluster(
         ...(options.week !== undefined ? { week: options.week } : {}),
         deletedAt: null,
         shelvedAt: null,
-        AND: [localeWhere, ...tierGates, ...(options.onlyCardIds ? [{ id: { in: [...options.onlyCardIds] } }] : [])],
+        AND: andFilters,
         ...(excludedIds ? { id: { notIn: excludedIds } } : {}),
-        ...(options.minComplexity != null
-          ? { complexity: { gte: options.minComplexity } }
-          : {}),
+        ...(options.exactComplexity != null
+          ? { complexity: options.exactComplexity }
+          : options.minComplexity != null
+            ? { complexity: { gte: options.minComplexity } }
+            : {}),
         progress: { none: { userId } },
         NOT: excludedTopicsNot,
       },
-      select: {
-        id: true,
-        rotation: true,
-        clusterId: true,
-        similarCards: true,
-        topics: true,
-        sourceFile: true,
-        importance: true,
-        complexity: true,
-        variantGroupId: true,
-        variantIndex: true,
-        variantType: true,
-      },
+      select: CLUSTER_CARD_SELECT,
       orderBy: { complexity: 'asc' },
       take: maxCandidates,
     }),
@@ -145,30 +214,20 @@ export async function getCardsForCluster(
           ...(options.week !== undefined ? { week: options.week } : {}),
           deletedAt: null,
           shelvedAt: null,
-          AND: [localeWhere, ...tierGates, ...(options.onlyCardIds ? [{ id: { in: [...options.onlyCardIds] } }] : [])],
+          AND: andFilters,
           ...(excludedIds ? { id: { notIn: excludedIds } } : {}),
-          ...(options.minComplexity != null
-            ? { complexity: { gte: options.minComplexity } }
-            : {}),
+          ...(options.exactComplexity != null
+            ? { complexity: options.exactComplexity }
+            : options.minComplexity != null
+              ? { complexity: { gte: options.minComplexity } }
+              : {}),
           NOT: excludedTopicsNot,
         },
       ),
       orderBy: [{ retrievalStrength: 'asc' }],
       select: {
         card: {
-          select: {
-            id: true,
-            rotation: true,
-            clusterId: true,
-            similarCards: true,
-            topics: true,
-            sourceFile: true,
-            importance: true,
-            complexity: true,
-            variantGroupId: true,
-            variantIndex: true,
-            variantType: true,
-          },
+          select: CLUSTER_CARD_SELECT,
         },
       },
       take: maxCandidates,
@@ -190,32 +249,200 @@ export async function getCardsForCluster(
   const firstSightCardIds = new Set(newCards.map((card) => card.id));
   if (options.preferWeak) combined.sort((a, b) => Number(firstSightCardIds.has(a.id)) - Number(firstSightCardIds.has(b.id)));
   const seen = new Set<string>();
-  const selected: Array<CardCandidate & { rotation: string; firstSightAtSelection: boolean }> = [];
+  const selected: Array<CardCandidate & { rotation: string; moduleNodes: string[]; firstSightAtSelection: boolean }> = [];
 
   for (const card of combined) {
     if (selected.length >= maxCandidates) break;
     if (seen.has(card.id)) continue;
     seen.add(card.id);
     if (options.selectedCardIds.has(card.id)) continue;
-    selected.push({
-      id: card.id,
-      // The card's own source partition: a composed deck's companion cards
-      // carry their home rotation, which strand membership reads.
-      rotation: card.rotation,
-      clusterId: card.clusterId,
-      similarCards: card.similarCards,
-      topics: card.topics,
-      sourceFile: card.sourceFile,
-      importance: card.importance,
-      complexity: card.complexity,
-      variantGroupId: card.variantGroupId,
-      variantIndex: card.variantIndex,
-      variantType: card.variantType,
-      firstSightAtSelection: firstSightCardIds.has(card.id),
-    });
+    selected.push(toClusterCardCandidate(card, firstSightCardIds.has(card.id)));
   }
 
   return selected;
+}
+
+/**
+ * Fetch bounded due + per-strand unseen cards for a multi-target composed deck
+ * (such as `year4`) in one parallel batch rather than iterating every cluster.
+ */
+export async function getCardsForComposedDeckStrands(
+  userId: string,
+  rotation: string,
+  strandIds: readonly string[],
+  targetCardCount: number,
+  options: {
+    selectedCardIds: Set<string>;
+    onlyCardIds?: readonly string[];
+    minComplexity?: number;
+    exactComplexity?: number;
+    now?: Date;
+    selectionDeterminism?: UnifiedSessionSelectionDeterminism;
+    media?: ReviewMedia;
+    imageTrust?: AccessTier;
+    isCopyrightTier?: boolean;
+    practiceLocale?: 'au' | 'us';
+    crossSourceRotations?: readonly string[];
+    crossSourceMappingMode?: 'adjacent' | 'open';
+    week?: number;
+    excludeSourceRotations?: ReadonlySet<string>;
+    maxNewCards?: number;
+  },
+): Promise<{ dueCards: ComposedDeckStrandCard[]; newCards: ComposedDeckStrandCard[] }> {
+  const excludedIds = options.selectedCardIds.size > 0 ? [...options.selectedCardIds] : undefined;
+  const { andFilters, excludedTopicsNot } = buildCardFilterGates(options);
+  const selectionNow = options.now ?? new Date();
+  const mappingMode = options.crossSourceMappingMode ?? 'adjacent';
+  const allCross = options.crossSourceRotations ?? [];
+  const excludedSources = options.excludeSourceRotations;
+  const clinicalCross = excludedSources && excludedSources.size > 0
+    ? allCross.filter((r) => !excludedSources.has(r))
+    : [...allCross];
+
+  const baseWhere = {
+    ...(options.week !== undefined ? { week: options.week } : {}),
+    deletedAt: null,
+    shelvedAt: null,
+    AND: andFilters,
+    ...(excludedIds ? { id: { notIn: excludedIds } } : {}),
+    ...(options.exactComplexity != null
+      ? { complexity: options.exactComplexity }
+      : options.minComplexity != null
+        ? { complexity: { gte: options.minComplexity } }
+        : {}),
+    NOT: excludedTopicsNot,
+  };
+
+  const scope = ownerPrivateOrSharedCardScope(userId);
+  const dueLimit = Math.max(targetCardCount * 5, 40);
+  const newLimitPerStrand = Math.max(targetCardCount * 2, 16);
+  const includeNew = options.maxNewCards !== 0;
+  // Always query the deck's own native rotation (and companion cards tagging
+  // it directly) alongside its clinical strands. Otherwise a composed deck
+  // whose strands are distinct slugs from `rotation` (e.g. `year4`) never
+  // fetches its own native cards — and returns empty whenever
+  // `crossSourceRotations` is empty (such as cache/offline-pack builds).
+  const queryTargets = strandIds.includes(rotation)
+    ? [...strandIds]
+    : [...strandIds, rotation];
+
+  const [dueRows, strandNewResults] = await Promise.all([
+    prisma.cardProgress.findMany({
+      where: scopedCardProgressWhere(
+        scope,
+        {
+          userId,
+          suppressed: false,
+          flagged: false,
+          status: { notIn: ['retired'] },
+          ...cardDueForSelectionWhere(selectionNow),
+        },
+        {
+          ...sessionCandidateItemWhere(rotation, clinicalCross, mappingMode),
+          ...baseWhere,
+        },
+      ),
+      orderBy: [{ retrievalStrength: 'asc' }],
+      select: {
+        card: { select: CLUSTER_CARD_SELECT },
+      },
+      take: dueLimit,
+    }),
+    includeNew
+      ? Promise.all(
+          queryTargets.map(async (strandId) => {
+            const orArms: Array<
+              | { rotation: string }
+              | { rotation: { in: string[] }; moduleNodes: { has: string } }
+            > = [];
+            if (strandId === rotation || clinicalCross.includes(strandId)) {
+              orArms.push({ rotation: strandId });
+            }
+            if (clinicalCross.length > 0) {
+              orArms.push({ rotation: { in: clinicalCross }, moduleNodes: { has: strandId } });
+            }
+            if (orArms.length === 0) return { strandId, rows: [] as ClusterCardRow[] };
+            const rows = await findManyCards(scope, {
+              where: {
+                OR: orArms,
+                ...baseWhere,
+                progress: { none: { userId } },
+              },
+              select: CLUSTER_CARD_SELECT,
+              orderBy: { complexity: 'asc' },
+              take: newLimitPerStrand,
+            });
+            return { strandId, rows };
+          }),
+        )
+      : Promise.resolve([] as Array<{ strandId: string; rows: ClusterCardRow[] }>),
+  ]);
+
+  const seenIds = new Set<string>(options.selectedCardIds);
+  const dueCards: ComposedDeckStrandCard[] = [];
+  for (const row of shuffleForSelection(
+    dueRows.map((entry) => entry.card),
+    options.selectionDeterminism,
+    `composed-strand\0${rotation}\0due`,
+  )) {
+    if (seenIds.has(row.id)) continue;
+    seenIds.add(row.id);
+    dueCards.push(toClusterCardCandidate(row, false));
+  }
+
+  const newCards: ComposedDeckStrandCard[] = [];
+  for (const { strandId, rows } of strandNewResults) {
+    for (const row of shuffleForSelection(
+      rows,
+      options.selectionDeterminism,
+      `composed-strand\0${rotation}\0new\0${strandId}`,
+    )) {
+      if (seenIds.has(row.id)) continue;
+      seenIds.add(row.id);
+      newCards.push(toClusterCardCandidate(row, true));
+    }
+  }
+
+  if (dueCards.length === 0 && newCards.length === 0 && excludedSources && excludedSources.size > 0) {
+    return getCardsForComposedDeckStrands(userId, rotation, strandIds, targetCardCount, {
+      ...options,
+      excludeSourceRotations: undefined,
+    });
+  }
+
+  // Degrade if the weighted positive strands yielded no cards (e.g. a custom
+  // mix zero-weighted every strand that still has supply): query the full
+  // rotation + entitled strand-module scope in one bounded pass.
+  if (dueCards.length === 0 && newCards.length === 0 && includeNew) {
+    const targetModules = targetModuleNodesForRotation(rotation);
+    const directStrandRotations = allCross.filter((source) => targetModules.includes(source));
+    const scopeWhere = sessionCandidateItemWhere(rotation, allCross, mappingMode);
+    const fallbackOr = [
+      ...scopeWhere.OR,
+      ...(directStrandRotations.length > 0 ? [{ rotation: { in: directStrandRotations } }] : []),
+    ];
+    const fallbackRows = await findManyCards(scope, {
+      where: {
+        OR: fallbackOr,
+        ...baseWhere,
+        progress: { none: { userId } },
+      },
+      select: CLUSTER_CARD_SELECT,
+      orderBy: { complexity: 'asc' },
+      take: newLimitPerStrand,
+    });
+    for (const row of shuffleForSelection(
+      fallbackRows,
+      options.selectionDeterminism,
+      `composed-strand\0${rotation}\0fallback`,
+    )) {
+      if (seenIds.has(row.id)) continue;
+      seenIds.add(row.id);
+      newCards.push(toClusterCardCandidate(row, true));
+    }
+  }
+
+  return { dueCards, newCards };
 }
 
 export async function getUnseenScaffoldsForClusters(
@@ -278,10 +505,12 @@ export async function getQuestionsForRotation(
     imageTrust?: AccessTier;
     isCopyrightTier?: boolean;
     week?: number;
+    year4Mix?: Year4MixWeights | null;
   }
 ): Promise<Array<{
   id: string;
   rotation: string;
+  moduleNodes: string[];
   sourceFile: string | null;
   topics: string[];
   variantGroupId: string | null;
@@ -297,7 +526,7 @@ export async function getQuestionsForRotation(
   // A deck with a strand mix (deck-strand-mix.ts) needs both strands in the
   // pool, and a newest-first window of a few dozen rows can hold only one. Its
   // whole question pool is a few hundred narrow rows, so read it all.
-  const strandMix = deckStrandMixFor(rotation);
+  const strandMix = deckStrandMixFor(rotation, { year4Mix: options.year4Mix });
   const poolSize = strandMix
     ? Math.max(STRAND_MIX_QUESTION_POOL, limit * 10)
     : Math.max(30, limit * 10);
@@ -322,6 +551,7 @@ export async function getQuestionsForRotation(
     select: {
       id: true,
       rotation: true,
+      moduleNodes: true,
       topics: true,
       variantGroupId: true,
       variantType: true,
@@ -383,10 +613,15 @@ export async function getQuestionsForRotation(
         48,
         familiarity,
       );
+  const questionSeed = options.selectionDeterminism
+    ? `serving:${options.selectionDeterminism.seed}\0questions`
+    : `serving:${userId}:${new Date().toISOString().slice(0, 13)}\0questions`;
   const selected = strandMix
     ? selectByDeckStrands(variantSelected, limit, {
         deck: rotation,
-        identify: (q) => ({ rotation: q.rotation, sourceFile: q.sourceFile }),
+        seed: questionSeed,
+        year4Mix: options.year4Mix,
+        identify: (q) => ({ rotation: q.rotation, sourceFile: q.sourceFile, moduleNodes: q.moduleNodes }),
       })
     : variantSelected;
   if (familiarity && counter) {
@@ -402,6 +637,7 @@ export async function getQuestionsForRotation(
   return selected.map((q) => ({
     id: q.id,
     rotation: q.rotation,
+    moduleNodes: q.moduleNodes,
     sourceFile: q.sourceFile ?? null,
     topics: q.topics,
     variantGroupId: q.variantGroupId,

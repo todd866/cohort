@@ -61,10 +61,22 @@ const INTERNAL_ONLY_INDIRECT_EGRESS = new Set([
   'src/app/api/study/unified-session/route.ts',
 ]);
 
+/**
+ * Request handlers whose body moved out of a route file into a server module
+ * that routes call. They are scanned exactly like a route: the content-flag
+ * write path (snapshotting Card.front) is shared by POST /api/content/flag and
+ * POST /api/v1/me/flags.
+ */
+const ROUTE_EXTRACTED_HANDLERS = [
+  'src/lib/flags/create-content-flag.server.ts',
+];
+
 describe('raw USMLE reinforcement Card egress inventory', () => {
   it('requires the lineage resolver in every direct route/page that selects Card answer content', () => {
-    const directEgressSources = walk('src/app')
-      .filter((relativePath) => /(?:route\.ts|page\.tsx?)$/.test(relativePath))
+    const directEgressSources = [
+      ...walk('src/app').filter((relativePath) => /(?:route\.ts|page\.tsx?)$/.test(relativePath)),
+      ...ROUTE_EXTRACTED_HANDLERS,
+    ]
       .filter((relativePath) => {
         const source = read(relativePath);
         const selectsFrontOrBack = /\b(?:front|back|backs)\s*:\s*true\b/.test(source);
@@ -90,9 +102,9 @@ describe('raw USMLE reinforcement Card egress inventory', () => {
     // covered by src/app/api/retired-medkit-routes.test.ts. The public Step 1
     // artifact retains only its reviewed content-flag consumer.
     if (fs.existsSync(path.join(ROOT, 'FOSS-DISTRIBUTION-MANIFEST.json'))) {
-      expect(directEgressSources).toEqual(['src/app/api/content/flag/route.ts']);
+      expect(directEgressSources).toEqual(['src/lib/flags/create-content-flag.server.ts']);
     } else {
-      expect(directEgressSources).toContain('src/app/api/content/flag/route.ts');
+      expect(directEgressSources).toContain('src/lib/flags/create-content-flag.server.ts');
       expect(directEgressSources.length).toBeGreaterThanOrEqual(14);
     }
   });

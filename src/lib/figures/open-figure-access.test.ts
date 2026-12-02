@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { REVIEWED_LOCAL_ANATOMY_FIGURE, isOpenFigurePath } from './open-figure-access';
+import {
+  REVIEWED_LOCAL_ANATOMY_FIGURE,
+  isLitflFigurePath,
+  isOpenFigurePath,
+  litflFigureFilename,
+  rewriteLitflFigureUrl,
+} from './open-figure-access';
 import originalFigurePaths from './original-figure-paths.json';
 import { getOriginalFigure, originalFigureManifest } from './original-figure-manifest';
 
@@ -45,6 +51,37 @@ describe('isOpenFigurePath', () => {
   it('rejects a non-string input', () => {
     expect(isOpenFigurePath(undefined)).toBe(false);
     expect(isOpenFigurePath(null)).toBe(false);
+  });
+
+  it('keeps CC BY-NC-SA LITFL paths out of the FOSS/Cohort open allow-list', () => {
+    expect(isOpenFigurePath('/figures/litfl/hyperkalemia-severe.jpg')).toBe(false);
+  });
+});
+
+describe('LITFL same-origin figure helpers', () => {
+  const legacyUrl = 'https://pub-0123456789abcdef0123456789abcdef.r2.dev/litfl/hyperkalemia-severe.jpg';
+
+  it('rewrites a legacy public-R2 LITFL URL to the same-origin /figures/litfl/ route', () => {
+    expect(rewriteLitflFigureUrl(legacyUrl)).toBe('/figures/litfl/hyperkalemia-severe.jpg');
+    expect(isLitflFigurePath('/figures/litfl/hyperkalemia-severe.jpg')).toBe(true);
+    expect(litflFigureFilename('/figures/litfl/hyperkalemia-severe.jpg')).toBe('hyperkalemia-severe.jpg');
+  });
+
+  it('leaves rights-managed, traversal, and non-LITFL URLs untouched and rejected', () => {
+    for (const value of [
+      '/figures/anking/note-media.jpg',
+      '/figures/restricted/secret.jpg',
+      '/figures/litfl/../anking/secret.jpg',
+      '/figures/litfl/%2e%2e/secret.jpg',
+      '/figures/litfl/nested/a.jpg',
+      '/figures/litfl/script.html',
+      'https://example.com/litfl/hyperkalemia-severe.jpg',
+    ]) {
+      expect(isLitflFigurePath(value), value).toBe(false);
+      expect(rewriteLitflFigureUrl(value), value).toBe(value);
+    }
+    expect(rewriteLitflFigureUrl(null)).toBeNull();
+    expect(rewriteLitflFigureUrl(undefined)).toBeUndefined();
   });
 });
 

@@ -89,7 +89,7 @@ export async function tryFirstReviewHighlights(
       const hydration = await loadScheduledItemHydrationData({
         userId: ctx.userId, scheduledItems: scheduled,
         deliveryContext: { userId: ctx.userId, rotation, practiceLocale: ctx.practiceLocale, weekFilter: null,
-          learnerItemPrediction: learnerItemPredictionFor(ctx) },
+          learnerItemPrediction: learnerItemPredictionFor(ctx), servingJurisdiction: ctx.servingJurisdiction ?? null },
       });
       const hydrated = await hydrateScheduledItems(scheduled, hydration, { rotation }, null, trust);
       return hydrated.flatMap(item => {

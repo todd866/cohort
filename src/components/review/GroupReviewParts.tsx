@@ -354,7 +354,11 @@ export const GroupOptionsFooter = memo(function GroupOptionsFooter({
   onSelectOption: (label: string) => void;
 }) {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[var(--md-surface)] border-t border-[var(--md-outline-variant)] p-3 max-h-[55vh] overflow-y-auto">
+    <div
+      data-review-footer
+      className="fixed left-0 right-0 md:left-20 z-50 bg-[var(--md-surface)] border-t border-[var(--md-outline-soft)] p-3 max-h-[55vh] overflow-y-auto shadow-[0_-10px_28px_rgba(21,35,46,0.08)] safe-area-pb"
+      style={{ bottom: 'var(--md-review-footer-bottom, 0px)' }}
+    >
       <div className="max-w-2xl mx-auto space-y-2">
         {displayOptions.map((option, index) => {
           const numLabel = index + 1;

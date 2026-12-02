@@ -12,9 +12,12 @@ import { inPlayStudyRotations } from '@/lib/study/in-play-rotations';
 import { USMLE_STEP1_OPEN_ROTATION } from '@/lib/usmle/raw-question-boundary';
 import { reviewMenuRotations, type ReviewMenuChoice } from '@/lib/study/review-menu';
 import { isMd1Program, MD1_DECK } from '@/lib/md1-program';
+import { isMd4Program, MD4_DECK } from '@/lib/md4-program';
 
 export interface ReviewMenuViewer {
   email: string | null;
+  /** Optional verified alias emails for personal-deck entitlements. */
+  emails?: readonly (string | null | undefined)[];
   imageTier: string | null | undefined;
   activeModules: readonly string[];
   track: number | null;
@@ -29,7 +32,7 @@ export interface ReviewMenuViewer {
 
 function viewerOf(user: ReviewMenuViewer): PersonalRotationViewer {
   return {
-    emails: [user.email],
+    emails: user.emails ? [user.email, ...user.emails] : [user.email],
     imageTier: user.imageTier ?? null,
   };
 }
@@ -83,8 +86,9 @@ export function buildReviewMenu(user: ReviewMenuViewer, now: Date = new Date()):
   choices: ReviewMenuChoice[];
 } {
   const md1 = isMd1Program(user.institution);
-  // A first-year has no Year 3 block, whatever track the chooser left behind.
-  const calendar = md1 ? null : calendarRotation(user.track, now);
+  const md4 = isMd4Program(user.institution);
+  // First-year and fourth-year learners have no Year 3 block, whatever track the chooser left.
+  const calendar = (md1 || md4) ? null : calendarRotation(user.track, now);
   const early = inEarlyYears(user.institution);
   const authorized = authorizedStudyRotations(user).filter((slug) => early || !EARLY_YEAR_DECK.test(slug));
   const alwaysOfferGsse = user.imageTier === 'copyright' && authorized.includes('surgical-sciences');
@@ -93,13 +97,17 @@ export function buildReviewMenu(user: ReviewMenuViewer, now: Date = new Date()):
     calendarRotation: calendar,
     saved: user.reviewMenuCustomized ? relevantMenuSlugs(user.reviewMenuModules, user, now) : null,
     known: user.reviewMenuKnownDecks ?? null,
-    program: md1 ? 'md1' : null,
+    program: md1 ? 'md1' : md4 ? 'md4' : null,
   });
   // GSSE is a shared copyright-tier choice, including saved and MD1 menus.
   // This changes visibility only; selecting it still uses the enrollment API.
   if (alwaysOfferGsse && !menu.includes('surgical-sciences')) menu.push('surgical-sciences');
   const orderedMenu = orderFocusOptions(menu);
-  const pinned = md1 ? (menu.includes(MD1_DECK) ? MD1_DECK : null) : calendar;
+  const pinned = md1
+    ? (menu.includes(MD1_DECK) ? MD1_DECK : null)
+    : md4
+      ? (menu.includes(MD4_DECK) ? MD4_DECK : null)
+      : calendar;
   // The booked block is usually authorized already; listing it twice showed
   // two pinned rows for one block.
   const catalog = orderFocusOptions([

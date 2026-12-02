@@ -1,5 +1,6 @@
 import { Fragment, ReactNode } from 'react';
 import { normalizeAngleBracketEscapes } from '@/lib/normalize-angle-bracket-escapes';
+import { linkNswPolicyCodes } from '@/lib/nsw-policy-links';
 
 /**
  * Parse a range string like "7.35–7.45" or "35–45" or "<2" into bounds.
@@ -296,6 +297,15 @@ export type LeafRenderer = (text: string) => ReactNode;
 const defaultLeaf: LeafRenderer = (text: string) => text;
 
 /**
+ * Every leaf links NSW Health policy codes (PD/GL/IB) before the caller's
+ * renderer sees the text, so a glossary leaf never tokenises a code and a
+ * default leaf still gets the link. See `nsw-policy-links.tsx`.
+ */
+function withPolicyLinks(leaf: LeafRenderer): LeafRenderer {
+  return (text: string) => linkNswPolicyCodes(text, leaf);
+}
+
+/**
  * Renders inline markdown (bold, italic, tables) as React elements.
  * Handles **bold**, *italic*, HTML entities, and markdown tables.
  *
@@ -305,7 +315,7 @@ const defaultLeaf: LeafRenderer = (text: string) => text;
  *   render abbreviation tooltips.
  */
 export function InlineMarkdown({ text, leafRenderer }: { text: string; leafRenderer?: LeafRenderer }): ReactNode {
-  const leaf = leafRenderer ?? defaultLeaf;
+  const leaf = withPolicyLinks(leafRenderer ?? defaultLeaf);
 
   // First decode HTML entities
   const decoded = normalizeMarkdownSource(text);
@@ -329,7 +339,7 @@ export function InlineMarkdown({ text, leafRenderer }: { text: string; leafRende
  * the MCQ view puts a stem's results block in the side pane beside the stem.
  */
 export function MarkdownTable({ table, leafRenderer }: { table: ParsedTable; leafRenderer?: LeafRenderer }): ReactNode {
-  const leaf = leafRenderer ?? defaultLeaf;
+  const leaf = withPolicyLinks(leafRenderer ?? defaultLeaf);
   const parsed = table;
   // Detect "Normal" / "Reference" column for color-coding
   const normalHeaders = ['normal', 'normal range', 'reference', 'ref'];

@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { reviewChallengePreference } from '@/lib/study/review-challenge-preference';
 import { isCohortHostname } from '@/lib/institution';
 import { logger } from '@/lib/logger';
+import { publicRequestHostname } from '@/lib/request-url';
 
 const select = { reviewChallenge: true, reviewChallengeRevision: true } as const;
 
@@ -15,7 +16,7 @@ function json(body: unknown, status = 200) {
 }
 
 function requireCohortHost(request: NextRequest): NextResponse | null {
-  return isCohortHostname(new URL(request.url).hostname)
+  return isCohortHostname(publicRequestHostname(request))
     ? null
     : json({ error: 'Not found' }, 404);
 }

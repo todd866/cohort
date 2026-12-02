@@ -440,8 +440,11 @@ function patternMatch(question: string): string {
       /^Which\s+([\w\s]+?)\s+(is|are|does|was|were|has|have|had|would be|should be|can|could|may|might|will|best (?:reflects|describes|matches|explains|fits|predicts)|MOST (?:likely|accurately|commonly|appropriately)|confirms?|treats?|causes?|produces?|prevents?|reduces?|increases?|decreases?|reverses?|stops?|starts?|triggers?|inhibits?|activates?|blocks?|antagoni[sz]es?|stimulates?|requires?|indicates?|suggests?|distinguishes?|differentiates?|results? in|leads? to)\s+(.*?)\s*\?$/i
     );
     if (m) {
-      const nounPhrase = m[1].trim();
-      const verb = m[2].trim();
+      // A trailing adverb belongs to the verb: "Which pathogen typically produces"
+      // reads "The pathogen that typically produces", not "pathogen typically that".
+      const adverb = m[1].trim().match(/^(.*?)\s+(typically|usually|best|most|commonly|classically|characteristically|often|mainly|primarily|chiefly|most commonly|most likely)$/i);
+      const nounPhrase = (adverb ? adverb[1] : m[1]).trim();
+      const verb = (adverb ? `${adverb[2]} ${m[2]}` : m[2]).trim();
       const rest = m[3].trim();
       return `The ${nounPhrase} that ${verb} ${rest} is [___].`;
     }

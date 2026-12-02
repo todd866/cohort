@@ -9,6 +9,7 @@ import { userIdCanAccessRequestedRotations } from '@/lib/personal-rotation-acces
 import { isSessionCandidateItem } from '@/lib/knowledge/session-candidate-scope';
 import { EXCLUDED_POOL_TOPICS } from './servable-pool';
 import type { UnifiedItem, SessionContext } from './unified-session-types';
+import { applyCardRowVariant, applyQuestionRowVariant, type AppliedJurisdictionVariant } from '@/lib/jurisdiction-variant-serving';
 
 /** Clinical bodies are current database state, never a bundled/cache fallback. */
 export const CURRENT_QUESTION_CONTENT_SELECT = {
@@ -26,7 +27,7 @@ export const CURRENT_CARD_CONTENT_SELECT = {
 } as const;
 
 export type CurrentContentContext = Pick<SessionContext, 'userId' | 'rotation' | 'practiceLocale' | 'weekFilter'> & Partial<Pick<
-  SessionContext, 'crossSourceRotations' | 'crossSourceMappingMode' | 'media' | 'imageTier' | 'learnerItemPrediction'
+  SessionContext, 'crossSourceRotations' | 'crossSourceMappingMode' | 'media' | 'imageTier' | 'learnerItemPrediction' | 'servingJurisdiction'
 >>;
 export type CurrentQuestionRow = {
   stem: string;
@@ -67,6 +68,7 @@ export type CurrentCardRow = {
   complexity: number;
   difficulty: string;
   clusterId: string | null;
+  cardConcepts?: Array<{ conceptId: string }>;
   variantGroupId: string | null;
   variantIndex: number | null;
   variantType: string | null;
@@ -116,9 +118,12 @@ export function normalizeAbbreviations(value: unknown): Record<string, string> |
 type WithQuestionFacility = { facilityIndex?: number | null; totalAttempts?: number | null };
 type WithCardFacility = { facilityIndex?: number | null; sampleSize?: number | null };
 
+/** Present only when a reviewed state variant replaced the row body (current-session-content). */
+type WithJurisdictionVariant = { jurisdictionVariant?: AppliedJurisdictionVariant };
+
 export type CurrentSessionSource =
-  | ({ type: 'question' } & CurrentQuestionRow)
-  | ({ type: 'card' } & CurrentCardRow);
+  | ({ type: 'question' } & CurrentQuestionRow & WithJurisdictionVariant)
+  | ({ type: 'card' } & CurrentCardRow & WithJurisdictionVariant);
 
 export function sessionSourceKey(type: 'question' | 'card', id: string): string {
   return `${type}:${id}`;
@@ -135,7 +140,7 @@ function currentSourceIsSessionCandidate(ctx: CurrentContentContext, source: Cur
 /** Replace related body fields together; explicit nulls erase obsolete content. */
 export function withCurrentSessionBody(item: UnifiedItem, source: CurrentSessionSource): UnifiedItem {
   if (source.type === 'question') {
-    return { ...item, stem: source.stem, context: source.context,
+    return { ...item, jurisdictionVariant: source.jurisdictionVariant, stem: source.stem, context: source.context,
       explanation: source.context, topics: source.topics, difficulty: source.difficulty,
       abbreviations: normalizeAbbreviations(source.abbreviations),
       variantGroupId: source.variantGroupId, variantType: source.variantType,
@@ -143,7 +148,7 @@ export function withCurrentSessionBody(item: UnifiedItem, source: CurrentSession
       clipCaption: source.clipCaption ?? null,
     };
   }
-  return { ...item, front: source.front, back: source.back,
+  return { ...item, jurisdictionVariant: source.jurisdictionVariant, front: source.front, back: source.back,
     backs: source.backs as UnifiedItem['backs'], context: source.context,
     crosslinks: source.crosslinks as UnifiedItem['crosslinks'],
     sourceComponent: source.sourceComponent, topics: source.topics,
@@ -159,7 +164,7 @@ export function withCurrentSessionBody(item: UnifiedItem, source: CurrentSession
 export async function loadCurrentSessionContent(
   ctx: CurrentContentContext,
   items: ReadonlyArray<Pick<UnifiedItem, 'type' | 'id'>>,
-  options: { includeQuestionConcepts?: boolean; strict?: boolean } = {},
+  options: { includeQuestionConcepts?: boolean; includeCardConcepts?: boolean; strict?: boolean } = {},
 ): Promise<Map<string, CurrentSessionSource>> {
   const questionIds = [...new Set(items
     .filter((item) => item.type === 'question')
@@ -234,6 +239,7 @@ export async function loadCurrentSessionContent(
             facilityIndex: true,
             sampleSize: true,
             ...CURRENT_CARD_CONTENT_SELECT,
+            ...(options.includeCardConcepts ? { cardConcepts: { where: { isPrimary: true }, select: { conceptId: true }, take: 2, orderBy: { conceptId: 'asc' as const } } } : {}),
             ownerUserId: true,
             studyDeckId: true,
             importEpochId: true,
@@ -281,8 +287,13 @@ export async function loadCurrentSessionContent(
       const { facilityIndex, totalAttempts, ...row } = fetched;
       const key = sessionSourceKey('question', row.id);
       facility.push([key, { facilityIndex: facilityIndex ?? null, sampleSize: totalAttempts ?? null }]);
+      // The one overlay for what is shown: a reviewed state variant replaces the
+      // body here, before options are derived, so every lane reading current
+      // rows serves (and fingerprints) the same variant the grade will use.
+      const variant = applyQuestionRowVariant(row, ctx.servingJurisdiction);
       sources.set(key, {
-        type: 'question', ...row, abbreviations: normalizeAbbreviations(row.abbreviations),
+        type: 'question', ...variant.row, abbreviations: normalizeAbbreviations(row.abbreviations),
+        ...(variant.applied ? { jurisdictionVariant: variant.applied } : {}),
       });
     }
   }
@@ -291,8 +302,10 @@ export async function loadCurrentSessionContent(
       const { facilityIndex, sampleSize, ...row } = fetched;
       const key = sessionSourceKey('card', row.id);
       facility.push([key, { facilityIndex: facilityIndex ?? null, sampleSize: sampleSize ?? null }]);
+      const variant = applyCardRowVariant(row, ctx.servingJurisdiction);
       sources.set(key, {
-        type: 'card', ...row, abbreviations: normalizeAbbreviations(row.abbreviations),
+        type: 'card', ...variant.row, abbreviations: normalizeAbbreviations(row.abbreviations),
+        ...(variant.applied ? { jurisdictionVariant: variant.applied } : {}),
       });
     }
   }

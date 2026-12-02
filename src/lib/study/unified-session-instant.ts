@@ -658,7 +658,10 @@ export async function tryInstantSession(
   );
   const cardsBeforeStrands = shuffledCards;
   shuffledCards = orderByDeckStrands(shuffledCards, {
-    deck: ctx.rotation, seed: `${ctx.sessionId}:cards`, identify: staticStrandIdentity,
+    deck: ctx.rotation,
+    seed: `${ctx.sessionId}:cards`,
+    year4Mix: ctx.year4Mix,
+    identify: staticStrandIdentity,
   });
   if (!sameOrder(cardsBeforeStrands, shuffledCards)) cardDrawReasons.push('strand-mix');
   // This lane is a shuffle with no ranking stage, so the pass set is a stable
@@ -692,7 +695,10 @@ export async function tryInstantSession(
   }
   const questionsBeforeStrands = randomizedQuestions;
   randomizedQuestions = orderByDeckStrands(randomizedQuestions, {
-    deck: ctx.rotation, seed: `${ctx.sessionId}:questions`, identify: staticStrandIdentity,
+    deck: ctx.rotation,
+    seed: `${ctx.sessionId}:questions`,
+    year4Mix: ctx.year4Mix,
+    identify: staticStrandIdentity,
   });
   if (!sameOrder(questionsBeforeStrands, randomizedQuestions)) questionDrawReasons.push('strand-mix');
   // One card per variant group, preferring a sibling this learner has never been
@@ -1091,7 +1097,7 @@ export async function tryInstantSession(
   // below (same rows, two more columns); nothing is read for it separately.
   const learnerItem = learnerItemPredictionFor(ctx);
   const [currentSources, eligibleInstantCards, instantCardDue] = await Promise.all([
-    loadCurrentSessionContent({ ...ctx, crossSourceRotations: [] }, taggedInstant, { includeQuestionConcepts: true }),
+    loadCurrentSessionContent({ ...ctx, crossSourceRotations: [] }, taggedInstant, { includeQuestionConcepts: true, includeCardConcepts: true }),
     filterDeliverableReinforcementCardRows(taggedInstantCards, {
       cardReadScope: ownerPrivateOrSharedCardScope(ctx.userId),
       logContext: { path: 'instant', userId: ctx.userId, rotation: ctx.rotation },
@@ -1143,7 +1149,14 @@ export async function tryInstantSession(
       imageCaption: source.imageCaption, imageRole: source.imageRole, imageMeta: resolved?.imageMeta,
       imageAlternatives: await resolveImageAlternatives(source, source.imageUrl, null, trustOverride),
     };
-    if (source.type === 'card') return { ...current, difficultyTier: tierFromComplexity(source.complexity) };
+    if (source.type === 'card') {
+      const cardPrimary = source.cardConcepts;
+      return {
+        ...current,
+        ...(cardPrimary?.length === 1 ? { conceptId: cardPrimary[0].conceptId } : {}),
+        difficultyTier: tierFromComplexity(source.complexity),
+      };
+    }
     const primary = source.concepts;
     return { ...current,
       options: getQuestionOptions({ id: source.id,
@@ -1167,6 +1180,7 @@ export async function tryInstantSession(
   const strandOrderedItems = orderByDeckStrands(currentVariantSafeItems, {
     deck: ctx.rotation,
     seed: ctx.sessionId,
+    year4Mix: ctx.year4Mix,
     identify: (item) => sessionItemStrandIdentity(item, ctx.rotationContent, ctx.rotation),
     keepWithPrevious: (item) => item.struggleIntervention?.isScaffold === true,
     shareBasis: 'present',

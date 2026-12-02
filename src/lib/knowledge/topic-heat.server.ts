@@ -50,6 +50,7 @@ import {
   type TopicHeat,
   type TopicReadinessSummary,
 } from './topic-heat';
+import { summarizeTopicSignals } from '@/lib/study/study-readout';
 export interface TopicSquare extends TopicHeat {
   /** Cluster id. */
   id: string;
@@ -59,6 +60,10 @@ export interface TopicSquare extends TopicHeat {
   /** Where clicking the square sends the learner. */
   clusterId: string;
   rotation: string;
+  /** Reviews currently due in this cluster (optional for older fixtures). */
+  dueCount?: number;
+  /** Unseen high-yield cards in this cluster (optional for older fixtures). */
+  unseenHighYieldCount?: number;
 }
 
 export interface TopicHeatmap {
@@ -163,6 +168,8 @@ interface ClusterHeatRow {
   held_weight: number;
   last_answered_at: Date | null;
   sample_fronts: string[];
+  due_count?: number;
+  unseen_high_yield_count?: number;
 }
 
 /**
@@ -214,6 +221,15 @@ async function loadClusterRows(
         END
       ), 0)::float                  AS held_weight,
       MAX(p."lastReview")           AS last_answered_at,
+      COUNT(*) FILTER (
+        WHERE p."lastReview" IS NOT NULL
+          AND p."nextDueAt" IS NOT NULL
+          AND p."nextDueAt" <= ${now}::timestamptz
+      )::int                        AS due_count,
+      COUNT(*) FILTER (
+        WHERE p."lastReview" IS NULL
+          AND (COALESCE(c.importance, 1) >= 2 OR COALESCE(c."examRelevancePct", 0) >= 0.5)
+      )::int                        AS unseen_high_yield_count,
       -- A couple of real card fronts. The tidied cluster label says "Neurology";
       -- these say what the 9 cards in it actually ask, which is the question a
       -- learner is really asking when they hover a square.
@@ -432,6 +448,8 @@ function clusterRowsToSquares(
       sampleFronts: (row.sample_fronts ?? []).filter((front): front is string => !!front),
       clusterId: row.cluster_id,
       rotation,
+      dueCount: row.due_count ?? 0,
+      unseenHighYieldCount: row.unseen_high_yield_count ?? 0,
     }))
     .sort(sortStably);
 }
@@ -458,6 +476,7 @@ export async function loadTopicReadinessSummary(
       rotationLabel: getRotation(rotation)?.shortName ?? rotation,
       horizonDays,
       ...summarizeTopicReadiness(squares),
+      ...summarizeTopicSignals(squares),
     };
   } catch (error) {
     logger.warn('Failed to load topic readiness summary', {

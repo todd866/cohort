@@ -1,4 +1,5 @@
 import 'server-only';
+import type { Prisma } from '@prisma/client';
 
 import checkedInSourceRegistry from '../../../open-content/usmle/step1/sources.json';
 import { prisma, type ExtendedPrismaClient } from '@/lib/prisma';
@@ -27,6 +28,7 @@ import {
 } from './public-serving-fingerprint';
 
 type PublicUsmleQuestionRow = PublicUsmleStoredQuestion;
+export interface PublicQuestionSubset { where: Prisma.QuestionWhereInput; take: number }
 
 export type PublicUsmleQuestion = Omit<
   PublicUsmleQuestionRow,
@@ -188,16 +190,19 @@ export async function loadPublicUsmleQuestionCorpus(
   store: QuestionStore = prisma,
   sourceRegistry: OpenUsmleSourceRegistry = CHECKED_IN_SOURCE_REGISTRY,
   releaseManifest: OpenUsmleReleaseManifest = CHECKED_IN_OPEN_USMLE_RELEASE,
+  subset?: PublicQuestionSubset,
 ): Promise<PublicUsmleQuestionCorpus> {
   const releaseIds = new Set(releaseManifest.questionIds);
   const rows = await store.question.findMany({
     where: withDefaultQuestionServingPolicy({
       id: { in: releaseManifest.questionIds },
       moduleNodes: { has: USMLE_STEP1_PUBLIC_MODULE },
+      ...(subset && { AND: [subset.where] }),
       excluded: false,
       contentState: { in: ['validated', 'enhanced', 'cited', 'production'] },
     }),
     select: PUBLIC_USMLE_STORED_QUESTION_SELECT,
+    ...(subset && { take: subset.take }),
     orderBy: { id: 'asc' },
   });
 

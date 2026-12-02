@@ -15,11 +15,26 @@ export {
   findVideosNearVector,
   batchLoadConceptEmbeddings,
   batchLoadItemEmbeddings,
+  batchLoadItemEmbeddingsWithFallback,
   loadQuestionEmbedding,
   type SimilarCard,
   type SimilarSearch,
   type SimilarSearchSource,
 } from './similarity';
+export {
+  computeSameSpaceCentroid,
+  computeSameSpaceConceptCentroids,
+  mergeDualMapScores,
+  resolveEmbeddingTarget,
+  selectItemEmbeddingSpace,
+  selectPairEmbeddingSpace,
+  type DualMapBaseTable,
+  type DualMapMode,
+  type EmbeddingMap,
+  type EmbeddingTableTarget,
+  type LiteEmbeddingTable,
+  type VectorSpaceAvailability,
+} from './dual-map';
 export {
   inferMastery,
   findKnowledgeGaps,

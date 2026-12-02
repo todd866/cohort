@@ -53,8 +53,10 @@ export async function getOrCreateGuestUser(): Promise<string> {
 
   if (existingId) {
     // Check if user exists
+    // Guest rows only: a registered user's id in this cookie must not act as
+    // that user (security review 21 Nov 2026; the id is not a secret).
     const user = await prisma.user.findFirst({
-      where: { id: existingId },
+      where: { id: existingId, email: null, accounts: { none: {} } },
       select: { id: true },
     });
 
@@ -106,8 +108,9 @@ export async function getGuestUserId(): Promise<string | null> {
   if (!guestId) return null;
 
   // Verify user exists
+  // Guest rows only: see getOrCreateGuestUser.
   const user = await prisma.user.findFirst({
-    where: { id: guestId },
+    where: { id: guestId, email: null, accounts: { none: {} } },
     select: { id: true },
   });
 

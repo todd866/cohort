@@ -6,6 +6,7 @@ import { GlossaryText } from '@/components/content';
 import { GlossaryScope } from '@/components/content/GlossaryScope';
 import { DetailsButton } from '@/components/content/DetailsButton';
 import { ContentFlag } from '@/components/content/ContentFlag';
+import { MobileReviewFooter } from '@/components/shared/ReviewActionBar';
 import {
   type MCQOption,
   buildMcqAttemptPayload,
@@ -351,7 +352,7 @@ export function QuestionPractice({
   // Active question state
   return (
     <GlossaryScope abbreviations={currentQuestion?.abbreviations}>
-    <div>
+    <div className="max-md:pb-48">
       {/* Progress bar */}
       <div className="mb-6">
         <div className="flex justify-between text-sm text-[var(--md-on-surface-variant)] mb-2">
@@ -469,27 +470,29 @@ export function QuestionPractice({
             </div>
           )}
 
-          {/* Actions */}
-          <div className="mt-6 flex gap-4">
+          {/* Actions: pinned above the tab bar on phones (< md), inline on desktop. */}
+          <MobileReviewFooter className="md:mt-6 flex gap-4">
             {!answerResult ? (
               <button
+                type="button"
                 onClick={handleSubmitAnswer}
                 disabled={!selectedDisplayOption || submitting}
-                className="flex-1 px-6 py-3 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="review-choice max-md:max-w-2xl max-md:mx-auto max-md:flex max-md:min-h-[52px] max-md:items-center max-md:justify-center max-md:rounded-lg flex-1 px-6 py-3 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? 'Checking...' : 'Check Answer'}
               </button>
             ) : (
               <button
+                type="button"
                 onClick={handleNext}
-                className="flex-1 px-6 py-3 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] font-medium"
+                className="review-choice max-md:max-w-2xl max-md:mx-auto max-md:flex max-md:min-h-[52px] max-md:items-center max-md:justify-center max-md:rounded-lg flex-1 px-6 py-3 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] font-medium transition-colors"
               >
                 {currentIndex < questions.length - 1
                   ? 'Next Question'
                   : 'Finish'}
               </button>
             )}
-          </div>
+          </MobileReviewFooter>
         </div>
       )}
 

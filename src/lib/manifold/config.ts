@@ -25,6 +25,19 @@ export const STORED_MANIFOLD_DIM = 3072;
 export const RUNTIME_MANIFOLD_DIM = 1024;
 
 /**
+ * Dual-map selector:
+ * - 'high': Gemini Embedding 2 (3072-d halfvec, paid paced backfill)
+ * - 'lite': EmbeddingGemma 2 (768-d vector, local MLX fallback map)
+ */
+export type EmbeddingMap = 'high' | 'lite';
+
+/** Local MLX fallback model id for the 768-d lite map. */
+export const LITE_MANIFOLD_MODEL = 'embeddinggemma-2-bf16';
+
+/** Dimensionality of the EmbeddingGemma 2 lite map stored in *_embeddings_lite. */
+export const LITE_MANIFOLD_DIM = 768;
+
+/**
  * Helper to truncate a 3072D vector to the runtime dimension.
  * Assumes Matryoshka-compatible embeddings where early dimensions carry the most signal.
  */

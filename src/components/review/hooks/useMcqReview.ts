@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import { localMcqGrade } from './local-mcq-grade';
 import { responseFormatOfOptions } from '@/lib/question-bank/statement-items';
 import { acknowledgeReview, enqueueReview } from '@/lib/review-queue';
+import { reviewInputOrigin } from '@/lib/review/review-actions';
 import { submitWithRetry } from '@/lib/submit-with-retry';
 import { genClientRequestId } from '@/lib/client-request-id';
 import { answeredSlotKey, isRepeatAnswer, recordAnswer } from '@/lib/review/answered-slots';
@@ -549,6 +550,7 @@ export function useMcqReview({
     const { correctDisplayPosition, selectedDisplayPosition } = grade;
     const responseTimeMs = Date.now() - startTime;
     const clientRequestId = genClientRequestId();
+    const voiceInput = reviewInputOrigin();
     const mcqBody: Record<string, unknown> = {
       type: 'question',
       id: currentItem.id,
@@ -556,7 +558,9 @@ export function useMcqReview({
       responseTimeMs,
       ...(correctDisplayPosition !== undefined ? { correctDisplayPosition } : {}),
       ...(selectedDisplayPosition !== undefined ? { selectedDisplayPosition } : {}),
-      metadata: currentItem.decisionContext,
+      // An answer given by voice says so, as a card grade does (useGrading): without it a spoken
+      // answer is recorded exactly like a tap and the two can never be compared.
+      metadata: voiceInput ? { ...(currentItem.decisionContext ?? {}), input: voiceInput } : currentItem.decisionContext,
       // Idempotency key — dedups an outbox replay / retry of this MCQ grade.
       clientRequestId,
       ...captureReviewWriteClientContext(),

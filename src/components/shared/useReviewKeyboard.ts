@@ -274,6 +274,14 @@ export function useReviewKeyboard({
       delete root.dataset.shortcutPressed;
     };
     const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key === '/') {
+        if (!handleOpenShortcuts || disabled || e.repeat || document.querySelector('[aria-modal="true"]')) return;
+        if (isEditableShortcutTarget(e.target)) return;
+        if (e.target instanceof Element && e.target.closest('[data-ai-chat]')) return;
+        e.preventDefault();
+        handleOpenShortcuts();
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const n = shortcutNumber(e.key);
       if (Number.isNaN(n)) {

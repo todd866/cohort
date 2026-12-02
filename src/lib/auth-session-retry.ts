@@ -64,23 +64,44 @@ export async function retryReadAfterConnectionAcquisitionTimeout<T>(
   }
 }
 
+const MOBILE_HASH_TOKEN_PREFIX = 'md3m_';
+
 /**
  * Retry exactly one Auth.js database-session read after a proven connection
- * acquisition timeout. `getSessionAndUser` is the first authenticated DB touch
- * and is read-only in PrismaAdapter. No create/update/delete or arbitrary
- * Prisma operation passes through this wrapper.
+ * acquisition timeout, while blocking mobile Bearer token hashes (`md3m_`) from
+ * ever acting as NextAuth web cookies.
  */
 export function createSessionLookupRetryAdapter(baseAdapter: Adapter): Adapter {
   const getSessionAndUser = baseAdapter.getSessionAndUser;
   if (!getSessionAndUser) return baseAdapter;
 
+  const updateSession = baseAdapter.updateSession;
+  const deleteSession = baseAdapter.deleteSession;
+
   return {
     ...baseAdapter,
     async getSessionAndUser(sessionToken) {
+      if (sessionToken.startsWith(MOBILE_HASH_TOKEN_PREFIX)) return null;
       return retryReadAfterConnectionAcquisitionTimeout(
         () => getSessionAndUser.call(baseAdapter, sessionToken),
         'auth-session-lookup-retry',
       );
     },
+    ...(updateSession
+      ? {
+          async updateSession(session) {
+            if (session.sessionToken.startsWith(MOBILE_HASH_TOKEN_PREFIX)) return null;
+            return updateSession.call(baseAdapter, session);
+          },
+        }
+      : {}),
+    ...(deleteSession
+      ? {
+          deleteSession(sessionToken: string) {
+            if (sessionToken.startsWith(MOBILE_HASH_TOKEN_PREFIX)) return Promise.resolve(undefined);
+            return deleteSession.call(baseAdapter, sessionToken);
+          },
+        }
+      : {}),
   };
 }

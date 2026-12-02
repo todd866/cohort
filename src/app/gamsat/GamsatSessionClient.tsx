@@ -17,6 +17,7 @@ import {
 } from '@/lib/gamsat/mastery';
 import { selectPassage, type PassageSummary } from '@/lib/gamsat/select';
 import type { GamsatMove, GamsatPassage, MasteryState } from '@/lib/gamsat/types';
+import { MobileReviewFooter } from '@/components/shared/ReviewActionBar';
 
 interface PassagePayload {
   passage: GamsatPassage;
@@ -279,14 +280,16 @@ export default function GamsatSessionClient() {
       </ul>
 
       {!revealed && (
-        <button
-          type="button"
-          disabled={selected === null}
-          onClick={reveal}
-          className="mt-6 block rounded-full bg-[var(--md-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-on-primary)] disabled:opacity-40"
-        >
-          Check
-        </button>
+        <MobileReviewFooter className="md:mt-6">
+          <button
+            type="button"
+            disabled={selected === null}
+            onClick={reveal}
+            className="review-choice max-md:max-w-2xl max-md:mx-auto max-md:w-full max-md:flex max-md:min-h-[52px] max-md:items-center max-md:justify-center max-md:rounded-lg block rounded-full bg-[var(--md-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-on-primary)] transition-colors disabled:opacity-40"
+          >
+            Check
+          </button>
+        </MobileReviewFooter>
       )}
 
       {revealed && (
@@ -320,13 +323,15 @@ export default function GamsatSessionClient() {
             {question.explanation}
           </p>
 
-          <button
-            type="button"
-            onClick={advance}
-            className="mt-6 block rounded-full bg-[var(--md-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-on-primary)]"
-          >
-            {index + 1 >= total ? 'Finish' : 'Next'}
-          </button>
+          <MobileReviewFooter className="md:mt-6">
+            <button
+              type="button"
+              onClick={advance}
+              className="review-choice max-md:max-w-2xl max-md:mx-auto max-md:w-full max-md:flex max-md:min-h-[52px] max-md:items-center max-md:justify-center max-md:rounded-lg block rounded-full bg-[var(--md-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-on-primary)] transition-colors"
+            >
+              {index + 1 >= total ? 'Finish' : 'Next'}
+            </button>
+          </MobileReviewFooter>
         </div>
       )}
 
@@ -413,6 +418,6 @@ function PassageBody({ markdown }: { markdown: string }) {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">{children}</main>;
+  return <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 max-md:pb-48">{children}</main>;
 }
 

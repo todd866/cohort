@@ -42,4 +42,40 @@ describe('ReviewQuestionContent', () => {
     expect(screen.getByRole('status', { name: 'Incorrect' })).toBeInTheDocument();
     expect(screen.getByText('Because this is the key distinction.')).toBeInTheDocument();
   });
+
+  it('pins the MCQ reveal button inside [data-review-footer] on phone widths and leaves desktop inline', () => {
+    const prevWidth = window.innerWidth;
+    try {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 390 });
+      const { container, rerender } = render(
+        <ReviewQuestionOptions
+          options={[{ label: 'A', text: 'First finding' }]}
+          selectedOption={null}
+          onSelect={vi.fn()}
+          onReveal={vi.fn()}
+          revealLabel="Show answer"
+        />,
+      );
+      const footer = container.querySelector('[data-review-footer]') as HTMLElement | null;
+      expect(footer).not.toBeNull();
+      expect(footer!.style.bottom).toBe('var(--md-review-footer-bottom, 0px)');
+      expect(footer!.className).toContain('safe-area-pb');
+      expect(footer!.contains(screen.getByRole('button', { name: 'Show answer' }))).toBe(true);
+
+      Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 1440 });
+      window.dispatchEvent(new Event('resize'));
+      rerender(
+        <ReviewQuestionOptions
+          options={[{ label: 'A', text: 'First finding' }]}
+          selectedOption={null}
+          onSelect={vi.fn()}
+          onReveal={vi.fn()}
+          revealLabel="Show answer"
+        />,
+      );
+      expect(container.querySelector('[data-review-footer]')).toBeNull();
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: prevWidth });
+    }
+  });
 });

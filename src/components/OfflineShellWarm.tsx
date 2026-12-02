@@ -13,6 +13,7 @@ import { getOutboxStatus } from '@/lib/outbox';
 import { readPersistenceState } from '@/lib/offline/persist';
 import { countCachedFigures, readFigureReadiness } from '@/lib/offline/figures';
 import { buildSnapshot, reportOfflineState } from '@/lib/offline/telemetry';
+import { isEmbeddedApp } from '@/lib/embedded-app';
 
 /**
  * Prepares everything the app needs to survive losing its connection.
@@ -26,11 +27,25 @@ import { buildSnapshot, reportOfflineState } from '@/lib/offline/telemetry';
  *  2. Keep up to 1,000 eligible study items and their figures ready as the
  *     reserve is consumed, the page returns to the foreground, or sync drains.
  */
+function readServiceWorker(): ServiceWorkerContainer | undefined {
+  try {
+    return typeof navigator !== 'undefined' ? navigator.serviceWorker : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 async function sendTelemetry(lease: OwnerLease, lastError?: string): Promise<void> {
   try {
     if (!isOfflineOwnerCurrent(lease)) return;
     const userKey = lease.ownerKey;
     const pack = readPack(userKey);
+    let estimatePromise: Promise<StorageEstimate | undefined> = Promise.resolve(undefined);
+    try {
+      estimatePromise = navigator.storage?.estimate?.().catch(() => undefined) ?? Promise.resolve(undefined);
+    } catch {
+      estimatePromise = Promise.resolve(undefined);
+    }
     const [persistence, figuresCached, readiness, estimate] = await Promise.all([
       readPersistenceState().catch(() => 'unsupported' as const),
       // -1 distinguishes "the Cache API failed" from a genuine zero. Swallowing
@@ -38,9 +53,12 @@ async function sendTelemetry(lease: OwnerLease, lastError?: string): Promise<voi
       // one, which is the difference between a bug and a working empty state.
       countCachedFigures(userKey).catch(() => -1),
       readFigureReadiness(pack?.items ?? [], userKey),
-      navigator.storage?.estimate?.().catch(() => undefined) ?? Promise.resolve(undefined),
+      estimatePromise,
     ]);
-    const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
+    const sw = readServiceWorker();
+    const reg = typeof sw?.getRegistration === 'function'
+      ? await sw.getRegistration().catch(() => null)
+      : null;
     if (!isOfflineOwnerCurrent(lease)) return;
     const outbox = getOutboxStatus(userKey);
 
@@ -66,11 +84,13 @@ async function sendTelemetry(lease: OwnerLease, lastError?: string): Promise<voi
           lastError,
         },
         {
-          ua: navigator.userAgent,
-          matchMedia: (q) => window.matchMedia(q).matches,
-          navStandalone: (navigator as { standalone?: boolean }).standalone,
+          ua: typeof navigator !== 'undefined' ? navigator.userAgent : '',
+          matchMedia: (q) => Boolean(window.matchMedia?.(q)?.matches),
+          navStandalone: typeof navigator !== 'undefined'
+            ? (navigator as { standalone?: boolean }).standalone
+            : undefined,
           swRegistered: Boolean(reg),
-          swControlling: Boolean(navigator.serviceWorker?.controller),
+          swControlling: Boolean(sw?.controller),
           usage: estimate?.usage,
           quota: estimate?.quota,
         },
@@ -81,12 +101,19 @@ async function sendTelemetry(lease: OwnerLease, lastError?: string): Promise<voi
   }
 }
 
-export function OfflineShellWarm({ isCohortHost = false }: { isCohortHost?: boolean }) {
+export function OfflineShellWarm({
+  isCohortHost = false,
+  embeddedApp = false,
+}: {
+  isCohortHost?: boolean;
+  embeddedApp?: boolean;
+}) {
   const { data: session, status: sessionStatus } = useSession();
   const userKey = offlineUserKey(session?.user);
+  const skipOffline = isCohortHost || embeddedApp || isEmbeddedApp();
 
   useEffect(() => {
-    if (isCohortHost) return;
+    if (skipOffline) return;
     const schedule =
       typeof window.requestIdleCallback === 'function'
         ? window.requestIdleCallback
@@ -96,12 +123,16 @@ export function OfflineShellWarm({ isCohortHost = false }: { isCohortHost?: bool
       // Ask before writing hundreds of KB, so the pack is protected from the
       // moment it lands rather than after the next eviction sweep.
       ensurePersistentStorage().catch(() => {});
-      warmOfflineShell().catch(() => {});
+      // Without a service worker (e.g. WKWebView without App-Bound Domains),
+      // nothing intercepts failed navigations to serve `/offline`; degrade silently.
+      if (readServiceWorker()) {
+        warmOfflineShell().catch(() => {});
+      }
     });
-  }, [isCohortHost]);
+  }, [skipOffline]);
 
   useEffect(() => {
-    if (isCohortHost) return;
+    if (skipOffline) return;
     if (sessionStatus !== 'authenticated' || !userKey) return;
     // Establish the account boundary synchronously, before any delayed fill can
     // capture a lease or write personalized data.
@@ -110,7 +141,7 @@ export function OfflineShellWarm({ isCohortHost = false }: { isCohortHost?: bool
       // Report after bounded preparation, never on individual queue acks.
       void sendTelemetry(lease, lastError);
     });
-  }, [isCohortHost, sessionStatus, userKey]);
+  }, [skipOffline, sessionStatus, userKey]);
 
   return null;
 }

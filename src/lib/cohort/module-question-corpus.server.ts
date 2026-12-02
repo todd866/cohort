@@ -14,6 +14,7 @@ import {
 } from '@/lib/content/cohort-module-corpus';
 import {
   loadPublicUsmleQuestionCorpus,
+  type PublicQuestionSubset,
   type PublicUsmleQuestion,
   type PublicUsmleQuestionCorpus,
 } from '@/lib/usmle/public-question-corpus.server';
@@ -80,7 +81,7 @@ const refuse = (reason: CohortModuleExclusionReason, detail: string): CohortModu
   eligible: false, reason, detail,
 });
 
-function disciplineOf(id: string): string | null {
+export function cohortModuleQuestionDiscipline(id: string): string | null {
   return /^bank:cohort:([a-z-]+):q-[0-9a-f]{12}:v1$/.exec(id)?.[1] ?? null;
 }
 
@@ -97,7 +98,7 @@ export function buildCohortModuleCorpus(
   for (const row of rows) {
     const decide = (decision: CohortModuleServerDecision) => decisions.push({ questionId: row.id, decision });
     const releaseFingerprint = release.questionFingerprints[row.id];
-    const discipline = disciplineOf(row.id);
+    const discipline = cohortModuleQuestionDiscipline(row.id);
     if (!released.has(row.id) || !releaseFingerprint) {
       decide(refuse('not-release-manifest-member', 'question is absent from the checked-in module release'));
       continue;
@@ -162,15 +163,18 @@ export async function loadCohortModuleQuestionCorpus(
   store: QuestionStore = prisma,
   release: CohortModuleServingRelease = CHECKED_IN_RELEASE_ALL,
   registry: CohortModuleSourceRegistry = CHECKED_IN_REGISTRY_ALL,
+  subset?: PublicQuestionSubset,
 ): Promise<CohortModuleQuestionCorpus> {
   const rows = await store.question.findMany({
     where: withDefaultQuestionServingPolicy({
       id: { in: release.questionIds },
       rotation: COHORT_MODULE_ROTATION,
+      ...(subset && { AND: [subset.where] }),
       excluded: false,
       contentState: { in: SERVABLE_STATES },
     }),
     select: PUBLIC_USMLE_STORED_QUESTION_SELECT,
+    ...(subset && { take: subset.take }),
     orderBy: { id: 'asc' },
   });
   return buildCohortModuleCorpus(rows, release, registry);

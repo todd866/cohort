@@ -7,6 +7,7 @@ export const SCHEDULED_ROTATIONS: Record<Institution, string[]> = {
   usyd: [],
   'usyd-md1': [],
   'usyd-md2': [],
+  'usyd-md4': [],
   usmle: [],
   other: [],
 };

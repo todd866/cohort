@@ -695,12 +695,19 @@ function partialStatementOutcome(credit: number): { strengthFactor: number; conf
   return { strengthFactor: 0, confidenceDelta: -0.01 };
 }
 
+function isLightRecognitionEvent(metadata: unknown): boolean {
+  if (metadata == null || typeof metadata !== 'object' || Array.isArray(metadata)) return false;
+  const record = metadata as { modality?: unknown; reviewWeight?: unknown };
+  return record.modality === 'watch_yesno' && record.reviewWeight === 'light_recognition';
+}
+
 /** A statement-set question counts as a recent failure at 2/4 or worse. */
 function recentProbeFailed(event: {
   quality: number | null | undefined;
   isCorrect: boolean | null | undefined;
   metadata?: unknown;
 }): boolean {
+  if (isLightRecognitionEvent(event.metadata)) return false;
   const credit = statementSetCredit(event.metadata);
   if (credit !== undefined) return credit <= 0.5;
   return resolveGradedProbeOutcome(event.quality, event.isCorrect) === false;
@@ -743,6 +750,7 @@ export function computeConceptState(
   // shared so a new attempt type cannot count for ConceptState but go missing
   // from the engagement metrics, or the reverse.
   const isProbe = isAnswerEvent(eventType);
+  const lightRecognition = eventType === 'card_reviewed' && isLightRecognitionEvent(metadata);
   // A statement set carries its marks in metadata.statementMarks. 4/4 and
   // 0–1/4 stay on the binary probe paths; 3/4 and 2/4 are partial and must
   // not fall through to either one. Quality alone never sets this credit.
@@ -752,13 +760,15 @@ export function computeConceptState(
     : undefined;
   const probeSucceeded = !isProbe
     ? undefined
-    : statementCredit === undefined
-      ? resolveGradedProbeOutcome(quality, isCorrect)
-      : statementCredit >= 1
-        ? true
-        : statementCredit <= 0.25
-          ? false
-          : undefined;
+    : lightRecognition
+      ? true
+      : statementCredit === undefined
+        ? resolveGradedProbeOutcome(quality, isCorrect)
+        : statementCredit >= 1
+          ? true
+          : statementCredit <= 0.25
+            ? false
+            : undefined;
   // Stored recall is anchored at the previous exposure. Advance it to this
   // event's time before adding any new evidence; otherwise a passive event can
   // reset lastExposureAt while silently erasing the whole decay interval.
@@ -785,12 +795,16 @@ export function computeConceptState(
   // regardless of which answer-event type supplied the grade. Negative quality
   // adjustments deepen the penalty; positive ones never turn a failure into a
   // learning gain.
-  const baseStrength = EVENT_STRENGTH[eventType] ?? 0.1;
+  const baseStrength = lightRecognition
+    ? EVENT_STRENGTH.card_reviewed * 0.5
+    : (EVENT_STRENGTH[eventType] ?? 0.1);
   let qualityAdjustment = 0;
 
-  // Apply quality multiplier for card reviews
+  // Apply quality multiplier for card reviews (omitted for light recognition
+  // so binary watch yes/no passes land at half concept-state weight: 0.15).
   if (
-    (eventType === 'card_reviewed'
+    !lightRecognition
+    && (eventType === 'card_reviewed'
       || eventType === 'assessment_attempted'
       || eventType === 'self_assessed')
     && quality !== undefined

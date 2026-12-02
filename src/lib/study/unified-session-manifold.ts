@@ -66,6 +66,7 @@ import {
 } from './relearn';
 import { isScopedStudySession, relearnProfileFor } from './relearn-profile';
 import { computeNoveltyBudget } from './novelty-budget';
+import { reviewLearningPolicy } from './review-learning-policy';
 import {
   countCards,
   ownerPrivateOrSharedCardScope,
@@ -361,15 +362,18 @@ export async function buildManifoldSession(ctx: SessionContext): Promise<NextRes
     // topic session, where in the daily feed it would crowd out a rotation's
     // worth of work. Everything else about the lane, including its anti-loop
     // guards, is unchanged.
+    const learningPolicy = reviewLearningPolicy(ctx.reviewChallenge?.level);
+    const prefetchExactComplexity = learningPolicy.scaffoldsOnly ? 1 : undefined;
     const relearnProfile = relearnProfileFor({ topicScoped: isScopedStudySession(ctx) });
     let prefetchedRelearnCardIds: string[] = [];
-    if (ctx.feedMode !== 'new-only') {
+    if (ctx.feedMode !== 'new-only' && !learningPolicy.questionsOnly) {
       try {
         prefetchedRelearnCardIds = await fetchRelearnCards(prisma, {
           userId: ctx.userId,
           rotation: ctx.rotation,
           allowedCrossSourceRotations: ctx.crossSourceRotations ?? [],
           weekFilter: ctx.weekFilter,
+          ...(prefetchExactComplexity !== undefined ? { exactComplexity: prefetchExactComplexity } : {}),
           ...(ctx.media ? { media: ctx.media, imageTrust, isCopyrightTier: ctx.imageTier === 'copyright' } : {}),
           limit: ctx.batchSize,
           now: protectedLaneNow,
@@ -404,7 +408,7 @@ export async function buildManifoldSession(ctx: SessionContext): Promise<NextRes
       : 0;
     const commonRelearnIds = prefetchedRelearnCardIds.slice(0, protectedRelearnSeats);
     let prefetchedDueCards: Awaited<ReturnType<typeof fetchDueBacklogCards>> = [];
-    if (ctx.feedMode !== 'new-only' && protectedRelearnSeats < ctx.batchSize) {
+    if (ctx.feedMode !== 'new-only' && !learningPolicy.questionsOnly && protectedRelearnSeats < ctx.batchSize) {
       const dueExcludedIds = new Set(exclusionState.excludedCardIds);
       // A failed card belongs to the more urgent relearn lane. Excluding every
       // prefetched lapse here keeps the two protected populations disjoint,
@@ -416,6 +420,7 @@ export async function buildManifoldSession(ctx: SessionContext): Promise<NextRes
           rotation: ctx.rotation,
           allowedCrossSourceRotations: ctx.crossSourceRotations ?? [],
           weekFilter: ctx.weekFilter,
+          ...(prefetchExactComplexity !== undefined ? { exactComplexity: prefetchExactComplexity } : {}),
           ...(ctx.media ? { media: ctx.media, imageTrust, isCopyrightTier: ctx.imageTier === 'copyright' } : {}),
           excludeIds: dueExcludedIds,
           limit: ctx.batchSize - protectedRelearnSeats,
@@ -479,17 +484,20 @@ export async function buildManifoldSession(ctx: SessionContext): Promise<NextRes
 
     // Start group queries early — they only need rotation, weekFilter,
     // enabledGroupTypes, and excludedGroupIds (all available now).
+    // Strict endpoints (-2 Foundations, +2 Hardest) forbid group items.
     // Runs in parallel with the scheduler below.
-    const groupQueryPromise = fetchGroupItems(
-      ctx.rotation,
-      ctx.weekFilter,
-      exclusionState.enabledGroupTypes,
-      exclusionState.excludedGroupIds,
-      (group) => resolveGroupImage(
-        group,
-        ctx.imageTier === 'copyright' ? 'copyright-required' : ctx.isGuest ? 'public' : 'auth-required',
-      ),
-    );
+    const groupQueryPromise = learningPolicy.scaffoldsOnly || learningPolicy.questionsOnly
+      ? Promise.resolve([] as UnifiedItem[])
+      : fetchGroupItems(
+          ctx.rotation,
+          ctx.weekFilter,
+          exclusionState.enabledGroupTypes,
+          exclusionState.excludedGroupIds,
+          (group) => resolveGroupImage(
+            group,
+            ctx.imageTier === 'copyright' ? 'copyright-required' : ctx.isGuest ? 'public' : 'auth-required',
+          ),
+        );
 
     const tSchedulerStart = performance.now();
     const schedulerExamTarget = admittedAttempt
@@ -543,6 +551,7 @@ export async function buildManifoldSession(ctx: SessionContext): Promise<NextRes
         ?? MAX_CROSS_SOURCE_ITEMS_PER_SESSION,
       crossSourceMappingMode: ctx.crossSourceMappingMode ?? 'adjacent',
       clusterFilter: ctx.clusterFilter,
+      year4Mix: ctx.year4Mix,
     };
     const pairedSelectionDeterminism = pairExamTarget && tieBreakSeed
       ? { nowMs: protectedLaneNow.getTime(), seed: tieBreakSeed }
@@ -806,7 +815,14 @@ export async function buildManifoldSession(ctx: SessionContext): Promise<NextRes
       const strandOrderedBaseItems = orderByDeckStrands(variantBaseItems, {
         deck: ctx.rotation,
         seed: ctx.sessionId,
-        identify: (item) => sessionItemStrandIdentity(item, ctx.rotationContent, ctx.rotation),
+        year4Mix: ctx.year4Mix,
+        identify: (item) => {
+          const base = sessionItemStrandIdentity(item, ctx.rotationContent, ctx.rotation);
+          const hydrated = item.type === 'card'
+            ? hydrationData.cardMap.get(item.id)
+            : item.type === 'question' ? hydrationData.questionMap.get(item.id) : undefined;
+          return hydrated?.moduleNodes ? { ...base, moduleNodes: hydrated.moduleNodes } : base;
+        },
         keepWithPrevious: (item) => item.struggleIntervention?.isScaffold === true,
         shareBasis: 'present',
       });

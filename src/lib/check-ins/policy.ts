@@ -15,7 +15,21 @@ export const GOAL_CHOICES = [
   { id: 'exam', label: 'Exam questions' },
 ] as const;
 export type GoalChoice = typeof GOAL_CHOICES[number]['id'];
-export type CheckInKey = 'learning-goal' | 'study-purpose';
+export const CAREER_DIRECTION_CHOICES = [
+  { id: 'gp', label: 'General Practice' },
+  { id: 'emergency', label: 'Emergency Medicine' },
+  { id: 'anaesthetics', label: 'Anaesthetics & Perioperative' },
+  { id: 'physician', label: 'Adult Internal Medicine' },
+  { id: 'surgery', label: 'Surgery' },
+  { id: 'obgyn', label: 'Obstetrics & Gynaecology' },
+  { id: 'psychiatry', label: 'Psychiatry' },
+  { id: 'paediatrics', label: 'Paediatrics & Child Health' },
+  { id: 'diagnostics', label: 'Radiology & Oncology' },
+  { id: 'rural-academic', label: 'Rural, Research & Teaching' },
+  { id: 'exploring', label: 'Still exploring' },
+] as const;
+export type CareerDirectionChoice = typeof CAREER_DIRECTION_CHOICES[number]['id'];
+export type CheckInKey = 'learning-goal' | 'study-purpose' | 'career-direction';
 export interface CheckInClaim { id: string; key: CheckInKey; at: number; contextKey?: string }
 export interface CheckInAnswer { choice: string; text?: string; at: number }
 export interface CheckInState {
@@ -38,7 +52,7 @@ export function localDay(at: number, timeZone: string): string {
 }
 export function parseCheckIns(profile: unknown): CheckInState {
   const state = record(record(profile).checkIns);
-  const keys = new Set(['learning-goal', 'study-purpose']);
+  const keys = new Set(['learning-goal', 'study-purpose', 'career-direction']);
   const shown = Array.isArray(state.shown) ? state.shown.filter((raw): raw is CheckInClaim => {
     const c = record(raw);
     return typeof c.id === 'string' && keys.has(String(c.key)) && typeof c.at === 'number' && Number.isFinite(c.at);
@@ -69,9 +83,13 @@ export function nextCheckIn(state: CheckInState): CheckInKey | null {
   return null;
 }
 export function checkInQuestion(key: CheckInKey) {
-  return key === 'learning-goal'
-    ? { key, label: 'What would you like to work on?', choices: GOAL_CHOICES }
-    : { key, label: 'What are you learning this for?', choices: PURPOSE_CHOICES };
+  if (key === 'learning-goal') {
+    return { key, label: 'What would you like to work on?', choices: GOAL_CHOICES };
+  }
+  if (key === 'career-direction') {
+    return { key, label: 'Which shift would you stay late for?', choices: CAREER_DIRECTION_CHOICES };
+  }
+  return { key, label: 'What are you learning this for?', choices: PURPOSE_CHOICES };
 }
 export function validCheckInAnswer(key: CheckInKey, choice: unknown, text: unknown): boolean {
   const choices: readonly {id:string}[] = checkInQuestion(key).choices;

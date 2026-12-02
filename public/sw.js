@@ -53,6 +53,7 @@ const SW_BUILD = '__BUILD_STAMP__';
 // An origin failure can produce an error document while the radio stays online.
 // Preserve intentional auth/not-found responses, but use saved review on 500 too.
 const TRANSIENT_GATEWAY_STATUSES = [500, 502, 503, 504];
+const BYPASS_NAVIGATION_PREFIXES = ['/auth/', '/api/'];
 
 self.addEventListener('install', (event) => {
   // Caches are opened lazily. A broken cache must not block the repair worker.
@@ -83,6 +84,11 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    // Sign-in and API navigations go straight to the browser. /auth/native
+    // answers a signed-in learner with a redirect to md3:// or cohort://, which
+    // a fetch inside the worker cannot follow, so the learner got the offline
+    // shell instead of returning to the app. None of these work offline anyway.
+    if (BYPASS_NAVIGATION_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) return;
     event.respondWith(networkThenShell(request));
     return;
   }

@@ -4,8 +4,8 @@
 
 MD3 compiles database-derived TypeScript modules for the rotation content map
 and first-session fast path, plus a sidecar-derived image index. Build intent is
-explicit so code verification does not depend on Neon or private media metadata
-while anything deployable fails closed.
+explicit so code verification does not depend on the database or private media
+metadata while anything deployable fails closed.
 
 ## Supported entrypoints
 
@@ -18,7 +18,7 @@ while anything deployable fails closed.
 | `npm run dev` | `database` (legacy default) | Preserves the existing local database-backed generator behavior | Normal local product development |
 | Direct generator invocation | `database` (legacy default) | Honors legacy `CONTENT_MAP_STRICT` and `CONTENT_MAP_REQUIRE_DATA` flags | Operator/debug workflows |
 
-Vercel is pinned to `npm run build:release`. The exact-green release helper
+The server deploy (`scripts/vps/deploy.sh`) runs `npm run build:release`. The exact-green release helper
 also generates both modules in release mode before its tests and calls the
 release build explicitly.
 
@@ -58,7 +58,8 @@ image index:
 6. require `figure-sidecars/` to exist and build the image index from that
    checked-in release input; a missing sidecar root aborts the release.
 
-A failed release command is non-zero, so Vercel cannot promote an empty or
+A failed release command is non-zero, so the server deploy stops before it
+restarts `md3-web` with an empty or
 fallback artifact. A misspelled build mode is also rejected rather than being
 treated as permissive.
 
@@ -79,7 +80,7 @@ claims: passing source audits did not make either selected database ready.
   establish that the configured URL is the intended deployment target.
 - The two generators use separate reads, not one cross-generator snapshot.
 - An offline `.next` directory is deliberately content-empty. Do not deploy it
-  with a prebuilt/manual path that bypasses `vercel.json`.
+  by a prebuilt or manual path that bypasses `build:release`.
 
 ## Direct mode override
 

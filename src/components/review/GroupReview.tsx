@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { isTracingType } from './groupReviewLogic';
 import { QuestionGroupStep, StepResult } from '@/lib/question-groups/types';
 import { ConfidenceButtons } from '@/components/shared/ConfidenceButtons';
+import { ReviewActionBar } from '@/components/shared/ReviewActionBar';
 import { getResetKey } from './groupReviewLogic';
 import { useGroupReview } from './hooks/useGroupReview';
 import { useGroupReviewKeyboard } from './hooks/useGroupReviewKeyboard';
@@ -158,18 +159,12 @@ function GroupReviewInner({
         <ConfidenceButtons mode="footer" onSelect={handleMcqGrade} wrapperRef={mcqRatingRef} />
       )}
 
-      {/* FIXED FOOTER: Card reveal button */}
+      {/* FIXED FOOTER: Card reveal button — reuses ReviewActionBar so reveal and
+          grade share the exact same bar height and position above the tab bar. */}
       {currentStep.type === 'card' && !revealed && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-[var(--md-surface)] border-t border-[var(--md-outline-variant)] p-3">
-          <div className="max-w-2xl mx-auto">
-            <button
-              onClick={handleReveal}
-              className="w-full p-3 rounded-lg border-2 border-dashed border-[var(--md-outline-variant)] text-[var(--md-on-surface-variant)] hover:border-[var(--md-primary)] text-sm"
-            >
-              tap or [space / enter] to reveal
-            </button>
-          </div>
-        </div>
+        <ReviewActionBar onClick={handleReveal}>
+          tap or [space / enter] to reveal
+        </ReviewActionBar>
       )}
 
       {/* FIXED FOOTER: Card rating (after reveal) */}

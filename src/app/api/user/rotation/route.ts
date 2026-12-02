@@ -14,6 +14,7 @@ import { getCurrentBlockIndex, getRotationForTrack, BLOCKS, TRACKS, type TrackNu
 import { ROTATION_TO_MODULES } from '@/lib/study/unified-session-manifold-items';
 import { PERSONAL_ROTATION_IDS } from '@/lib/rotations';
 import { viewerCanAccessPersonalRotation } from '@/lib/personal-rotation-access';
+import { year4ActiveModules } from '@/lib/md4-program';
 import { isSupplementaryRotation } from '@/lib/supplementary-rotations';
 import {
   STUDY_YEARS,
@@ -74,6 +75,7 @@ function activeModulesForRotation(
  * Year 3 marker is not added, and rotation modules from an earlier choice go.
  */
 function activeModulesForYear(currentModules: readonly string[], year: StudyYear): string[] {
+  if (year === 'md4') return year4ActiveModules(currentModules);
   return [...new Set([...preservedModules(currentModules), ...modulesForYear(year)])];
 }
 

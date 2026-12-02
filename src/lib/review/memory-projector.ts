@@ -97,12 +97,15 @@ export interface MemoryPreferenceSnapshot {
   liked: boolean;
 }
 
+export type ReviewMemoryWeight = 'standard' | 'light_recognition';
+
 interface ReviewPayload {
   kind: 'review';
   id: string;
   occurredAt: MemoryDateInput;
   quality: number;
   responseTimeMs: number | null;
+  reviewWeight?: ReviewMemoryWeight;
 }
 
 export type ReviewMemoryEvent =
@@ -224,6 +227,9 @@ const V1 = Object.freeze({
   likedIntervalMultiplier: 0.7,
   reviewsPerStudyDayBeforeDueFloor: 2,
   masteredIntervalsDays: { 1: 180, 2: 90, 3: 60 } as Readonly<Record<number, number>>,
+  lightRecognitionTargetQuality: 2.5,
+  lightRecognitionAlphaFactor: 0.5,
+  lightRecognitionStabilityMultiplier: 1.15,
 });
 
 /**
@@ -567,44 +573,57 @@ function applyReview(
   },
 ): CardMemoryProjection {
   const quality = event.quality;
+  const isLightRecognition = event.reviewWeight === 'light_recognition' && quality >= V1.lightRecognitionTargetQuality;
+  const isSuccess = isLightRecognition || quality >= 3;
   const reviewedAt = event.occurredAt;
   const daysSinceLastReview = current.lastReview
     ? (reviewedAt.getTime() - current.lastReview.getTime()) / MS_PER_DAY
     : 0;
 
-  const stabilityDays = updateStability(
-    current.stabilityDays,
-    quality,
-    context.maximumStabilityDays,
-  );
-  const retrievalStrength = updateRetrieval(
-    current.retrievalStrength,
-    quality,
-    current.totalReviews,
-    daysSinceLastReview,
-    current.stabilityDays,
-  );
+  const stabilityDays = isLightRecognition
+    ? updateLightRecognitionStability(current.stabilityDays, context.maximumStabilityDays)
+    : updateStability(
+      current.stabilityDays,
+      quality,
+      context.maximumStabilityDays,
+    );
+  const retrievalStrength = isLightRecognition
+    ? updateLightRecognitionRetrieval(
+      current.retrievalStrength,
+      current.totalReviews,
+      daysSinceLastReview,
+      current.stabilityDays,
+    )
+    : updateRetrieval(
+      current.retrievalStrength,
+      quality,
+      current.totalReviews,
+      daysSinceLastReview,
+      current.stabilityDays,
+    );
   const totalReviews = current.totalReviews + 1;
-  const correctCount = current.correctCount + (quality >= 3 ? 1 : 0);
-  const mastery = updateMastery(current, {
-    quality,
-    responseTimeMs: event.responseTimeMs,
-    complexity: context.complexity,
-    totalReviews,
-    retrievalStrength,
-    reviewedAt,
-  });
+  const correctCount = current.correctCount + (isSuccess ? 1 : 0);
+  const mastery = isLightRecognition
+    ? updateLightRecognitionMastery(current, event.responseTimeMs)
+    : updateMastery(current, {
+      quality,
+      responseTimeMs: event.responseTimeMs,
+      complexity: context.complexity,
+      totalReviews,
+      retrievalStrength,
+      reviewedAt,
+    });
   if (context.selfAssessmentOnly) {
     mastery.status = 'reviewing';
     mastery.masteredAt = null;
     mastery.consecutiveCorrectFast = 0;
     mastery.nextDueInDays = null;
   }
-  const struggle = updateStruggle(current, quality, reviewedAt);
+  const struggle = updateStruggle(current, isLightRecognition ? 3 : quality, reviewedAt);
 
   let leechSuppressionCount = current.leechSuppressionCount;
   let leechSuppressedUntil = cloneNullableDate(current.leechSuppressedUntil);
-  if (quality < 3 && totalReviews >= V1.leechMinimumReviews && correctCount === 0) {
+  if (!isSuccess && totalReviews >= V1.leechMinimumReviews && correctCount === 0) {
     const suppressionHours = Math.min(
       V1.leechBaseSuppressionHours * Math.pow(2, leechSuppressionCount),
       V1.leechMaximumSuppressionHours,
@@ -629,7 +648,7 @@ function applyReview(
     nextDueAt = new Date(nextStudyDay);
   }
 
-  if (quality < 3) {
+  if (!isSuccess) {
     const failPushbackDays = struggle.recentFailCount >= 3
       ? 3
       : struggle.recentFailCount >= 2
@@ -639,7 +658,7 @@ function applyReview(
     if (nextDueAt.getTime() < failureFloor) nextDueAt = new Date(failureFloor);
   }
 
-  if (context.liked && quality >= 3) {
+  if (context.liked && isSuccess) {
     const shortenedInterval = (nextDueAt.getTime() - reviewedAt.getTime())
       * V1.likedIntervalMultiplier;
     nextDueAt = new Date(reviewedAt.getTime() + shortenedInterval);
@@ -685,6 +704,65 @@ function updateStability(
   }
   const multiplier = 1.4 + 0.1 * Math.max(0, quality - 3);
   return Math.min(maximumStabilityDays, baseline * multiplier);
+}
+
+function updateLightRecognitionStability(
+  currentStabilityDays: number,
+  maximumStabilityDays: number,
+): number {
+  const baseline = Number.isFinite(currentStabilityDays) && currentStabilityDays > 0
+    ? currentStabilityDays
+    : V1.initialStabilityDays;
+  return Math.min(maximumStabilityDays, baseline * V1.lightRecognitionStabilityMultiplier);
+}
+
+function updateLightRecognitionRetrieval(
+  storedStrength: number,
+  totalReviews: number,
+  daysSinceLastReview: number,
+  stabilityDays: number,
+): number {
+  const decayFactor = daysSinceLastReview <= 0
+    ? 1
+    : Math.pow(1 + daysSinceLastReview / stabilityDays, -0.5);
+  const decayedStrength = storedStrength * decayFactor;
+  const targetStrength = Math.max(
+    decayedStrength,
+    targetStrengthFor(V1.lightRecognitionTargetQuality),
+  );
+  const baseAlpha = totalReviews === 0
+    ? 0.9
+    : Math.min(0.7, Math.max(0.3, 0.7 / Math.sqrt(Math.max(1, totalReviews))));
+  const alpha = baseAlpha * V1.lightRecognitionAlphaFactor;
+  return decayedStrength + (targetStrength - decayedStrength) * alpha;
+}
+
+function updateLightRecognitionMastery(
+  current: CardMemoryProjection,
+  responseTimeMs: number | null,
+): {
+  status: CardMemoryStatus;
+  consecutiveCorrectFast: number;
+  avgResponseTimeMs: number | null;
+  masteredAt: Date | null;
+  nextDueInDays: number | null;
+} {
+  let avgResponseTimeMs = current.avgResponseTimeMs;
+  if (responseTimeMs !== null) {
+    avgResponseTimeMs = avgResponseTimeMs === null
+      ? responseTimeMs
+      : Math.round(
+          V1.responseTimeEmaAlpha * responseTimeMs
+          + (1 - V1.responseTimeEmaAlpha) * avgResponseTimeMs,
+        );
+  }
+  return {
+    status: current.status,
+    consecutiveCorrectFast: current.consecutiveCorrectFast,
+    avgResponseTimeMs,
+    masteredAt: cloneNullableDate(current.masteredAt),
+    nextDueInDays: null,
+  };
 }
 
 function updateRetrieval(
@@ -963,6 +1041,13 @@ function validateCoveredEvent(
 
 function validateReviewPayload(event: ReviewMemoryEvent): void {
   validateQuality(event.quality, `event ${event.id} quality`);
+  if (
+    event.reviewWeight !== undefined
+    && event.reviewWeight !== 'standard'
+    && event.reviewWeight !== 'light_recognition'
+  ) {
+    throw new Error(`event ${event.id} reviewWeight is invalid`);
+  }
   if (
     event.responseTimeMs !== null
     && (!Number.isFinite(event.responseTimeMs) || event.responseTimeMs < 0)

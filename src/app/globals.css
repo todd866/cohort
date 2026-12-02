@@ -8,6 +8,10 @@ video::cue {
 
 /* MD3 Design Tokens */
 :root {
+  /* Stamped for the length of a build by scripts/ops/build-with-sw.sh, which then checks the
+     built stylesheets carry it: a build cache that hands back an old stylesheet fails the build
+     instead of shipping (1 Dec 2026). The tracked file always holds the placeholder. */
+  --md3-css-build: "__CSS_BUILD_STAMP__";
   /* In-Network (src/app/in-network): the game's own single dark world, the same
      in both themes. Used only under .innet (in-network.css). */
   --md-innet-wall: #1d2321;
@@ -1330,7 +1334,8 @@ html[data-shortcut-pressed="5"] [data-shortcut="5"] {
 
 /* Chat and the complete review workspace share the desktop width. The rule
    follows dynamically mounted reveal/grade bars as the learner advances. */
-[data-ai-active] > [role='toolbar'] {
+[data-ai-active] > [role='toolbar'],
+[data-ai-active] > [data-review-toolbar-shell] {
   transform: translateY(var(--md-ai-viewport-top, 0px));
   z-index: 80;
 }
@@ -1345,10 +1350,56 @@ html[data-shortcut-pressed="5"] [data-shortcut="5"] {
 }
 @media (min-width: 768px) {
   [data-ai-docked] > [data-review-content],
-  [data-ai-docked] > [role='toolbar'] {
+  [data-ai-docked] > [role='toolbar'],
+  [data-ai-docked] > [data-review-toolbar-shell] {
     margin-right: min(30rem, 42vw);
   }
   [data-ai-docked] > [data-review-footer] {
     right: min(30rem, 42vw);
+  }
+}
+
+/* Progress overlay sheet: mobile defaults to full-width inset-x-2; desktop
+   (>= 460px) anchors to the ProgressPill via --md-progress-sheet-left and
+   clamps in CSS to the containing toolbar shell, so shrinking the viewport
+   across breakpoints never flashes an off-screen inline left/width before JS
+   resize runs. */
+[data-progress-sheet] {
+  left: 0.5rem;
+  right: 0.5rem;
+}
+@media (min-width: 460px) {
+  [data-progress-sheet][data-anchored] {
+    left: clamp(8px, var(--md-progress-sheet-left, 8px), max(8px, calc(100% - 360px - 8px)));
+    right: auto;
+    width: min(360px, calc(100% - 16px));
+  }
+}
+
+/* Safe-area bottom padding for fixed footers and mobile navigation on notched phones.
+   Footers with p-4 keep a 1rem floor so non-notch bar heights stay unchanged. */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+[data-review-footer].safe-area-pb {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+@media (max-width: 767px) {
+  .review-mobile-footer.safe-area-pb {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 768px) {
+  .review-mobile-footer.safe-area-pb {
+    padding-bottom: 0;
+  }
+  html[data-nav-rail-collapsed="true"] main,
+  html[data-nav-rail-collapsed="true"] footer {
+    padding-left: 0 !important;
+  }
+  /* Fixed review bars clear the rail with md:left-20; with the rail collapsed they start at
+     the window edge like the content above them. */
+  html[data-nav-rail-collapsed="true"] .md\:left-20 {
+    left: 0;
   }
 }

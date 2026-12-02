@@ -15,6 +15,7 @@ import {
 import { parseCohortProfilePatch } from '@/lib/cohort/profile-patch';
 import { loadCohortSearchTopics } from '@/lib/cohort/search-topic-registry.server';
 import { isCohortHostname } from '@/lib/institution';
+import { publicRequestHostname } from '@/lib/request-url';
 
 const PRIVATE_HEADERS = {
   'Cache-Control': 'private, no-store',
@@ -33,7 +34,7 @@ function privateResponse(response: NextResponse): NextResponse {
 }
 
 function requireCohortHost(request: NextRequest): NextResponse | null {
-  return isCohortHostname(new URL(request.url).hostname)
+  return isCohortHostname(publicRequestHostname(request))
     ? null
     : json({ error: 'Not found' }, 404);
 }

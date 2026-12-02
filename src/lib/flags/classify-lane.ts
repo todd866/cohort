@@ -108,6 +108,8 @@ export function classifyFlagLane(text: string | null | undefined): FlagLane {
     || /\b(?:qld|queensland|nsw|wa|vic|victoria)[- ]first\b/.test(t)
     // "use nsw guidelines not qld"
     || /\b(?:qld|queensland|nsw|wa|vic|victoria)\b.{0,30}\bguidelines?\b.{0,20}\b(?:not|instead of|rather than)\s+(?:the\s+)?(?:qld|queensland|nsw|wa|vic|victoria)\b/.test(t)
+    // "this should be a NSW reference not QLD" / "this needs to be a nsw question" / "make this a qld card" (20 Nov 2026)
+    || /\b(?:should|needs? to|make (?:this|it))\b.{0,12}\b(?:be\s+)?an?\s+(?:qld|queensland|nsw|wa|vic|victoria)\s+(?:reference|question|card|item|source)\b/.test(t)
   ) {
     return 'jurisdiction';
   }
@@ -118,7 +120,7 @@ export function classifyFlagLane(text: string | null | undefined): FlagLane {
   }
 
   // hand-fix: concrete construction defects
-  if (/broken formatting|formatting|broken grammar|grammar|cut.?off|truncat|doesn'?t make sense|don'?t understand|doesn'?t understand|restates|makes no sense|(not|isn'?t) (really )?(sure|clear)|phrased poorly|poorly phrased|badly (worded|phrased)|not a good (question|card)|too.?long context|context is too long|awkward phrasing|\brewrite\b|context needs fixing|needs fixing|\bspecify (that )?you mean\b|\bclarify (that )?you mean\b|\bspell out (that )?you mean\b|\bflicker(?:ing)?\s+(?:card|question)s?\b|\b(?:card|question)s?\s+(?:is\s+|are\s+)?flicker(?:ing)?\b|\b(?:broken|glitchy)\s+render(?:ing)?\b|\brender(?:ing)?\s+(?:glitch|bug|broken)\b/.test(t)) {
+  if (/broken formatting|formatting|(?:poorly|badly) formatted|broken grammar|grammar|cut.?off|truncat|doesn'?t make sense|don'?t understand|doesn'?t understand|restates|makes no sense|(not|isn'?t) (really )?(sure|clear)|\b(?:needs|should)(?:\s+to)?\s+be\s+(?:(?:made\s+)?(?:more\s+)?clear|clearer)\b|phrased poorly|poorly phrased|badly (worded|phrased)|not a good (question|card)|too.?long context|context is too long|awkward phrasing|\brewrite\b|context needs fixing|needs fixing|\bspecify (that )?you mean\b|\bclarify (that )?you mean\b|\bspell out (that )?you mean\b|\bflicker(?:ing)?\s+(?:card|question)s?\b|\b(?:card|question)s?\s+(?:is\s+|are\s+)?flicker(?:ing)?\b|\b(?:broken|glitchy)\s+render(?:ing)?\b|\brender(?:ing)?\s+(?:glitch|bug|broken)\b/.test(t)) {
     return 'hand-fix';
   }
 

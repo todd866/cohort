@@ -1,4 +1,4 @@
-export type Institution = 'usyd' | 'usyd-md1' | 'usyd-md2' | 'usmle' | 'other';
+export type Institution = 'usyd' | 'usyd-md1' | 'usyd-md2' | 'usyd-md4' | 'usmle' | 'other';
 
 export interface InstitutionConfig {
   name: string;

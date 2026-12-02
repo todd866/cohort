@@ -2,10 +2,11 @@ import { isCohortHostname } from '@/lib/institution';
 import { blockedFigureResponse, openFigureResponse, readOpenFigure } from '@/lib/figures/open-figure-delivery';
 
 import { anatomyPromptSvg, isAnatomyPromptTarget } from '@/lib/figures/anatomy-prompt';
+import { publicRequestHostname } from '@/lib/request-url';
 
 /** One reviewed public illustration. No caller-controlled path or filesystem input. */
 function response(request: Request, withBody: boolean): Response {
-  if (!isCohortHostname(request.headers.get('host') ?? new URL(request.url).hostname)) return blockedFigureResponse();
+  if (!isCohortHostname(publicRequestHostname(request))) return blockedFigureResponse();
   const query = new URL(request.url).searchParams;
   const phase = query.get('phase');
   const target = query.get('target');

@@ -277,7 +277,6 @@ model LearningEvent {
   @@index([userId, sourceType, sourceId])
   @@index([userId, eventType])
   @@index([userId, deviceBucket, timestamp])
-  @@index([conceptIds])
   @@index([auditItemId])
   @@index([contentVersionId])
   @@index([externalCollectionId, externalEventId])

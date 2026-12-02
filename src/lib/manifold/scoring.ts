@@ -12,6 +12,17 @@ import { logger } from '@/lib/logger';
 import { sessionCandidateItemJoinSql } from '@/lib/knowledge/session-candidate-scope';
 import { withHnswRuntime } from '@/lib/manifold/hnsw-runtime';
 import {
+  mergeDualMapScores,
+  resolveEmbeddingTarget,
+  type DualMapMode,
+  type EmbeddingMap,
+} from '@/lib/manifold/dual-map';
+import {
+  LITE_MANIFOLD_DIM,
+  STORED_MANIFOLD_DIM,
+} from '@/lib/manifold/config';
+import { embedContent } from '@/lib/manifold/embeddings';
+import {
   SHARED_CATALOG_CARD_SCOPE,
   scopedCardSqlPredicate,
   type CardReadScope,
@@ -400,6 +411,13 @@ export interface ScoreItemsAgainstConceptsOpts {
   itemIdColumn: EmbeddingItemIdColumn;
   itemIds: string[];
   conceptIds: string[];
+  /**
+   * Vector space selection:
+   * - 'auto' (default): Gemini 3072-d when present, EmbeddingGemma 768-d fallback in the same space
+   * - 'high': Gemini 3072-d only
+   * - 'lite': EmbeddingGemma 768-d only
+   */
+  map?: DualMapMode;
 }
 
 export interface CalibrationAnchorInput {
@@ -476,11 +494,17 @@ export async function scoreItemsAgainstCalibrationAnchors(
 /**
  * Score every (concept, item) pair via pgvector cosine similarity.
  * Returns Map<conceptId, Map<itemId, similarity>>.
+ *
+ * In default 'auto' mode, Gemini 3072-d (`*_embeddings` × `concept_embeddings`)
+ * wins whenever present, and pairs lacking a 3072-d vector fall back inside the
+ * same query to EmbeddingGemma 768-d (`*_embeddings_lite` × `concept_embeddings_lite`).
+ * No cross-space comparison ever occurs.
  */
 export async function scoreItemsAgainstConcepts(
   opts: ScoreItemsAgainstConceptsOpts,
 ): Promise<Map<string, Map<string, number>>> {
   const { itemTable, itemIdColumn, itemIds, conceptIds } = opts;
+  const map: DualMapMode = opts.map ?? 'auto';
   if (itemIds.length === 0 || conceptIds.length === 0) return new Map();
 
   assertTable(itemTable);
@@ -488,19 +512,76 @@ export async function scoreItemsAgainstConcepts(
 
   const tbl = Prisma.raw(itemTable);
   const col = Prisma.raw(itemIdColumn);
+  const liteTarget = resolveEmbeddingTarget(itemTable, 'lite');
 
-  const rows = await prisma.$queryRaw<
-    Array<{ concept_id: string; item_id: string; similarity: number }>
-  >`
-    SELECT
-      ce.concept_id AS concept_id,
-      ie.${col} AS item_id,
-      (1 - (ie.embedding <=> ce.embedding))::float AS similarity
-    FROM ${tbl} ie
-    CROSS JOIN concept_embeddings ce
-    WHERE ie.${col} = ANY(${itemIds}::text[])
-      AND ce.concept_id = ANY(${conceptIds}::text[])
-  `;
+  let rows: Array<{ concept_id: string; item_id: string; similarity: number }>;
+
+  if (map === 'lite') {
+    if (!liteTarget) return new Map();
+    const liteTbl = Prisma.raw(liteTarget.table);
+    rows = await prisma.$queryRaw<
+      Array<{ concept_id: string; item_id: string; similarity: number }>
+    >`
+      SELECT
+        cel.concept_id AS concept_id,
+        iel.${col} AS item_id,
+        (1 - (iel.embedding_lite <=> cel.embedding_lite))::float AS similarity
+      FROM ${liteTbl} iel
+      CROSS JOIN concept_embeddings_lite cel
+      WHERE iel.${col} = ANY(${itemIds}::text[])
+        AND cel.concept_id = ANY(${conceptIds}::text[])
+        AND iel.embedding_lite IS NOT NULL
+        AND cel.embedding_lite IS NOT NULL
+    `;
+  } else if (map === 'high' || !liteTarget) {
+    rows = await prisma.$queryRaw<
+      Array<{ concept_id: string; item_id: string; similarity: number }>
+    >`
+      SELECT
+        ce.concept_id AS concept_id,
+        ie.${col} AS item_id,
+        (1 - (ie.embedding <=> ce.embedding))::float AS similarity
+      FROM ${tbl} ie
+      CROSS JOIN concept_embeddings ce
+      WHERE ie.${col} = ANY(${itemIds}::text[])
+        AND ce.concept_id = ANY(${conceptIds}::text[])
+    `;
+  } else {
+    const liteTbl = Prisma.raw(liteTarget.table);
+    rows = await prisma.$queryRaw<
+      Array<{ concept_id: string; item_id: string; similarity: number }>
+    >`
+      WITH high_scores AS (
+        SELECT
+          ce.concept_id AS concept_id,
+          ie.${col} AS item_id,
+          (1 - (ie.embedding <=> ce.embedding))::float AS similarity
+        FROM ${tbl} ie
+        CROSS JOIN concept_embeddings ce
+        WHERE ie.${col} = ANY(${itemIds}::text[])
+          AND ce.concept_id = ANY(${conceptIds}::text[])
+      ),
+      lite_scores AS (
+        SELECT
+          cel.concept_id AS concept_id,
+          iel.${col} AS item_id,
+          (1 - (iel.embedding_lite <=> cel.embedding_lite))::float AS similarity
+        FROM ${liteTbl} iel
+        CROSS JOIN concept_embeddings_lite cel
+        WHERE iel.${col} = ANY(${itemIds}::text[])
+          AND cel.concept_id = ANY(${conceptIds}::text[])
+          AND iel.embedding_lite IS NOT NULL
+          AND cel.embedding_lite IS NOT NULL
+          AND NOT EXISTS (
+            SELECT 1 FROM high_scores hs
+            WHERE hs.concept_id = cel.concept_id AND hs.item_id = iel.${col}
+          )
+      )
+      SELECT concept_id, item_id, similarity FROM high_scores
+      UNION ALL
+      SELECT concept_id, item_id, similarity FROM lite_scores
+    `;
+  }
 
   const result = new Map<string, Map<string, number>>();
   for (const row of rows) {
@@ -514,6 +595,7 @@ export async function scoreItemsAgainstConcepts(
   logger.info('manifold.scoring', {
     op: 'scoreItemsAgainstConcepts',
     table: itemTable,
+    map,
     itemCount: itemIds.length,
     conceptCount: conceptIds.length,
     rowCount: rows.length,
@@ -529,6 +611,8 @@ export interface TopConceptsForItemOpts {
   topK: number;
   /** Optional minimum cosine similarity floor (0–1). Default 0 (off). */
   minSimilarity?: number;
+  /** Vector space selection ('auto' default prefers high, falls back to lite). */
+  map?: DualMapMode;
 }
 
 /**
@@ -550,6 +634,7 @@ export async function topConceptsForItem(
 ): Promise<Array<{ conceptId: string; similarity: number }>> {
   const { itemTable, itemIdColumn, itemId, rotation, topK } = opts;
   const minSim = opts.minSimilarity ?? 0;
+  const map: DualMapMode = opts.map ?? 'auto';
   if (topK <= 0) return [];
 
   assertTable(itemTable);
@@ -557,24 +642,85 @@ export async function topConceptsForItem(
 
   const tbl = Prisma.raw(itemTable);
   const col = Prisma.raw(itemIdColumn);
+  const liteTarget = resolveEmbeddingTarget(itemTable, 'lite');
 
-  const rows = await prisma.$queryRaw<
-    Array<{ concept_id: string; similarity: number }>
-  >`
-    SELECT con.id AS concept_id,
-           (1 - (ie.embedding <=> ce.embedding))::float AS similarity
-    FROM ${tbl} ie
-    CROSS JOIN concept_embeddings ce
-    JOIN "Concept" con ON con.id = ce.concept_id AND con.rotation = ${rotation}
-    WHERE ie.${col} = ${itemId}
-      AND (1 - (ie.embedding <=> ce.embedding)) >= ${minSim}::float
-    ORDER BY ie.embedding <=> ce.embedding
-    LIMIT ${topK}
-  `;
+  let rows: Array<{ concept_id: string; similarity: number }>;
+
+  if (map === 'lite') {
+    if (!liteTarget) return [];
+    const liteTbl = Prisma.raw(liteTarget.table);
+    rows = await prisma.$queryRaw<
+      Array<{ concept_id: string; similarity: number }>
+    >`
+      SELECT con.id AS concept_id,
+             (1 - (iel.embedding_lite <=> cel.embedding_lite))::float AS similarity
+      FROM ${liteTbl} iel
+      CROSS JOIN concept_embeddings_lite cel
+      JOIN "Concept" con ON con.id = cel.concept_id AND con.rotation = ${rotation}
+      WHERE iel.${col} = ${itemId}
+        AND iel.embedding_lite IS NOT NULL
+        AND cel.embedding_lite IS NOT NULL
+        AND (1 - (iel.embedding_lite <=> cel.embedding_lite)) >= ${minSim}::float
+      ORDER BY iel.embedding_lite <=> cel.embedding_lite
+      LIMIT ${topK}
+    `;
+  } else if (map === 'high' || !liteTarget) {
+    rows = await prisma.$queryRaw<
+      Array<{ concept_id: string; similarity: number }>
+    >`
+      SELECT con.id AS concept_id,
+             (1 - (ie.embedding <=> ce.embedding))::float AS similarity
+      FROM ${tbl} ie
+      CROSS JOIN concept_embeddings ce
+      JOIN "Concept" con ON con.id = ce.concept_id AND con.rotation = ${rotation}
+      WHERE ie.${col} = ${itemId}
+        AND (1 - (ie.embedding <=> ce.embedding)) >= ${minSim}::float
+      ORDER BY ie.embedding <=> ce.embedding
+      LIMIT ${topK}
+    `;
+  } else {
+    const liteTbl = Prisma.raw(liteTarget.table);
+    rows = await prisma.$queryRaw<
+      Array<{ concept_id: string; similarity: number }>
+    >`
+      WITH has_high AS (
+        SELECT EXISTS(SELECT 1 FROM ${tbl} WHERE ${col} = ${itemId}) AS present
+      ),
+      high_hits AS (
+        SELECT con.id AS concept_id,
+               (1 - (ie.embedding <=> ce.embedding))::float AS similarity
+        FROM ${tbl} ie
+        CROSS JOIN concept_embeddings ce
+        JOIN "Concept" con ON con.id = ce.concept_id AND con.rotation = ${rotation}
+        WHERE ie.${col} = ${itemId}
+          AND (1 - (ie.embedding <=> ce.embedding)) >= ${minSim}::float
+        ORDER BY ie.embedding <=> ce.embedding
+        LIMIT ${topK}
+      ),
+      lite_hits AS (
+        SELECT con.id AS concept_id,
+               (1 - (iel.embedding_lite <=> cel.embedding_lite))::float AS similarity
+        FROM ${liteTbl} iel
+        CROSS JOIN concept_embeddings_lite cel
+        JOIN "Concept" con ON con.id = cel.concept_id AND con.rotation = ${rotation}
+        WHERE NOT (SELECT present FROM has_high)
+          AND iel.${col} = ${itemId}
+          AND iel.embedding_lite IS NOT NULL
+          AND cel.embedding_lite IS NOT NULL
+          AND (1 - (iel.embedding_lite <=> cel.embedding_lite)) >= ${minSim}::float
+        ORDER BY iel.embedding_lite <=> cel.embedding_lite
+        LIMIT ${topK}
+      )
+      SELECT concept_id, similarity FROM high_hits
+      UNION ALL
+      SELECT concept_id, similarity FROM lite_hits
+    `;
+  }
 
   logger.info('manifold.scoring', {
     op: 'topConceptsForItem',
     table: itemTable,
+    map,
     rotation,
     rowCount: rows.length,
   });
@@ -620,11 +766,24 @@ export interface ScoreItemsAgainstConceptsTopKOpts {
    * historical public/shared-catalog behavior and excludes all private Cards.
    */
   cardReadScope?: CardReadScope;
+  /**
+   * Score ONLY the owner's private cards (`p."ownerUserId" = ownerUserId`),
+   * materializing that small per-owner slice once with `OFFSET 0` so Postgres
+   * never walks the 180k-row shared HNSW graph. Merged with the precomputed
+   * shared catalog top-K by `resolveConceptTopK`.
+   */
+  ownerPrivateOnly?: boolean;
   topK: number;
   /** Optional minimum similarity floor (0–1). Default 0 (off). */
   minSimilarity?: number;
   /** Optional extra SQL fragment ANDed against parent table. */
   extraWhere?: Prisma.Sql;
+  /**
+   * Embedding space to search ('high' = Gemini 3072-d halfvec default,
+   * 'lite' = EmbeddingGemma 768-d vector in *_embeddings_lite).
+   * Concept embeddings passed in `conceptEmbeddings` must belong to the same space.
+   */
+  map?: EmbeddingMap;
 }
 
 /**
@@ -643,13 +802,22 @@ export async function scoreItemsAgainstConceptsTopK(
 ): Promise<Map<string, Map<string, number>>> {
   const { itemTable, itemIdColumn, conceptEmbeddings, rotation, topK } = opts;
   const minSim = opts.minSimilarity ?? 0;
+  const map: EmbeddingMap = opts.map ?? 'high';
   if (conceptEmbeddings.size === 0 || topK <= 0) return new Map();
 
   assertTable(itemTable);
   assertColumn(itemIdColumn);
 
-  const tbl = Prisma.raw(itemTable);
+  const target = resolveEmbeddingTarget(itemTable, map);
+  if (!target) return new Map();
+
+  const tbl = Prisma.raw(target.table);
+  const vecCol = Prisma.raw(target.vectorColumn);
+  const vecCast = Prisma.raw(target.cast);
   const col = Prisma.raw(itemIdColumn);
+  const nonNullFilter = map === 'lite'
+    ? Prisma.sql`AND ie.${vecCol} IS NOT NULL`
+    : Prisma.empty;
   const parent = PARENT_TABLE_FOR[itemTable];
   const parentPk = Prisma.raw(PARENT_PK_FOR[itemTable]);
   const parentAccessPredicate = itemTable === 'card_embeddings'
@@ -671,6 +839,77 @@ export async function scoreItemsAgainstConceptsTopK(
   const startedAt = Date.now();
   let maxInFlight = 0;
   let emptyConceptCount = 0;
+
+  if (opts.ownerPrivateOnly) {
+    if (itemTable !== 'card_embeddings' || opts.cardReadScope?.audience !== 'owner-private-or-shared') {
+      throw new TypeError('ownerPrivateOnly top-K requires card_embeddings and an owner-private-or-shared CardReadScope');
+    }
+    const ownerUserId = opts.cardReadScope.ownerUserId;
+    const conceptIds = [...conceptEmbeddings.keys()];
+    const conceptTarget = resolveEmbeddingTarget('concept_embeddings', map);
+    if (!conceptTarget) return new Map();
+    const conceptTbl = Prisma.raw(conceptTarget.table);
+    const conceptVecCol = Prisma.raw(conceptTarget.vectorColumn);
+    const conceptNonNullFilter = map === 'lite'
+      ? Prisma.sql`AND ce.${conceptVecCol} IS NOT NULL`
+      : Prisma.empty;
+    const minSimSql = minSim > 0
+      ? Prisma.sql`AND (1 - y.d) >= ${minSim}::float`
+      : Prisma.empty;
+    const rows = await topKQuerySemaphore.run(() => prisma.$queryRaw<
+      Array<{ concept_id: string; item_id: string; similarity: number }>
+    >`
+      WITH owner_items AS MATERIALIZED (
+        SELECT ie.card_id AS item_id, ie.${vecCol} AS vec
+        FROM "Card" p
+        JOIN ${tbl} ie ON ie.card_id = p.id
+        WHERE p."ownerUserId" = ${ownerUserId}
+          AND ${sessionCandidateItemJoinSql('p', rotation, opts.allowedCrossSourceRotations, opts.crossSourceMappingMode ?? 'adjacent')}
+          AND ${parentAccessPredicate}
+          ${nonNullFilter}
+          ${extra}
+      )
+      SELECT ce.concept_id AS concept_id, k.item_id AS item_id, k.similarity AS similarity
+      FROM ${conceptTbl} ce
+      CROSS JOIN LATERAL (
+        SELECT y.item_id, (1 - y.d)::float AS similarity
+        FROM (
+          SELECT oi.item_id, (oi.vec <=> ce.${conceptVecCol}) AS d
+          FROM owner_items oi
+          OFFSET 0
+        ) y
+        WHERE 1=1 ${minSimSql}
+        ORDER BY y.d, y.item_id
+        LIMIT ${topK}::int
+      ) k
+      WHERE ce.concept_id = ANY(${conceptIds}::text[])
+        ${conceptNonNullFilter}
+    `, (active) => {
+      maxInFlight = Math.max(maxInFlight, active);
+    });
+    const result = new Map<string, Map<string, number>>(
+      conceptIds.map((conceptId) => [conceptId, new Map()]),
+    );
+    for (const row of rows) {
+      result.get(row.concept_id)?.set(row.item_id, Number(row.similarity));
+    }
+    for (const inner of result.values()) {
+      if (inner.size === 0) emptyConceptCount += 1;
+    }
+    logger.info('manifold.scoring', {
+      op: 'scoreItemsAgainstConceptsTopK',
+      mode: 'owner-private-only',
+      table: itemTable,
+      rotation,
+      conceptCount: conceptIds.length,
+      topK,
+      rowCount: rows.length,
+      durationMs: Date.now() - startedAt,
+      maxInFlight,
+      emptyConceptCount,
+    });
+    return result;
+  }
   // A concept that failed returns no rows, but "failed" and "nothing matched"
   // are different facts and the log has always reported them separately.
   const failedConceptIds = new Set<string>();
@@ -693,19 +932,20 @@ export async function scoreItemsAgainstConceptsTopK(
 
   const lateralFor = (vec: Prisma.Sql) => {
     const minSimSql = minSim > 0
-      ? Prisma.sql`AND (1 - (ie.embedding <=> ${vec})) >= ${minSim}::float`
+      ? Prisma.sql`AND (1 - (ie.${vecCol} <=> ${vec})) >= ${minSim}::float`
       : Prisma.empty;
     return Prisma.sql`
       SELECT
         ie.${col} AS item_id,
-        (1 - (ie.embedding <=> ${vec}))::float AS similarity
+        (1 - (ie.${vecCol} <=> ${vec}))::float AS similarity
       FROM ${tbl} ie
       ${parentJoin}
       WHERE 1=1
+        ${nonNullFilter}
         ${parentRotationFilter}
         ${extra}
         ${minSimSql}
-      ORDER BY ie.embedding <=> ${vec}
+      ORDER BY ie.${vecCol} <=> ${vec}
       LIMIT ${topK}::int
     `;
   };
@@ -715,7 +955,7 @@ export async function scoreItemsAgainstConceptsTopK(
     conceptId: string,
     vector: number[],
   ): Promise<readonly [string, Array<{ item_id: string; similarity: number }>]> => {
-    const vec = Prisma.sql`${JSON.stringify(vector)}::halfvec`;
+    const vec = Prisma.sql`${JSON.stringify(vector)}::${vecCast}`;
     try {
       const rows = await withHnswRuntime((transaction) =>
         transaction.$queryRaw<Array<{ item_id: string; similarity: number }>>(
@@ -726,7 +966,8 @@ export async function scoreItemsAgainstConceptsTopK(
       failedConceptIds.add(conceptId);
       logger.warn('manifold.scoring topK query failed', {
         conceptId,
-        table: itemTable,
+        table: target.table,
+        map,
         error: String(error),
       });
       return [conceptId, []] as const;
@@ -736,7 +977,7 @@ export async function scoreItemsAgainstConceptsTopK(
   const queries = chunks.map(async (chunk) => topKQuerySemaphore.run(async () => {
     const values = Prisma.join(
       chunk.map(([conceptId, vector]) =>
-        Prisma.sql`(${conceptId}::text, ${JSON.stringify(vector)}::halfvec)`),
+        Prisma.sql`(${conceptId}::text, ${JSON.stringify(vector)}::${vecCast})`),
       ', ',
     );
     try {
@@ -759,7 +1000,8 @@ export async function scoreItemsAgainstConceptsTopK(
       // be a worse failure mode. Degrade to exactly what this function did
       // before and lose only the concepts that individually fail.
       logger.warn('manifold.scoring topK batch failed; retrying per concept', {
-        table: itemTable,
+        table: target.table,
+        map,
         conceptCount: chunk.length,
         error: String(error),
       });
@@ -785,7 +1027,8 @@ export async function scoreItemsAgainstConceptsTopK(
   }
   logger.info('manifold.scoring', {
     op: 'scoreItemsAgainstConceptsTopK',
-    table: itemTable,
+    table: target.table,
+    map,
     rotation,
     conceptCount: conceptEmbeddings.size,
     topK,
@@ -798,6 +1041,55 @@ export async function scoreItemsAgainstConceptsTopK(
     emptyConceptCount,
   });
   return result;
+}
+
+export interface ScoreItemsAgainstConceptsTopKWithFallbackOpts
+  extends Omit<ScoreItemsAgainstConceptsTopKOpts, 'conceptEmbeddings' | 'map'> {
+  highConceptEmbeddings: Map<string, number[]>;
+  liteConceptEmbeddings: Map<string, number[]>;
+}
+
+/**
+ * Dual-map top-K scoring: prefers Gemini 3072-d (`highConceptEmbeddings` against
+ * `*_embeddings`), and fills items lacking a 3072-d vector from the 768-d
+ * EmbeddingGemma map (`liteConceptEmbeddings` against `*_embeddings_lite`) in
+ * the same 768-d space. Gemini scores are never overwritten.
+ */
+export async function scoreItemsAgainstConceptsTopKWithFallback(
+  opts: ScoreItemsAgainstConceptsTopKWithFallbackOpts,
+): Promise<Map<string, Map<string, number>>> {
+  const { highConceptEmbeddings, liteConceptEmbeddings, ...shared } = opts;
+  assertTable(shared.itemTable);
+  assertColumn(shared.itemIdColumn);
+
+  const highTbl = Prisma.raw(shared.itemTable);
+  const col = Prisma.raw(shared.itemIdColumn);
+
+  const highScores = highConceptEmbeddings.size > 0
+    ? await scoreItemsAgainstConceptsTopK({
+        ...shared,
+        conceptEmbeddings: highConceptEmbeddings,
+        map: 'high',
+      })
+    : new Map<string, Map<string, number>>();
+
+  if (liteConceptEmbeddings.size === 0) return highScores;
+
+  // Exclude items that already have a high-res Gemini vector so the lite HNSW
+  // pass only scores fallback items (using PK/unique lookup on the high table).
+  const onlyMissingHigh = Prisma.sql`AND NOT EXISTS (SELECT 1 FROM ${highTbl} h WHERE h.${col} = ie.${col})`;
+  const combinedExtra = shared.extraWhere
+    ? Prisma.sql`${shared.extraWhere} ${onlyMissingHigh}`
+    : onlyMissingHigh;
+
+  const liteScores = await scoreItemsAgainstConceptsTopK({
+    ...shared,
+    conceptEmbeddings: liteConceptEmbeddings,
+    extraWhere: combinedExtra,
+    map: 'lite',
+  });
+
+  return mergeDualMapScores(highScores, liteScores);
 }
 
 /**
@@ -959,7 +1251,12 @@ export async function scoreOrderedPairwiseDistances(
           WHEN 'card_embeddings' THEN (SELECT embedding FROM card_embeddings WHERE card_id = o.curr_id)
           WHEN 'question_embeddings' THEN (SELECT embedding FROM question_embeddings WHERE question_id = o.curr_id)
           WHEN 'video_embeddings' THEN (SELECT embedding FROM video_embeddings WHERE video_id = o.curr_id)
-        END AS embedding
+        END AS embedding,
+        CASE o.curr_tbl
+          WHEN 'card_embeddings' THEN (SELECT embedding_lite FROM card_embeddings_lite WHERE card_id = o.curr_id)
+          WHEN 'question_embeddings' THEN (SELECT embedding_lite FROM question_embeddings_lite WHERE question_id = o.curr_id)
+          WHEN 'video_embeddings' THEN (SELECT embedding_lite FROM video_embeddings_lite WHERE video_id = o.curr_id)
+        END AS embedding_lite
       FROM ordered o
     ),
     prior_emb AS (
@@ -968,15 +1265,26 @@ export async function scoreOrderedPairwiseDistances(
           WHEN 'card_embeddings' THEN (SELECT embedding FROM card_embeddings WHERE card_id = o.prior_id)
           WHEN 'question_embeddings' THEN (SELECT embedding FROM question_embeddings WHERE question_id = o.prior_id)
           WHEN 'video_embeddings' THEN (SELECT embedding FROM video_embeddings WHERE video_id = o.prior_id)
-        END AS embedding
+        END AS embedding,
+        CASE o.prior_tbl
+          WHEN 'card_embeddings' THEN (SELECT embedding_lite FROM card_embeddings_lite WHERE card_id = o.prior_id)
+          WHEN 'question_embeddings' THEN (SELECT embedding_lite FROM question_embeddings_lite WHERE question_id = o.prior_id)
+          WHEN 'video_embeddings' THEN (SELECT embedding_lite FROM video_embeddings_lite WHERE video_id = o.prior_id)
+        END AS embedding_lite
       FROM ordered o
     )
     SELECT
       c.id AS item_id,
-      (1 - (c.embedding <=> p.embedding))::float AS similarity_to_prior
+      CASE
+        WHEN c.embedding IS NOT NULL AND p.embedding IS NOT NULL
+          THEN (1 - (c.embedding <=> p.embedding))::float
+        WHEN c.embedding_lite IS NOT NULL AND p.embedding_lite IS NOT NULL
+          THEN (1 - (c.embedding_lite <=> p.embedding_lite))::float
+      END AS similarity_to_prior
     FROM curr_emb c
     JOIN prior_emb p ON p.idx = c.idx
-    WHERE c.embedding IS NOT NULL AND p.embedding IS NOT NULL
+    WHERE (c.embedding IS NOT NULL AND p.embedding IS NOT NULL)
+       OR (c.embedding_lite IS NOT NULL AND p.embedding_lite IS NOT NULL)
   `;
 
   const result = new Map<string, number>();
@@ -989,4 +1297,333 @@ export async function scoreOrderedPairwiseDistances(
     rowCount: rows.length,
   });
   return result;
+}
+
+export const MAX_NEAREST_AUTHORED_K = 25;
+
+export interface NearestAuthoredQualitySignal {
+  /** Empirical facility index (0..1) when aggregated from learner reviews. */
+  facilityIndex: number | null;
+  /** Review / attempt sample size backing the empirical facility signal. */
+  sampleSize: number | null;
+  /** Open ContentIssue report count against this item (0 if unflagged). */
+  openFlagCount: number;
+  /** Empirical discrimination index (questions only), when stored. */
+  discriminationIndex: number | null;
+}
+
+export interface NearestAuthoredItem {
+  id: string;
+  itemType: 'card' | 'question';
+  /** Durable identifier: Card.stableId (fallback Card.id) or Question.id. */
+  stableId: string;
+  rotation: string;
+  /** Curated complexity (1..5): Card.complexity or Question difficulty mapped (2/3/4). */
+  complexity: number;
+  /** Cosine similarity in the requested embedding space (1 - distance). */
+  similarity: number;
+  /** Item format ('cloze', 'recall', 'mcq', etc.). */
+  format: string;
+  /** Curated front/stem text. */
+  prompt: string;
+  /** Curated answer (Card.back or correct MCQ option text). */
+  answer: string;
+  /** Curated teaching context/explanation, when present. */
+  context: string | null;
+  /** Quality signal when empirical metrics or open flags exist, else null. */
+  quality: NearestAuthoredQualitySignal | null;
+}
+
+export interface NearestAuthoredItemsOpts {
+  /** Input text to embed using the configured embedder for `map`. */
+  text?: string;
+  /** Caller-supplied query embedding (3072-d for 'high', 768-d for 'lite'). */
+  embedding?: readonly number[];
+  /** Maximum curated cards + questions to return combined. Default 5, max 25. */
+  k?: number;
+  /** Embedding space: 'high' (Gemini 3072-d, default) or 'lite' (EmbeddingGemma 768-d). */
+  map?: EmbeddingMap;
+  /** Optional rotation filter (e.g. 'critical-care', 'cah', 'usmle'). */
+  rotation?: string;
+  /** Optional minimum cosine similarity floor (0..1). */
+  minSimilarity?: number;
+  /** Optional embedder override (used by tests or local lite embedders). */
+  embedText?: (text: string, map: EmbeddingMap) => Promise<number[]>;
+}
+
+interface NearestAuthoredSqlRow {
+  id: string;
+  item_type: 'card' | 'question';
+  stable_id: string;
+  rotation: string;
+  complexity: number;
+  similarity: number;
+  format: string;
+  prompt: string;
+  answer: string | null;
+  context: string | null;
+  facility_index: number | null;
+  sample_size: number | null;
+  discrimination_index: number | null;
+  open_flag_count: number;
+}
+
+function validateQueryVector(vector: readonly number[], map: EmbeddingMap): readonly number[] {
+  const expectedDim = map === 'lite' ? LITE_MANIFOLD_DIM : STORED_MANIFOLD_DIM;
+  if (!Array.isArray(vector) || vector.length !== expectedDim) {
+    throw new TypeError(
+      `nearestAuthoredItems: map="${map}" requires a ${expectedDim}-d embedding vector, got ${Array.isArray(vector) ? vector.length : typeof vector}`,
+    );
+  }
+  for (let i = 0; i < vector.length; i += 1) {
+    if (typeof vector[i] !== 'number' || !Number.isFinite(vector[i])) {
+      throw new TypeError(
+        `nearestAuthoredItems: embedding element at index ${i} must be a finite number`,
+      );
+    }
+  }
+  return vector;
+}
+
+async function resolveNearestQueryVector(
+  opts: NearestAuthoredItemsOpts,
+  map: EmbeddingMap,
+): Promise<{ vector: readonly number[]; source: 'embedding' | 'text' } | null> {
+  if (opts.embedding !== undefined) {
+    return { vector: validateQueryVector(opts.embedding, map), source: 'embedding' };
+  }
+  if (opts.text !== undefined) {
+    const trimmed = opts.text.trim();
+    if (trimmed.length === 0) return null;
+    let embedded: number[];
+    if (opts.embedText) {
+      embedded = await opts.embedText(trimmed, map);
+    } else if (map === 'high') {
+      embedded = await embedContent(trimmed);
+    } else {
+      throw new Error(
+        `nearestAuthoredItems: map="lite" requires a caller-supplied ${LITE_MANIFOLD_DIM}-d embedding (on-device EmbeddingGemma) or a custom embedText callback`,
+      );
+    }
+    return { vector: validateQueryVector(embedded, map), source: 'text' };
+  }
+  throw new TypeError('nearestAuthoredItems requires either text or embedding');
+}
+
+/**
+ * Find the k nearest curated cards and questions to a piece of text or a
+ * caller-supplied embedding vector.
+ *
+ * Vector arithmetic stays inside Postgres (HNSW cosine distance on the
+ * requested map); zero raw vectors ever leave the database. Curated catalog
+ * items only (`ownerUserId IS NULL` for cards; `excluded = false` and
+ * unshelved for questions). Supports both Gemini 3072-d ('high', default) and
+ * caller-supplied 768-d EmbeddingGemma vectors ('lite').
+ */
+export async function nearestAuthoredItems(
+  opts: NearestAuthoredItemsOpts,
+): Promise<NearestAuthoredItem[]> {
+  const map: EmbeddingMap = opts.map ?? 'high';
+  const requestedK = opts.k ?? 5;
+  if (!Number.isFinite(requestedK) || requestedK <= 0) return [];
+  const limit = Math.min(MAX_NEAREST_AUTHORED_K, Math.max(1, Math.floor(requestedK)));
+  const minSim = typeof opts.minSimilarity === 'number' && Number.isFinite(opts.minSimilarity)
+    ? Math.max(0, opts.minSimilarity)
+    : 0;
+  const rotation = opts.rotation?.trim() || null;
+
+  const resolved = await resolveNearestQueryVector(opts, map);
+  if (!resolved) return [];
+
+  const cardTarget = resolveEmbeddingTarget('card_embeddings', map);
+  const questionTarget = resolveEmbeddingTarget('question_embeddings', map);
+  if (!cardTarget || !questionTarget) return [];
+
+  const cardTbl = Prisma.raw(cardTarget.table);
+  const cardVecCol = Prisma.raw(cardTarget.vectorColumn);
+  const cardVecCast = Prisma.raw(cardTarget.cast);
+  const questionTbl = Prisma.raw(questionTarget.table);
+  const questionVecCol = Prisma.raw(questionTarget.vectorColumn);
+  const questionVecCast = Prisma.raw(questionTarget.cast);
+
+  const vecJson = JSON.stringify(resolved.vector);
+  const cardVecParam = Prisma.sql`${vecJson}::${cardVecCast}`;
+  const questionVecParam = Prisma.sql`${vecJson}::${questionVecCast}`;
+
+  const cardNonNullFilter = map === 'lite'
+    ? Prisma.sql`AND ce.${cardVecCol} IS NOT NULL`
+    : Prisma.empty;
+  const questionNonNullFilter = map === 'lite'
+    ? Prisma.sql`AND qe.${questionVecCol} IS NOT NULL`
+    : Prisma.empty;
+
+  const cardRotationFilter = rotation
+    ? Prisma.sql`AND c.rotation = ${rotation}`
+    : Prisma.empty;
+  const questionRotationFilter = rotation
+    ? Prisma.sql`AND q.rotation = ${rotation}`
+    : Prisma.empty;
+
+  const minSimWhere = minSim > 0
+    ? Prisma.sql`WHERE combined.similarity >= ${minSim}::float8`
+    : Prisma.empty;
+
+  const startedAt = Date.now();
+  const efSearch = rotation ? 400 : Math.max(64, limit * 8);
+
+  const rows = await withHnswRuntime(
+    (transaction) => transaction.$queryRaw<NearestAuthoredSqlRow[]>`
+      WITH top_cards AS (
+        SELECT
+          c.id AS id,
+          'card'::text AS item_type,
+          COALESCE(c."stableId", c.id) AS stable_id,
+          c.rotation AS rotation,
+          c.complexity::int AS complexity,
+          (1 - (ce.${cardVecCol} <=> ${cardVecParam}))::float8 AS similarity,
+          c."cardType" AS format,
+          c.front AS prompt,
+          c.back AS answer,
+          c.context AS context,
+          c."facilityIndex"::float8 AS facility_index,
+          c."sampleSize"::int AS sample_size,
+          NULL::float8 AS discrimination_index
+        FROM ${cardTbl} ce
+        JOIN "Card" c ON c.id = ce.card_id
+        WHERE ${scopedCardSqlPredicate(SHARED_CATALOG_CARD_SCOPE, 'c')}
+          AND c."deletedAt" IS NULL
+          AND c."shelvedAt" IS NULL
+          ${cardNonNullFilter}
+          ${cardRotationFilter}
+        ORDER BY ce.${cardVecCol} <=> ${cardVecParam}
+        LIMIT ${limit}::int
+      ),
+      top_questions AS (
+        SELECT
+          q.id AS id,
+          'question'::text AS item_type,
+          q.id AS stable_id,
+          q.rotation AS rotation,
+          CASE q.difficulty
+            WHEN 'hard' THEN 4
+            WHEN 'easy' THEN 2
+            ELSE 3
+          END::int AS complexity,
+          (1 - (qe.${questionVecCol} <=> ${questionVecParam}))::float8 AS similarity,
+          'mcq'::text AS format,
+          q.stem AS prompt,
+          COALESCE(
+            (
+              SELECT opt->>'text'
+              FROM jsonb_array_elements(q.options::jsonb) opt
+              WHERE (opt->>'isCorrect')::boolean = true
+              LIMIT 1
+            ),
+            ''
+          ) AS answer,
+          q.explanation AS context,
+          q."facilityIndex"::float8 AS facility_index,
+          NULLIF(q."totalAttempts", 0)::int AS sample_size,
+          q."discriminationIndex"::float8 AS discrimination_index
+        FROM ${questionTbl} qe
+        JOIN "Question" q ON q.id = qe.question_id
+        WHERE q.excluded = false
+          AND q."contentState" <> 'shelved'
+          ${questionNonNullFilter}
+          ${questionRotationFilter}
+        ORDER BY qe.${questionVecCol} <=> ${questionVecParam}
+        LIMIT ${limit}::int
+      ),
+      combined AS (
+        SELECT * FROM top_cards
+        UNION ALL
+        SELECT * FROM top_questions
+      ),
+      ranked AS (
+        SELECT *
+        FROM combined
+        ${minSimWhere}
+        ORDER BY similarity DESC, stable_id ASC
+        LIMIT ${limit}::int
+      )
+      SELECT
+        r.id,
+        r.item_type,
+        r.stable_id,
+        r.rotation,
+        r.complexity,
+        r.similarity,
+        r.format,
+        r.prompt,
+        r.answer,
+        r.context,
+        r.facility_index,
+        r.sample_size,
+        r.discrimination_index,
+        COALESCE(flags.open_flag_count, 0)::int AS open_flag_count
+      FROM ranked r
+      LEFT JOIN LATERAL (
+        SELECT COALESCE(SUM(ci."reportCount"), 0)::int AS open_flag_count
+        FROM "ContentIssue" ci
+        WHERE ci."targetType" = r.item_type
+          AND ci."targetId" = r.id
+          AND ci.status = 'open'
+      ) flags ON TRUE
+      ORDER BY r.similarity DESC, r.stable_id ASC
+    `,
+    undefined,
+    { efSearch },
+  );
+
+  const items: NearestAuthoredItem[] = rows.map((row) => {
+    const facilityIndex = row.facility_index === null || row.facility_index === undefined
+      ? null
+      : Number(row.facility_index);
+    const sampleSize = row.sample_size === null || row.sample_size === undefined
+      ? null
+      : Number(row.sample_size);
+    const discriminationIndex =
+      row.discrimination_index === null || row.discrimination_index === undefined
+        ? null
+        : Number(row.discrimination_index);
+    const openFlagCount = Number(row.open_flag_count ?? 0);
+    const hasQuality =
+      facilityIndex !== null
+      || sampleSize !== null
+      || discriminationIndex !== null
+      || openFlagCount > 0;
+
+    return {
+      id: row.id,
+      itemType: row.item_type === 'question' ? 'question' : 'card',
+      stableId: row.stable_id,
+      rotation: row.rotation,
+      complexity: Number(row.complexity),
+      similarity: Number(row.similarity),
+      format: row.format,
+      prompt: row.prompt,
+      answer: row.answer ?? '',
+      context: row.context ?? null,
+      quality: hasQuality
+        ? {
+            facilityIndex,
+            sampleSize,
+            openFlagCount,
+            discriminationIndex,
+          }
+        : null,
+    };
+  });
+
+  logger.info('manifold.scoring', {
+    op: 'nearestAuthoredItems',
+    map,
+    k: limit,
+    rotation,
+    source: resolved.source,
+    rowCount: items.length,
+    durationMs: Date.now() - startedAt,
+  });
+
+  return items;
 }

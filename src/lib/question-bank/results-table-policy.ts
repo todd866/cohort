@@ -129,3 +129,18 @@ export function labTableNeedsReferenceColumn(stem: string): boolean {
     return bareLabRows.length >= 2;
   });
 }
+
+/**
+ * Authored results tables four or more columns wide. The phone review region
+ * is ~356px; a four-column panel measured 399px there, cutting the Reference
+ * column off behind a horizontal scroll the learner has to discover (owner
+ * flag cmx2ev3ap01m67rk8g6z4jy5j, 2026-11-30). The sanctioned form is one
+ * three-column table per group with the group label as the first header
+ * (e2e/review-results-table-pane.spec.ts). Serial/timepoint panels that need
+ * the width stay four-column by reviewed exception
+ * (question-bank/_quality-exceptions.json `wideResultsTable`).
+ */
+export function wideResultsTables(stem: string): number {
+  if (typeof stem !== 'string' || !stem.includes('|')) return 0;
+  return extractMarkdownTables(stem).tables.filter((table) => table.headers.length >= 4).length;
+}

@@ -7,7 +7,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { neonConfig } from '@neondatabase/serverless';
 import { incrementQueryCount } from '@/lib/observability/query-counter';
 import { withoutRawPublicUsmleReinforcementCards } from '@/lib/usmle/raw-reinforcement-card-boundary';
-import { resolveDatabaseTarget } from '@/lib/database-target';
+import { isNeonDatabaseUrl, resolveDatabaseTarget } from '@/lib/database-target';
 import { resolveNeonConnectionTimeoutMs } from '@/lib/neon-connection-timeout';
 import { isRepositoryScopedCardWhere } from '@/lib/cards/read-scope-registry.server';
 
@@ -63,10 +63,18 @@ function createPrismaClient() {
     return extendPrismaClient(base);
   }
 
-  const adapter = new PrismaNeon({
-    connectionString: databaseTarget.connectionString!,
-    connectionTimeoutMillis: NEON_CONNECTION_TIMEOUT_MS,
-  });
+  const usePg =
+    process.env.DATABASE_DRIVER === 'pg'
+    || !isNeonDatabaseUrl(databaseTarget.connectionString);
+  const adapter = usePg
+    ? new PrismaPg({
+        connectionString: databaseTarget.connectionString!,
+        connectionTimeoutMillis: NEON_CONNECTION_TIMEOUT_MS,
+      })
+    : new PrismaNeon({
+        connectionString: databaseTarget.connectionString!,
+        connectionTimeoutMillis: NEON_CONNECTION_TIMEOUT_MS,
+      });
   const base = new PrismaClient({
     adapter,
     log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],

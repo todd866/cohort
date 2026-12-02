@@ -1,3 +1,4 @@
+import { appliedJurisdictionFromPayload } from '@/lib/jurisdiction-variant-serving';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getExcludedQuestionIds } from '@/lib/question-bank';
@@ -22,6 +23,8 @@ type PendingQuestionDecision = {
   decidedAt: Date;
   servedOptionCount: number | null;
   servedCorrectPosition: number | null;
+  /** Carries the state variant recorded at the original delivery. */
+  payload?: unknown;
 };
 
 function restoreRecordedCorrectPosition(
@@ -102,6 +105,7 @@ export async function tryPendingQuestionSession(
         decidedAt: true,
         servedOptionCount: true,
         servedCorrectPosition: true,
+        payload: true,
       },
     }) as PendingQuestionDecision[];
 
@@ -176,6 +180,7 @@ export async function tryPendingQuestionSession(
       weekFilter: null,
       crossSourceRotations: ctx.crossSourceRotations ?? [],
       crossSourceMappingMode: ctx.crossSourceMappingMode ?? 'adjacent',
+      servingJurisdiction: ctx.servingJurisdiction ?? null,
     };
     const sourceSnapshot = await loadCurrentSessionContent(deliveryContext, scheduledItems);
     const questionMap: ScheduledItemHydrationData['questionMap'] = new Map(
@@ -236,6 +241,9 @@ export async function tryPendingQuestionSession(
       const source = sourceById.get(decision.itemId);
       const item = hydratedById.get(decision.itemId);
       if (!source || !item || item.type !== 'question') continue;
+      // The record handler grades against the state on this delivery, so
+      // resume it only when the body shown now is that same variant (or base).
+      if (appliedJurisdictionFromPayload(decision.payload) !== (item.jurisdictionVariant?.state ?? null)) continue;
       const current = currentById.get(decision.itemId);
       if (!current || postVersionById.get(decision.itemId)?.getTime() !== current.updatedAt.getTime()
         || source.rotation !== current.rotation) continue;

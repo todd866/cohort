@@ -5,6 +5,7 @@ import { isCohortHostname } from '@/lib/institution';
 import { answerStep1Request } from '@/lib/usmle/step1-answer-request.server';
 import { loadCohortServableCorpus } from '@/lib/cohort/module-question-corpus.server';
 import { isReviewedStep1MediaSourcePageUrl } from '@/lib/usmle/step1-media-source.server';
+import { publicRequestHostname } from '@/lib/request-url';
 
 const PRIVATE_HEADERS = {
   'Cache-Control': 'private, no-store',
@@ -53,7 +54,7 @@ const publicAnswerSchema = z.object({
 }).strip();
 
 export async function POST(request: NextRequest) {
-  if (!isCohortHostname(new URL(request.url).hostname)) {
+  if (!isCohortHostname(publicRequestHostname(request))) {
     return json({ error: 'Not found' }, 404);
   }
 

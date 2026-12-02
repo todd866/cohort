@@ -142,6 +142,33 @@ describe('service-worker offline navigation runtime', () => {
     });
   });
 
+  it('leaves sign-in and API navigations to the browser', async () => {
+    // A signed-in /auth/native answers 302 to md3://auth?code=…. Fetched inside
+    // the worker that redirect fails, and the learner got the offline shell
+    // ("/auth/native needs a connection") instead of returning to the app
+    // (28 Nov 2026, native Mac sign-in).
+    const fetchMock = vi.fn();
+    const harness = loadWorker(fetchMock);
+    for (const path of [
+      '/auth/native?scheme=md3&state=abcdefghijklmnop',
+      '/auth/web-handoff?code=x&next=/anki',
+      '/auth/signin?source=native-app',
+      '/api/auth/callback/google?code=x',
+    ]) {
+      expect(() => harness.dispatchFetch(request(path, { mode: 'navigate' })))
+        .toThrow('Service worker did not handle the request');
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('still serves the shell for an ordinary page whose path only starts like auth', async () => {
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+    const harness = loadWorker(fetchMock);
+    harness.cachesMatch.mockResolvedValue(new Response('<title>Offline</title>'));
+    const response = await harness.dispatchFetch(request('/authoring', { mode: 'navigate' }));
+    expect(await response.text()).toContain('<title>Offline</title>');
+  });
+
   it('treats a transient gateway response as a failed navigation and serves the shell', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response('temporarily unavailable', { status: 503 }),

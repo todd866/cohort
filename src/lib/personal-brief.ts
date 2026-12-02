@@ -234,6 +234,7 @@ export interface Wba {
 }
 
 export interface Deadline {
+  programmeYear?: number;
   checkedAt?: string;
   dateKind?: 'expiry' | 'planning';
   evidenceUrls?: string[];
@@ -264,6 +265,8 @@ export interface ArrivalFact {
 
 export interface WatchItem {
   checkedAt?: string;
+  /** Timetable follow-ups can expire even if the missing detail was never published. */
+  trackUntil?: string;
   item: string;
   status: WatchStatus;
   source: string;
@@ -354,6 +357,7 @@ export interface CourseBrief {
   updatedAt: string;
   sources: BriefSource[];
   block: BlockMeta;
+  placementPlan?: PlacementPlan;
   commute?: Commute;
   campusLocations?: CampusLocation[];
   attachments: Attachment[];
@@ -371,6 +375,43 @@ export interface CourseBrief {
   harvest?: BriefHarvestState;
   noiseSenders?: string[];
   noiseSubjects?: string[];
+}
+
+export interface PlacementPeriod {
+  label: string;
+  startDate: string;
+  endDate: string;
+  detail: string;
+  source: string;
+  timeZone?: string;
+  reviewRotation?: string;
+}
+
+export interface PlacementPlan {
+  year: number;
+  title: string;
+  periods: PlacementPeriod[];
+  assessmentNote: string;
+  monitorSources?: { id: string; through?: string }[];
+}
+
+/** Use the placement's local clock for timed arrivals. Old briefs default to Sydney. */
+export function briefClock(plan: PlacementPlan | undefined, now: Date = new Date()) {
+  const sydneyDate = sydneyToday(now);
+  let timeZone = 'Australia/Sydney';
+  for (const period of plan?.periods ?? []) {
+    if (!period.timeZone) continue;
+    const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: period.timeZone }).format(now);
+    // Sydney may have crossed midnight while Perth is still on the day before.
+    if ((period.startDate <= localDate && localDate <= period.endDate)
+        || (period.startDate <= sydneyDate && sydneyDate <= period.endDate)) {
+      timeZone = period.timeZone;
+      break;
+    }
+  }
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone }).format(now);
+  const time = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
+  return { date, time, timeZone };
 }
 
 export interface BriefEventWhen {
@@ -551,7 +592,7 @@ export function resolveDay(
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.title.localeCompare(b.title));
 
   const openWatchlist = brief.watchlist
-    .filter((w) => w.status !== 'resolved')
+    .filter((w) => w.status !== 'resolved' && (!w.trackUntil || date <= w.trackUntil))
     .sort((a, b) =>
       prioritiseActions ? WATCH_ORDER[a.status] - WATCH_ORDER[b.status] : 0,
     );

@@ -112,6 +112,7 @@ export interface FetchRelearnOptions {
   /** Server-authorized external source partitions eligible for this objective. */
   allowedCrossSourceRotations?: readonly string[];
   weekFilter: number | null;
+  exactComplexity?: number;
   limit: number;
   now: Date;
   /**
@@ -183,6 +184,7 @@ export async function fetchRelearnCards(
         deletedAt: null,
         shelvedAt: null,
         ...(weekFilter !== null ? { week: weekFilter } : {}),
+        ...(options.exactComplexity != null ? { complexity: options.exactComplexity } : {}),
       },
     ),
     orderBy: { lastReview: 'asc' },

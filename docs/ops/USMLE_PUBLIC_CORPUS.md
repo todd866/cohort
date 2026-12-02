@@ -193,8 +193,9 @@ npm run usmle:reinforcement:audit -- --json
 
 The default command is read-only and deliberately exits non-zero when any
 active candidate exists. `build:release` and `build:isolated:release` run it
-after the source/serving projection preflight, so Vercel cannot promote an
-otherwise source-green corpus while derived answer cards remain active.
+after the source/serving projection preflight, so a release build stops before
+an otherwise source-green corpus can be deployed while derived answer cards
+remain active.
 
 For an existing database with candidates, use this operator sequence against
 the intended target:

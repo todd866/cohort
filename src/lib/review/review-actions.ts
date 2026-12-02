@@ -40,6 +40,8 @@ export interface ReviewActionState {
   completed?: boolean;
   /** The answer is showing: a card revealed, a question answered. */
   revealed: boolean;
+  /** A list-recall card: its record is the categories the learner ticks, so nothing grades it on their behalf. */
+  listRecall?: boolean;
   /** How many options a question offers. */
   optionCount?: number;
   remaining?: number;
@@ -85,6 +87,12 @@ export interface ReviewActions {
   /** The next item in the review queue, for prefetching its voice brief; absent or null when unknown. */
   upcoming?: () => { type: 'card' | 'question'; id: string } | null;
   reveal: () => void;
+  /**
+   * Only on a list-recall card with no attempt yet: lock these words in as the
+   * learner's list, exactly as its Compare button does. `assisted` records that
+   * a cue was used. The learner still marks which categories they had.
+   */
+  recallAttempt?: (response: string, assisted: boolean) => void;
   /** Confidence 1 to 4: Again, Hard, Good, Easy. */
   grade: (confidence: 1 | 2 | 3 | 4) => void;
   chooseOption: (label: string) => void;
@@ -104,10 +112,25 @@ export interface ReviewActions {
 }
 
 let registered: ReviewActions | null = null;
+const reviewActionListeners = new Set<() => void>();
+
+/** Wake anyone waiting on the visible review. The screen calls this by registering its handlers after each commit. */
+export function notifyReviewActions(): void {
+  for (const listener of [...reviewActionListeners]) {
+    try { listener(); } catch { /* a waiter must not break registration */ }
+  }
+}
+
+/** Subscribe to the next visible-review commit. The caller drops the subscription. */
+export function subscribeReviewActions(listener: () => void): () => void {
+  reviewActionListeners.add(listener);
+  return () => { reviewActionListeners.delete(listener); };
+}
 
 /** Called by the review screen on every render with its current handlers, and with null when it has none to offer. */
 export function registerReviewActions(actions: ReviewActions | null): void {
   registered = actions;
+  notifyReviewActions();
 }
 
 /** The review screen's actions right now, or null when no item can be acted on. */

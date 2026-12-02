@@ -41,6 +41,9 @@ import {
   ownerPrivateOrSharedCardScope,
   scopedCardProgressWhere,
 } from '@/lib/cards/read-repository.server';
+import { buildPassSet, isProgressSecured } from '@/lib/knowledge/pass-set';
+import { passSetInputsFor, rotationHasPassSet } from '@/lib/knowledge/pass-set-inputs';
+import { computeStudyPlan, MIN_RT_SAMPLE, type StudyPlan, type StudyPlanFact } from './study-plan';
 
 export interface RotationDailyTarget {
   rotation: string;
@@ -75,10 +78,21 @@ export interface RotationDailyTarget {
   projection: TrackProjection | null;
   /** 14-day activity bucketed by study day (index 0 = today). */
   recentHistory: number[];
+  /** Pass-set daily study plan in minutes (additive; optional for older consumers). */
+  plan?: StudyPlan | null;
 }
 
 const HISTORY_DAYS = 14;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_ITEM_RT_MS = 5 * 60 * 1000;
+const MIN_ACTIVE_DAYS_FOR_CAPACITY = 2;
+
+function medianNumber(values: readonly number[]): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
 
 export interface ComputeRotationDailyTargetContext {
   isGuest?: boolean;
@@ -169,7 +183,16 @@ export async function computeRotationDailyTarget(
   ] = await Promise.all([
     findManyCards(cardScope, {
       where: servableCardWhere,
-      select: { id: true, clusterId: true, rotation: true },
+      select: {
+        id: true,
+        clusterId: true,
+        rotation: true,
+        variantGroupId: true,
+        importance: true,
+        examRelevancePct: true,
+        examDomain: true,
+        topics: true,
+      },
     }),
     countCards(cardScope, { where: servableCardWhere }),
     prisma.question.count({ where: servableQuestionWhere }),
@@ -197,7 +220,15 @@ export async function computeRotationDailyTarget(
     }),
     prisma.cardProgress.findMany({
       where: scopedCardProgressWhere(cardScope, { userId, totalReviews: { gt: 0 } }, servableCardWhere),
-      select: { cardId: true },
+      select: {
+        cardId: true,
+        lastQuality: true,
+        correctCount: true,
+        stabilityDays: true,
+        lastReview: true,
+        nextDueAt: true,
+        suppressed: true,
+      },
     }),
     prisma.cardProgress.count({
       where: scopedCardProgressWhere(cardScope, {
@@ -286,7 +317,7 @@ export async function computeRotationDailyTarget(
         sourceType: 'card',
         timestamp: { gte: windowStart },
       },
-      select: { timestamp: true, sourceId: true, metadata: true, rotation: true },
+      select: { timestamp: true, sourceId: true, metadata: true, rotation: true, responseMs: true },
     }),
     prisma.questionResponse.findMany({
       where: { userId, question: servableQuestionWhere, createdAt: { gte: windowStart } },
@@ -316,10 +347,11 @@ export async function computeRotationDailyTarget(
       _min: { createdAt: true },
     }),
     // Recent rotation MCQ answers — drives the readiness pressure (accuracy)
-    // and its trust weight (response-time engagement signature).
+    // and its trust weight (response-time engagement signature), plus the study
+    // plan's per-MCQ pace and active-day duration within the same 14-day window.
     prisma.learningEvent.findMany({
       where: { userId, rotation, eventType: 'mcq_attempted', timestamp: { gte: windowStart } },
-      select: { isCorrect: true, responseMs: true },
+      select: { isCorrect: true, responseMs: true, timestamp: true },
     }),
   ]);
 
@@ -331,6 +363,9 @@ export async function computeRotationDailyTarget(
     .map((row) => ({ questionId: row.questionId, createdAt: row._min.createdAt! }));
 
   const recentHistory = new Array(HISTORY_DAYS).fill(0);
+  const dailyDurationMs = new Array<number>(HISTORY_DAYS).fill(0);
+  const clozeRtsMs: number[] = [];
+  let attributedCardCount14d = 0;
   const bucket = (t: Date | null) => {
     if (!t) return -1;
     const diffDays = Math.floor((startOfDay.getTime() - t.getTime()) / DAY_MS);
@@ -350,7 +385,24 @@ export async function computeRotationDailyTarget(
       eventRotation: r.rotation,
       owningRotation: nativeCardIdSet.has(r.sourceId) ? rotation : null,
     });
-    if (attributed === rotation) recentHistory[i]++;
+    if (attributed === rotation) {
+      recentHistory[i]++;
+      attributedCardCount14d += 1;
+      if (typeof r.responseMs === 'number' && Number.isFinite(r.responseMs) && r.responseMs > 0) {
+        const clampedMs = Math.min(r.responseMs, MAX_ITEM_RT_MS);
+        clozeRtsMs.push(clampedMs);
+        dailyDurationMs[i] += clampedMs;
+      }
+    }
+  }
+  const mcqRtsMs: number[] = [];
+  for (const r of recentMcqEvents) {
+    if (typeof r.responseMs === 'number' && Number.isFinite(r.responseMs) && r.responseMs > 0) {
+      const clampedMs = Math.min(r.responseMs, MAX_ITEM_RT_MS);
+      mcqRtsMs.push(clampedMs);
+      const i = bucket(r.timestamp ?? null);
+      if (i >= 0) dailyDurationMs[i] += clampedMs;
+    }
   }
   for (const r of activityQuestionEvents) {
     const i = bucket(r.createdAt);
@@ -408,6 +460,98 @@ export async function computeRotationDailyTarget(
     todayTotalItems: todayReviewed,
   });
 
+  const activeDayMinutes = dailyDurationMs
+    .slice(1)
+    .filter((ms) => ms > 0)
+    .map((ms) => ms / 60_000);
+  const recentDailyMinutes =
+    activeDayMinutes.length >= MIN_ACTIVE_DAYS_FOR_CAPACITY
+      ? medianNumber(activeDayMinutes)
+      : null;
+  const medianClozeMs = medianNumber(clozeRtsMs);
+  const medianMcqMs = medianNumber(mcqRtsMs);
+  const mcqAttemptCount14d =
+    recentMcqEvents.length > 0 ? recentMcqEvents.length : activityQuestionEvents.length;
+  const totalAttributedItems14d = attributedCardCount14d + mcqAttemptCount14d;
+  const mcqShare =
+    totalAttributedItems14d >= MIN_RT_SAMPLE
+      ? mcqAttemptCount14d / totalAttributedItems14d
+      : undefined;
+
+  let plan: StudyPlan;
+  if (rotationHasPassSet(rotation)) {
+    const nativePassSetCards = cardRows
+      .filter((card) => card.rotation === rotation)
+      .map((card) => ({
+        id: card.id,
+        variantGroupId: card.variantGroupId ?? null,
+        importance: card.importance ?? null,
+        examRelevancePct: card.examRelevancePct ?? null,
+        examDomain: card.examDomain ?? null,
+        topics: Array.isArray(card.topics) ? card.topics : [],
+      }));
+    const passSet = buildPassSet(nativePassSetCards, passSetInputsFor(rotation));
+    const securedCardIds = new Set<string>();
+    for (const row of seenCardRows) {
+      if (
+        row.lastReview != null
+        && row.lastQuality != null
+        && isProgressSecured(row, now)
+      ) {
+        securedCardIds.add(row.cardId);
+      }
+    }
+    const passSetFacts: StudyPlanFact[] = [];
+    let securedFactCount = 0;
+    let inProgressPassSetFactCount = 0;
+    let unseenPassSetFactCount = 0;
+    for (const fact of passSet.facts) {
+      if (!passSet.factKeys.has(fact.key)) continue;
+      const secured = fact.cardIds.some((id) => securedCardIds.has(id));
+      const seen = secured || fact.cardIds.some((id) => seenCardIds.has(id));
+      if (secured) securedFactCount += 1;
+      else if (seen) inProgressPassSetFactCount += 1;
+      else unseenPassSetFactCount += 1;
+      passSetFacts.push({ factKey: fact.key, mass: fact.mass, secured, seen });
+    }
+    plan = computeStudyPlan({
+      now,
+      passSetFactCount: passSetFacts.length,
+      securedFactCount,
+      unseenPassSetFactCount,
+      inProgressPassSetFactCount,
+      passSetFacts,
+      daysToExam,
+      examDate: effectiveExamDate?.toISOString() ?? null,
+      secondsPerCloze: medianClozeMs != null ? medianClozeMs / 1000 : null,
+      clozeRtSampleCount: clozeRtsMs.length,
+      secondsPerMcq: medianMcqMs != null ? medianMcqMs / 1000 : null,
+      mcqRtSampleCount: mcqRtsMs.length,
+      mcqShare,
+      recentDailyMinutes,
+      dueReviewsToday: dueReviews,
+    });
+  } else {
+    plan = computeStudyPlan({
+      now,
+      passSetFactCount: 0,
+      securedFactCount: 0,
+      unseenPassSetFactCount: 0,
+      inProgressPassSetFactCount: 0,
+      passSetFacts: [],
+      daysToExam,
+      examDate: effectiveExamDate?.toISOString() ?? null,
+      secondsPerCloze: medianClozeMs != null ? medianClozeMs / 1000 : null,
+      clozeRtSampleCount: clozeRtsMs.length,
+      secondsPerMcq: medianMcqMs != null ? medianMcqMs / 1000 : null,
+      mcqRtSampleCount: mcqRtsMs.length,
+      mcqShare,
+      recentDailyMinutes,
+      dueReviewsToday: dueReviews,
+      fallbackUnseenPoolCount: unseenItems,
+    });
+  }
+
   return {
     rotation,
     dailyTarget: result?.dailyTarget ?? null,
@@ -440,5 +584,6 @@ export async function computeRotationDailyTarget(
     todayReviewed,
     projection,
     recentHistory,
+    plan,
   };
 }

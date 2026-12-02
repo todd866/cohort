@@ -2,16 +2,20 @@
 
 import { useEffect } from 'react';
 import { stripBrandSuffix } from '@/lib/brand/standalone-title';
+import { isEmbeddedApp } from '@/lib/embedded-app';
 
 /**
- * In the installed app, keep the brand out of the page title: the window
- * already prefixes the app's name. Next rewrites <title> on every client
- * navigation, so this watches the head rather than running once.
+ * In the installed or native embedded app, keep the brand out of the page
+ * title: the window already prefixes the app's name. Next rewrites <title> on
+ * every client navigation, so this watches the head rather than running once.
  */
-export function StandaloneTitle({ brand }: { brand: string }) {
+export function StandaloneTitle({ brand, embeddedApp = false }: { brand: string; embeddedApp?: boolean }) {
   useEffect(() => {
-    const standalone = window.matchMedia('(display-mode: standalone)').matches
-      || window.matchMedia('(display-mode: window-controls-overlay)').matches
+    const matchMedia = typeof window.matchMedia === 'function' ? window.matchMedia.bind(window) : null;
+    const standalone = embeddedApp
+      || isEmbeddedApp()
+      || Boolean(matchMedia?.('(display-mode: standalone)').matches)
+      || Boolean(matchMedia?.('(display-mode: window-controls-overlay)').matches)
       || (navigator as Navigator & { standalone?: boolean }).standalone === true;
     if (!standalone) return;
     const apply = () => {
@@ -22,6 +26,6 @@ export function StandaloneTitle({ brand }: { brand: string }) {
     const observer = new MutationObserver(apply);
     observer.observe(document.head, { childList: true, subtree: true, characterData: true });
     return () => observer.disconnect();
-  }, [brand]);
+  }, [brand, embeddedApp]);
   return null;
 }

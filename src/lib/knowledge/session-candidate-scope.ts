@@ -15,6 +15,7 @@
  */
 
 import { Prisma } from '@prisma/client';
+import { targetModuleNodesForRotation } from '@/lib/cross-source-rotations';
 
 export type CrossSourceMappingMode = 'adjacent' | 'open';
 
@@ -31,25 +32,17 @@ export function isSessionCandidateItem(
     return false;
   }
   if (mappingMode === 'open') return true;
-  return moduleNodes.includes(sessionRotation);
+  const targets = targetModuleNodesForRotation(sessionRotation);
+  return targets.length === 1
+    ? moduleNodes.includes(targets[0])
+    : targets.some((target) => moduleNodes.includes(target));
 }
 
-/**
- * Prisma where fragment for Card and Question candidate queries.
- *
- * Structurally typed rather than annotated `Prisma.CardWhereInput`, because
- * Prisma's WhereInput types are branded per model — a CardWhereInput is not
- * assignable to a QuestionWhereInput even when the shape is identical. The
- * members below only touch `rotation` and `moduleNodes`, which both models have.
- *
- * NOT usable for Video: that model has no `moduleNodes` column (and a nullable
- * `rotation`), so a video cannot declare cross-rotation membership and its query
- * must keep the strict equality filter.
- */
 export interface SessionCandidateScopeWhere {
   OR: Array<
     | { rotation: string }
     | { rotation: { in: string[] }; moduleNodes: { has: string } }
+    | { rotation: { in: string[] }; moduleNodes: { hasSome: string[] } }
     | { rotation: { in: string[] } }
   >;
 }
@@ -72,13 +65,19 @@ export function sessionCandidateItemWhere(
     };
   }
 
+  const targets = targetModuleNodesForRotation(sessionRotation);
   return {
     OR: [
       { rotation: sessionRotation },
-      {
-        rotation: { in: [...allowedCrossSourceRotations] },
-        moduleNodes: { has: sessionRotation },
-      },
+      targets.length === 1
+        ? {
+            rotation: { in: [...allowedCrossSourceRotations] },
+            moduleNodes: { has: targets[0] },
+          }
+        : {
+            rotation: { in: [...allowedCrossSourceRotations] },
+            moduleNodes: { hasSome: [...targets] },
+          },
     ],
   };
 }
@@ -110,11 +109,22 @@ export function sessionCandidateItemJoinSql(
     )`;
   }
 
+  const targets = targetModuleNodesForRotation(sessionRotation);
+  if (targets.length === 1) {
+    return Prisma.sql`(
+      ${alias}.rotation = ${sessionRotation}
+      OR (
+        ${alias}.rotation IN (${crossSourceList})
+        AND ${targets[0]} = ANY(${alias}."moduleNodes")
+      )
+    )`;
+  }
+
   return Prisma.sql`(
     ${alias}.rotation = ${sessionRotation}
     OR (
       ${alias}.rotation IN (${crossSourceList})
-      AND ${sessionRotation} = ANY(${alias}."moduleNodes")
+      AND ${alias}."moduleNodes" && ${[...targets]}::text[]
     )
   )`;
 }

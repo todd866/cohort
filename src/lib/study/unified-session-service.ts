@@ -105,6 +105,9 @@ import {
   dessertUnmappedSlots,
 } from './dessert-mix';
 import { currentActiveRotations } from '@/lib/review/active-rotations';
+import { servingJurisdictionFor } from '@/lib/jurisdiction-variant-serving';
+import { parseYear4Mix } from '@/lib/md4-program';
+import { publicRequestHostname } from '@/lib/request-url';
 
 async function withStatementScaffolds(response: NextResponse, ctx: SessionContext): Promise<NextResponse> {
   return withUniversalRecall(await withReviewLearningPolicy(await addStatementScaffolds(response, ctx), ctx), ctx);
@@ -403,9 +406,7 @@ async function buildUnifiedSessionResponse(
 ) {
   const t0 = performance.now();
   const { searchParams } = new URL(request.url);
-  const requestHost = (request.headers.get('host') ?? new URL(request.url).host)
-    .split(':')[0]
-    .toLowerCase();
+  const requestHost = publicRequestHostname(request);
   const rotation = searchParams.get('rotation');
   const sizeParam = searchParams.get('size');
   const weekParam = searchParams.get('week');
@@ -564,6 +565,7 @@ async function buildUnifiedSessionResponse(
           imageTier: true,
           track: true,
           institution: true,
+          jurisdiction: true,
           studyGoal: true,
           reviewChallenge: true,
           reviewChallengeRevision: true,
@@ -981,11 +983,22 @@ async function buildUnifiedSessionResponse(
   }
 
   const ctx: SessionContext = {
+    // Same user row as above; guests are served the base (no saved state).
+    servingJurisdiction: servingJurisdictionFor({
+      isGuest: authResult.isGuest,
+      jurisdiction: userScope?.jurisdiction,
+      institution: userScope?.institution,
+      rotation,
+    }),
     sessionPrepBlend,
     presentationPrepReoffer,
     automaticPrepWeek,
     reviewChallenge,
     practiceFollowUpsOff: practiceFollowUpsOffFromExperience(userScope?.experience),
+    // From the user row above (stream + this rotation's UserRotation date): no extra read.
+    practiceFollowUpExamInputs: userScope
+      ? { track: userScope.track ?? null, rotationExamDate: userScope.rotations?.[0]?.examDate ?? null }
+      : undefined,
     practiceReviewFocus: await practiceReviewFocusPromise,
     rotation,
     publicSurface: isCohortHostname(requestHost) ? 'cohort' : 'usmle-step1',
@@ -998,6 +1011,7 @@ async function buildUnifiedSessionResponse(
     ...(rotationDailyTarget ? {
       noveltyProgress: noveltyProgressFromDailyTarget(rotationDailyTarget),
     } : {}),
+    year4Mix: parseYear4Mix(userScope?.feedProfile),
     studyTimezone,
     examPreparationWindow: !authResult.isGuest
       && examPreparationRolloutEnabled({

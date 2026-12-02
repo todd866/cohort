@@ -32,6 +32,25 @@ describe('ReviewKeyboardHelp', () => {
     document.body.removeChild(trigger);
   });
 
+  it('toggles closed on a second ? or Cmd+/ and restores focus', () => {
+    const onClose = vi.fn();
+    const trigger = document.createElement('button');
+    trigger.textContent = 'Shortcuts';
+    document.body.appendChild(trigger);
+    trigger.focus();
+    const view = render(<ReviewKeyboardHelp open onClose={onClose} context="card-reveal" returnFocusRef={{ current: trigger }} />);
+
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: '?' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: '/', metaKey: true });
+    expect(onClose).toHaveBeenCalledTimes(2);
+
+    view.rerender(<ReviewKeyboardHelp open={false} onClose={onClose} context="card-reveal" returnFocusRef={{ current: trigger }} />);
+    expect(trigger).toHaveFocus();
+    document.body.removeChild(trigger);
+  });
+
   it('contains focus with Tab and does not expose review shortcuts through the modal', () => {
     const onClose = vi.fn();
     render(<ReviewKeyboardHelp open onClose={onClose} context="card-grade" />);

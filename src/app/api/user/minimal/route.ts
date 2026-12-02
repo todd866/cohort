@@ -18,7 +18,9 @@ import { viewerCanAccessPersonalRotation } from '@/lib/personal-rotation-access'
 import { authorizedReviewTopicRotations } from '@/lib/review/review-topic-registry.server';
 import { buildReviewMenu } from '@/lib/study/review-menu.server';
 import { effectiveInstitution } from '@/lib/effective-institution';
-import { readOnboardingYear } from '@/lib/onboarding/study-year';
+import { hasCompletedTapOnboarding, readOnboardingYear } from '@/lib/onboarding/study-year';
+import { hasCompletedYear4Setup } from '@/lib/md4-program';
+import { publicRequestHostname } from '@/lib/request-url';
 
 function isMd3Hostname(hostname: string): boolean {
   const host = hostname.toLowerCase().split(':')[0];
@@ -47,6 +49,8 @@ export async function GET(request: NextRequest) {
       reviewTopicRotations: {},
       curriculumRequested: false,
       onboardingYear: null,
+      tapOnboardingDone: false,
+      year4SetupDone: false,
     });
   }
   const userId = auth.userId;
@@ -105,7 +109,7 @@ export async function GET(request: NextRequest) {
       enabledModules: user.enabledModules,
       activeModules,
       studyableRotations,
-      reviewTopicRotations: isMd3Hostname(request.headers.get('host') ?? '')
+      reviewTopicRotations: isMd3Hostname(publicRequestHostname(request))
         ? authorizedReviewTopicRotations(activeModules)
         : {},
       // A boolean, not the timestamp: the client only needs to know whether the
@@ -114,6 +118,8 @@ export async function GET(request: NextRequest) {
       curriculumRequested: user.curriculumRequestedAt !== null,
       // The first-run year answer, so the picker is not offered twice.
       onboardingYear: readOnboardingYear(user.feedProfile),
+      tapOnboardingDone: hasCompletedTapOnboarding(user.feedProfile),
+      year4SetupDone: hasCompletedYear4Setup(user.feedProfile),
     });
   } catch (error) {
     logger.error('Minimal user fetch error', { userId, error: String(error) });

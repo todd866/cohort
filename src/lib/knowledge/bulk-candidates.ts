@@ -21,6 +21,7 @@ import {
   type PracticeLocale,
 } from '@/lib/study/practice-locale';
 import { batchLoadConceptEmbeddings } from '@/lib/manifold';
+import { mergeDualMapScores } from '@/lib/manifold/dual-map';
 import { scoreItemsAgainstConceptsTopK } from '@/lib/manifold/scoring';
 import {
   candidatePoolEpochTag,
@@ -590,7 +591,11 @@ export async function bulkFetchCandidates(
   // directly, exactly as before. Videos are always read directly: no trigger
   // watches their publish or rights state, and the query is small.
   const ownsPrivateCards = clusterId === null
-    ? await learnerOwnsPrivateCards(userId).catch(() => true)
+    ? await learnerOwnsPrivateCards(userId, {
+        sessionRotation: rotation,
+        allowedCrossSourceRotations,
+        crossSourceMappingMode,
+      }).catch(() => true)
     : true;
   const sharedPoolTag = ownsPrivateCards
     ? null
@@ -630,12 +635,21 @@ export async function bulkFetchCandidates(
     conceptEmbeddingsPromise ?? batchLoadConceptEmbeddings(conceptIds, /* truncate */ false)
   );
 
+  // Dual-map fallback: for any concepts lacking a 3072-d Gemini vector, load
+  // their 768-d EmbeddingGemma lite vectors so scoring falls back in the SAME
+  // 768-d space (zero extra query when all concepts already have high vectors).
+  const missingHighConceptIds = conceptIds.filter((id) => !conceptEmbeddings.has(id));
+  const liteConceptEmbeddings = missingHighConceptIds.length > 0
+    ? await batchLoadConceptEmbeddings(missingHighConceptIds, undefined, 'lite')
+    : new Map<string, number[]>();
+
   // Manifold-blindness telemetry (audit): when concepts exist but NONE are
-  // embedded, scoreItemsAgainstConceptsTopK early-returns empty → the whole
-  // session silently ranks off topic strings instead of the manifold walk, with
-  // no serve-time signal (the gap that left PWH/CAH "manifold-blind" in 2026-05).
-  // Surface it at serve time rather than only post-hoc via the coverage audit.
-  if (conceptIds.length > 0 && conceptEmbeddings.size === 0) {
+  // embedded in either map, scoreItemsAgainstConceptsTopK early-returns empty →
+  // the whole session silently ranks off topic strings instead of the manifold
+  // walk, with no serve-time signal (the gap that left PWH/CAH "manifold-blind"
+  // in 2026-05). Surface it at serve time rather than only post-hoc via the
+  // coverage audit.
+  if (conceptIds.length > 0 && conceptEmbeddings.size === 0 && liteConceptEmbeddings.size === 0) {
     logger.warn('scheduler manifold-blind: no concept embeddings for session', {
       rotation,
       conceptIds: conceptIds.length,
@@ -855,7 +869,34 @@ export async function bulkFetchCandidates(
         // is where a scoped session actually spent its time.
         extraWhere: Prisma.sql`AND ${CARD_TOPK_ELIGIBILITY_SQL} AND ${practiceLocaleTopKSql(practiceLocale)}${clusterSql}`,
       }),
-    }).then((resolved) => resolved.scores),
+      livePrivate: (ids) => scoreItemsAgainstConceptsTopK({
+        itemTable: 'card_embeddings',
+        itemIdColumn: 'card_id',
+        conceptEmbeddings: pickConceptEmbeddings(conceptEmbeddings, ids),
+        rotation,
+        allowedCrossSourceRotations,
+        crossSourceMappingMode,
+        cardReadScope: cardScope,
+        ownerPrivateOnly: true,
+        topK: TOPK_CARDS_PER_CONCEPT,
+        extraWhere: Prisma.sql`AND ${CARD_TOPK_ELIGIBILITY_SQL} AND ${practiceLocaleTopKSql(practiceLocale)}${clusterSql}`,
+      }),
+    }).then(async (resolved) => {
+      if (liteConceptEmbeddings.size === 0) return resolved.scores;
+      const liteScores = await scoreItemsAgainstConceptsTopK({
+        itemTable: 'card_embeddings',
+        itemIdColumn: 'card_id',
+        conceptEmbeddings: liteConceptEmbeddings,
+        rotation,
+        allowedCrossSourceRotations,
+        crossSourceMappingMode,
+        cardReadScope: cardScope,
+        topK: TOPK_CARDS_PER_CONCEPT,
+        extraWhere: Prisma.sql`AND ${CARD_TOPK_ELIGIBILITY_SQL} AND ${practiceLocaleTopKSql(practiceLocale)}${clusterSql}`,
+        map: 'lite',
+      });
+      return mergeDualMapScores(resolved.scores, liteScores);
+    }),
     cardsOnly ? new Map<string, Map<string, number>>() : resolveConceptTopK({
       itemType: 'question',
       sessionRotation: rotation,
@@ -874,17 +915,45 @@ export async function bulkFetchCandidates(
         topK: TOPK_QUESTIONS_PER_CONCEPT,
         extraWhere: Prisma.sql`AND ${QUESTION_TOPK_ELIGIBILITY_SQL} AND ${practiceLocaleTopKSql(practiceLocale)}`,
       }),
-    }).then((resolved) => resolved.scores),
-    includeVideos ? scoreItemsAgainstConceptsTopK({
-      itemTable: 'video_embeddings',
-      itemIdColumn: 'video_id',
-      conceptEmbeddings,
-      rotation,
-      // Video has no moduleNodes column; keep this parent join native-only.
-      allowedCrossSourceRotations: [],
-      topK: TOPK_VIDEOS_PER_CONCEPT,
-      extraWhere: Prisma.sql`AND p.published = true AND p."rightsStatus" = 'cleared'`,
-    }) : Promise.resolve(new Map<string, Map<string, number>>()),
+    }).then(async (resolved) => {
+      if (liteConceptEmbeddings.size === 0) return resolved.scores;
+      const liteScores = await scoreItemsAgainstConceptsTopK({
+        itemTable: 'question_embeddings',
+        itemIdColumn: 'question_id',
+        conceptEmbeddings: liteConceptEmbeddings,
+        rotation,
+        allowedCrossSourceRotations,
+        crossSourceMappingMode,
+        topK: TOPK_QUESTIONS_PER_CONCEPT,
+        extraWhere: Prisma.sql`AND ${QUESTION_TOPK_ELIGIBILITY_SQL} AND ${practiceLocaleTopKSql(practiceLocale)}`,
+        map: 'lite',
+      });
+      return mergeDualMapScores(resolved.scores, liteScores);
+    }),
+    includeVideos ? (async () => {
+      const highVideoScores = await scoreItemsAgainstConceptsTopK({
+        itemTable: 'video_embeddings',
+        itemIdColumn: 'video_id',
+        conceptEmbeddings,
+        rotation,
+        // Video has no moduleNodes column; keep this parent join native-only.
+        allowedCrossSourceRotations: [],
+        topK: TOPK_VIDEOS_PER_CONCEPT,
+        extraWhere: Prisma.sql`AND p.published = true AND p."rightsStatus" = 'cleared'`,
+      });
+      if (liteConceptEmbeddings.size === 0) return highVideoScores;
+      const liteVideoScores = await scoreItemsAgainstConceptsTopK({
+        itemTable: 'video_embeddings',
+        itemIdColumn: 'video_id',
+        conceptEmbeddings: liteConceptEmbeddings,
+        rotation,
+        allowedCrossSourceRotations: [],
+        topK: TOPK_VIDEOS_PER_CONCEPT,
+        extraWhere: Prisma.sql`AND p.published = true AND p."rightsStatus" = 'cleared'`,
+        map: 'lite',
+      });
+      return mergeDualMapScores(highVideoScores, liteVideoScores);
+    })() : Promise.resolve(new Map<string, Map<string, number>>()),
     loadCardVariantGroupHistory(prisma as unknown as PrismaRawClient, userId),
     loadQuestionFamiliarity(prisma as unknown as PrismaRawClient, userId),
   ]);

@@ -141,6 +141,7 @@ import {
 
 import type { BookedExam } from '@/lib/study/booked-exam';
 import type { ProgressPoolBands } from '@/lib/study/progress-pool';
+import type { StudyPlan } from '@/lib/study/study-plan';
 
 export interface RotationProgressBreakdown {
   rotation: string;
@@ -170,6 +171,7 @@ export interface RotationProgressBreakdown {
   progressPoolHorizonDays?: number;
   selfPaced?: boolean;
   projection: TrackProjection | null;
+  plan?: StudyPlan | null;
 }
 
 export interface SessionProgress {
@@ -191,6 +193,7 @@ export interface SessionProgress {
   bonusCount: number;
   coverage: { seenCards: number; totalCards: number; seenQuestions: number; totalQuestions: number } | null;
   projection: TrackProjection | null;
+  plan?: StudyPlan | null;
   /** 14-day combined activity (newest-first). */
   recentHistory: number[] | null;
   /** Per-rotation breakdown for the drawer; null while loading. */
@@ -225,6 +228,7 @@ interface DailyTargetResponse {
   examDate: string | null;
   todayReviewed: number;
   projection: TrackProjection | null;
+  plan?: StudyPlan | null;
   recentHistory?: number[];
   /** Only present in multi-rotation responses. */
   perRotation?: RotationProgressBreakdown[];
@@ -537,6 +541,7 @@ export function useSessionProgress(
       bonusCount: 0,
       coverage: null,
       projection: data?.projection ?? null,
+      plan: data?.plan ?? null,
       recentHistory: data?.recentHistory ?? null,
       perRotation: withSessionDelta(data?.perRotation ?? null),
       bookedExam: data?.bookedExam ?? null,
@@ -577,6 +582,7 @@ export function useSessionProgress(
       totalQuestions: data.coverage.totalQuestions,
     },
     projection: data.projection,
+    plan: data.plan ?? null,
     recentHistory: data.recentHistory ?? null,
     perRotation: withSessionDelta(data.perRotation ?? null),
     bookedExam: data.bookedExam ?? null,

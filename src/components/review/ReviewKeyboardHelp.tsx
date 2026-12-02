@@ -29,42 +29,42 @@ export function reviewShortcutsFor(context: ReviewShortcutContext): readonly Rev
       { keys: 'Space / Enter', label: 'Reveal the next blank' },
       { keys: 'A', label: 'Reveal all blanks' },
       { keys: 'F', label: 'Flag this item' },
-      { keys: '?', label: 'Open shortcuts' },
+      { keys: '? / ⌘/', label: 'Open shortcuts' },
     ];
     case 'card-grade-required':
     case 'card-grade': return [
       { keys: '1–4 · J K L ;', label: 'Rate the card' },
       { keys: 'Space / Enter', label: 'Rate Good' },
       { keys: 'F', label: 'Flag this item' },
-      { keys: '?', label: 'Open shortcuts' },
+      { keys: '? / ⌘/', label: 'Open shortcuts' },
     ];
     case 'mcq-select': return [
       { keys: "1–5 · J K L ; '", label: 'Choose an answer' },
       { keys: 'Space / Enter', label: 'Show the answer' },
       { keys: 'F', label: 'Flag this item' },
-      { keys: '?', label: 'Open shortcuts' },
+      { keys: '? / ⌘/', label: 'Open shortcuts' },
     ];
     case 'mcq-grade':
     case 'mcq-confidence': return [
       { keys: '1–4 · J K L ;', label: 'Set confidence' },
       { keys: 'F', label: 'Flag this item' },
-      { keys: '?', label: 'Open shortcuts' },
+      { keys: '? / ⌘/', label: 'Open shortcuts' },
     ];
     case 'mcq-continue': return [
       { keys: 'Space / Enter', label: 'Continue' },
       { keys: 'F', label: 'Flag this item' },
-      { keys: '?', label: 'Open shortcuts' },
+      { keys: '? / ⌘/', label: 'Open shortcuts' },
     ];
     case 'video-rate': return [
       { keys: '1–4 · J K L ;', label: 'Rate the video' },
       { keys: 'Space / Enter', label: 'Continue' },
       { keys: 'F', label: 'Flag this item' },
-      { keys: '?', label: 'Open shortcuts' },
+      { keys: '? / ⌘/', label: 'Open shortcuts' },
     ];
     case 'video-continue': return [
       { keys: 'Space / Enter', label: 'Continue' },
       { keys: 'F', label: 'Flag this item' },
-      { keys: '?', label: 'Open shortcuts' },
+      { keys: '? / ⌘/', label: 'Open shortcuts' },
     ];
   }
 }
@@ -117,7 +117,9 @@ export function ReviewKeyboardHelp({
   if (!open) return null;
 
   const trap = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') {
+    const isToggleShortcut = (!event.metaKey && !event.ctrlKey && !event.altKey && event.key === '?')
+      || ((event.metaKey || event.ctrlKey) && !event.altKey && event.key === '/');
+    if (event.key === 'Escape' || isToggleShortcut) {
       event.preventDefault();
       onClose();
       return;

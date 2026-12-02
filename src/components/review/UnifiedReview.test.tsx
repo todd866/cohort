@@ -158,7 +158,11 @@ describe('UnifiedReview (autoscroll)', () => {
     render(<UnifiedReview rotations={["critical-care"]} />);
 
     await screen.findByText('First question stem');
-    expect(currentReviewActions()?.describe().stem).toBe('A woman presents with a new wrist drop.\n\nFirst question stem');
+    // The review-actions registry is filled in an effect after the item paints;
+    // under a loaded CI worker the first assertion could run before it (29 Nov 2026).
+    await waitFor(() => {
+      expect(currentReviewActions()?.describe().stem).toBe('A woman presents with a new wrist drop.\n\nFirst question stem');
+    });
     expect(currentReviewActions()?.describe().explanation).toBeUndefined();
     expect(currentReviewActions()?.describe().labelledOptions?.map(({ label, displayLabel }) => ({ label, displayLabel }))).toEqual(
       [...document.querySelectorAll('.review-option-index')].map(badge => ({

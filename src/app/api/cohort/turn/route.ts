@@ -8,6 +8,7 @@ import { isCohortHostname } from '@/lib/institution';
 import { parseTurnBody, readBoundedTurnBody } from '@/lib/cohort/turn-request.server';
 import { logger } from '@/lib/logger';
 import { checkUserRateLimit } from '@/lib/rate-limit';
+import { publicRequestHostname } from '@/lib/request-url';
 import {
   STEP1_RATE_WINDOW_MS,
   STEP1_SESSION_LIMIT,
@@ -32,9 +33,10 @@ function privateResponse(response: NextResponse): NextResponse {
 }
 
 export async function POST(request: NextRequest) {
-  // URL host is the trusted routing boundary. Body and proxy-style headers are
-  // intentionally ignored and cannot opt an md3.info caller into Cohort.
-  if (!isCohortHostname(new URL(request.url).hostname)) {
+  // The public host is the trusted routing boundary: the proxy serves named
+  // sites and forwards only the host it was asked for. The body cannot opt an
+  // md3.info caller into Cohort.
+  if (!isCohortHostname(publicRequestHostname(request))) {
     return json({ error: 'Not found' }, 404);
   }
 

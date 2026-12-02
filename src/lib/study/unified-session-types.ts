@@ -35,6 +35,8 @@ export interface UnifiedItem {
   reviewChallenge?: import('./review-challenge-preference').ReviewChallengePreference;
   type: 'card' | 'question' | 'group' | 'video';
   id: string;
+  /** Set when a reviewed state variant replaced this item's body; recorded on the serve payload and used to grade it. */
+  jurisdictionVariant?: import('@/lib/jurisdiction-variant-serving').AppliedJurisdictionVariant | null;
   /** Present only after an owned exact-retest or scaffold delivery is verified. */
   practiceReview?: PracticeReviewProvenance;
   // Card fields
@@ -287,11 +289,22 @@ export interface SessionContext {
   practiceReviewFocus?: PracticeReviewFocus | null;
   /** Request-local projection; never reconstructed from history while serving. */
   practiceFollowUpState?: FollowUpState;
+  /**
+   * The learner's stream and their own exam date for this rotation, copied from
+   * the user row this request already reads. Exam follow-ups resolve expiry and
+   * the exam-week cap from them; absent means the shared block calendar.
+   */
+  practiceFollowUpExamInputs?: { track: number | null; rotationExamDate: Date | null };
   /** The learner turned exam follow-ups off (`User.experience.practiceFollowUps`). */
   practiceFollowUpsOff?: boolean;
   /** Populated only after binding an owned ordinary Question delivery. */
   verifiedPracticeScaffolds?: Map<string, { questionId: string; provenance: PracticeReviewProvenance }>;
   rotation: string;
+  /**
+   * The learner's guideline state for reviewed content variants, resolved once
+   * from the user row this request already reads. Null/absent: the base item.
+   */
+  servingJurisdiction?: import('@/lib/jurisdiction-variant-serving').ServingJurisdiction | null;
   /** Product surface resolved from the exact request host, never from rotation. */
   publicSurface?: 'cohort' | 'usmle-step1';
   /** Server-resolved, fail-closed exam-target activation for this request. */
@@ -337,6 +350,8 @@ export interface SessionContext {
   batchSize: number;
   /** Daily hybrid-goal snapshot already loaded by the orchestrator. */
   noveltyProgress?: NoveltyProgressSnapshot;
+  /** Per-learner strand weights for `year4` (`User.feedProfile.year4Mix`). */
+  year4Mix?: import('@/lib/md4-program').Year4MixWeights | null;
   /**
    * The learner's validated study timezone from the request, when it sent one.
    * Carried so a background queue rebuild counts "today" on the same clock.

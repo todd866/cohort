@@ -181,6 +181,8 @@ async function constructUnifiedSessionImpl(
         sessionPrepBlend: options.sessionPrepBlend,
         isCopyrightTier: options.imageTier === 'copyright',
         media: options.media, imageTrust: options.imageTrust,
+        ...(options.reviewChallenge !== undefined ? { reviewChallenge: options.reviewChallenge } : {}),
+        ...(options.year4Mix ? { year4Mix: options.year4Mix } : {}),
         ...(selectionDeterminism ? { selectionDeterminism } : {}),
       }));
   }

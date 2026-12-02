@@ -128,8 +128,7 @@ function CardImageZoom({ src, alt, regions, focusRegion, open, onClose, triggerR
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [enlarged, setEnlarged] = useState(false);
-  const fitOverview = overview && !enlarged;
+  const [fitImage, setFitImage] = useState(overview);
 
   /** Put the region in view. Safe to call more than once and at any time: it is
    *  a no-op while nothing is scrollable, which is the state a <dialog> is in
@@ -155,22 +154,18 @@ function CardImageZoom({ src, alt, regions, focusRegion, open, onClose, triggerR
   const applyAnchor = useCallback(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-    if (fitOverview) { viewport.scrollLeft = 0; viewport.scrollTop = 0; return; }
+    if (fitImage) { viewport.scrollLeft = 0; viewport.scrollTop = 0; return; }
     const target = anchorScroll(viewport, focusRegion ?? regions?.[0]);
     if (!target) return;
     viewport.scrollLeft = target.left;
     viewport.scrollTop = target.top;
-  }, [regions, focusRegion, fitOverview]);
+  }, [regions, focusRegion, fitImage]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
     const trigger = triggerRef.current;
     dialog.showModal();
-    // The box only becomes measurable here: before showModal() the dialog is
-    // display:none and its subtree measures 0x0, so a cached image that already
-    // fired load anchored nothing.
-    applyAnchor();
     closeRef.current?.focus();
 
     // Native modality traps focus, but window-level review shortcuts still
@@ -192,6 +187,12 @@ function CardImageZoom({ src, alt, regions, focusRegion, open, onClose, triggerR
       if (dialog.open) dialog.close();
       if (trigger?.isConnected) trigger.focus();
     };
+  }, [open, onClose, triggerRef]);
+
+  // The dialog has measurable geometry after showModal(). Changing scale only
+  // scrolls its viewport, so the size control keeps keyboard focus.
+  useLayoutEffect(() => {
+    if (open) applyAnchor();
   }, [open, applyAnchor]);
 
   return (
@@ -201,20 +202,15 @@ function CardImageZoom({ src, alt, regions, focusRegion, open, onClose, triggerR
           ref={dialogRef}
           aria-label="Zoomed image"
           onCancel={(event) => { event.preventDefault(); onClose(); }}
-          // Follow a close the browser made itself. The event is fired as a
-          // task after close(), so a dialog that is open again by then is
-          // reporting a close already undone: the effect above closes and
-          // reopens it whenever applyAnchor changes identity (a host passing
-          // an equal but new revealRegions array), and StrictMode's
-          // development remount does the same. StationDrawer has this guard.
+          // StrictMode can reopen the dialog before a queued close event fires.
           onClose={(event) => { if (!event.currentTarget.open) onClose(); }}
           className="fixed inset-0 m-auto max-h-[95dvh] w-[calc(100vw-1rem)] max-w-[96rem] overflow-hidden rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-0 text-[var(--md-on-surface)] shadow-xl backdrop:bg-[var(--md-on-surface)]/60"
         >
           <div className="flex items-center justify-between gap-4 border-b border-[var(--md-outline-variant)] px-4 py-2">
             <span className="text-sm font-medium">Image</span>
-            {overview && <button type="button" onClick={() => setEnlarged(value => !value)} className="ml-auto min-h-11 rounded-md px-3 text-sm underline">
-              {enlarged ? 'Fit plate' : 'Enlarge'}
-            </button>}
+            <button type="button" onClick={() => setFitImage(value => !value)} className="ml-auto min-h-11 rounded-md px-3 text-sm underline">
+              {fitImage ? 'Enlarge' : overview ? 'Fit plate' : 'Fit image'}
+            </button>
             <button ref={closeRef} type="button" onClick={onClose} className="min-h-11 min-w-11 rounded-md px-3 text-sm hover:bg-[var(--md-surface-container-high)]">
               Close
             </button>
@@ -243,8 +239,8 @@ function CardImageZoom({ src, alt, regions, focusRegion, open, onClose, triggerR
             <img
               src={src}
               alt={alt}
-              className={fitOverview ? 'block mx-auto h-auto w-auto max-w-full object-contain' : overview ? 'block h-auto w-auto min-w-[60rem] max-w-none' : 'block h-auto w-auto min-w-[60rem] max-w-none lg:min-w-0 lg:w-full lg:max-w-full lg:object-contain'}
-              style={fitOverview ? { maxHeight: 'calc(95dvh - 5rem)' } : undefined}
+              className={fitImage ? 'block mx-auto h-auto w-auto max-w-full object-contain' : overview ? 'block h-auto w-auto min-w-[60rem] max-w-none' : 'block h-auto w-auto min-w-[60rem] max-w-none lg:min-w-0 lg:w-full lg:max-w-full lg:object-contain'}
+              style={fitImage ? { maxHeight: 'calc(95dvh - 5rem)' } : undefined}
               onLoad={applyAnchor}
             />
           </div>
@@ -603,6 +599,7 @@ export function CardImage({
   // to float somewhere over the picture, and on a labelled plate every corner
   // is somebody's callout.
   const [zoomOpen, setZoomOpen] = useState(false);
+  const closeZoom = useCallback(() => setZoomOpen(false), []);
   const [zoomFocus, setZoomFocus] = useState<ImageRevealRegion | null>(null);
   const zoomTriggerRef = useRef<HTMLButtonElement>(null);
 
@@ -799,9 +796,9 @@ export function CardImage({
               alt={altText}
               regions={meta?.revealRegions}
               focusRegion={zoomFocus}
-              overview={Boolean(crop)}
+              overview={regionPart === 'overview' || Boolean(crop)}
               open={zoomOpen}
-              onClose={() => setZoomOpen(false)}
+              onClose={closeZoom}
               triggerRef={zoomTriggerRef}
             />
             </>

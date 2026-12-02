@@ -16,7 +16,39 @@ const ExtractedFactSchema = z.object({
   confidence: z.number(),
 });
 
-const anthropic = new Anthropic();
+let anthropicClient: Anthropic | null = null;
+function getAnthropicClient(): Anthropic {
+  anthropicClient ??= new Anthropic();
+  return anthropicClient;
+}
+
+const WELLBEING_EXTRACT_RE =
+  /\b(?:suicid\w*|self[- ]harm\w*|harming\s+(?:herself|himself|themselves|yourself|the\s+baby|her\s+baby)|infanticid\w*|postnatal\s+psychosis|puerperal\s+psychosis|edinburgh\s+postnatal|epds\b|heeadsss\b|intentional\s+overdose|paracetamol\s+overdose|domestic\s+violence|intimate\s+partner\s+violence|sexual\s+assault|non[- ]accidental\s+injur\w*)\b/i;
+
+async function extractFactsViaGemini(promptText: string, apiKey: string): Promise<string> {
+  const response = await fetch(
+    'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+    {
+      method: 'POST',
+      signal: AbortSignal.timeout(30_000),
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: promptText }] }],
+        generationConfig: { maxOutputTokens: 4096 },
+      }),
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`Gemini fact extraction failed (${response.status})`);
+  }
+  const payload = (await response.json()) as {
+    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+  };
+  return payload.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
+}
 
 const EXTRACTION_PROMPT = `You are a medical education expert extracting atomic facts from source material.
 
@@ -47,19 +79,25 @@ Content to extract from:
 `;
 
 export async function extractFacts(content: string): Promise<ExtractedFact[]> {
-  const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-20250514',
-    max_tokens: 4096,
-    messages: [
-      {
-        role: 'user',
-        content: EXTRACTION_PROMPT + content,
-      },
-    ],
-  });
+  const promptText = EXTRACTION_PROMPT + content;
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  let text = '';
 
-  const text =
-    response.content[0].type === 'text' ? response.content[0].text : '';
+  if (WELLBEING_EXTRACT_RE.test(content) && geminiKey) {
+    text = await extractFactsViaGemini(promptText, geminiKey);
+  } else {
+    const response = await getAnthropicClient().messages.create({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 4096,
+      messages: [
+        {
+          role: 'user',
+          content: promptText,
+        },
+      ],
+    });
+    text = response.content[0]?.type === 'text' ? response.content[0].text : '';
+  }
 
   // Parse JSON from response
   const jsonMatch = text.match(/\[[\s\S]*\]/);

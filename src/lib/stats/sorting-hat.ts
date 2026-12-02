@@ -1,4 +1,30 @@
 import { GOAL_CHOICES, parseCheckIns, type GoalChoice } from '@/lib/check-ins/policy';
+import { isMd4Program } from '@/lib/md4-program';
+
+export {
+  YEAR4_CAREER_DIRECTIONS,
+  YEAR4_HAT_CASES,
+  YEAR4_CASE_SETS,
+  YEAR4_MAX_TAPS,
+  buildCareerEvidence,
+  buildLearnerEstimate,
+  computeDirectionPosterior,
+  expectedInformationGain,
+  parseCareerHatState,
+  selectNextCareerCaseSet,
+  shouldOfferCareerHat,
+  addDirectionTopicsToMenu,
+  type CareerDirectionId,
+  type CareerEvidence,
+  type CareerHatStoredState,
+  type EstimateFieldKey,
+  type LearnerEstimate,
+  type SelectedCaseSet,
+} from './year4-career-hat';
+
+export function isYear4CareerHatDefault(institution: string | null | undefined): boolean {
+  return isMd4Program(institution);
+}
 
 /** A case is evidence for a question, never a saved personality classification. */
 export const HAT_CASES = [

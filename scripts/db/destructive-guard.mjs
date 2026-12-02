@@ -5,11 +5,44 @@
 // .env.local — so a mistyped `npm run db:push -- --force-reset` could wipe prod.
 // See also memory feedback_database_url_local_trap.
 //
-// Policy: destructive ops are allowed ONLY against a localhost DB, unless the
-// operator sets ALLOW_PROD_DESTRUCTIVE=1 to explicitly opt in. Unknown/garbage
-// URLs are treated as non-local (fail safe).
+// Policy: destructive ops are allowed ONLY against a database on a loopback host
+// on port 5432, unless the operator sets ALLOW_PROD_DESTRUCTIVE=1 to explicitly
+// opt in. Unknown/garbage URLs are treated as non-local (fail safe).
+//
+// Port 5432 only, never "any loopback port": production is reached from the Macs
+// through SSH tunnels on 127.0.0.1 (15432 and 15433 on the M5, 15434 and 15435 on
+// the M2). A hostname-only check called those "local", and the reviewed
+// fingerprint only caught the one spelling it was pinned from (scheme, host,
+// role and database all had to match). Any other loopback port may be a tunnel,
+// a forward or a local listener holding the credential, so it is not local.
 
 const DESTRUCTIVE_FLAGS = ['--force-reset', '--accept-data-loss'];
+
+/** The only port a disposable local database is expected on. */
+export const LOCAL_DATABASE_PORT = '5432';
+
+/**
+ * True if the URL attests as the reviewed MD3 production target (pooled or
+ * direct/unpooled). Lives beside the fingerprints so a target rotation updates
+ * both guards at once; import kept lazy-free because both modules are .mjs.
+ */
+import {
+  EXPECTED_PRODUCTION_DATABASE_TARGET_SHA256,
+  EXPECTED_PRODUCTION_DATABASE_UNPOOLED_TARGET_SHA256,
+  fingerprintDatabaseTarget,
+} from '../ops/verify-production-db-target.mjs';
+
+export function isReviewedProductionDatabaseUrl(url) {
+  try {
+    const fingerprint = fingerprintDatabaseTarget(url);
+    return (
+      fingerprint === EXPECTED_PRODUCTION_DATABASE_TARGET_SHA256
+      || fingerprint === EXPECTED_PRODUCTION_DATABASE_UNPOOLED_TARGET_SHA256
+    );
+  } catch {
+    return false;
+  }
+}
 
 /** True if the prisma argv performs a destructive (data-losing) operation. */
 export function isDestructive(args) {
@@ -23,23 +56,33 @@ export function isDestructive(args) {
   return false;
 }
 
-/** True only if the DATABASE_URL clearly points at a local host. Fail safe: anything we can't parse as local is treated as remote. */
+/**
+ * True only if the DATABASE_URL clearly points at a loopback host on port 5432.
+ * Fail safe: anything we can't parse as that is treated as remote.
+ */
 export function isLocalDatabaseUrl(url) {
   if (!url || typeof url !== 'string') return false;
-  let host;
+  // The reviewed production target reaches this Mac through local SSH-tunnel
+  // ports (127.0.0.1:15432/15433, VPS migration 895858ec0), so a hostname
+  // check alone would classify PRODUCTION as a disposable local database and
+  // a destructive prisma op would fail open. The reviewed fingerprints outrank
+  // the host and port: anything attesting as the production target is production.
+  if (isReviewedProductionDatabaseUrl(url)) return false;
+  let parsed;
   try {
-    // URL() needs a parseable scheme; postgres URLs parse fine.
-    host = new URL(url).hostname;
+    parsed = new URL(url);
   } catch {
     return false;
   }
-  if (!host) return false;
-  const h = host.replace(/^\[|\]$/g, ''); // strip IPv6 brackets
-  return h === 'localhost' || h === '127.0.0.1' || h === '::1';
+  if (parsed.protocol !== 'postgres:' && parsed.protocol !== 'postgresql:') return false;
+  const host = parsed.hostname.replace(/^\[|\]$/g, '').toLowerCase(); // strip IPv6 brackets
+  const isLoopback = host === 'localhost' || host === '127.0.0.1' || host === '::1';
+  return isLoopback && (parsed.port || LOCAL_DATABASE_PORT) === LOCAL_DATABASE_PORT;
 }
 
 /**
  * Decide whether a prisma invocation should be blocked.
+ * @param {{ args: string[], databaseUrl?: string, override?: boolean }} invocation
  * @returns {{ blocked: boolean, reason: string }}
  */
 export function checkDestructiveSafety({ args, databaseUrl, override }) {
@@ -51,7 +94,7 @@ export function checkDestructiveSafety({ args, databaseUrl, override }) {
     blocked: true,
     reason:
       `Refusing destructive prisma op (\`${op}\`) against a non-local database.\n` +
-      `DATABASE_URL does not point at localhost. This guard exists to prevent wiping production.\n` +
+      `DATABASE_URL does not point at a local database on port ${LOCAL_DATABASE_PORT}. This guard exists to prevent wiping production.\n` +
       `If you really mean to do this against the current target, re-run with ALLOW_PROD_DESTRUCTIVE=1.`,
   };
 }

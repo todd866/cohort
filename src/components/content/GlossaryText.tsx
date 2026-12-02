@@ -7,6 +7,7 @@ import { tokenizeGlossaryTerms } from './glossary-autowrap';
 import { Term } from './Term';
 import { useItemAbbreviations, type ItemAbbreviations } from './GlossaryScope';
 import { DecodedTerm } from './DecodedTerm';
+import { splitNswPolicyCodes, NswPolicyLink } from '@/lib/nsw-policy-links';
 
 // Item-authored maps decide both which tokens decode and their exact meanings.
 // A missing key in an explicit map stays plain; legacy null-map content retains
@@ -22,6 +23,14 @@ export function GlossaryText({ text, abbreviations: explicitAbbreviations }: { t
   const inheritedAbbreviations = useItemAbbreviations();
   const abbreviations = explicitAbbreviations === undefined ? inheritedAbbreviations : explicitAbbreviations;
   const normalized = normalizeAngleBracketEscapes(text);
+  // NSW Health policy codes link to their PDF; glossary and chemistry run only
+  // on the text around them (owner flags, 22 Nov 2026).
+  const policySegments = splitNswPolicyCodes(normalized);
+  if (policySegments.length > 1 || policySegments[0]?.type === 'code') {
+    return policySegments.map((seg, i) => seg.type === 'code'
+      ? <NswPolicyLink key={i} code={seg.value} />
+      : <GlossaryText key={i} text={seg.value} abbreviations={abbreviations} />);
+  }
   const segments = tokenizeGlossaryTerms(normalized, abbreviations);
   if (segments.length === 1 && segments[0].type === 'text') {
     return chemistry(segments[0].value);

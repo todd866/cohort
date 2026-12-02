@@ -157,4 +157,15 @@ describe('restore-sw-stamp.sh', () => {
     execFileSync('sh', [join(REPO_ROOT, 'scripts/ops/restore-sw-stamp.sh'), f], { cwd: REPO_ROOT, env });
     expect(readFileSync(f, 'utf8')).toBe(original);
   });
+
+  it('keeps the stamp when a server deploy serves public/ from the build checkout', () => {
+    // next start serves public/sw.js from disk, so restoring the placeholder after the
+    // build un-stamps the live worker. 28 Nov 2026: md3.info served __BUILD_STAMP__.
+    const original = readFileSync(resolve(REPO_ROOT, 'public/sw.js'), 'utf8');
+    const f = tempSw(original);
+    const env = { ...process.env, VERCEL: '', MD3_KEEP_SW_STAMP: '1' };
+    execFileSync('sh', [STAMP_SCRIPT, f], { cwd: REPO_ROOT, env, stdio: 'pipe' });
+    execFileSync('sh', [join(REPO_ROOT, 'scripts/ops/restore-sw-stamp.sh'), f], { cwd: REPO_ROOT, env });
+    expect(readFileSync(f, 'utf8')).not.toContain('__BUILD_STAMP__');
+  });
 });

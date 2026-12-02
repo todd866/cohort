@@ -1,6 +1,7 @@
 import NextAuth from 'next-auth';
+import { webSignInMethods } from './web-sign-in-methods.server';
+import Apple from 'next-auth/providers/apple';
 import Google from 'next-auth/providers/google';
-import GitHub from 'next-auth/providers/github';
 import Resend from 'next-auth/providers/resend';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import type { Adapter } from 'next-auth/adapters';
@@ -10,6 +11,7 @@ import { logger } from './logger';
 import { AUTH_PAGES, SESSION_CONFIG } from './auth-session-config';
 import { authCookieConfiguration } from './auth-cookie-policy';
 import { createAliasAwareAdapter } from './auth-alias';
+import { allowOAuthSignIn } from './auth-oauth-linking';
 import { createSessionLookupRetryAdapter } from './auth-session-retry';
 import { createNewColumnTolerantAdapter } from './auth-new-column-tolerance';
 import { Prisma } from '@prisma/client';
@@ -96,24 +98,35 @@ if (outboundEmail) {
 }
 
 // Google OAuth - enabled if credentials are set
-if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+const webMethods = webSignInMethods();
+if (webMethods.google) {
   providers.push(
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      // Link to the existing account with this email; safe only because
+      // callbacks.signIn admits Google sign-ins with a verified email
+      // (see auth-oauth-linking.ts).
+      allowDangerousEmailAccountLinking: true,
     })
   );
 }
 
-// GitHub OAuth - enabled if credentials are set
-if (process.env.GITHUB_ID && process.env.GITHUB_SECRET) {
+// Sign in with Apple - enabled if credentials are set (required for App Store Guideline 4.8)
+if (webMethods.apple) {
   providers.push(
-    GitHub({
-      clientId: process.env.GITHUB_ID,
-      clientSecret: process.env.GITHUB_SECRET,
+    Apple({
+      clientId: process.env.APPLE_ID,
+      clientSecret: process.env.APPLE_SECRET,
+      // Safe because allowOAuthSignIn enforces verified email for Apple.
+      allowDangerousEmailAccountLinking: true,
     })
   );
 }
+
+// No GitHub provider (security review, 21 Nov 2026): GitHub does not vouch for
+// the email it returns, so with email linking on it could pre-create an account
+// under someone else's address for their later Google sign-in to link into.
 
 export const { auth, handlers, signIn, signOut } = NextAuth({
   secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
@@ -130,6 +143,9 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
   // Preserve v4 cookie names so existing sessions survive the migration
   cookies: authCookieConfiguration(),
   callbacks: {
+    async signIn({ account, profile }) {
+      return allowOAuthSignIn({ provider: account?.provider, profile: profile ?? undefined });
+    },
     async session({ session, user }) {
       // Attribute the pre-sign-in funnel using the HttpOnly guest cookie.
       // Fail open for authentication, but never accept a client-provided id;

@@ -53,6 +53,9 @@ next-env.d.ts
 /src/generated/prisma
 src/lib/generated/*
 !src/lib/generated/canvas-curriculum-target.json
+# Reviewed state-variant serving table: committed because production builds
+# have no private question bank (scripts/content/jurisdiction-variants/serving-overrides.ts).
+!src/lib/generated/jurisdiction-variant-overrides.json
 .env*.local
 
 # Generated audit reports — `npm run audit:images` writes these, and historical

@@ -1,5 +1,6 @@
 import 'server-only';
 import { auth } from '@/lib/auth';
+import { isLitflFigurePath, rewriteLitflFigureUrl } from '@/lib/figures/open-figure-access';
 import { resolveImage } from '@/lib/figures/resolve';
 import { MCQClient } from './MCQ.client';
 
@@ -12,13 +13,22 @@ interface MCQServerProps {
 }
 
 export async function MCQ(props: MCQServerProps) {
-  const src = props.image ?? props.imageUrl ?? null;
+  const rawSrc = props.image ?? props.imageUrl ?? null;
+  const src = rawSrc ? rewriteLitflFigureUrl(rawSrc) : null;
 
   // Only stored figure keys need the authenticated resolver. Static MCQs
-  // without media — and author-supplied external URLs — should retain their
-  // existing rendering path without making an otherwise static MDX page
-  // dynamic just to read a session.
-  if (!src || !src.startsWith('/figures/')) {
+  // without media, author-supplied external URLs, and same-origin LITFL
+  // teaching figures retain their direct path without forcing a session read.
+  if (!src || !src.startsWith('/figures/') || isLitflFigurePath(src)) {
+    if (src && src !== rawSrc) {
+      return (
+        <MCQClient
+          {...(props as Record<string, unknown>)}
+          image={props.image !== undefined ? src : undefined}
+          imageUrl={props.imageUrl !== undefined ? src : undefined}
+        />
+      );
+    }
     return <MCQClient {...(props as Record<string, unknown>)} />;
   }
 

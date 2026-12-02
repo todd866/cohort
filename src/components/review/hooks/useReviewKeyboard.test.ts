@@ -850,5 +850,26 @@ describe('useReviewKeyboard', () => {
       expect(handleGoBack).toHaveBeenCalledOnce();
       expect(handleCardGrade).not.toHaveBeenCalled();
     });
+
+    it('Cmd+/ and Ctrl+/ open shortcuts when idle, and stay quiet in inputs or when disabled', () => {
+      const handleOpenShortcuts = vi.fn();
+      const first = renderKeyboard({ handleOpenShortcuts });
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', metaKey: true, bubbles: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', ctrlKey: true, bubbles: true }));
+      expect(handleOpenShortcuts).toHaveBeenCalledTimes(2);
+
+      const input = document.createElement('input');
+      document.body.appendChild(input);
+      const inputEvent = new KeyboardEvent('keydown', { key: '/', metaKey: true, bubbles: true });
+      Object.defineProperty(inputEvent, 'target', { value: input });
+      window.dispatchEvent(inputEvent);
+      expect(handleOpenShortcuts).toHaveBeenCalledTimes(2);
+      input.remove();
+      first.result.unmount();
+
+      renderKeyboard({ handleOpenShortcuts, disabled: true });
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', metaKey: true, bubbles: true }));
+      expect(handleOpenShortcuts).toHaveBeenCalledTimes(2);
+    });
   });
 });

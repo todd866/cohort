@@ -1,5 +1,6 @@
 import type { Adapter, AdapterUser } from 'next-auth/adapters';
 import prisma from './prisma';
+import { emailMatches } from './email-match';
 
 /**
  * Resolve a login email to a user via a *verified* UserEmail alias row.
@@ -13,7 +14,7 @@ import prisma from './prisma';
 export async function findUserByVerifiedAlias(email: string): Promise<AdapterUser | null> {
   const alias = await prisma.userEmail.findFirst({
     where: {
-      email: { equals: email, mode: 'insensitive' },
+      email: emailMatches(email),
       verified: true,
     },
     include: { user: true },

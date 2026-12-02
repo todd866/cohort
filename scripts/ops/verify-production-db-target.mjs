@@ -4,13 +4,22 @@ import { pathToFileURL } from 'node:url';
 import dotenv from 'dotenv';
 import { describeError } from './describe-error.mjs';
 
-// SHA-256 of protocol|hostname|port|database|username for the reviewed MD3
-// production Neon target. Credentials and query parameters are deliberately
-// excluded, so password rotation does not change the attestation.
+// SHA-256 of hostname|port|database|username for the reviewed MD3 production
+// target. Credentials and query parameters are deliberately excluded, so
+// password rotation does not change the attestation. The scheme is excluded
+// too (2 Dec 2026 review): postgres:// and postgresql:// name the same
+// endpoint, and hashing the spelling let the other one miss the fingerprint.
+//
+// 2026-11-27: production moved from Neon to standard Postgres on the VPS
+// (895858ec0). The reviewed endpoints are the local SSH-tunnel ports on this
+// Mac: 15432 (pooled app traffic) and 15433 (direct/unpooled migration lane).
+// The hostname-equality guard below compares host AND port for the same
+// reason: both tunnels share 127.0.0.1 and only the port separates the lanes.
+// The M2 reaches the same server on 15434/15435; those are not attested here.
 export const EXPECTED_PRODUCTION_DATABASE_TARGET_SHA256 =
-  '8fd66437d64acaad501650dfed18b6657f23ff543e73b8fa893d569dd90e656e';
+  'dfb50682ee6f7e0c5fd70a9f2f1ec86a23cf45a318493da2ae66936660be4716';
 export const EXPECTED_PRODUCTION_DATABASE_UNPOOLED_TARGET_SHA256 =
-  '01cf5e2737256ed62eb0f1251daa42f3412a4c17b8d90d83a66870c5be8c8435';
+  '20d2a2188ee0935fcd3fd78b8fca319e24967b48d3703e0554572170f1beb069';
 
 export function fingerprintDatabaseTarget(databaseUrl) {
   let parsed;
@@ -23,7 +32,6 @@ export function fingerprintDatabaseTarget(databaseUrl) {
     throw new Error('DATABASE_URL must use postgres:// or postgresql://');
   }
   const canonical = [
-    parsed.protocol,
     parsed.hostname.toLowerCase(),
     parsed.port || '5432',
     parsed.pathname.replace(/^\//, ''),
@@ -60,7 +68,12 @@ export function verifyProductionDatabaseTargets({
       }`,
     );
   }
-  if (new URL(databaseUrl).hostname === new URL(databaseUrlUnpooled).hostname) {
+  const pooledEndpoint = new URL(databaseUrl);
+  const unpooledEndpoint = new URL(databaseUrlUnpooled);
+  if (
+    pooledEndpoint.hostname === unpooledEndpoint.hostname
+    && (pooledEndpoint.port || '5432') === (unpooledEndpoint.port || '5432')
+  ) {
     throw new Error('DATABASE_URL_UNPOOLED must use the reviewed direct production target, not the pooled host');
   }
   return true;

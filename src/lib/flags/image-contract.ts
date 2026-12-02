@@ -1,3 +1,4 @@
+import { publicRequestUrl } from '@/lib/request-url';
 export const FLAG_IMAGE_MAX_BYTES = 4 * 1024 * 1024;
 /**
  * Largest image sent as-is. The upload is base64 in a JSON body and Vercel
@@ -11,5 +12,5 @@ export const FLAG_IMAGE_DRAFT_DAYS = 7;
 export type FlagImageTarget = { type: 'card' | 'question' | 'component' | 'page'; id: string; deliveryId?: string };
 export function isSameOriginImageRequest(request: Request): boolean {
   const origin = request.headers.get('origin');
-  return origin === new URL(request.url).origin && request.headers.get('sec-fetch-site') !== 'cross-site';
+  return origin === publicRequestUrl(request).origin && request.headers.get('sec-fetch-site') !== 'cross-site';
 }

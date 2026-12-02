@@ -4,12 +4,21 @@
  * GET - Verify an email alias via token from email link
  *
  * Redirects to settings page with success/error message.
+ *
+ * Only the signed-in owner of the alias can verify it (security review,
+ * 21 Nov 2026). A verified alias decides which account that address signs
+ * into, so a session-less link let anyone add a classmate's address and have
+ * a mail scanner's prefetch, or the classmate's own click, bind it to them.
+ * A signed-out click goes to sign-in and back; another account is refused and
+ * the token is kept for the real owner.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { auth } from '@/lib/auth';
 import { logger } from '@/lib/logger';
 import { resolveTrustedAppOrigin } from '@/lib/auth-verification-email';
+import { publicRequestUrl } from '@/lib/request-url';
 
 function settingsRedirect(
   origin: string,
@@ -28,7 +37,7 @@ export async function GET(request: NextRequest) {
 
   let appOrigin: string;
   try {
-    appOrigin = resolveTrustedAppOrigin(request.url);
+    appOrigin = resolveTrustedAppOrigin(publicRequestUrl(request).href);
   } catch {
     return NextResponse.json(
       { error: 'Email verification is unavailable for this request origin' },
@@ -75,6 +84,19 @@ export async function GET(request: NextRequest) {
 
     if (!alias) {
       return settingsRedirect(appOrigin, 'error', 'alias_not_found');
+    }
+
+    const session = await auth();
+    if (!session?.user?.id) {
+      const signIn = new URL('/auth/signin', appOrigin);
+      const back = new URL('/api/user/email-aliases/verify', appOrigin);
+      back.searchParams.set('token', token);
+      back.searchParams.set('id', aliasId);
+      signIn.searchParams.set('callbackUrl', `${back.pathname}${back.search}`);
+      return NextResponse.redirect(signIn);
+    }
+    if (session.user.id !== alias.userId) {
+      return settingsRedirect(appOrigin, 'error', 'alias_belongs_to_another_account');
     }
 
     // Consume the token in the same transaction that verifies the alias. A

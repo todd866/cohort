@@ -123,7 +123,7 @@ export const COMPANION_SOURCE_ROTATIONS: Readonly<Record<string, readonly string
   obgyn: Object.freeze([
     'pwh', 'surgical-sciences', 'anatomy', 'physical-exam', 'anking', 'malleus',
   ]),
-  // Trauma, 2026-11-18 (Feb 2027 RPH trauma elective). Its own cards are the
+  // Trauma, 2026-11-18. Its own cards are the
   // RPH guideline set; the core survey, shock, head, chest, abdominal, pelvic
   // and burns teaching is already here. Measured by keyword over live cards
   // that day: anking 981, ortho 848, critical-care 233 (and 753 CC questions),
@@ -155,6 +155,16 @@ export const COMPANION_SOURCE_ROTATIONS: Readonly<Record<string, readonly string
   'md1-foundations': Object.freeze([
     'year1-kat3', 'year1-kat2', 'year1-kat1', 'year2-kat7',
     'physical-exam', 'toc', 'cah', 'surgical-sciences', 'anatomy',
+  ]),
+  // Year 4 Mixed Clinical deck: draws across GP, O&G, Trauma, Geriatrics,
+  // Neurology, Urology, and Neurosurgery items from all eligible USyd and
+  // background corpora (usmle-step1 stays excluded per policy).
+  year4: Object.freeze([
+    'gp', 'trauma', 'neurosurg',
+    'pwh', 'cah', 'paam', 'critical-care', 'year3-common',
+    'physical-exam', 'toc', 'anatomy', 'surgical-sciences',
+    'malleus', 'anking', 'ortho', 'derm', 'mnd',
+    'year1-kat1', 'year2-kat5', 'year2-kat7',
   ]),
   // Adult Medicine DWE. The cards stay in the rotation that authored them.
   // A focused BPT session draws the ones that name `bpt`.
@@ -194,7 +204,21 @@ export const COMPANION_SOURCE_EXCLUSIONS: Readonly<Record<string, string>> = Obj
  */
 export const COMPANION_ENROLMENT_IMPLIED_TARGETS: ReadonlySet<string> = new Set([
   'md1-foundations',
+  'year4',
 ]);
+
+/**
+ * Multi-module target sets for meta-decks (currently `year4`, which composes
+ * across all Year 4 clinical attachment modules in `moduleNodes`). Any deck
+ * absent from this map targets only `[sessionRotation]`.
+ */
+export const COMPOSED_DECK_TARGET_MODULES: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  year4: Object.freeze(['year4', 'gp', 'obgyn', 'trauma', 'geriatrics', 'neurology', 'urology', 'neurosurg']),
+});
+
+export function targetModuleNodesForRotation(sessionRotation: string): readonly string[] {
+  return COMPOSED_DECK_TARGET_MODULES[sessionRotation] ?? [sessionRotation];
+}
 
 /**
  * Sources a scheduled block may borrow when the learner explicitly focuses it.

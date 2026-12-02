@@ -4,8 +4,11 @@
 # worker (every deploy ships a byte-identical sw.js and browsers never update).
 #
 # On Vercel the stamped file MUST persist into the deployment artifact, so skip
-# the restore there.
+# the restore there. The self-hosted server's `next start` serves public/ from
+# the build checkout itself, so its deploy sets MD3_KEEP_SW_STAMP=1 (28 Nov 2026:
+# restoring there un-stamped the live worker).
 [ -n "$VERCEL" ] && exit 0
+[ "$MD3_KEEP_SW_STAMP" = "1" ] && exit 0
 
 SW_FILE="${1:-public/sw.js}"
 [ -f "$SW_FILE" ] || exit 0

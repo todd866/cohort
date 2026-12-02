@@ -901,6 +901,7 @@ export async function tryCachedSession(ctx: SessionContext): Promise<NextRespons
       const strandOrderedCachedItems = orderByDeckStrands(egressSafeCachedItems, {
         deck: ctx.rotation,
         seed: ctx.sessionId,
+        year4Mix: ctx.year4Mix,
         identify: (item) => sessionItemStrandIdentity(item, ctx.rotationContent, ctx.rotation),
         keepWithPrevious: (item) => item.struggleIntervention?.isScaffold === true,
         shareBasis: 'present',
@@ -962,6 +963,7 @@ export async function tryCachedSession(ctx: SessionContext): Promise<NextRespons
             deliveredInSession,
             parents: parents ?? undefined,
             repetitionSlot: item.repetitionSlot ?? null,
+            jurisdictionVariant: item.jurisdictionVariant ?? null,
             deliveryPrediction: item,
             extraPredictions: [learnerItemPredictions?.get(learnerItemKey(item))]
               .filter((prediction) => prediction != null),
@@ -997,6 +999,13 @@ export async function tryCachedSession(ctx: SessionContext): Promise<NextRespons
         `delivery;dur=${(tResponse - tValidationEnd).toFixed(1)}`,
         `total;dur=${totalMs.toFixed(1)}`,
       ].join(', ');
+      // The final line for a cached session, as the manifold and instant paths
+      // log theirs. The production watcher reads it for feed and latency health; without it
+      // most live traffic (served from cache) was invisible to the watcher.
+      logger.info('unified-session cache response', {
+        userId: ctx.userId, rotation: ctx.rotation, isGuest: ctx.isGuest,
+        items: taggedCachedItemsWithDecisions.length, totalMs, cacheState: isFresh ? 'hit' : 'stale',
+      });
       logSessionDiagnostic(ctx, {
         path: cachePath,
         itemCount: taggedCachedItemsWithDecisions.length,

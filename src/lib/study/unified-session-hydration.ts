@@ -44,6 +44,7 @@ type HydratableCard = {
   /** 'prompt' = the operative clip IS the question; unanswerable without it. */
   clipRole?: string | null;
   clipCaption?: string | null;
+  moduleNodes?: string[] | null;
   sourceComponent?: string | null;
   rotation?: string | null;
   week?: number | null;
@@ -57,6 +58,7 @@ type HydratableCard = {
   variantGroupId?: string | null;
   variantIndex?: number | null;
   variantType?: string | null;
+  jurisdictionVariant?: UnifiedItem['jurisdictionVariant'];
 };
 
 type HydratableQuestion = {
@@ -80,6 +82,7 @@ type HydratableQuestion = {
   correctVariants?: unknown;
   variantGroupId?: string | null;
   variantType?: string | null;
+  jurisdictionVariant?: UnifiedItem['jurisdictionVariant'];
 };
 
 export interface ScheduledItemHydrationData {
@@ -246,6 +249,7 @@ export async function hydrateScheduledItems(
         return {
           type: 'card',
           id: card.id,
+          ...(card.jurisdictionVariant ? { jurisdictionVariant: card.jurisdictionVariant } : {}),
           front: card.front,
           back: card.back,
           backs: (card.backs as string[] | null) ?? null,
@@ -342,6 +346,7 @@ export async function hydrateScheduledItems(
       return {
         type: 'question',
         id: question.id,
+        ...(question.jurisdictionVariant ? { jurisdictionVariant: question.jurisdictionVariant } : {}),
         stem: question.stem,
         options: displayOptions as DisplayOption[],
         context: question.context ?? null,

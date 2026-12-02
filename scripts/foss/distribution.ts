@@ -334,6 +334,13 @@ export const PROTECTED_PUBLIC_FALLBACKS: ReadonlyArray<Readonly<{
     sha256: '3a7729cb87e809c21f9e532642767d722192c4938c1907b2be977c8f45a3962c',
   },
   {
+    // Reviewed state variants cite single-hospital policies and stay private;
+    // the public build serves and grades every item exactly as authored.
+    path: 'src/lib/jurisdiction-variant-serving.ts',
+    licence: 'MIT',
+    sha256: 'b1b2887189c02433b8cbc7fcf3d316abad37c5690e2afe79d549446c225392e1',
+  },
+  {
     // Reviewed null boundary: no owner identity, allowlist or schedule is exported.
     path: 'src/lib/study/session-prep-week.server.ts',
     licence: 'MIT',
@@ -540,7 +547,12 @@ export const PROTECTED_PUBLIC_FALLBACKS: ReadonlyArray<Readonly<{
   {
     path: 'src/app/profile/settings/McpTokenRow.tsx',
     licence: 'MIT',
-    sha256: 'cc6a2017c5f83ef54102c14d880cd239e9c36fa18c94a3bc50ddda61217468f8',
+    sha256: '7094d9781f5f9a7b038054bb3df41d1eda56e8fa82405b7ab794c471902c1fd5',
+  },
+  {
+    path: 'src/app/profile/settings/ai-setup-loader.server.ts',
+    licence: 'MIT',
+    sha256: 'f26e317e96a7b5805e98a7ea315fa6c824cfdae115572a958cbede0b7159b7a5',
   },
   {
     path: 'src/components/tutor/useNativeReviewBridge.ts',
@@ -648,7 +660,7 @@ export const PROTECTED_PUBLIC_FALLBACKS: ReadonlyArray<Readonly<{
   {
     path: 'src/components/Navigation.tsx',
     licence: 'MIT',
-    sha256: 'c5ee7f9371461efde920bc14b201b46836716667bfbf7bd15a9e90aeb589a55f',
+    sha256: '7fcdbbfe4667d7d0552ffb055a1c4101d7769e5547663a8fb55a053834de7942',
   },
   {
     path: 'src/components/content/AlgorithmSteps.tsx',
@@ -733,12 +745,12 @@ export const PROTECTED_PUBLIC_FALLBACKS: ReadonlyArray<Readonly<{
   {
     path: 'src/lib/institution-rotations.ts',
     licence: 'MIT',
-    sha256: '89af618fafa28c4d934adcc48cf04e02619915ff75cebb029bfdb64d66bcf044',
+    sha256: '3de6b2d95d3d3149b308860f6b55666ef954923f38b0e5e0b440422e54e9209f',
   },
   {
     path: 'src/lib/institution.ts',
     licence: 'MIT',
-    sha256: 'f7ccf616d8493dd75b9939eff090e741fcf68336ced7ac5f7db110009c9ac3ef',
+    sha256: 'f387a9b1456aed127b13490ca26ae7f6e7229243f805e146813b386abf9cda1c',
   },
   {
     path: 'src/lib/manifold/question-complexity.ts',
@@ -885,7 +897,9 @@ export const PROTECTED_PUBLIC_FALLBACKS: ReadonlyArray<Readonly<{
     // ships) for the review calendar and exams panel.
     // Bumped 2026-11-10: examDateForStabilityCap (the learner's own stored
     // date while it is ahead) for the card grader's exam cap.
-    sha256: '5d0e5f3c035bdd58255063cee3639d39a04d57cfd366aeb92df724bc715e40d8',
+    // Bumped 2026-11-21: isRegisteredRotation (its content rotations) for the
+    // profile PATCH exam-date key check.
+    sha256: 'd4d62311abfa13d1f7e837a777f533202118389fb01ca37719e690013ac78837',
   },
   {
     path: 'src/lib/source-registry-data.json',

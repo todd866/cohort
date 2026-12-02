@@ -19,6 +19,10 @@ export interface MinimalUserData {
   curriculumRequested?: boolean;
   /** The first-run year answer (md1..md4), null until given. */
   onboardingYear?: string | null;
+  /** True once Tap Onboarding has been saved or dismissed (including non-year courses). */
+  tapOnboardingDone?: boolean;
+  /** True once a Year 4 learner has answered or dismissed the first-block check-in. */
+  year4SetupDone?: boolean;
 }
 
 const fetcher = async ([url]: readonly [string, string]): Promise<MinimalUserData> => {

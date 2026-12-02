@@ -3,9 +3,10 @@ import { isAnatomyFocusFigureId } from '@/lib/cohort/anatomy-figure-catalogue';
 import { isCohortHostname } from '@/lib/institution';
 import { readAnatomySourceFigure } from '@/lib/figures/anatomy-source-figure.server';
 import { blockedFigureResponse } from '@/lib/figures/open-figure-delivery';
+import { publicRequestHostname } from '@/lib/request-url';
 
 function respond(request: Request, withBody: boolean): Response {
-  if (!isCohortHostname(request.headers.get('host') ?? new URL(request.url).hostname)) return blockedFigureResponse();
+  if (!isCohortHostname(publicRequestHostname(request))) return blockedFigureResponse();
   const params = new URL(request.url).searchParams;
   // These labelled teaching figures are intentionally unavailable as prompts.
   if ([...params.keys()].some(key => !['figure', 'target', 'phase'].includes(key))

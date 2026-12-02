@@ -39,7 +39,7 @@ type OfflineAttachment = Pick<
   | 'weeklyFixtures'
 >;
 
-type OfflineWatchItem = Pick<WatchItem, 'item' | 'status' | 'expectedBy' | 'note'>;
+type OfflineWatchItem = Pick<WatchItem, 'item' | 'status' | 'expectedBy' | 'trackUntil' | 'note'>;
 type OfflineCommuteOption = Pick<CommuteOption, 'mode' | 'minutes' | 'minutesRealistic'>;
 
 /**
@@ -51,6 +51,7 @@ export interface OfflineBriefSnapshot {
   schemaVersion: number;
   updatedAt: string;
   block: OfflineBlock;
+  placementPlan?: CourseBrief['placementPlan'];
   attachments: OfflineAttachment[];
   weeks: BriefWeek[];
   wbas: Wba[];
@@ -88,6 +89,14 @@ export function createOfflineBriefSnapshot(brief: CourseBrief): OfflineBriefSnap
   return {
     schemaVersion: OFFLINE_BRIEF_SCHEMA_VERSION,
     updatedAt: brief.updatedAt,
+    ...(brief.placementPlan ? {
+      placementPlan: {
+        title: brief.placementPlan.title,
+        year: brief.placementPlan.year,
+        assessmentNote: brief.placementPlan.assessmentNote,
+        periods: brief.placementPlan.periods.map(period => ({ ...period, source: '' })),
+      },
+    } : {}),
     block: {
       rotationId: brief.block.rotationId,
       name: brief.block.name,
@@ -132,11 +141,15 @@ export function createOfflineBriefSnapshot(brief: CourseBrief): OfflineBriefSnap
     deadlines: brief.deadlines.map((deadline) => ({
       ...deadline,
       where: offlineText(deadline.where) ?? '',
+      note: offlineText(deadline.note),
+      sourceUrl: undefined,
+      evidenceUrls: undefined,
     })),
-    watchlist: brief.watchlist.map(({ item, status, expectedBy, note }) => ({
+    watchlist: brief.watchlist.map(({ item, status, expectedBy, trackUntil, note }) => ({
       item,
       status,
       ...(expectedBy ? { expectedBy } : {}),
+      ...(trackUntil ? { trackUntil } : {}),
       ...(note ? { note: offlineText(note) } : {}),
     })),
     events: (brief.events ?? []).map((event) => ({
@@ -165,6 +178,7 @@ export function courseBriefFromOfflineSnapshot(snapshot: OfflineBriefSnapshot): 
     schemaVersion: 1,
     ownerUserId: '',
     updatedAt: snapshot.updatedAt,
+    placementPlan: snapshot.placementPlan,
     sources: [],
     block: {
       id: snapshot.block.rotationId,

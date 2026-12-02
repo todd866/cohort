@@ -3,12 +3,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { HAT_CASES, sortHatChoice, type SortingHatState } from '@/lib/stats/sorting-hat';
 import { CLIENT_FETCH_DEADLINE_MS, fetchWithDeadline } from '@/lib/fetch-with-deadline';
+import { Year4CareerHat, type CareerHatPayload } from './Year4CareerHat';
 
 const choiceClass = 'min-h-11 rounded-lg border border-[var(--md-outline-variant)] px-3 py-2 text-left text-sm text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-primary)]';
 const actionClass = 'min-h-11 px-2 text-sm font-medium text-[var(--md-primary)] underline disabled:opacity-50';
 
 /** Same confirmed learning goal and prompt ledger as Review; guesses stay local. */
-export function SortingHatCard({ initialState }: {initialState: SortingHatState}) {
+export function SortingHatCard({
+  initialState,
+  year4Data,
+}: {
+  initialState: SortingHatState;
+  year4Data?: CareerHatPayload | null;
+}) {
   const [confirmed, setConfirmed] = useState(initialState.confirmed);
   const [claimId, setClaimId] = useState(initialState.claimId);
   const [choosing, setChoosing] = useState(false);
@@ -17,6 +24,8 @@ export function SortingHatCard({ initialState }: {initialState: SortingHatState}
   const [message, setMessage] = useState<string|null>(null);
   const [error, setError] = useState<string|null>(null);
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<'study' | 'year4'>(year4Data?.isYear4 ? 'year4' : 'study');
   const pending = useRef<AbortController|null>(null);
   useEffect(() => () => { pending.current?.abort(); }, []);
   const reading = sortHatChoice(caseId, confirmed?.choice);
@@ -65,10 +74,33 @@ export function SortingHatCard({ initialState }: {initialState: SortingHatState}
   }
 
   return (
-    <details className="mb-2 border-b border-[var(--md-outline-soft)] text-sm">
+    <details
+      className="mb-2 border-b border-[var(--md-outline-soft)] text-sm"
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
       <summary className="min-h-11 cursor-pointer py-3 font-medium text-[var(--md-on-surface)]">🎩 Sorting Hat</summary>
       <div className="pb-3">
-        {!choosing ? <>
+        {year4Data && (
+          <div className="mb-2 flex items-center gap-3 text-xs">
+            <button
+              type="button"
+              onClick={() => setMode('year4')}
+              className={mode === 'year4' ? 'font-medium text-[var(--md-primary)] underline' : 'text-[var(--md-on-surface-variant)]'}
+            >
+              Year 4 career
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('study')}
+              className={mode === 'study' ? 'font-medium text-[var(--md-primary)] underline' : 'text-[var(--md-on-surface-variant)]'}
+            >
+              Study focus
+            </button>
+          </div>
+        )}
+        {year4Data && mode === 'year4' ? (
+          open ? <Year4CareerHat initialData={year4Data} variant="profile" /> : null
+        ) : !choosing ? <>
           {confirmed ? <>
             <p className="font-medium text-[var(--md-on-surface)]">{confirmed.label} won that round.</p>
             <p className="mt-2 text-[var(--md-on-surface-variant)]">I’ll use your pick in md3’s study suggestions.</p>

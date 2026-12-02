@@ -1,3 +1,4 @@
+import { applyQuestionRowVariant, type ServingJurisdiction } from '@/lib/jurisdiction-variant-serving';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { keepCardIdsVisibleTo } from '@/lib/cards/read-repository.server';
@@ -130,6 +131,12 @@ export type RecordQuestionAttemptInput = {
   publicUsmleExpectedContext?: string;
   /** @internal In-process transaction capability for bounded writers. */
   transactionHook?: QuestionAttemptTransactionHook;
+  /**
+   * The reviewed state variant recorded when this question was served
+   * (ServeDecision payload). Grading overlays the same variant, so a `differs`
+   * key is marked the way it was shown. Absent/null: the base question.
+   */
+  servingJurisdiction?: ServingJurisdiction | null;
 };
 
 type RecordQuestionAttemptBackgroundInput = Omit<RecordQuestionAttemptInput, 'clientRequestId'> & {
@@ -379,10 +386,12 @@ export async function recordQuestionAttemptFast(
   // Preserve the generic writer's established outer authorization/preparation
   // path. Protected Step 1 uses this read only for routing/event context; its
   // source-bound grade is revalidated under a row lock before any write.
-  const question = await prisma.question.findUnique({
+  const storedQuestion = await prisma.question.findUnique({
     where: { id: questionId },
     select: {
       id: true,
+      // The variant overlay's drift fingerprint covers the stem; same row.
+      stem: true,
       options: true,
       statements: true,
       context: true,
@@ -391,6 +400,11 @@ export async function recordQuestionAttemptFast(
       moduleNodes: true,
     },
   });
+  // Same pure overlay as serving (current-session-content). The protected
+  // public Step 1 path is source-bound and never carries a state variant.
+  const question = storedQuestion && !isPublicUsmleDelivery
+    ? applyQuestionRowVariant(storedQuestion, input.servingJurisdiction).row
+    : storedQuestion;
   if (!question) {
     return isPublicUsmleDelivery
       ? {

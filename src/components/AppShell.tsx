@@ -21,9 +21,11 @@ function SkipToMainContent() {
 export function AppShell({
   children,
   isCohortHost = false,
+  googleSignIn = false,
 }: {
   children: React.ReactNode;
   isCohortHost?: boolean;
+  googleSignIn?: boolean;
 }) {
   const pathname = usePathname();
   const isExperimental = isExperimentalPath(pathname);
@@ -42,9 +44,9 @@ export function AppShell({
     pathname?.endsWith('/study')
   );
 
-  const shell = pathname === '/sim-practice' ? (
+  const shell = pathname === '/sim-practice' || pathname === '/onboarding' ? (
     <div className="flex h-[100svh] min-h-0 flex-col">
-      <SkipToMainContent /><ConnectionBanner /><Navigation isCohortHost={isCohortHost} />
+      <SkipToMainContent /><ConnectionBanner /><Navigation isCohortHost={isCohortHost} googleSignIn={googleSignIn} />
       <main id="main-content" tabIndex={-1} className="min-h-0 flex-1 pb-[var(--md-mobile-nav-height,5rem)] md:pb-0 md:pl-20">{children}</main>
     </div>
   ) : pathname === '/textbook/stream' ? (
@@ -75,7 +77,7 @@ export function AppShell({
     <>
       <SkipToMainContent />
       <ConnectionBanner />
-      <Navigation isCohortHost={isCohortHost} />
+      <Navigation isCohortHost={isCohortHost} googleSignIn={googleSignIn} />
       <main id="main-content" tabIndex={-1} className="md:pl-20 pb-[var(--md-mobile-nav-height,6rem)] md:pb-0 [--md-review-footer-bottom:var(--md-mobile-nav-height,5rem)] md:[--md-review-footer-bottom:0px]">
         {children}
       </main>

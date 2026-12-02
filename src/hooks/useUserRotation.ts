@@ -80,6 +80,8 @@ interface UseUserTrackReturn {
   curriculumRequested: boolean;
   /** True once the first-run year has been answered (or, while unknown, false). */
   yearChosen: boolean;
+  /** True once a Year 4 learner has completed or dismissed their starting-block setup. */
+  year4SetupDone?: boolean;
   /** Whether we're still loading user data */
   loading: boolean;
   /** Whether user is logged in */
@@ -151,7 +153,8 @@ export function useUserTrack(): UseUserTrackReturn {
     track,
     currentRotation,
     curriculumRequested: serverData?.curriculumRequested === true,
-    yearChosen: Boolean(serverData?.onboardingYear),
+    yearChosen: Boolean(serverData?.onboardingYear || serverData?.tapOnboardingDone),
+    year4SetupDone: serverData?.year4SetupDone,
     activeRotations,
     currentWeek,
     loading,

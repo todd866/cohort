@@ -18,6 +18,16 @@ export interface ResolvedDatabaseTarget {
  * the configured database. Callers may log `name`; they must never log the
  * credential-bearing connection string.
  */
+export function isNeonDatabaseUrl(connectionString: string | undefined): boolean {
+  if (!connectionString) return false;
+  try {
+    const { hostname } = new URL(connectionString);
+    return hostname.toLowerCase().endsWith('.neon.tech');
+  } catch {
+    return false;
+  }
+}
+
 export function resolveDatabaseTarget(
   env: DatabaseTargetEnvironment = process.env,
 ): ResolvedDatabaseTarget {
