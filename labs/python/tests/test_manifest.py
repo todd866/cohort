@@ -31,6 +31,8 @@ class ManifestTests(unittest.TestCase):
             ]
             if "attempt_metadata" in exercise:
                 paths.append(exercise["attempt_metadata"])
+            if "resources" in exercise:
+                paths.append(exercise["resources"])
             for path in paths:
                 self.assertTrue(
                     (REPOSITORY_ROOT / "labs" / path).exists(),
@@ -59,6 +61,19 @@ class ManifestTests(unittest.TestCase):
             for key in ("competency_ids", "prerequisite_competency_ids"):
                 for competency_id in exercise.get(key, []):
                     self.assertIn(competency_id, known, f"{exercise['id']}: {competency_id}")
+
+    def test_pytorch_and_cuda_exercises_are_explicitly_independent_enrichment(self):
+        manifest = json.loads((REPOSITORY_ROOT / "labs/manifest.json").read_text())
+        by_id = {exercise["id"]: exercise for exercise in manifest["exercises"]}
+        for exercise_id in (
+            "E077-ENRICH-PYTORCH-TENSOR-AUTOGRAD",
+            "C952-ENRICH-CUDA-VECTOR-ADD",
+        ):
+            exercise = by_id[exercise_id]
+            self.assertEqual(exercise["official_alignment"], "unknown-independent-enrichment")
+            self.assertIn("not an official WGU", exercise["alignment_note"])
+            self.assertEqual(exercise["reference_solutions"], [])
+            self.assertTrue((REPOSITORY_ROOT / "labs" / exercise["delayed_recall"]).is_file())
 
 
 if __name__ == "__main__":

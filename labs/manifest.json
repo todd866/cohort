@@ -19,14 +19,8 @@
       "course_code": "E078",
       "section": "2.1",
       "title": "Riemann sums",
-      "related_issues": [
-        31,
-        32,
-        41
-      ],
-      "competency_ids": [
-        "competency:e078:2.1:riemann-sums"
-      ],
+      "related_issues": [31, 32, 41],
+      "competency_ids": ["competency:e078:2.1:riemann-sums"],
       "prerequisite_competency_ids": [
         "competency:e078:2.1:sigma-notation",
         "competency:e078:2.1:rectangles"
@@ -42,9 +36,7 @@
         "python/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-3.md"
       ],
       "starter": "python/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/starter.py",
-      "reference_solutions": [
-        "python/solutions/e078_riemann_sum.py"
-      ],
+      "reference_solutions": ["python/solutions/e078_riemann_sum.py"],
       "expected_artifacts": [
         "handwritten-prediction",
         "independent-implementation",
@@ -53,13 +45,7 @@
         "teach-back"
       ],
       "attempt_metadata": "python/attempt.example.json",
-      "optional_variants": [
-        "rust",
-        "julia",
-        "sql",
-        "web",
-        "csharp"
-      ],
+      "optional_variants": ["rust", "julia", "sql", "web", "csharp"],
       "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1"
     },
     {
@@ -67,14 +53,8 @@
       "course_code": "E078",
       "section": "2.1",
       "title": "Riemann sums (rust variant)",
-      "related_issues": [
-        31,
-        33,
-        47
-      ],
-      "competency_ids": [
-        "competency:e078:2.1:riemann-sums"
-      ],
+      "related_issues": [31, 33, 47],
+      "competency_ids": ["competency:e078:2.1:riemann-sums"],
       "prerequisite_competency_ids": [
         "competency:e078:2.1:sigma-notation",
         "competency:e078:2.1:rectangles"
@@ -92,10 +72,7 @@
       ],
       "starter": "rust/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/src/lib.rs",
       "reference_solutions": [],
-      "expected_artifacts": [
-        "independent-implementation",
-        "test-run"
-      ],
+      "expected_artifacts": ["independent-implementation", "test-run"],
       "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
       "working_dir": "rust/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
     },
@@ -104,14 +81,8 @@
       "course_code": "E078",
       "section": "2.1",
       "title": "Riemann sums (julia variant)",
-      "related_issues": [
-        31,
-        33,
-        47
-      ],
-      "competency_ids": [
-        "competency:e078:2.1:riemann-sums"
-      ],
+      "related_issues": [31, 33, 47],
+      "competency_ids": ["competency:e078:2.1:riemann-sums"],
       "prerequisite_competency_ids": [
         "competency:e078:2.1:sigma-notation",
         "competency:e078:2.1:rectangles"
@@ -129,10 +100,7 @@
       ],
       "starter": "julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/src/RiemannSums.jl",
       "reference_solutions": [],
-      "expected_artifacts": [
-        "independent-implementation",
-        "test-run"
-      ],
+      "expected_artifacts": ["independent-implementation", "test-run"],
       "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
       "working_dir": "julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
     },
@@ -141,14 +109,8 @@
       "course_code": "E078",
       "section": "2.1",
       "title": "Riemann sums (sql variant)",
-      "related_issues": [
-        31,
-        33,
-        47
-      ],
-      "competency_ids": [
-        "competency:e078:2.1:riemann-sums"
-      ],
+      "related_issues": [31, 33, 47],
+      "competency_ids": ["competency:e078:2.1:riemann-sums"],
       "prerequisite_competency_ids": [
         "competency:e078:2.1:sigma-notation",
         "competency:e078:2.1:rectangles"
@@ -166,10 +128,7 @@
       ],
       "starter": "sql/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/queries/01_partition_width.sql",
       "reference_solutions": [],
-      "expected_artifacts": [
-        "independent-implementation",
-        "test-run"
-      ],
+      "expected_artifacts": ["independent-implementation", "test-run"],
       "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
       "working_dir": "sql/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
     },
@@ -178,14 +137,8 @@
       "course_code": "E078",
       "section": "2.1",
       "title": "Riemann sums (web variant)",
-      "related_issues": [
-        31,
-        33,
-        47
-      ],
-      "competency_ids": [
-        "competency:e078:2.1:riemann-sums"
-      ],
+      "related_issues": [31, 33, 47],
+      "competency_ids": ["competency:e078:2.1:riemann-sums"],
       "prerequisite_competency_ids": [
         "competency:e078:2.1:sigma-notation",
         "competency:e078:2.1:rectangles"
@@ -203,10 +156,7 @@
       ],
       "starter": "web/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/src/riemann.js",
       "reference_solutions": [],
-      "expected_artifacts": [
-        "independent-implementation",
-        "test-run"
-      ],
+      "expected_artifacts": ["independent-implementation", "test-run"],
       "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
       "working_dir": "web/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
     },
@@ -215,14 +165,8 @@
       "course_code": "E078",
       "section": "2.1",
       "title": "Riemann sums (csharp variant)",
-      "related_issues": [
-        31,
-        33,
-        47
-      ],
-      "competency_ids": [
-        "competency:e078:2.1:riemann-sums"
-      ],
+      "related_issues": [31, 33, 47],
+      "competency_ids": ["competency:e078:2.1:riemann-sums"],
       "prerequisite_competency_ids": [
         "competency:e078:2.1:sigma-notation",
         "competency:e078:2.1:rectangles"
@@ -240,10 +184,7 @@
       ],
       "starter": "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/src/RiemannSums.cs",
       "reference_solutions": [],
-      "expected_artifacts": [
-        "independent-implementation",
-        "test-run"
-      ],
+      "expected_artifacts": ["independent-implementation", "test-run"],
       "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
       "working_dir": "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
     },
@@ -252,9 +193,7 @@
       "course_code": "APPLIED",
       "section": null,
       "title": "Casino probability and behavioral risk",
-      "related_issues": [
-        58
-      ],
+      "related_issues": [58],
       "competency_ids": [],
       "prerequisite_competency_ids": [],
       "registry_status": "pending",
@@ -281,9 +220,7 @@
       "course_code": "APPLIED",
       "section": null,
       "title": "GPU gaming-energy integration (E078 applied)",
-      "related_issues": [
-        56
-      ],
+      "related_issues": [56],
       "competency_ids": [],
       "prerequisite_competency_ids": [],
       "registry_status": "pending",
@@ -310,9 +247,7 @@
       "course_code": "APPLIED",
       "section": null,
       "title": "Neuromorphic mathematics: LIF neurons",
-      "related_issues": [
-        59
-      ],
+      "related_issues": [59],
       "competency_ids": [],
       "prerequisite_competency_ids": [],
       "registry_status": "pending",
@@ -333,6 +268,84 @@
         "experiment-notes"
       ],
       "subject_path": "Applied / Neuromorphic mathematics: LIF neurons"
+    },
+    {
+      "id": "E077-ENRICH-PYTORCH-TENSOR-AUTOGRAD",
+      "course_code": "E077",
+      "section": null,
+      "title": "PyTorch tensors and scalar autograd",
+      "related_issues": [49, 31, 33, 41, 60],
+      "competency_ids": [
+        "competency:e077:enrichment:pytorch-tensor-operations",
+        "competency:e077:enrichment:pytorch-autograd"
+      ],
+      "prerequisite_competency_ids": [],
+      "registry_status": "linked",
+      "official_alignment": "unknown-independent-enrichment",
+      "alignment_note": "Independent enrichment linked to the registry with officialAlignment unknown; not an official WGU competency or assessment mapping.",
+      "workspace": "python/",
+      "status": "pilot",
+      "tests": "python/pytorch/tests/",
+      "test_command": "python -m uv run --no-sync pytest -q",
+      "working_dir": "python/pytorch",
+      "hints": [
+        "python/pytorch/exercises/01_tensor_autograd/hints/level-1.md",
+        "python/pytorch/exercises/01_tensor_autograd/hints/level-2.md",
+        "python/pytorch/exercises/01_tensor_autograd/hints/level-3.md"
+      ],
+      "starter": "python/pytorch/exercises/01_tensor_autograd/starter.py",
+      "reference_solutions": [],
+      "delayed_recall": "python/pytorch/exercises/01_tensor_autograd/delayed_recall.md",
+      "expected_artifacts": [
+        "handwritten-prediction",
+        "independent-implementation",
+        "test-run",
+        "delayed-review-variation",
+        "teach-back"
+      ],
+      "attempt_metadata": "python/attempt.example.json",
+      "subject_path": "Independent enrichment / PyTorch / tensors and autograd",
+      "resources": "python/pytorch/resources.json"
+    },
+    {
+      "id": "C952-ENRICH-CUDA-VECTOR-ADD",
+      "course_code": "C952",
+      "section": null,
+      "title": "CUDA vector addition and benchmark boundary",
+      "related_issues": [50, 31, 33, 41, 60],
+      "competency_ids": [
+        "competency:c952:enrichment:cuda-thread-indexing",
+        "competency:c952:enrichment:gpu-memory-transfers",
+        "competency:c952:enrichment:cuda-benchmarking"
+      ],
+      "prerequisite_competency_ids": [],
+      "registry_status": "linked",
+      "official_alignment": "unknown-independent-enrichment",
+      "alignment_note": "Independent enrichment linked to the registry with officialAlignment unknown; not an official WGU competency or assessment mapping.",
+      "workspace": "python/",
+      "status": "pilot",
+      "tests": "python/cuda/tests/",
+      "test_command": "python -m uv run --no-sync pytest -q",
+      "working_dir": "python/cuda",
+      "hints": [
+        "python/cuda/exercises/01_vector_add/hints/level-1.md",
+        "python/cuda/exercises/01_vector_add/hints/level-2.md",
+        "python/cuda/exercises/01_vector_add/hints/level-3.md"
+      ],
+      "starter": "python/cuda/exercises/01_vector_add/starter.py",
+      "reference_solutions": [],
+      "delayed_recall": "python/cuda/exercises/01_vector_add/delayed_recall.md",
+      "expected_artifacts": [
+        "handwritten-prediction",
+        "independent-implementation",
+        "test-run",
+        "benchmark-record",
+        "delayed-review-variation",
+        "teach-back"
+      ],
+      "attempt_metadata": "python/attempt.example.json",
+      "subject_path": "Independent enrichment / CUDA / vector addition",
+      "resources": "python/cuda/resources.json"
     }
   ]
 }

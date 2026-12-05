@@ -41,6 +41,20 @@ variation independently and explain how changing the number of partitions
 would affect the estimate. This prompt intentionally does not include its
 answer.
 
+## Isolated enrichment workspaces
+
+The base folder remains dependency-light. Heavier framework workspaces are
+isolated with their own `pyproject.toml` and lockfile:
+
+- `pytorch/` — CPU-first tensor/autograd learning environment for #49
+- `cuda/` — Python-first Numba-CUDA vector-addition and benchmarking
+  environment for #50
+
+Open those directories directly when selecting a PyCharm interpreter. Their
+dependencies are intentionally outside the core engine and outside this base
+Python lab environment. GPU skips mean hardware execution was not validated;
+they are not successful GPU results.
+
 ## Workspace layout
 
 Exercises live under readable subject/course/chapter/section paths, for

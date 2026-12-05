@@ -74,11 +74,21 @@ This opens a local Python desktop window using Tkinter. No browser or external s
 
 The exact-arithmetic implementation is in `python/src/ebbifold/labs/riemann.py`. The lesson metadata uses the registry IDs `lab:e078:2.1:riemann-sums-python` and `competency:e078:2.1:riemann-sums`; official course alignment is unknown.
 
+## PyTorch and CUDA learning laboratories
+
+The isolated PyTorch and CUDA workspaces live under `labs/python/pytorch/` and
+`labs/python/cuda/`. They are independent enrichment tracks linked to the
+competency registry with official alignment explicitly unknown; they are not
+official WGU assessments and are not part of the core engine dependency set.
+Start with the CPU tensor/autograd exercise and the CUDA vector-addition CPU
+reference, then follow the workspace README files for setup, diagnostics,
+PyCharm interpreter selection, tests, and hardware-validation boundaries.
+
 ## Educational corpora
 
-|                                                |                                                                                                                                       |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **AI Engineering study corpus (active)**       | E078 Calculus II starts the math track with original, verified exercises in the review scheduler, under `open-content/calculus/`       |
+|                                                |                                                                                                                                                                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **AI Engineering study corpus (active)**       | E078 Calculus II starts the math track with original, verified exercises in the review scheduler, under `open-content/calculus/`                                                                                   |
 | **Inherited medical corpus (regression-only)** | 556 citation-backed USMLE-style questions plus baseline, module, and card banks under `open-content/usmle/` and `open-content/modules/` — frozen upstream validation fixtures, quarantined from normal study paths |
 
 The corpus is frozen: the JSON files under `open-content/` are the data

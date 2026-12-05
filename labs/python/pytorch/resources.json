@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "track": "independent-pytorch-enrichment",
+  "official_alignment": "unknown-independent-enrichment",
+  "redistribution_policy": "links and original notes only; no copied courseware or restricted materials",
+  "resources": [
+    {
+      "title": "Daniel Bourke — Learn PyTorch",
+      "url": "https://www.learnpytorch.io/",
+      "role": "primary structured curriculum reference",
+      "access": "free web",
+      "usage": "read and cite; write original exercises"
+    },
+    {
+      "title": "Official PyTorch tutorials",
+      "url": "https://docs.pytorch.org/tutorials/",
+      "role": "framework tutorial reference",
+      "access": "free web",
+      "usage": "reference API behavior; do not copy solutions wholesale"
+    },
+    {
+      "title": "PyTorch tensor documentation",
+      "url": "https://docs.pytorch.org/docs/stable/tensors.html",
+      "role": "API reference for tensor operations",
+      "access": "free web",
+      "usage": "documentation lookup"
+    },
+    {
+      "title": "PyTorch autograd documentation",
+      "url": "https://docs.pytorch.org/docs/stable/autograd.html",
+      "role": "API and conceptual reference for autograd",
+      "access": "free web",
+      "usage": "documentation lookup"
+    },
+    {
+      "title": "PyTorch CUDA semantics",
+      "url": "https://docs.pytorch.org/docs/stable/notes/cuda.html",
+      "role": "later device placement and synchronization reference",
+      "access": "free web",
+      "usage": "documentation lookup for GPU stage"
+    },
+    {
+      "title": "Hugging Face LLM Course",
+      "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+      "role": "later tokenization and Transformers reference",
+      "access": "free web",
+      "usage": "later curriculum reference"
+    },
+    {
+      "title": "Hugging Face Smol Course",
+      "url": "https://huggingface.co/learn/smol-course/en/unit0/1",
+      "role": "later post-training and alignment reference",
+      "access": "free web",
+      "usage": "later curriculum reference"
+    }
+  ]
+}

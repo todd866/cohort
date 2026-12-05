@@ -1,0 +1,28 @@
+[project]
+name = "ebbifold-pytorch-lab"
+version = "0.1.0"
+description = "Isolated PyTorch learning laboratory for human-led exercises"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.1",
+    "torch>=2.7,<2.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+notebooks = [
+    "ipykernel>=6.29",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

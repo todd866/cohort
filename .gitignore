@@ -25,12 +25,13 @@ __pycache__/
 .ebbifold-cache/
 /python/.cache/
 
-# Local review runtime databases (personal learner memory)
+# Local review runtime databases and private learner attempts
 *.sqlite
 *.sqlite3
 *.db
 *-wal
 *-shm
+.attempts/
 
 
 # OS/editor noise

@@ -92,6 +92,29 @@ def test_catalog_is_complete_and_tracks_are_data_driven() -> None:
     }
 
 
+def test_pytorch_and_cuda_enrichment_competencies_are_registered_without_official_alignment() -> None:
+    registry = load_registry(REPO_ROOT)
+    competencies = {item["id"]: item for item in registry.to_dict()["competencies"]}
+    expected = {
+        "competency:e077:enrichment:pytorch-tensor-operations": "course:e077",
+        "competency:e077:enrichment:pytorch-autograd": "course:e077",
+        "competency:c952:enrichment:cuda-thread-indexing": "course:c952",
+        "competency:c952:enrichment:gpu-memory-transfers": "course:c952",
+        "competency:c952:enrichment:cuda-benchmarking": "course:c952",
+    }
+    for competency_id, course_id in expected.items():
+        assert competencies[competency_id]["courseId"] == course_id
+        assert competencies[competency_id]["officialAlignment"] == "unknown"
+        assert "independent enrichment" in competencies[competency_id]["title"].lower()
+
+    edges = registry.to_dict()["prerequisiteEdges"]
+    assert any(
+        edge["fromCompetencyId"] == "competency:e077:enrichment:pytorch-tensor-operations"
+        and edge["toCompetencyId"] == "competency:e077:enrichment:pytorch-autograd"
+        for edge in edges
+    )
+
+
 def test_registry_navigation_reaches_e078_section_resources_and_learning_contracts() -> None:
     registry = load_registry(REPO_ROOT)
     course = registry.get_course("E078")
