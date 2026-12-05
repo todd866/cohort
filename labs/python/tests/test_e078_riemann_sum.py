@@ -1,17 +1,34 @@
 import ast
-import sys
+import importlib.util
 import unittest
 from pathlib import Path
 
 LAB_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(LAB_ROOT))
+STARTER_PATH = (
+    LAB_ROOT
+    / "exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/starter.py"
+)
 
-from exercises.e078_riemann_sum import starter  # noqa: E402
+
+def _load_starter():
+    """Load the learner starter by path.
+
+    The exercise tree uses readable dashed directories (chapter-02,
+    section-2.1), which are not importable module names; exercises are
+    loaded from their file location instead.
+    """
+    spec = importlib.util.spec_from_file_location("riemann_sums_starter", STARTER_PATH)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+starter = _load_starter()
 
 
 class LearnerImplementationTests(unittest.TestCase):
     def test_starter_does_not_import_reference_solution(self):
-        source = (LAB_ROOT / "exercises/e078_riemann_sum/starter.py").read_text()
+        source = STARTER_PATH.read_text()
         tree = ast.parse(source)
         imported_modules = []
         for node in ast.walk(tree):

@@ -18,18 +18,47 @@ class ManifestTests(unittest.TestCase):
 
     def test_exercise_artifacts_exist_and_registry_is_not_guessed(self):
         manifest = json.loads((REPOSITORY_ROOT / "labs/manifest.json").read_text())
-        exercise = manifest["exercises"][0]
-        self.assertEqual(exercise["course_code"], "E078")
-        self.assertEqual(exercise["competency_ids"], [])
-        self.assertEqual(exercise["registry_status"], "awaiting-canonical-ids")
-        for path in [
-            exercise["tests"],
-            exercise["starter"],
-            *exercise["hints"],
-            *exercise["reference_solutions"],
-            exercise["attempt_metadata"],
-        ]:
-            self.assertTrue((REPOSITORY_ROOT / "labs" / path).exists(), path)
+        pilot = manifest["exercises"][0]
+        self.assertEqual(pilot["course_code"], "E078")
+        self.assertEqual(pilot["competency_ids"], ["competency:e078:2.1:riemann-sums"])
+        self.assertEqual(pilot["registry_status"], "linked")
+        for exercise in manifest["exercises"]:
+            paths = [
+                exercise["tests"],
+                exercise["starter"],
+                *exercise.get("hints", []),
+                *exercise.get("reference_solutions", []),
+            ]
+            if "attempt_metadata" in exercise:
+                paths.append(exercise["attempt_metadata"])
+            for path in paths:
+                self.assertTrue(
+                    (REPOSITORY_ROOT / "labs" / path).exists(),
+                    f"{exercise['id']}: {path}",
+                )
+
+    def test_variants_point_back_at_the_pilot(self):
+        manifest = json.loads((REPOSITORY_ROOT / "labs/manifest.json").read_text())
+        pilot = manifest["exercises"][0]
+        declared = set(pilot["optional_variants"])
+        variants = [e for e in manifest["exercises"][1:]]
+        self.assertEqual(
+            declared, {e["workspace"].rstrip("/") for e in variants}
+        )
+        for variant in variants:
+            self.assertEqual(variant["variant_of"], pilot["id"])
+            self.assertEqual(variant["competency_ids"], pilot["competency_ids"])
+
+    def test_exercise_competency_ids_exist_in_the_registry(self):
+        manifest = json.loads((REPOSITORY_ROOT / "labs/manifest.json").read_text())
+        catalog = json.loads(
+            (REPOSITORY_ROOT / "curriculum/catalog-202607.json").read_text(encoding="utf-8")
+        )
+        known = {competency["id"] for competency in catalog["competencies"]}
+        for exercise in manifest["exercises"]:
+            for key in ("competency_ids", "prerequisite_competency_ids"):
+                for competency_id in exercise.get(key, []):
+                    self.assertIn(competency_id, known, f"{exercise['id']}: {competency_id}")
 
 
 if __name__ == "__main__":

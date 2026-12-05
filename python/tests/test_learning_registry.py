@@ -236,3 +236,177 @@ def test_registry_accepts_new_version_with_consistent_totals():
     payload = _payload()
     payload["catalog"]["version"] = "202610"
     validate_registry(payload, repo_root=REPO_ROOT)
+
+
+def _textbook(textbook_id: str, course_ids: list[str], outline: list[dict]) -> dict:
+    return {
+        "id": textbook_id,
+        "title": "Test textbook",
+        "courseIds": course_ids,
+        "edition": {
+            "designation": "test edition",
+            "publisher": None,
+            "publicationYear": None,
+            "verification": "unknown",
+        },
+        "accessRights": {"redistribution": "restricted", "note": "test fixture"},
+        "provenance": {"source": "test fixture", "locator": "test", "url": None},
+        "outlineCoverage": "partial",
+        "outline": outline,
+    }
+
+
+def _node(
+    node_id: str,
+    kind: str,
+    source_number: str,
+    *,
+    section_id: str | None = None,
+    children: list[dict] | None = None,
+    start: int | None = None,
+    end: int | None = None,
+) -> dict:
+    return {
+        "id": node_id,
+        "kind": kind,
+        "sourceNumber": source_number,
+        "title": node_id,
+        "verification": "verified",
+        "sectionId": section_id,
+        "pages": {"start": start, "end": end, "verification": "unknown"},
+        "children": children or [],
+    }
+
+
+def test_e078_textbook_outline_is_verified_and_linked() -> None:
+    registry = load_registry(REPO_ROOT)
+    textbooks = registry.list_textbooks("E078")
+    assert len(textbooks) == 1
+    textbook = textbooks[0]
+    assert textbook["id"] == "textbook:e078:zybooks-calculus-ii"
+    assert textbook["accessRights"]["redistribution"] == "restricted"
+    assert textbook["outlineCoverage"] == "partial"
+    chapters = textbook["outline"]
+    assert [chapter["sourceNumber"] for chapter in chapters] == list("2345678")
+    assert all(chapter["kind"] == "chapter" for chapter in chapters)
+    chapter2 = chapters[0]
+    assert chapter2["title"] == "Integration"
+    section21 = chapter2["children"][0]
+    assert section21["sourceNumber"] == "2.1"
+    assert section21["title"] == "Approximating Areas"
+    assert section21["verification"] == "verified"
+    assert section21["sectionId"] == "section:e078:2.1"
+    # every outline section link resolves to a canonical registry section
+    linked = [
+        child["sectionId"]
+        for chapter in chapters
+        for child in chapter["children"]
+        if child["sectionId"] is not None
+    ]
+    for section_id in linked:
+        assert registry.get_section(section_id)["section"]["id"] == section_id
+    # page-level data is honestly unknown for rasterized prints
+    assert section21["pages"]["verification"] == "unknown"
+    assert section21["pages"]["start"] is None
+
+
+def test_subject_navigation_uses_readable_names() -> None:
+    registry = load_registry(REPO_ROOT)
+    subjects = registry.list_subjects()
+    names = [subject["name"] for subject in subjects]
+    assert "Mathematics" in names
+    path = registry.subject_path("E078")
+    assert path["subject"]["name"] == "Mathematics"
+    assert path["course"]["code"] == "E078"
+    assert path["course"]["title"] == "Calculus II for Engineers"
+    assert len(path["textbooks"]) == 1
+
+
+def test_registry_accepts_nested_subsections_and_multiple_textbooks() -> None:
+    payload = _payload()
+    deep = _node(
+        "outline:test:2.1", "section", "2.1",
+        section_id="section:e078:2.1",
+        children=[
+            _node(
+                "outline:test:2.1.1", "subsection", "2.1.1",
+                children=[_node("outline:test:2.1.1.1", "subsection", "2.1.1.1")],
+            )
+        ],
+    )
+    chapter = _node("outline:test:2", "chapter", "2", children=[deep])
+    payload.setdefault("textbooks", []).append(
+        _textbook("textbook:test:second-e078-source", ["course:e078"], [chapter])
+    )
+    validate_registry(payload, repo_root=REPO_ROOT)
+
+
+def test_registry_rejects_chapter_nested_inside_section() -> None:
+    payload = _payload()
+    section_with_chapter = _node(
+        "outline:test:9.1", "section", "9.1",
+        section_id="section:e078:2.1",
+        children=[_node("outline:test:9.1.x", "chapter", "X")],
+    )
+    chapter = _node("outline:test:9", "chapter", "9", children=[section_with_chapter])
+    payload.setdefault("textbooks", []).append(
+        _textbook("textbook:test:nested-chapter-source", ["course:e078"], [chapter])
+    )
+    with pytest.raises(RegistryValidationError, match="nests a chapter inside a section"):
+        validate_registry(payload, repo_root=REPO_ROOT)
+
+
+def test_registry_fails_closed_for_duplicate_outline_nodes() -> None:
+    payload = _payload()
+    child = _node("outline:test:dup", "section", "2.1", section_id="section:e078:2.1")
+    chapter = _node("outline:test:2", "chapter", "2", children=[child, copy.deepcopy(child)])
+    payload.setdefault("textbooks", []).append(
+        _textbook("textbook:test:dup", ["course:e078"], [chapter])
+    )
+    with pytest.raises(RegistryValidationError, match="duplicate outline node"):
+        validate_registry(payload, repo_root=REPO_ROOT)
+
+
+def test_registry_fails_closed_for_unknown_outline_section_link() -> None:
+    payload = _payload()
+    child = _node("outline:test:bad", "section", "9.9", section_id="section:e078:9.9")
+    chapter = _node("outline:test:9", "chapter", "9", children=[child])
+    payload.setdefault("textbooks", []).append(
+        _textbook("textbook:test:bad-link", ["course:e078"], [chapter])
+    )
+    with pytest.raises(RegistryValidationError, match="links unknown section"):
+        validate_registry(payload, repo_root=REPO_ROOT)
+
+
+def test_registry_fails_closed_for_cross_course_outline_link() -> None:
+    payload = _payload()
+    child = _node("outline:test:x", "section", "2.1", section_id="section:e078:2.1")
+    chapter = _node("outline:test:2", "chapter", "2", children=[child])
+    payload.setdefault("textbooks", []).append(
+        _textbook("textbook:test:cross-course", ["course:e077"], [chapter])
+    )
+    with pytest.raises(RegistryValidationError, match="outside the textbook's courses"):
+        validate_registry(payload, repo_root=REPO_ROOT)
+
+
+def test_registry_fails_closed_for_inverted_page_ranges() -> None:
+    payload = _payload()
+    child = _node(
+        "outline:test:pages", "section", "2.1",
+        section_id="section:e078:2.1", start=120, end=100,
+    )
+    chapter = _node("outline:test:2", "chapter", "2", children=[child])
+    payload.setdefault("textbooks", []).append(
+        _textbook("textbook:test:pages", ["course:e078"], [chapter])
+    )
+    with pytest.raises(RegistryValidationError, match="page end 100 before start 120"):
+        validate_registry(payload, repo_root=REPO_ROOT)
+
+
+def test_registry_fails_closed_for_unknown_textbook_course() -> None:
+    payload = _payload()
+    payload.setdefault("textbooks", []).append(
+        _textbook("textbook:test:no-course", ["course:nonexistent"], [])
+    )
+    with pytest.raises(RegistryValidationError, match="unknown course"):
+        validate_registry(payload, repo_root=REPO_ROOT)

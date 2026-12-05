@@ -1,0 +1,10 @@
+[package]
+name = "riemann-sums"
+version = "0.1.0"
+edition = "2021"
+description = "E078 section 2.1 independent Rust variant — learner-owned implementation"
+license = "MIT"
+
+[lib]
+name = "riemann_sums"
+path = "src/lib.rs"

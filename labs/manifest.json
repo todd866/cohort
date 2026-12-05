@@ -1,9 +1,9 @@
 {
   "manifest_version": 1,
   "registry_integration": {
-    "status": "pending",
+    "status": "linked",
     "source": "rmems/ebbifold#31",
-    "note": "Use canonical competency and prerequisite IDs when the registry contract is available; do not infer them from course codes."
+    "note": "Exercises carry canonical competency IDs from curriculum/catalog-202607.json; the manifest test validates them against the registry data."
   },
   "workspaces": {
     "python": "python/",
@@ -19,21 +19,32 @@
       "course_code": "E078",
       "section": "2.1",
       "title": "Riemann sums",
-      "related_issues": [31, 32, 41],
-      "competency_ids": [],
-      "prerequisite_competency_ids": [],
-      "registry_status": "awaiting-canonical-ids",
+      "related_issues": [
+        31,
+        32,
+        41
+      ],
+      "competency_ids": [
+        "competency:e078:2.1:riemann-sums"
+      ],
+      "prerequisite_competency_ids": [
+        "competency:e078:2.1:sigma-notation",
+        "competency:e078:2.1:rectangles"
+      ],
+      "registry_status": "linked",
       "workspace": "python/",
       "status": "pilot",
       "tests": "python/tests/",
       "test_command": "python -m unittest discover -s tests -v",
       "hints": [
-        "python/exercises/e078_riemann_sum/hints/level-1.md",
-        "python/exercises/e078_riemann_sum/hints/level-2.md",
-        "python/exercises/e078_riemann_sum/hints/level-3.md"
+        "python/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-1.md",
+        "python/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-2.md",
+        "python/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-3.md"
       ],
-      "starter": "python/exercises/e078_riemann_sum/starter.py",
-      "reference_solutions": ["python/solutions/e078_riemann_sum.py"],
+      "starter": "python/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/starter.py",
+      "reference_solutions": [
+        "python/solutions/e078_riemann_sum.py"
+      ],
       "expected_artifacts": [
         "handwritten-prediction",
         "independent-implementation",
@@ -42,7 +53,199 @@
         "teach-back"
       ],
       "attempt_metadata": "python/attempt.example.json",
-      "optional_variants": ["rust", "julia"]
+      "optional_variants": [
+        "rust",
+        "julia",
+        "sql",
+        "web",
+        "csharp"
+      ],
+      "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1"
+    },
+    {
+      "id": "E078-SEC2.1-RIEMANN-SUM-RUST",
+      "course_code": "E078",
+      "section": "2.1",
+      "title": "Riemann sums (rust variant)",
+      "related_issues": [
+        31,
+        33,
+        47
+      ],
+      "competency_ids": [
+        "competency:e078:2.1:riemann-sums"
+      ],
+      "prerequisite_competency_ids": [
+        "competency:e078:2.1:sigma-notation",
+        "competency:e078:2.1:rectangles"
+      ],
+      "registry_status": "linked",
+      "workspace": "rust/",
+      "status": "optional-variant",
+      "variant_of": "E078-SEC2.1-RIEMANN-SUM",
+      "tests": "rust/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/tests/",
+      "test_command": "cargo test",
+      "hints": [
+        "rust/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-1.md",
+        "rust/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-2.md",
+        "rust/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-3.md"
+      ],
+      "starter": "rust/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/src/lib.rs",
+      "reference_solutions": [],
+      "expected_artifacts": [
+        "independent-implementation",
+        "test-run"
+      ],
+      "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
+      "working_dir": "rust/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
+    },
+    {
+      "id": "E078-SEC2.1-RIEMANN-SUM-JULIA",
+      "course_code": "E078",
+      "section": "2.1",
+      "title": "Riemann sums (julia variant)",
+      "related_issues": [
+        31,
+        33,
+        47
+      ],
+      "competency_ids": [
+        "competency:e078:2.1:riemann-sums"
+      ],
+      "prerequisite_competency_ids": [
+        "competency:e078:2.1:sigma-notation",
+        "competency:e078:2.1:rectangles"
+      ],
+      "registry_status": "linked",
+      "workspace": "julia/",
+      "status": "optional-variant",
+      "variant_of": "E078-SEC2.1-RIEMANN-SUM",
+      "tests": "julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/test/",
+      "test_command": "julia --project=. test/runtests.jl",
+      "hints": [
+        "julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-1.md",
+        "julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-2.md",
+        "julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-3.md"
+      ],
+      "starter": "julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/src/RiemannSums.jl",
+      "reference_solutions": [],
+      "expected_artifacts": [
+        "independent-implementation",
+        "test-run"
+      ],
+      "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
+      "working_dir": "julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
+    },
+    {
+      "id": "E078-SEC2.1-RIEMANN-SUM-SQL",
+      "course_code": "E078",
+      "section": "2.1",
+      "title": "Riemann sums (sql variant)",
+      "related_issues": [
+        31,
+        33,
+        47
+      ],
+      "competency_ids": [
+        "competency:e078:2.1:riemann-sums"
+      ],
+      "prerequisite_competency_ids": [
+        "competency:e078:2.1:sigma-notation",
+        "competency:e078:2.1:rectangles"
+      ],
+      "registry_status": "linked",
+      "workspace": "sql/",
+      "status": "optional-variant",
+      "variant_of": "E078-SEC2.1-RIEMANN-SUM",
+      "tests": "sql/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/tests/",
+      "test_command": "python tests/run_tests.py",
+      "hints": [
+        "sql/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-1.md",
+        "sql/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-2.md",
+        "sql/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-3.md"
+      ],
+      "starter": "sql/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/queries/01_partition_width.sql",
+      "reference_solutions": [],
+      "expected_artifacts": [
+        "independent-implementation",
+        "test-run"
+      ],
+      "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
+      "working_dir": "sql/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
+    },
+    {
+      "id": "E078-SEC2.1-RIEMANN-SUM-WEB",
+      "course_code": "E078",
+      "section": "2.1",
+      "title": "Riemann sums (web variant)",
+      "related_issues": [
+        31,
+        33,
+        47
+      ],
+      "competency_ids": [
+        "competency:e078:2.1:riemann-sums"
+      ],
+      "prerequisite_competency_ids": [
+        "competency:e078:2.1:sigma-notation",
+        "competency:e078:2.1:rectangles"
+      ],
+      "registry_status": "linked",
+      "workspace": "web/",
+      "status": "optional-variant",
+      "variant_of": "E078-SEC2.1-RIEMANN-SUM",
+      "tests": "web/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/test/",
+      "test_command": "npm test",
+      "hints": [
+        "web/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-1.md",
+        "web/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-2.md",
+        "web/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-3.md"
+      ],
+      "starter": "web/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/src/riemann.js",
+      "reference_solutions": [],
+      "expected_artifacts": [
+        "independent-implementation",
+        "test-run"
+      ],
+      "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
+      "working_dir": "web/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
+    },
+    {
+      "id": "E078-SEC2.1-RIEMANN-SUM-CSHARP",
+      "course_code": "E078",
+      "section": "2.1",
+      "title": "Riemann sums (csharp variant)",
+      "related_issues": [
+        31,
+        33,
+        47
+      ],
+      "competency_ids": [
+        "competency:e078:2.1:riemann-sums"
+      ],
+      "prerequisite_competency_ids": [
+        "competency:e078:2.1:sigma-notation",
+        "competency:e078:2.1:rectangles"
+      ],
+      "registry_status": "linked",
+      "workspace": "csharp/",
+      "status": "optional-variant",
+      "variant_of": "E078-SEC2.1-RIEMANN-SUM",
+      "tests": "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/tests/",
+      "test_command": "dotnet test tests/RiemannSums.ContractTests.csproj",
+      "hints": [
+        "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-1.md",
+        "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-2.md",
+        "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/hints/level-3.md"
+      ],
+      "starter": "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums/src/RiemannSums.cs",
+      "reference_solutions": [],
+      "expected_artifacts": [
+        "independent-implementation",
+        "test-run"
+      ],
+      "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
+      "working_dir": "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
     }
   ]
 }

@@ -20,52 +20,84 @@
     "assessments"
   ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "catalog": { "$ref": "#/$defs/catalog" },
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalog": {
+      "$ref": "#/$defs/catalog"
+    },
     "tracks": {
       "type": "array",
-      "items": { "$ref": "#/$defs/track" }
+      "items": {
+        "$ref": "#/$defs/track"
+      }
     },
     "series": {
       "type": "array",
-      "items": { "$ref": "#/$defs/series" }
+      "items": {
+        "$ref": "#/$defs/series"
+      }
     },
     "courses": {
       "type": "array",
       "minItems": 40,
-      "items": { "$ref": "#/$defs/course" }
+      "items": {
+        "$ref": "#/$defs/course"
+      }
     },
     "competencies": {
       "type": "array",
-      "items": { "$ref": "#/$defs/competency" }
+      "items": {
+        "$ref": "#/$defs/competency"
+      }
     },
     "prerequisiteEdges": {
       "type": "array",
-      "items": { "$ref": "#/$defs/prerequisiteEdge" }
+      "items": {
+        "$ref": "#/$defs/prerequisiteEdge"
+      }
     },
     "lessons": {
       "type": "array",
-      "items": { "$ref": "#/$defs/lesson" }
+      "items": {
+        "$ref": "#/$defs/lesson"
+      }
     },
     "practiceSessions": {
       "type": "array",
-      "items": { "$ref": "#/$defs/practiceSession" }
+      "items": {
+        "$ref": "#/$defs/practiceSession"
+      }
     },
     "labs": {
       "type": "array",
-      "items": { "$ref": "#/$defs/lab" }
+      "items": {
+        "$ref": "#/$defs/lab"
+      }
     },
     "mediaAssets": {
       "type": "array",
-      "items": { "$ref": "#/$defs/mediaAsset" }
+      "items": {
+        "$ref": "#/$defs/mediaAsset"
+      }
     },
     "resources": {
       "type": "array",
-      "items": { "$ref": "#/$defs/resource" }
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
     },
     "assessments": {
       "type": "array",
-      "items": { "$ref": "#/$defs/assessment" }
+      "items": {
+        "$ref": "#/$defs/assessment"
+      }
+    },
+    "textbooks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/textbook"
+      }
     }
   },
   "$defs": {
@@ -74,15 +106,37 @@
       "minLength": 1,
       "pattern": "^[a-z0-9][a-z0-9:._-]*$"
     },
-    "coverage": { "enum": ["planned", "authored", "verified", "published"] },
+    "coverage": {
+      "enum": [
+        "planned",
+        "authored",
+        "verified",
+        "published"
+      ]
+    },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source", "locator"],
+      "required": [
+        "source",
+        "locator"
+      ],
       "properties": {
-        "source": { "type": "string", "minLength": 1 },
-        "locator": { "type": "string", "minLength": 1 },
-        "url": { "type": ["string", "null"], "format": "uri" }
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
       }
     },
     "catalog": {
@@ -97,32 +151,73 @@
         "provenance"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "version": { "type": "string", "pattern": "^[0-9]{6}$" },
-        "courseCount": { "type": "integer", "minimum": 0 },
-        "creditUnitTotal": { "type": "integer", "minimum": 0 },
-        "publishedAt": { "type": "string", "format": "date" },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "courseCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "creditUnitTotal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "track": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "kind"],
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string", "minLength": 1 },
-        "kind": { "enum": ["curriculum-grouping", "independent-enrichment"] }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "curriculum-grouping",
+            "independent-enrichment"
+          ]
+        }
       }
     },
     "series": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "kind"],
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string", "minLength": 1 },
-        "kind": { "const": "catalog-collection" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "catalog-collection"
+        }
       }
     },
     "course": {
@@ -143,30 +238,84 @@
         "provenance"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "code": { "type": "string", "pattern": "^[A-Z][0-9]{3}$" },
-        "title": { "type": "string", "minLength": 1 },
-        "creditUnits": { "type": "integer", "minimum": 1 },
-        "trackId": { "$ref": "#/$defs/id" },
-        "seriesId": { "$ref": "#/$defs/id" },
-        "assessmentType": { "const": "unknown" },
-        "assessmentProvenance": { "const": "unknown" },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
-        "chapterCoverage": { "enum": ["known", "unknown"] },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creditUnits": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trackId": {
+          "$ref": "#/$defs/id"
+        },
+        "seriesId": {
+          "$ref": "#/$defs/id"
+        },
+        "assessmentType": {
+          "const": "unknown"
+        },
+        "assessmentProvenance": {
+          "const": "unknown"
+        },
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "chapterCoverage": {
+          "enum": [
+            "known",
+            "unknown"
+          ]
+        },
         "chapters": {
           "type": "array",
-          "items": { "$ref": "#/$defs/chapter" }
+          "items": {
+            "$ref": "#/$defs/chapter"
+          }
         },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "chapterCoverage": { "const": "unknown" } } },
-          "then": { "properties": { "chapters": { "maxItems": 0 } } }
+          "if": {
+            "properties": {
+              "chapterCoverage": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "chapters": {
+                "maxItems": 0
+              }
+            }
+          }
         },
         {
-          "if": { "properties": { "chapterCoverage": { "const": "known" } } },
-          "then": { "properties": { "chapters": { "minItems": 1 } } }
+          "if": {
+            "properties": {
+              "chapterCoverage": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "chapters": {
+                "minItems": 1
+              }
+            }
+          }
         }
       ]
     },
@@ -182,29 +331,67 @@
         "learningPaths"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "title": { "type": "string", "minLength": 1 },
-        "provenance": { "$ref": "#/$defs/provenance" },
-        "sectionsCoverage": { "enum": ["known", "unknown"] },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "sectionsCoverage": {
+          "enum": [
+            "known",
+            "unknown"
+          ]
+        },
         "sections": {
           "type": "array",
-          "items": { "$ref": "#/$defs/section" }
+          "items": {
+            "$ref": "#/$defs/section"
+          }
         },
         "learningPaths": {
           "type": "array",
-          "items": { "$ref": "#/$defs/learningPath" }
+          "items": {
+            "$ref": "#/$defs/learningPath"
+          }
         }
       },
       "allOf": [
         {
           "if": {
-            "properties": { "sectionsCoverage": { "const": "unknown" } }
+            "properties": {
+              "sectionsCoverage": {
+                "const": "unknown"
+              }
+            }
           },
-          "then": { "properties": { "sections": { "maxItems": 0 } } }
+          "then": {
+            "properties": {
+              "sections": {
+                "maxItems": 0
+              }
+            }
+          }
         },
         {
-          "if": { "properties": { "sectionsCoverage": { "const": "known" } } },
-          "then": { "properties": { "sections": { "minItems": 1 } } }
+          "if": {
+            "properties": {
+              "sectionsCoverage": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sections": {
+                "minItems": 1
+              }
+            }
+          }
         }
       ]
     },
@@ -219,17 +406,28 @@
         "resourceIds"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "title": { "type": "string", "minLength": 1 },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
+        },
         "competencyIds": {
           "type": "array",
-          "items": { "$ref": "#/$defs/id" },
+          "items": {
+            "$ref": "#/$defs/id"
+          },
           "uniqueItems": true
         },
         "resourceIds": {
           "type": "array",
-          "items": { "$ref": "#/$defs/id" },
+          "items": {
+            "$ref": "#/$defs/id"
+          },
           "uniqueItems": true
         }
       }
@@ -237,16 +435,26 @@
     "learningPath": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "sectionIds", "orderingSemantics"],
+      "required": [
+        "id",
+        "sectionIds",
+        "orderingSemantics"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
         "sectionIds": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/id" },
+          "items": {
+            "$ref": "#/$defs/id"
+          },
           "uniqueItems": true
         },
-        "orderingSemantics": { "const": "source-outline" }
+        "orderingSemantics": {
+          "const": "source-outline"
+        }
       }
     },
     "competency": {
@@ -261,23 +469,49 @@
         "provenance"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "courseId": { "$ref": "#/$defs/id" },
-        "title": { "type": "string", "minLength": 1 },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
-        "officialAlignment": { "const": "unknown" },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "courseId": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "officialAlignment": {
+          "const": "unknown"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "prerequisiteEdge": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "fromCompetencyId", "toCompetencyId", "provenance"],
+      "required": [
+        "id",
+        "fromCompetencyId",
+        "toCompetencyId",
+        "provenance"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "fromCompetencyId": { "$ref": "#/$defs/id" },
-        "toCompetencyId": { "$ref": "#/$defs/id" },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "fromCompetencyId": {
+          "$ref": "#/$defs/id"
+        },
+        "toCompetencyId": {
+          "$ref": "#/$defs/id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "resource": {
@@ -294,9 +528,15 @@
         "provenance"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "courseId": { "$ref": "#/$defs/id" },
-        "sectionId": { "$ref": "#/$defs/id" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "courseId": {
+          "$ref": "#/$defs/id"
+        },
+        "sectionId": {
+          "$ref": "#/$defs/id"
+        },
         "type": {
           "enum": [
             "study-notes",
@@ -308,12 +548,29 @@
             "visualization"
           ]
         },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
-        "contentRef": { "type": ["string", "null"], "minLength": 1 },
-        "mediaAssetId": {
-          "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }]
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
         },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "contentRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "mediaAssetId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "lesson": {
@@ -328,16 +585,28 @@
         "provenance"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "courseId": { "$ref": "#/$defs/id" },
-        "sectionId": { "$ref": "#/$defs/id" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "courseId": {
+          "$ref": "#/$defs/id"
+        },
+        "sectionId": {
+          "$ref": "#/$defs/id"
+        },
         "competencyIds": {
           "type": "array",
-          "items": { "$ref": "#/$defs/id" },
+          "items": {
+            "$ref": "#/$defs/id"
+          },
           "uniqueItems": true
         },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "lab": {
@@ -353,19 +622,38 @@
         "provenance"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "courseId": { "$ref": "#/$defs/id" },
-        "sectionId": { "$ref": "#/$defs/id" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "courseId": {
+          "$ref": "#/$defs/id"
+        },
+        "sectionId": {
+          "$ref": "#/$defs/id"
+        },
         "competencyIds": {
           "type": "array",
-          "items": { "$ref": "#/$defs/id" },
+          "items": {
+            "$ref": "#/$defs/id"
+          },
           "uniqueItems": true
         },
         "language": {
-          "enum": ["python", "rust", "julia", "sql", "csharp", "web"]
+          "enum": [
+            "python",
+            "rust",
+            "julia",
+            "sql",
+            "csharp",
+            "web"
+          ]
         },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "practiceSession": {
@@ -385,32 +673,73 @@
         "provenance"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "courseId": { "$ref": "#/$defs/id" },
-        "sectionId": { "$ref": "#/$defs/id" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "courseId": {
+          "$ref": "#/$defs/id"
+        },
+        "sectionId": {
+          "$ref": "#/$defs/id"
+        },
         "competencyIds": {
           "type": "array",
-          "items": { "$ref": "#/$defs/id" },
+          "items": {
+            "$ref": "#/$defs/id"
+          },
           "uniqueItems": true
         },
-        "independentPractice": { "type": "boolean" },
-        "assistedCompletionSeparate": { "type": "boolean" },
-        "graduatedHints": { "type": "boolean" },
-        "misconceptionTracking": { "type": "boolean" },
-        "spacedRepetition": { "type": "boolean" },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "independentPractice": {
+          "type": "boolean"
+        },
+        "assistedCompletionSeparate": {
+          "type": "boolean"
+        },
+        "graduatedHints": {
+          "type": "boolean"
+        },
+        "misconceptionTracking": {
+          "type": "boolean"
+        },
+        "spacedRepetition": {
+          "type": "boolean"
+        },
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "mediaAsset": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "mediaType", "contentCoverage", "provenance"],
+      "required": [
+        "id",
+        "mediaType",
+        "contentCoverage",
+        "provenance"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "mediaType": { "enum": ["mp4", "svg", "png", "html", "metadata"] },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "mediaType": {
+          "enum": [
+            "mp4",
+            "svg",
+            "png",
+            "html",
+            "metadata"
+          ]
+        },
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "assessment": {
@@ -427,17 +756,250 @@
         "provenance"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "courseId": { "$ref": "#/$defs/id" },
-        "sectionId": { "$ref": "#/$defs/id" },
-        "assessmentType": { "enum": ["formative", "independent-mastery"] },
-        "responseMode": {
-          "enum": ["recognition", "constructed-response", "unknown"]
+        "id": {
+          "$ref": "#/$defs/id"
         },
-        "independentMastery": { "type": "boolean" },
-        "contentCoverage": { "$ref": "#/$defs/coverage" },
-        "provenance": { "$ref": "#/$defs/provenance" }
+        "courseId": {
+          "$ref": "#/$defs/id"
+        },
+        "sectionId": {
+          "$ref": "#/$defs/id"
+        },
+        "assessmentType": {
+          "enum": [
+            "formative",
+            "independent-mastery"
+          ]
+        },
+        "responseMode": {
+          "enum": [
+            "recognition",
+            "constructed-response",
+            "unknown"
+          ]
+        },
+        "independentMastery": {
+          "type": "boolean"
+        },
+        "contentCoverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
+    },
+    "outlineVerification": {
+      "enum": [
+        "verified",
+        "partial",
+        "unknown"
+      ]
+    },
+    "outlinePages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "verification"
+      ],
+      "properties": {
+        "start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "verification": {
+          "$ref": "#/$defs/outlineVerification"
+        }
+      }
+    },
+    "outlineNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "sourceNumber",
+        "title",
+        "verification",
+        "sectionId",
+        "pages",
+        "children"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "chapter",
+            "section",
+            "subsection",
+            "unit"
+          ]
+        },
+        "sourceNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification": {
+          "$ref": "#/$defs/outlineVerification"
+        },
+        "sectionId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9][a-z0-9:._-]*$"
+        },
+        "pages": {
+          "$ref": "#/$defs/outlinePages"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/outlineNode"
+          }
+        }
+      }
+    },
+    "textbookEdition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "designation",
+        "publisher",
+        "publicationYear",
+        "verification"
+      ],
+      "properties": {
+        "designation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "publicationYear": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1900
+        },
+        "verification": {
+          "$ref": "#/$defs/outlineVerification"
+        }
+      }
+    },
+    "textbook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "courseIds",
+        "edition",
+        "accessRights",
+        "provenance",
+        "outlineCoverage",
+        "outline"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "courseIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "edition": {
+          "$ref": "#/$defs/textbookEdition"
+        },
+        "accessRights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "redistribution",
+            "note"
+          ],
+          "properties": {
+            "redistribution": {
+              "enum": [
+                "restricted",
+                "personal-use",
+                "open",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "outlineCoverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ]
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/outlineNode"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outlineCoverage": {
+                "const": "complete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outline": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

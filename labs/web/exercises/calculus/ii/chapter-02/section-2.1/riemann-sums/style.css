@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #1c2230; }
+main { max-width: 44rem; }
+canvas { border: 1px solid #8892a6; display: block; margin-top: 1rem; }
+label { margin-right: 1rem; }
+output { display: block; margin-top: 0.75rem; font-family: ui-monospace, monospace; }

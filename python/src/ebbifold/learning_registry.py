@@ -109,6 +109,8 @@ def _register_and_check_courses(context: dict[str, Any]) -> None:
     for collection in ("tracks", "series", "courses", "competencies", "prerequisiteEdges", "lessons", "practiceSessions", "labs", "mediaAssets", "resources", "assessments"):
         for index, record in enumerate(payload[collection]):
             context["register"](record, f"{collection}[{index}]")
+    for index, textbook in enumerate(payload.get("textbooks", [])):
+        context["register"](textbook, f"textbooks[{index}]")
     for course in payload["courses"]:
         _check_course(context, course)
 
@@ -210,6 +212,57 @@ def _check_record_competencies(context, collection, record, section):
                 f"{source}: {collection[:-1]} {record['id']} references "
                 f"competency {competency_id} outside section {record['sectionId']}"
             )
+
+
+def _check_outline_node(
+    context: dict[str, Any],
+    textbook: dict,
+    node: dict,
+    node_ids: set[str],
+) -> None:
+    source = context["source"]
+    errors = context["errors"]
+    if node["id"] in node_ids:
+        errors.append(f"{source}: textbook {textbook['id']} has duplicate outline node {node['id']}")
+    node_ids.add(node["id"])
+    section_id = node["sectionId"]
+    if section_id is not None:
+        section = context["sections"].get(section_id)
+        if section is None:
+            errors.append(
+                f"{source}: outline node {node['id']} links unknown section {section_id}"
+            )
+        elif section[0] not in textbook["courseIds"]:
+            errors.append(
+                f"{source}: outline node {node['id']} links section {section_id} "
+                f"outside the textbook's courses"
+            )
+    start, end = node["pages"]["start"], node["pages"]["end"]
+    if start is not None and end is not None and end < start:
+        errors.append(
+            f"{source}: outline node {node['id']} has page end {end} before start {start}"
+        )
+    for child in node["children"]:
+        if child["kind"] == "chapter" and node["kind"] != "unit":
+            errors.append(
+                f"{source}: outline node {node['id']} nests a chapter inside a {node['kind']}"
+            )
+    for child in node["children"]:
+        _check_outline_node(context, textbook, child, node_ids)
+
+
+def _check_textbooks(context: dict[str, Any]) -> None:
+    source = context["source"]
+    errors = context["errors"]
+    for textbook in context["payload"].get("textbooks", []):
+        for course_id in textbook["courseIds"]:
+            if course_id not in context["courses"]:
+                errors.append(
+                    f"{source}: textbook {textbook['id']} has unknown course {course_id}"
+                )
+        node_ids: set[str] = set()
+        for node in textbook["outline"]:
+            _check_outline_node(context, textbook, node, node_ids)
 
 
 def _check_prerequisites(context: dict[str, Any]) -> None:
@@ -323,6 +376,7 @@ def validate_registry(
     _register_and_check_courses(context)
     _check_competencies_and_resources(context)
     _check_learning_records(context)
+    _check_textbooks(context)
     _check_prerequisites(context)
     _check_catalog_totals(context)
 
@@ -400,6 +454,42 @@ class LearningRegistry:
 
     def _section_paths(self, chapter: dict, section_id: str) -> list[dict]:
         return [path for path in chapter["learningPaths"] if section_id in path["sectionIds"]]
+
+    def list_subjects(self) -> list[dict[str, Any]]:
+        """Human-readable subject groupings (curriculum tracks) in catalog order."""
+        return [
+            copy.deepcopy(track)
+            for track in self._data["tracks"]
+            if track["kind"] == "curriculum-grouping"
+        ]
+
+    def list_textbooks(self, course_id_or_code: str | None = None) -> list[dict[str, Any]]:
+        textbooks = self._data.get("textbooks", [])
+        if course_id_or_code is None:
+            return copy.deepcopy(textbooks)
+        course = self.get_course(course_id_or_code)
+        return copy.deepcopy(
+            [textbook for textbook in textbooks if course["id"] in textbook["courseIds"]]
+        )
+
+    def get_textbook(self, textbook_id: str) -> dict[str, Any]:
+        for textbook in self._data.get("textbooks", []):
+            if textbook["id"] == textbook_id:
+                return copy.deepcopy(textbook)
+        raise KeyError(textbook_id)
+
+    def subject_path(self, course_id_or_code: str) -> dict[str, Any]:
+        """Resolve subject -> course navigation with the human-readable names."""
+        course = self.get_course(course_id_or_code)
+        track = next(
+            (track for track in self._data["tracks"] if track["id"] == course["trackId"]),
+            None,
+        )
+        return {
+            "subject": copy.deepcopy(track) if track else None,
+            "course": {key: value for key, value in course.items() if key != "chapters"},
+            "textbooks": self.list_textbooks(course["id"]),
+        }
 
 
 def load_registry(repo_root: Path | None = None) -> LearningRegistry:

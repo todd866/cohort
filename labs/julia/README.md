@@ -1,9 +1,22 @@
 # Julia lab workspace
 
-This is the location for optional standalone Julia exercises. They are separate
-from the Julia retention research under `julia/` and do not depend on the
-learning engine. Keep future projects directly openable in Julia-compatible
-IDEs or runnable with the Julia CLI; separate learner starters, tests, hints,
-and reference implementations.
-Use Julia's package test interface (`julia --project -e 'using Pkg; Pkg.test()'`)
-from the exercise project directory.
+Julia exercises are optional variants, not prerequisites for the E078 Python
+pilot. Each exercise is a standalone Julia project (`Project.toml`) with its
+own starter, test runner, graduated hints, and learner-owned implementation.
+
+## Quickstart
+
+```
+cd labs/julia/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums
+julia --project=. test/runtests.jl
+```
+
+Unimplemented stubs report as skips; wrong implementations fail the testset.
+Implement `src/RiemannSums.jl` yourself — hints in `hints/` reveal one level
+at a time. Note indices are 1-based in the Julia variant.
+
+## Tooling
+
+- juliaup-managed Julia (verified with 1.13).
+- JetBrains IDEs: the Julia plugin for IntelliJ-family IDEs provides project
+  awareness; run configurations target `test/runtests.jl`.
