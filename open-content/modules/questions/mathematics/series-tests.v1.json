@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:mathematics:q-9455abad88f1:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "series"
+ ],
+ "moduleNodes": [
+  "cohort/mathematics"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "The comparison test for series primarily compares a target series against what?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Its own partial sums",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Its own partial sums.",
+   "explanation": "Its own partial sums is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "A series whose convergence is already known",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "A series whose convergence is already known follows directly from the definition."
+  },
+  {
+   "label": "C",
+   "text": "A geometric mean",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with A geometric mean.",
+   "explanation": "A geometric mean is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "mirrored",
+  "discipline": "mathematics",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "123b96c96c722e5dfc1c7e767345cc4c2582db4c5050b4e3e5d215c17489b7ab"
+  },
+  "mirroredFrom": "upstream:series-tests"
+ }
+}

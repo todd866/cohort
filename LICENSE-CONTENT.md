@@ -1,4 +1,12 @@
-# MD3 content licence
+# Educational content licence
+
+This document is inherited from the upstream MD3 project and continues to
+govern the inherited content verbatim. "MD3" below refers to the upstream
+project and its contributors; their grant is preserved unchanged. Original
+educational content authored in this fork (for example the E078 calculus
+corpus) is proposed for licensing under the same CC BY 4.0 terms described here; see
+`docs/licensing/audit.md` for the ownership audit and proposed attribution
+wording pending owner review.
 
 MD3 uses separate licences for software and educational content.
 
@@ -13,14 +21,10 @@ qualified healthcare professionals.
   [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/)
   (`CC-BY-4.0`). Attribution may be given as “MD3 contributors” with a link to
   the repository.
-- The original generated figures, prompts and teaching notes explicitly listed
-  in [`open-content/medical-figures/manifest.json`](./open-content/medical-figures/manifest.json)
-  are instead licensed under the [MIT License](./open-content/medical-figures/LICENSE).
-  This collection includes a reusable figure bundle and a standalone Anki deck.
-  Its MIT grant does not change the licences of other MD3 or third-party figures.
-- The original anatomy example and its construction/annotation materials in
-  [`open-content/anatomy-scaffolds/left-cdh`](./open-content/anatomy-scaffolds/left-cdh/README.md)
-  are also released under their included MIT licence.
+- (Historical record) The inherited `medical-figures/` and
+  `anatomy-scaffolds/` collections carried their own MIT licences while present
+  in this tree. They were removed in the medical-corpus retirement (#61); see
+  `docs/inventory/medical-retirement.md` for the provenance record.
 
 This grant covers contributor-owned MD3 material whether it is used in MD3 or
 later reused by Cohort. The automated public-product boundary remains

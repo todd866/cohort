@@ -40,10 +40,12 @@ application into the active Python path. Historical upstream source remains in
 git history; see `docs/typescript-cutover.md` before changing fixture provenance
 or regeneration documentation.
 
-## Open Step 1 validation corpus
+## Inherited Step 1 regression corpus (frozen)
 
-Repo-native validation questions live under `open-content/usmle/step1/`. Each
-question must use original wording and include a versioned `publicUsmle`
+The inherited validation questions live under `open-content/usmle/step1/`.
+This bank is a **frozen regression fixture** retained for scheduler and
+admission parity (#61); it is not a study path and is not being extended.
+Each question uses original wording and carries a versioned `publicUsmle`
 provenance envelope. Every released item requires an exact source and passage
 pointer in the checked-in source registry and an approved open evidence licence.
 Item text, evidence quotations, and media are separate works with separate rights.
@@ -57,8 +59,13 @@ Any source metadata change also requires recomputing the full registry SHA-256.
 The Python corpus tests are the active validation gate in this repository.
 They check counts, provenance shape, answer-key integrity, and fail-closed
 admission behavior. Do not weaken those tests to admit an invalid record.
+Retiring any part of this frozen corpus requires re-baselining the gate and an
+explicit owner decision; see `docs/inventory/medical-retirement.md`.
 
 ## Content standard
+
+These standards govern any authored educational items, including maintenance of
+the frozen inherited corpus:
 
 - Write one-best-answer questions with a clear learning objective and plausible
   distractors.

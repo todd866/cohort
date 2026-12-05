@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:mathematics:q-a788095c1f99:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "gambler's ruin"
+ ],
+ "moduleNodes": [
+  "cohort/mathematics"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "hard",
+ "stem": "In a gambler's ruin chain with negative expected value per round, the long-run ruin probability tends toward what?",
+ "options": [
+  {
+   "label": "A",
+   "text": "One",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "One follows directly from the definition."
+  },
+  {
+   "label": "B",
+   "text": "One half",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with One half.",
+   "explanation": "One half is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "Zero",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Zero.",
+   "explanation": "Zero is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "original",
+  "discipline": "mathematics",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "a34b0ec275202f91967efeccf7c0b9dce7dd6e24c82e16e4cb57705b278e300f"
+  },
+  "originalId": "orig:ruin-intuition"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 1,
+ "discipline": "mathematics",
+ "licence": "CC-BY-4.0",
+ "attribution": "ebbifold contributors",
+ "cards": [
+  {
+   "id": "card:mathematics:c-0000",
+   "origin": "authored",
+   "discipline": "mathematics",
+   "cardType": "cloze",
+   "sourceComponent": "synthetic-corpus",
+   "front": "In this curriculum, [___] is the term for definition of a Riemann sum.",
+   "back": "a sum of rectangle areas approximating an integral",
+   "context": null,
+   "complexity": 1,
+   "importance": 2,
+   "variantGroup": null,
+   "variantIndex": null,
+   "reference": null
+  },
+  {
+   "id": "card:mathematics:c-0003",
+   "origin": "authored",
+   "discipline": "mathematics",
+   "cardType": "cloze",
+   "sourceComponent": "synthetic-corpus",
+   "front": "In this curriculum, [___] is the term for variance identity.",
+   "back": "E[X^2] minus (E[X])^2",
+   "context": null,
+   "complexity": 1,
+   "importance": 2,
+   "variantGroup": null,
+   "variantIndex": null,
+   "reference": null
+  },
+  {
+   "id": "card:mathematics:c-0006",
+   "origin": "authored",
+   "discipline": "mathematics",
+   "cardType": "cloze",
+   "sourceComponent": "synthetic-corpus",
+   "front": "In this curriculum, [___] is the term for merge sort recurrence.",
+   "back": "T(n) = 2T(n/2) + n",
+   "context": null,
+   "complexity": 1,
+   "importance": 2,
+   "variantGroup": null,
+   "variantIndex": null,
+   "reference": null
+  },
+  {
+   "id": "card:mathematics:c-0009",
+   "origin": "authored",
+   "discipline": "mathematics",
+   "cardType": "cloze",
+   "sourceComponent": "synthetic-corpus",
+   "front": "In this curriculum, [___] is the term for Monte Carlo purpose.",
+   "back": "estimating quantities by random sampling",
+   "context": null,
+   "complexity": 1,
+   "importance": 2,
+   "variantGroup": null,
+   "variantIndex": null,
+   "reference": null
+  }
+ ]
+}

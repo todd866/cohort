@@ -1,0 +1,67 @@
+{
+ "id": "bank:usmle-step1:geometric-convergence:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "geometric series",
+  "convergence"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/series"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "easy",
+ "stem": "A geometric series converges exactly when which condition on its ratio r holds?",
+ "options": [
+  {
+   "label": "A",
+   "text": "|r| < 1",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "|r| < 1 follows directly from the definition."
+  },
+  {
+   "label": "B",
+   "text": "r > 1",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with r > 1.",
+   "explanation": "r > 1 is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "r = 0 always",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with r = 0 always.",
+   "explanation": "r = 0 always is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#series",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "series",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}

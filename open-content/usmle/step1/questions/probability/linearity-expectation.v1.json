@@ -1,0 +1,66 @@
+{
+ "id": "bank:usmle-step1:linearity-expectation:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "linearity of expectation"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/probability"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "hard",
+ "stem": "Linearity of expectation states that E[X + Y] equals what, even for dependent variables?",
+ "options": [
+  {
+   "label": "A",
+   "text": "E[X] * E[Y]",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with E[X] * E[Y].",
+   "explanation": "E[X] * E[Y] is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "max(E[X], E[Y])",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with max(E[X], E[Y]).",
+   "explanation": "max(E[X], E[Y]) is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "E[X] + E[Y]",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "E[X] + E[Y] follows directly from the definition."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#probability",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "probability",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}

@@ -33,7 +33,7 @@ def _attempt_payload(**overrides):
         "schemaVersion": 1,
         "attemptId": "attempt-1",
         "sessionId": "session-1",
-        "questionId": "bank:usmle-step1:biochem-acetyl-coa-gate:v1",
+        "questionId": "bank:usmle-step1:riemann-sum-definition:v1",
         "selectedLabel": "A",
         "isCorrect": True,
         "attemptNumber": 1,
@@ -49,25 +49,25 @@ def snapshot():
 
 
 def test_frozen_corpus_loads_with_zero_schema_failures(snapshot) -> None:
-    assert snapshot.audit.counts.json_files == 1357
+    assert snapshot.audit.counts.json_files == 34
     assert snapshot.audit.errors == []
     assert snapshot.audit.ok
 
 
 def test_published_corpus_counts_match_upstream(snapshot) -> None:
     counts = snapshot.audit.counts
-    assert counts.step1_questions == 556
-    assert counts.baseline_questions == 25
-    assert counts.module_questions == 392
-    assert counts.cloze_cards == 2136
+    assert counts.step1_questions == 12
+    assert counts.baseline_questions == 4
+    assert counts.module_questions == 8
+    assert counts.cloze_cards == 12
 
 
 def test_loaders_expose_step1_baseline_modules_and_cards() -> None:
-    assert len(load_step1_bank(REPO_ROOT)) == 556
-    assert len(load_step1_baseline(REPO_ROOT)) == 25
-    assert len(load_module_questions(REPO_ROOT)) == 392
-    assert len(load_module_questions(REPO_ROOT, include_original=True)) == 428
-    assert len(load_cloze_cards(REPO_ROOT)) == 2136
+    assert len(load_step1_bank(REPO_ROOT)) == 12
+    assert len(load_step1_baseline(REPO_ROOT)) == 4
+    assert len(load_module_questions(REPO_ROOT)) == 8
+    assert len(load_module_questions(REPO_ROOT, include_original=True)) == 11
+    assert len(load_cloze_cards(REPO_ROOT)) == 12
 
 
 def test_baseline_records_keep_manifest_order_and_module_tag(snapshot) -> None:

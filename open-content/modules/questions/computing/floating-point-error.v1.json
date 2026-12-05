@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:computing:q-c74610941ffa:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "numerical error"
+ ],
+ "moduleNodes": [
+  "cohort/computing"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "hard",
+ "stem": "Accumulating many small floating-point additions primarily risks which error type?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Stack overflow",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Stack overflow.",
+   "explanation": "Stack overflow is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "Integer underflow",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Integer underflow.",
+   "explanation": "Integer underflow is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "Round-off accumulation",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "Round-off accumulation follows directly from the definition."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "mirrored",
+  "discipline": "computing",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "a1f7e37376816ae2232c4c428c413011035d7133d2360ab8dfa761805f42d714"
+  },
+  "mirroredFrom": "upstream:floating-point-error"
+ }
+}

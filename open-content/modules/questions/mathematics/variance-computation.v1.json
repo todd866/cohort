@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:mathematics:q-f80ca42df63c:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "variance"
+ ],
+ "moduleNodes": [
+  "cohort/mathematics"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "hard",
+ "stem": "Var(X) can be computed as which equivalent expression?",
+ "options": [
+  {
+   "label": "A",
+   "text": "E[X]^2 - E[X^2]",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with E[X]^2 - E[X^2].",
+   "explanation": "E[X]^2 - E[X^2] is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "E[X] / E[X^2]",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with E[X] / E[X^2].",
+   "explanation": "E[X] / E[X^2] is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "E[X^2] - (E[X])^2",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "E[X^2] - (E[X])^2 follows directly from the definition."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "mirrored",
+  "discipline": "mathematics",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "860468ac39d825039ff0369d64b79b3f2d4618d656132a52cc218a25af6248d3"
+  },
+  "mirroredFrom": "upstream:variance-computation"
+ }
+}

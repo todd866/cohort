@@ -1,0 +1,63 @@
+{
+ "id": "bank:cohort:computing:q-d19e712ccc2f:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "random walks",
+  "simulation"
+ ],
+ "moduleNodes": [
+  "cohort/computing"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "easy",
+ "stem": "In a symmetric one-dimensional random walk, the expected position after n steps is what?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Zero",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "Zero follows directly from the definition."
+  },
+  {
+   "label": "B",
+   "text": "n",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with n.",
+   "explanation": "n is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "sqrt(n)",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with sqrt(n).",
+   "explanation": "sqrt(n) is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "mirrored",
+  "discipline": "computing",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "68a058118165de321493f8e57bd6eed66e952b8e7f6368de9e723188efb45528"
+  },
+  "mirroredFrom": "upstream:random-walk-basics"
+ }
+}

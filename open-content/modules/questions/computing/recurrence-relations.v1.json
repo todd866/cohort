@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:computing:q-c8f528c65895:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "recurrences"
+ ],
+ "moduleNodes": [
+  "cohort/computing"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "T(n) = 2T(n/2) + n describes the recurrence of which classic algorithm?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Bubble sort",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Bubble sort.",
+   "explanation": "Bubble sort is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "Linear scan",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Linear scan.",
+   "explanation": "Linear scan is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "Merge sort",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "Merge sort follows directly from the definition."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "mirrored",
+  "discipline": "computing",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "70bec3e900ac26ae418a2a2bfc6f2e442e6618cd8d3debfbbc5c85207633d6c2"
+  },
+  "mirroredFrom": "upstream:recurrence-relations"
+ }
+}

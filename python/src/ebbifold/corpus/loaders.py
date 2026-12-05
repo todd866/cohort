@@ -34,11 +34,11 @@ __all__ = [
 ]
 
 EXPECTED_CORPUS_COUNTS = {
-    "json_files": 1357,
-    "step1_questions": 556,
-    "baseline_questions": 25,
-    "module_questions": 392,
-    "cloze_cards": 2136,
+    "json_files": 34,
+    "step1_questions": 12,
+    "baseline_questions": 4,
+    "module_questions": 8,
+    "cloze_cards": 12,
 }
 
 

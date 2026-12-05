@@ -61,7 +61,7 @@ def test_api_rejects_unknown_session_and_stale_item(tmp_path):
 
 def test_api_serves_corpus_figures_and_rejects_traversal(tmp_path):
     client = _client(tmp_path / "review.sqlite3")
-    figure = client.get("/figures/usmle/step1/ecg-case-6r3t9x.svg")
+    figure = client.get("/figures/usmle/step1/riemann-sum-diagram.svg")
     assert figure.status_code == 200
     assert figure.headers["content-type"].startswith("image/svg+xml")
     assert client.get("/figures/usmle/step1/..").status_code in {404, 422}

@@ -1,0 +1,66 @@
+{
+ "id": "bank:usmle-step1:ftc-link:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "fundamental theorem"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/integrals"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "The Fundamental Theorem of Calculus connects definite integrals to which operation?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Matrix inversion",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Matrix inversion.",
+   "explanation": "Matrix inversion is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "Polynomial factoring",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Polynomial factoring.",
+   "explanation": "Polynomial factoring is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "Antidifferentiation",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "Antidifferentiation follows directly from the definition."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#riemann",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "riemann",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}

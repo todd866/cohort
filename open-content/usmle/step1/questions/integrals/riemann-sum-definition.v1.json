@@ -1,0 +1,67 @@
+{
+ "id": "bank:usmle-step1:riemann-sum-definition:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "Riemann sums",
+  "integration"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/integrals"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "easy",
+ "stem": "A sum of rectangle areas used to approximate a definite integral is called what?",
+ "options": [
+  {
+   "label": "A",
+   "text": "A Riemann sum",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "A Riemann sum follows directly from the definition."
+  },
+  {
+   "label": "B",
+   "text": "A Taylor series",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with A Taylor series.",
+   "explanation": "A Taylor series is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "A Newton iteration",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with A Newton iteration.",
+   "explanation": "A Newton iteration is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#riemann",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "riemann",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}

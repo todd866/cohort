@@ -8,10 +8,15 @@ upstream's code into a new stack).
 
 ## What this is
 
-ebbifold is a local-first personal AI-engineering study system. It began as a
-Python port of [todd866/cohort](https://github.com/todd866/cohort); the Python
-package is now the implementation of record and the inherited TypeScript
-application has been retired after golden-fixture parity was captured.
+ebbifold is a local-first personal AI-engineering study system: a domain-neutral
+spaced-repetition engine, a verified calculus study corpus, independent
+programming laboratories, and a curriculum registry covering a full
+AI-engineering degree. It began as a Python port of
+[todd866/cohort](https://github.com/todd866/cohort); the Python package is now
+the implementation of record and the inherited TypeScript application has been
+retired after golden-fixture parity was captured. ebbifold is not a
+medical-review product; the inherited medical corpus remains only as a frozen
+regression fixture.
 
 - **Python** (`python/src/ebbifold/`) — adaptive scheduling, the concept-space
   scheduler over embedding vectors, corpus loaders, a CLI, and a local FastAPI
@@ -37,6 +42,10 @@ uv run ebbifold-review-api --help
 
 The API binds to `127.0.0.1` by default. Learner memory is local runtime data:
 SQLite databases default to the user data directory and are gitignored.
+
+`ebbifold-review` exercises the frozen inherited medical corpus; it is a
+regression and scheduler-demonstration loop, not a study path. Daily study uses
+the domain-neutral learning CLI below.
 
 ## Calculus II study sessions
 
@@ -65,17 +74,24 @@ This opens a local Python desktop window using Tkinter. No browser or external s
 
 The exact-arithmetic implementation is in `python/src/ebbifold/labs/riemann.py`. The lesson metadata uses the registry IDs `lab:e078:2.1:riemann-sums-python` and `competency:e078:2.1:riemann-sums`; official course alignment is unknown.
 
-## Datasets
+## Educational corpora
 
-|                                           |                                                                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Dataset #1 — USMLE Step 1**             | 556 original, citation-backed questions plus a 25-item baseline set, under `open-content/usmle/step1/` |
-| **Dataset #2 — AI Engineering blueprint** | E078 Calculus II starts the math track with original, verified exercises in the same review scheduler |
+|                                                |                                                                                                                                       |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **AI Engineering study corpus (active)**       | E078 Calculus II starts the math track with original, verified exercises in the review scheduler, under `open-content/calculus/`       |
+| **Inherited medical corpus (regression-only)** | 556 citation-backed USMLE-style questions plus baseline, module, and card banks under `open-content/usmle/` and `open-content/modules/` — frozen upstream validation fixtures, quarantined from normal study paths |
 
 The corpus is frozen: the JSON files under `open-content/` are the data
 contract. Python reads them as-is — no format conversion, no re-authoring.
 Every record carries its provenance envelope, and admission is fail-closed:
 nothing unverified enters the bank.
+
+The inherited medical banks are retained solely as the regression oracle for
+corpus admission and scheduler behavior (#61). They are not a study path and
+not medical advice. The installed CLI and review API still load them as the
+explicit regression/demo surface for that oracle — this is a test fixture
+role, not a product surface. Their proposed retirement tranche is tracked in
+`docs/inventory/medical-retirement.md` pending owner decision.
 
 ## TypeScript cutover
 
@@ -105,4 +121,5 @@ the National Board of Medical Examiners. ebbifold is independent and is not
 affiliated with or endorsed by the USMLE program. See
 [About USMLE](https://www.usmle.org/about-usmle) and the
 [exam security guidance](https://www.usmle.org/what-to-know/exam-security-fairness).
-This corpus uses original questions, not recalled exam items.
+The inherited regression corpus uses original questions, not recalled exam
+items. This notice is retained as required upstream attribution for that corpus.

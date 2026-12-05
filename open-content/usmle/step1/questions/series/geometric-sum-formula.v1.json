@@ -1,0 +1,66 @@
+{
+ "id": "bank:usmle-step1:geometric-sum-formula:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "geometric series"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/series"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "For |r| < 1, the sum of a + ar + ar^2 + ... equals which expression?",
+ "options": [
+  {
+   "label": "A",
+   "text": "a * (1 - r)",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with a * (1 - r).",
+   "explanation": "a * (1 - r) is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "a / (1 - r)",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "a / (1 - r) follows directly from the definition."
+  },
+  {
+   "label": "C",
+   "text": "a / r",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with a / r.",
+   "explanation": "a / r is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#series",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "series",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}

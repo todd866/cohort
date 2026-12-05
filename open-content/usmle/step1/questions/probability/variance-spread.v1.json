@@ -1,0 +1,66 @@
+{
+ "id": "bank:usmle-step1:variance-spread:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "variance"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/probability"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "Variance primarily quantifies which property of a distribution?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Its symmetry",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Its symmetry.",
+   "explanation": "Its symmetry is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "Its spread around the mean",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "Its spread around the mean follows directly from the definition."
+  },
+  {
+   "label": "C",
+   "text": "Its maximum value",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Its maximum value.",
+   "explanation": "Its maximum value is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#probability",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "probability",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}

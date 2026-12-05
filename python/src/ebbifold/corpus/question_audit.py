@@ -42,6 +42,8 @@ COHORT_DISCIPLINES = frozenset(
         "surgery",
         "neurosurgery",
         "radiology",
+        "mathematics",
+        "computing",
     }
 )
 PUBLIC_TEXT_LICENCES = frozenset({"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"})

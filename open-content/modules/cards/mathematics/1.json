@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 1,
+ "discipline": "mathematics",
+ "licence": "CC-BY-4.0",
+ "attribution": "ebbifold contributors",
+ "cards": [
+  {
+   "id": "card:mathematics:c-1001",
+   "origin": "authored",
+   "discipline": "mathematics",
+   "cardType": "cloze",
+   "sourceComponent": "synthetic-corpus",
+   "front": "In this curriculum, [___] is the term for geometric series convergence condition.",
+   "back": "|r| less than 1",
+   "context": null,
+   "complexity": 1,
+   "importance": 2,
+   "variantGroup": null,
+   "variantIndex": null,
+   "reference": null
+  },
+  {
+   "id": "card:mathematics:c-1004",
+   "origin": "authored",
+   "discipline": "mathematics",
+   "cardType": "cloze",
+   "sourceComponent": "synthetic-corpus",
+   "front": "In this curriculum, [___] is the term for trapezoid rule.",
+   "back": "approximating subintervals with trapezoids",
+   "context": null,
+   "complexity": 1,
+   "importance": 2,
+   "variantGroup": null,
+   "variantIndex": null,
+   "reference": null
+  },
+  {
+   "id": "card:mathematics:c-1007",
+   "origin": "authored",
+   "discipline": "mathematics",
+   "cardType": "cloze",
+   "sourceComponent": "synthetic-corpus",
+   "front": "In this curriculum, [___] is the term for binary search complexity.",
+   "back": "O(log n)",
+   "context": null,
+   "complexity": 1,
+   "importance": 2,
+   "variantGroup": null,
+   "variantIndex": null,
+   "reference": null
+  },
+  {
+   "id": "card:mathematics:c-1010",
+   "origin": "authored",
+   "discipline": "mathematics",
+   "cardType": "cloze",
+   "sourceComponent": "synthetic-corpus",
+   "front": "In this curriculum, [___] is the term for energy from power.",
+   "back": "integral of power over time",
+   "context": null,
+   "complexity": 1,
+   "importance": 2,
+   "variantGroup": null,
+   "variantIndex": null,
+   "reference": null
+  }
+ ]
+}

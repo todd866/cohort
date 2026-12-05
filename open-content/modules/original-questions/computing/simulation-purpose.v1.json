@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:computing:q-81dd24c79faf:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "simulation"
+ ],
+ "moduleNodes": [
+  "cohort/computing"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "easy",
+ "stem": "The primary purpose of a Monte Carlo simulation in this curriculum is what?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Proving theorems",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Proving theorems.",
+   "explanation": "Proving theorems is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "Estimating quantities through repeated random sampling",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "Estimating quantities through repeated random sampling follows directly from the definition."
+  },
+  {
+   "label": "C",
+   "text": "Compressing data",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Compressing data.",
+   "explanation": "Compressing data is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "original",
+  "discipline": "computing",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "188c49cf9112a6b58b2f1e61dd59b0b293abb23d12a21176ea3c639c80806059"
+  },
+  "originalId": "orig:simulation-purpose"
+ }
+}

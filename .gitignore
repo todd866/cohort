@@ -32,6 +32,11 @@ __pycache__/
 *-wal
 *-shm
 
+
 # OS/editor noise
 .DS_Store
 *.pem
+
+# Machine-specific IDE project state (local setup notes belong in docs/)
+.idea/
+.junie/

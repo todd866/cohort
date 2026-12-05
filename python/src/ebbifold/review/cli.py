@@ -1,4 +1,9 @@
-"""Command-line review loop.
+"""Command-line review loop over the frozen inherited medical corpus.
+
+This CLI is a regression and scheduler-demonstration harness for the frozen
+upstream corpus (#61); it is not a study path. Daily study uses
+``python -m ebbifold.review.learning_cli`` with the domain-neutral calculus
+corpus instead.
 
 Examples:
     python -m ebbifold.review.cli --size 5

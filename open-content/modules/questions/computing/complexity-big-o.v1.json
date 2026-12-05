@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:computing:q-cf73a672adc8:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "complexity"
+ ],
+ "moduleNodes": [
+  "cohort/computing"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "Binary search on a sorted array of n elements has which time complexity?",
+ "options": [
+  {
+   "label": "A",
+   "text": "O(n)",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with O(n).",
+   "explanation": "O(n) is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "O(log n)",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "O(log n) follows directly from the definition."
+  },
+  {
+   "label": "C",
+   "text": "O(n log n)",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with O(n log n).",
+   "explanation": "O(n log n) is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "mirrored",
+  "discipline": "computing",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "0dcef1e5ae64fd8b9ea6a21331f791056e351c2c6af1b1b5bc05aa73028b9268"
+  },
+  "mirroredFrom": "upstream:complexity-big-o"
+ }
+}

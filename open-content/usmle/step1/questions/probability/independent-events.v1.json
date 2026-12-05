@@ -1,0 +1,66 @@
+{
+ "id": "bank:usmle-step1:independent-events:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "independence"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/probability"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "For independent events A and B, P(A and B) equals which product?",
+ "options": [
+  {
+   "label": "A",
+   "text": "P(A) + P(B)",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with P(A) + P(B).",
+   "explanation": "P(A) + P(B) is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "P(A) / P(B)",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with P(A) / P(B).",
+   "explanation": "P(A) / P(B) is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "P(A) * P(B)",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "P(A) * P(B) follows directly from the definition."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#probability",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "probability",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}

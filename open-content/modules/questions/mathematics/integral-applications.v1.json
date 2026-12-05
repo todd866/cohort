@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:mathematics:q-e207c4aad213:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "integration"
+ ],
+ "moduleNodes": [
+  "cohort/mathematics"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "easy",
+ "stem": "Which accumulation represents the work done by a constant force over a displacement?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Force times displacement",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "Force times displacement follows directly from the definition."
+  },
+  {
+   "label": "B",
+   "text": "Force divided by time",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Force divided by time.",
+   "explanation": "Force divided by time is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "Mass times velocity",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Mass times velocity.",
+   "explanation": "Mass times velocity is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "mirrored",
+  "discipline": "mathematics",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "0940fd8edb8e997125551252cbdc6c055eee3f0a60c7a08b04b77f3dd1065d84"
+  },
+  "mirroredFrom": "upstream:integral-applications"
+ }
+}

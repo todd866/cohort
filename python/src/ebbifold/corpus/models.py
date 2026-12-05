@@ -225,5 +225,5 @@ class ClozeCardShard(CorpusModel):
     schema_version: Literal[1] = Field(alias="schemaVersion")
     discipline: NonEmptyStr
     licence: Literal["CC-BY-4.0"]
-    attribution: Literal["MD3 contributors"]
+    attribution: NonEmptyStr
     cards: list[ClozeCardRecord]

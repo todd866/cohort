@@ -1,0 +1,66 @@
+{
+ "id": "bank:usmle-step1:divergent-harmonic:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "harmonic series"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/series"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "The harmonic series 1 + 1/2 + 1/3 + ... exhibits which behavior?",
+ "options": [
+  {
+   "label": "A",
+   "text": "It converges to 2",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with It converges to 2.",
+   "explanation": "It converges to 2 is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "It converges to e",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with It converges to e.",
+   "explanation": "It converges to e is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "It diverges",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "It diverges follows directly from the definition."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#series",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "series",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}

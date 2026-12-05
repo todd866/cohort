@@ -1,0 +1,63 @@
+{
+ "id": "bank:cohort:computing:q-360642f8f803:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "energy",
+  "integration"
+ ],
+ "moduleNodes": [
+  "cohort/computing"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "Energy consumed over a time interval is obtained from power measurements by which operation?",
+ "options": [
+  {
+   "label": "A",
+   "text": "Differentiating power",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Differentiating power.",
+   "explanation": "Differentiating power is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "Averaging voltage",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with Averaging voltage.",
+   "explanation": "Averaging voltage is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "Integrating power over time",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "Integrating power over time follows directly from the definition."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "original",
+  "discipline": "computing",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "c4a16eeda92187c07f47a76b84546a803e73a64467da1325e4906949c52b2610"
+  },
+  "originalId": "orig:energy-integration"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "bank:cohort:mathematics:q-1cd898650cea:v1",
+ "rotation": "cohort-open",
+ "topics": [
+  "expectation"
+ ],
+ "moduleNodes": [
+  "cohort/mathematics"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "medium",
+ "stem": "If a fair die is rolled, the expected value of the outcome is closest to which value?",
+ "options": [
+  {
+   "label": "A",
+   "text": "3.0",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with 3.0.",
+   "explanation": "3.0 is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "4.0",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with 4.0.",
+   "explanation": "4.0 is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "3.5",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "3.5 follows directly from the definition."
+  },
+  {
+   "label": "D",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  }
+ ],
+ "context": null,
+ "publicModule": {
+  "schemaVersion": 1,
+  "origin": "mirrored",
+  "discipline": "mathematics",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "reference",
+   "sourceId": "ebbifold-math-notes"
+  },
+  "review": {
+   "verdict": "passed",
+   "contentHash": "baf74b31b6ffe784c211cf2755c9484eddc86aba57d11a88f23d3296c7735761"
+  },
+  "mirroredFrom": "upstream:expectation-properties"
+ }
+}

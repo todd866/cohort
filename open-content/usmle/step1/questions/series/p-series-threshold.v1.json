@@ -1,0 +1,66 @@
+{
+ "id": "bank:usmle-step1:p-series-threshold:v1",
+ "rotation": "usmle-step1-open",
+ "topics": [
+  "p-series"
+ ],
+ "moduleNodes": [
+  "usmle/step1",
+  "usmle/step1/series"
+ ],
+ "questionType": "mechanism",
+ "difficulty": "hard",
+ "stem": "A p-series sum(1/n^p) converges for which values of p?",
+ "options": [
+  {
+   "label": "A",
+   "text": "p < 1",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with p < 1.",
+   "explanation": "p < 1 is a related but distinct concept."
+  },
+  {
+   "label": "B",
+   "text": "all positive p",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with all positive p.",
+   "explanation": "all positive p is a related but distinct concept."
+  },
+  {
+   "label": "C",
+   "text": "None of the other options",
+   "isCorrect": false,
+   "misconception": "Confusing the definition with None of the other options.",
+   "explanation": "None of the other options is a related but distinct concept."
+  },
+  {
+   "label": "D",
+   "text": "p > 1",
+   "isCorrect": true,
+   "misconception": "None; this is the correct result.",
+   "explanation": "p > 1 follows directly from the definition."
+  }
+ ],
+ "context": null,
+ "cite": "openstax-calculus#series",
+ "publicUsmle": {
+  "schemaVersion": 1,
+  "origin": "authored",
+  "itemText": {
+   "licence": "CC-BY-4.0",
+   "attribution": "ebbifold contributors"
+  },
+  "evidence": {
+   "kind": "passage",
+   "sourceId": "openstax-calculus",
+   "passageId": "series",
+   "licence": {
+    "cls": "foss",
+    "id": "cc-by-4.0"
+   }
+  },
+  "media": {
+   "kind": "none"
+  }
+ }
+}
