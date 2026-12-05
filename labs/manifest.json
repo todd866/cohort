@@ -246,6 +246,93 @@
       ],
       "subject_path": "Mathematics / Calculus II for Engineers / chapter-02 / section-2.1",
       "working_dir": "csharp/exercises/calculus/ii/chapter-02/section-2.1/riemann-sums"
+    },
+    {
+      "id": "CASINO-PROBABILITY",
+      "course_code": "APPLIED",
+      "section": null,
+      "title": "Casino probability and behavioral risk",
+      "related_issues": [
+        58
+      ],
+      "competency_ids": [],
+      "prerequisite_competency_ids": [],
+      "registry_status": "pending",
+      "workspace": "python/",
+      "status": "project",
+      "tests": "python/tests/",
+      "test_command": "python -m unittest discover -s tests -v",
+      "hints": [
+        "python/projects/casino/hints/level-1.md",
+        "python/projects/casino/hints/level-2.md",
+        "python/projects/casino/hints/level-3.md"
+      ],
+      "starter": "python/projects/casino/starter.py",
+      "reference_solutions": [],
+      "expected_artifacts": [
+        "independent-implementation",
+        "test-run",
+        "experiment-notes"
+      ],
+      "subject_path": "Applied / Casino probability and behavioral risk"
+    },
+    {
+      "id": "GPU-ENERGY-INTEGRATION",
+      "course_code": "APPLIED",
+      "section": null,
+      "title": "GPU gaming-energy integration (E078 applied)",
+      "related_issues": [
+        56
+      ],
+      "competency_ids": [],
+      "prerequisite_competency_ids": [],
+      "registry_status": "pending",
+      "workspace": "python/",
+      "status": "project",
+      "tests": "python/tests/",
+      "test_command": "python -m unittest discover -s tests -v",
+      "hints": [
+        "python/projects/gpu_energy/hints/level-1.md",
+        "python/projects/gpu_energy/hints/level-2.md",
+        "python/projects/gpu_energy/hints/level-3.md"
+      ],
+      "starter": "python/projects/gpu_energy/starter.py",
+      "reference_solutions": [],
+      "expected_artifacts": [
+        "independent-implementation",
+        "test-run",
+        "experiment-notes"
+      ],
+      "subject_path": "Applied / GPU gaming-energy integration (E078 applied)"
+    },
+    {
+      "id": "NEUROMORPHIC-MATHEMATICS",
+      "course_code": "APPLIED",
+      "section": null,
+      "title": "Neuromorphic mathematics: LIF neurons",
+      "related_issues": [
+        59
+      ],
+      "competency_ids": [],
+      "prerequisite_competency_ids": [],
+      "registry_status": "pending",
+      "workspace": "python/",
+      "status": "project",
+      "tests": "python/tests/",
+      "test_command": "python -m unittest discover -s tests -v",
+      "hints": [
+        "python/projects/neuromorphic/hints/level-1.md",
+        "python/projects/neuromorphic/hints/level-2.md",
+        "python/projects/neuromorphic/hints/level-3.md"
+      ],
+      "starter": "python/projects/neuromorphic/starter.py",
+      "reference_solutions": [],
+      "expected_artifacts": [
+        "independent-implementation",
+        "test-run",
+        "experiment-notes"
+      ],
+      "subject_path": "Applied / Neuromorphic mathematics: LIF neurons"
     }
   ]
 }

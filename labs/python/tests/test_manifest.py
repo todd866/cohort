@@ -41,7 +41,7 @@ class ManifestTests(unittest.TestCase):
         manifest = json.loads((REPOSITORY_ROOT / "labs/manifest.json").read_text())
         pilot = manifest["exercises"][0]
         declared = set(pilot["optional_variants"])
-        variants = [e for e in manifest["exercises"][1:]]
+        variants = [e for e in manifest["exercises"][1:] if "variant_of" in e]
         self.assertEqual(
             declared, {e["workspace"].rstrip("/") for e in variants}
         )
