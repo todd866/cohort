@@ -48,3 +48,7 @@ Cargo.lock
 # .NET build artifacts
 bin/
 obj/
+
+# Manim studio
+studio/.venv/
+studio/renders/
