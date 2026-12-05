@@ -9,6 +9,7 @@ dependencies = [
     "jsonschema[format]>=4.23",
     "numpy>=2.1",
     "pydantic>=2.10",
+    "pypdf>=7.2.0",
     "uvicorn>=0.30",
 ]
 
