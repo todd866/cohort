@@ -21,7 +21,7 @@ import { viewerCanAccessPersonalRotation } from './personal-rotation-access';
 import { currentRotationAudiences } from './clinical/clinical-audience';
 import { claimGuestProgressAfterSignIn } from './guest-progress-claim';
 import { grantPendingCopyrightAfterSignIn } from './copyright-grant.server';
-import { recordAuthSuccessBestEffort } from './tracking/auth-funnel';
+import { recordAuthErrorBestEffort, recordAuthSuccessBestEffort } from './tracking/auth-funnel';
 import {
   buildVerificationEmailContext,
   prepareDualHostAuthEnvironment,
@@ -60,11 +60,13 @@ if (outboundEmail) {
         // first-party/configured allowlist before any email is sent.
         const verification = buildVerificationEmailContext(url);
 
-        const result = await resend.emails.send({
-          from: outboundEmail.from,
-          to: email,
-          subject: verification.subject,
-          html: `
+        let result: Awaited<ReturnType<typeof resend.emails.send>>;
+        try {
+          result = await resend.emails.send({
+            from: outboundEmail.from,
+            to: email,
+            subject: verification.subject,
+            html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 20px;">
               <h1 style="color: #1a1a1a; font-size: 24px; margin-bottom: 24px;">Sign in to ${verification.productName}</h1>
               <p style="color: #4a4a4a; font-size: 16px; line-height: 1.5; margin-bottom: 24px;">
@@ -84,12 +86,29 @@ if (outboundEmail) {
               </p>
             </div>
           `,
-        });
+          });
+        } catch (err) {
+          logger.error('Failed to send verification email', {
+            provider: 'resend',
+            reason: 'send_exception',
+          });
+          await recordAuthErrorBestEffort({
+            error: 'EmailSendFailed',
+            provider: 'email',
+            stage: 'magic_link_send',
+          });
+          throw err;
+        }
 
         if (result.error) {
           logger.error('Failed to send verification email', {
             provider: 'resend',
             reason: 'delivery_failed',
+          });
+          await recordAuthErrorBestEffort({
+            error: 'EmailSendFailed',
+            provider: 'email',
+            stage: 'magic_link_send',
           });
           throw new Error('Failed to send verification email');
         }
@@ -145,7 +164,15 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
   cookies: authCookieConfiguration(),
   callbacks: {
     async signIn({ account, profile }) {
-      return allowOAuthSignIn({ provider: account?.provider, profile: profile ?? undefined });
+      const allowed = allowOAuthSignIn({ provider: account?.provider, profile: profile ?? undefined });
+      if (!allowed) {
+        await recordAuthErrorBestEffort({
+          error: 'AccessDenied',
+          provider: account?.provider ?? null,
+          stage: 'oauth_policy_denied',
+        });
+      }
+      return allowed;
     },
     async session({ session, user }) {
       // Attribute the pre-sign-in funnel using the HttpOnly guest cookie.

@@ -25,6 +25,27 @@ interface AuthSuccessEvent {
   };
 }
 
+interface AuthErrorEvent {
+  userId: string | null;
+  eventType: 'auth_error';
+  itemType: 'auth';
+  action: string;
+  metadata: {
+    error: string;
+    provider: string | null;
+  };
+}
+
+export interface AuthErrorDependencies {
+  createFeedEvent: (data: AuthErrorEvent) => Promise<unknown>;
+  warn: (message: string, metadata: Record<string, unknown>) => void;
+}
+
+const defaultErrorDependencies: AuthErrorDependencies = {
+  createFeedEvent: (data) => prisma.feedEvent.create({ data }),
+  warn: (message, metadata) => logger.warn(message, metadata),
+};
+
 export interface AuthFunnelDependencies {
   readAnonymousSessionCookie: () => Promise<string | null>;
   linkSessionToUser: (sessionId: string, userId: string) => Promise<void>;
@@ -91,6 +112,40 @@ export async function recordAuthSuccessBestEffort(
   } catch (error) {
     dependencies.warn('auth-success-event-failed', {
       userId: input.userId,
+      error: String(error),
+    });
+  }
+}
+
+export interface AuthErrorInput {
+  error: string;
+  provider: string | null;
+  stage: string;
+  userId?: string | null;
+}
+
+/**
+ * Record a server-side auth rejection or delivery failure without ever leaking
+ * addresses/tokens or masking the underlying auth error handling.
+ */
+export async function recordAuthErrorBestEffort(
+  input: AuthErrorInput,
+  dependencies: AuthErrorDependencies = defaultErrorDependencies,
+): Promise<void> {
+  try {
+    await dependencies.createFeedEvent({
+      userId: input.userId ?? null,
+      eventType: 'auth_error',
+      itemType: 'auth',
+      action: input.stage,
+      metadata: {
+        error: input.error,
+        provider: input.provider,
+      },
+    });
+  } catch (error) {
+    dependencies.warn('auth-error-event-failed', {
+      stage: input.stage,
       error: String(error),
     });
   }

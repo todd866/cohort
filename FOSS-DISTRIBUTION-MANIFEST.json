@@ -4,7 +4,7 @@
   "boundaryPolicySha256": "5870fb097b96233ce64ae0844b630161a2a905faaa89f7ce2ff3f55a4110fb28",
   "reviewedPathsSha256": "036b4c0ed8e7680886ca248746c7a2e52a4641b0219ca30c664fba716926a568",
   "fileCount": 2966,
-  "totalBytes": 266910383,
+  "totalBytes": 266922188,
   "files": [
     {
       "path": ".env.example",
@@ -12167,8 +12167,8 @@
     },
     {
       "path": "src/app/api/track/route.ts",
-      "bytes": 10496,
-      "sha256": "62eef2cb606e103b6ee2ea1fb68baa9dbb929b535ba7d82919b124721c65d968",
+      "bytes": 11503,
+      "sha256": "e2dbb20984c5ff31f5ce89bbdd75692aa1acb8fd7105864456e7c432421de8ef",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12279,15 +12279,15 @@
     },
     {
       "path": "src/app/auth/signin/page.tsx",
-      "bytes": 2540,
-      "sha256": "d8e04ac584fb078806c934a26bdd5f96fe8862ab51bc10a4812751827a48e062",
+      "bytes": 2679,
+      "sha256": "b5d934ccc3d81ba935a7855d7f79b6a57347de8ca592325f2373d5a9fef98f35",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/app/auth/signin/SignInContent.tsx",
-      "bytes": 8739,
-      "sha256": "11f1904d99a2fdc9fe3a63be4830ba76fac95d0694d526cd13a937e7cb7d36b9",
+      "bytes": 12718,
+      "sha256": "a1c4e45e94a7561c35178b1895c2ffb79de8b0097b880a85102bb2f9d1fb4890",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13588,8 +13588,8 @@
     },
     {
       "path": "src/components/review/GuestSignInReminder.tsx",
-      "bytes": 13474,
-      "sha256": "fe819de904bb213a8da3ff6cd16df2ac6825ec176df3ecb9d8fd3ae1fe225766",
+      "bytes": 15786,
+      "sha256": "d51e9f6d54a1caa321b4905e70ecac3c0e5c9865741302b3e0c08fb4474b49f6",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14001,8 +14001,8 @@
     },
     {
       "path": "src/components/review/UnifiedReview.tsx",
-      "bytes": 108086,
-      "sha256": "7c6367c873b397c2d860c34a0f6b9b2849013884cd9c59b384005ee75cb37b2d",
+      "bytes": 108317,
+      "sha256": "dc5ec716b68b945e2408c5e7e7b4c248804ea6bff64ec8cb565e29f309deddb7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15009,8 +15009,8 @@
     },
     {
       "path": "src/lib/auth.ts",
-      "bytes": 10647,
-      "sha256": "f12ecbcd0cc2279096b02227d1f622f98af1b7d755681b77e92886cbc4943e79",
+      "bytes": 11528,
+      "sha256": "7acb3f87e5c0d7230562a7ae252950f3f805631e161dc05d4fb1f27c19d83f0e",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15919,15 +15919,15 @@
     },
     {
       "path": "src/lib/embedded-app.server.ts",
-      "bytes": 456,
-      "sha256": "ef886c99b20900784aa10494d3103cb185e63ba9cf808850f44f5924826d9671",
+      "bytes": 803,
+      "sha256": "4126545408043ad27af4230d4e4431d6e18ad96473a08fc5a1289bad213abf6b",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/embedded-app.ts",
-      "bytes": 4579,
-      "sha256": "bcb7f30ded661eb33e6908196e7a110fb8f7fd429bf011108bca66fa2d681240",
+      "bytes": 6093,
+      "sha256": "2f428b9ba27d020bf801ca2af4ef6f5d36c05dcf9b355d189a47decaa187fb8f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20217,8 +20217,8 @@
     },
     {
       "path": "src/lib/tracking/auth-funnel.ts",
-      "bytes": 3238,
-      "sha256": "70b57ccf52328875191759ccc6e65b5d4a1c784c4d41a5b227063eb77bd2b2cf",
+      "bytes": 4633,
+      "sha256": "15b8652e38491d4a224b33448c6c86b09cb2842665163e3cc80fe3ea6c2e8186",
       "mode": "0644",
       "licence": "MIT"
     },

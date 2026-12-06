@@ -91,7 +91,7 @@ import { ReviewKeyboardHelp, type ReviewShortcutContext } from './ReviewKeyboard
 import { CohortPrompt } from './CohortPrompt';
 import { CohortSearchOverlay } from './CohortSearchOverlay';
 import { ProgressPill } from './ProgressPill';
-import { guestReminderAnswerCount } from './GuestSignInReminder';
+import { GuestSignInReminder, guestReminderAnswerCount } from './GuestSignInReminder';
 import { ProgressDrawer, PROGRESS_SHEET_ID, type FocusTopicTarget } from './ProgressDrawer';
 import { reviewProgressPresentation } from './progress-presentation';
 import { progressRotationsForObjective } from './progress-rotation-filter';
@@ -1967,6 +1967,14 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
 
       {/* Keep topic identity and its mode together, including on phones. */}
       {topicScopeControl}
+
+      {!drawerOpen && Boolean(currentItem) && (
+        <GuestSignInReminder
+          isGuest={Boolean(isGuest)}
+          answerCount={guestAnswerCount}
+          surface="review-inline"
+        />
+      )}
 
       <LearningCheckIn
         key={reviewUserKey ?? 'guest'}

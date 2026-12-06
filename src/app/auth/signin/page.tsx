@@ -4,7 +4,7 @@ import { auth } from '@/lib/auth';
 import { webSignInMethods } from '@/lib/web-sign-in-methods.server';
 import { safeInternalCallback } from '@/lib/auth-callback';
 import { parseEmbeddedApp } from '@/lib/embedded-app';
-import { getServerEmbeddedApp } from '@/lib/embedded-app.server';
+import { getServerEmbeddedApp, getServerInAppBrowser } from '@/lib/embedded-app.server';
 import SignInContent from './SignInContent';
 
 type SignInSearch = Record<string, string | string[] | undefined>;
@@ -44,6 +44,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   }
 
   const embedded = parseEmbeddedApp(first(params.app)) ?? (await getServerEmbeddedApp());
+  const inAppBrowser = embedded ? null : await getServerInAppBrowser();
   const baseMethods = webSignInMethods();
   // Google OAuth refuses embedded WKWebView user agents (disallowed_useragent).
   const methods = embedded ? { ...baseMethods, google: false } : baseMethods;
@@ -56,7 +57,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         </div>
       }
     >
-      <SignInContent methods={methods} />
+      <SignInContent methods={methods} {...(inAppBrowser ? { inAppBrowser } : {})} />
     </Suspense>
   );
 }

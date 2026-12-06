@@ -6,7 +6,7 @@ import { InlineMagicLink } from '@/components/ui/InlineMagicLink';
 import { useWebSignInMethods, type WebSignInMethods } from '@/components/WebSignInMethodsContext';
 import { useInteractionTracking } from '@/hooks/useTracking';
 import { safeInternalCallback } from '@/lib/auth-callback';
-import { isEmbeddedApp } from '@/lib/embedded-app';
+import { detectInAppBrowser, isEmbeddedApp } from '@/lib/embedded-app';
 import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 /** Minimum deliberate answers before offering to save guest progress. */
@@ -16,7 +16,7 @@ export const GUEST_SIGNIN_DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
 export const GUEST_SIGNIN_DISMISS_KEY = 'md3:guest-signin-reminder:dismissed-at';
 const GUEST_SIGNIN_DISMISS_EVENT = 'md3:guest-signin-reminder:dismissed';
 
-export type GuestSignInReminderSurface = 'progress-drawer' | 'session-end';
+export type GuestSignInReminderSurface = 'progress-drawer' | 'session-end' | 'review-inline';
 type SignInProvider = 'apple' | 'google' | 'email';
 
 export interface GuestSignInReminderProps {
@@ -164,7 +164,8 @@ export function GuestSignInReminder({
   const [loadingProvider, setLoadingProvider] = useState<'apple' | 'google' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const allowGoogle = methods.google && !isEmbeddedApp();
+  const inAppBrowser = !isEmbeddedApp() && typeof navigator !== 'undefined' ? detectInAppBrowser(navigator.userAgent) : null;
+  const allowGoogle = methods.google && !isEmbeddedApp() && !inAppBrowser;
   const allowApple = methods.apple;
   const allowEmail = methods.email;
   const hasAnyProvider = allowApple || allowGoogle || allowEmail;
@@ -247,6 +248,93 @@ export function GuestSignInReminder({
 
   const resolvedCallbackUrl = currentPageCallback(callbackUrl);
   const countLine = `${formatAnswerCount(safeCount)} answers saved on this browser only`;
+
+  const providerPanel = expandedVisible && (
+    <div id={panelId} className="mt-2 space-y-2 pb-1">
+      {inAppBrowser && methods.google && (
+        <p className="text-xs text-[var(--md-on-surface-variant)]">
+          Google sign-in is blocked in {inAppBrowser} — use email{allowApple ? ' or Apple' : ''}.
+        </p>
+      )}
+      {allowApple && (
+        <button
+          type="button"
+          disabled={loadingProvider !== null}
+          onClick={() => { void handleOAuth('apple'); }}
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-3 py-2 text-sm font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--md-primary)] disabled:opacity-50"
+        >
+          <AppleGlyph />
+          <span>{loadingProvider === 'apple' ? 'Continuing…' : 'Continue with Apple'}</span>
+        </button>
+      )}
+      {allowGoogle && (
+        <button
+          type="button"
+          disabled={loadingProvider !== null}
+          onClick={() => { void handleOAuth('google'); }}
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-3 py-2 text-sm font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--md-primary)] disabled:opacity-50"
+        >
+          <GoogleGlyph />
+          <span>{loadingProvider === 'google' ? 'Continuing…' : 'Continue with Google'}</span>
+        </button>
+      )}
+      {allowEmail && (
+        <InlineMagicLink
+          compact
+          callbackUrl={resolvedCallbackUrl}
+          onStart={() => recordProviderChoice('email')}
+        />
+      )}
+      {error && (
+        <p role="alert" className="text-xs text-[var(--md-error)]">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+
+  if (surface === 'review-inline') {
+    return (
+      <aside aria-label="Save your progress" className="mx-auto w-full max-w-2xl px-4 pt-2">
+        <div
+          data-testid="guest-signin-reminder"
+          className="rounded-lg border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-3 py-1"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="min-w-0 truncate text-xs text-[var(--md-on-surface-variant)]">
+              <span className="tabular-nums font-medium text-[var(--md-on-surface)]">
+                {formatAnswerCount(safeCount)}
+              </span>{' '}
+              saved on this browser
+            </span>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                ref={triggerRef}
+                type="button"
+                onClick={handleToggle}
+                aria-expanded={expandedVisible}
+                aria-controls={panelId}
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[var(--md-primary)] hover:bg-[var(--md-surface-container-high)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--md-primary)]"
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                onClick={handleDismiss}
+                aria-label="Dismiss sign-in reminder"
+                title="Dismiss for 7 days"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-base text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--md-primary)]"
+              >
+                <span aria-hidden="true">{'\u00d7'}</span>
+              </button>
+            </div>
+          </div>
+          {providerPanel}
+        </div>
+      </aside>
+    );
+  }
+
   const wrapperClass = surface === 'progress-drawer'
     ? 'mt-1.5 border-t border-[var(--md-outline-soft)] pt-1.5'
     : 'mt-4 border-t border-[var(--md-outline-soft)] pt-3 text-left';
@@ -297,44 +385,7 @@ export function GuestSignInReminder({
         </button>
       </div>
 
-      {expandedVisible && (
-        <div id={panelId} className="mt-2 space-y-2 pb-0.5">
-          {allowApple && (
-            <button
-              type="button"
-              disabled={loadingProvider !== null}
-              onClick={() => { void handleOAuth('apple'); }}
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-3 py-2 text-sm font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--md-primary)] disabled:opacity-50"
-            >
-              <AppleGlyph />
-              <span>{loadingProvider === 'apple' ? 'Continuing…' : 'Continue with Apple'}</span>
-            </button>
-          )}
-          {allowGoogle && (
-            <button
-              type="button"
-              disabled={loadingProvider !== null}
-              onClick={() => { void handleOAuth('google'); }}
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-3 py-2 text-sm font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--md-primary)] disabled:opacity-50"
-            >
-              <GoogleGlyph />
-              <span>{loadingProvider === 'google' ? 'Continuing…' : 'Continue with Google'}</span>
-            </button>
-          )}
-          {allowEmail && (
-            <InlineMagicLink
-              compact
-              callbackUrl={resolvedCallbackUrl}
-              onStart={() => recordProviderChoice('email')}
-            />
-          )}
-          {error && (
-            <p role="alert" className="text-xs text-[var(--md-error)]">
-              {error}
-            </p>
-          )}
-        </div>
-      )}
+      {providerPanel}
     </div>
   );
 }

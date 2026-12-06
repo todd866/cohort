@@ -6,7 +6,7 @@ import { signIn } from 'next-auth/react';
 import { Button } from '@/components/ui/Button';
 import { useInteractionTracking } from '@/hooks/useTracking';
 import { safeInternalCallback } from '@/lib/auth-callback';
-import { isEmbeddedApp } from '@/lib/embedded-app';
+import { detectInAppBrowser, isEmbeddedApp } from '@/lib/embedded-app';
 
 const ERROR_MESSAGES: Record<string, string> = {
   Verification: 'That sign-in link has expired or was already used. Please request a new one.',
@@ -40,30 +40,81 @@ function GoogleGlyph() {
   );
 }
 
-export default function SignInContent({ methods }: { methods: SignInMethods }) {
+export default function SignInContent({
+  methods,
+  inAppBrowser = null,
+}: {
+  methods: SignInMethods;
+  inAppBrowser?: string | null;
+}) {
   const searchParams = useSearchParams();
   const { trackInteraction } = useInteractionTracking();
+  const [clientInAppBrowser, setClientInAppBrowser] = useState<string | null>(null);
+  const detectedInAppBrowser = inAppBrowser ?? clientInAppBrowser;
   const [email, setEmail] = useState('');
   const [emailSent, setEmailSent] = useState(false);
-  const [emailOpen, setEmailOpen] = useState(false);
+  const [emailOpen, setEmailOpen] = useState(() => Boolean(inAppBrowser));
   const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
+  const errorTrackedRef = useRef<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rawError = searchParams.get('error');
   const [errorMessage, setErrorMessage] = useState<string | null>(() => {
-    const error = searchParams.get('error');
-    if (!error) return null;
-    return ERROR_MESSAGES[error] || ERROR_MESSAGES.Default;
+    if (!rawError) return null;
+    return ERROR_MESSAGES[rawError] || ERROR_MESSAGES.Default;
   });
   const source = searchParams.get('source') ?? 'signin-page';
   const callbackUrl = safeInternalCallback(searchParams.get('callbackUrl'));
 
   useEffect(() => {
-    trackInteraction('AuthFunnel', 'signin_view', source);
-  }, [source, trackInteraction]);
+    if (inAppBrowser || isEmbeddedApp() || !methods.google) return;
+    const detected = detectInAppBrowser(navigator.userAgent);
+    if (!detected) return;
+    setClientInAppBrowser(detected);
+    setEmailOpen(true);
+  }, [inAppBrowser, methods.google]);
+
+  useEffect(() => {
+    const resolvedInApp = inAppBrowser ?? (!isEmbeddedApp() && methods.google ? detectInAppBrowser(navigator.userAgent) : null);
+    if (resolvedInApp) {
+      trackInteraction('AuthFunnel', 'signin_view', source, { inAppBrowser: resolvedInApp });
+    } else {
+      trackInteraction('AuthFunnel', 'signin_view', source);
+    }
+  }, [inAppBrowser, methods.google, source, trackInteraction]);
+
+  useEffect(() => {
+    if (!rawError || errorTrackedRef.current === rawError) return;
+    errorTrackedRef.current = rawError;
+    trackInteraction('AuthFunnel', 'auth_error', source, {
+      error: rawError,
+      ...(detectedInAppBrowser ? { inAppBrowser: detectedInAppBrowser } : {}),
+    });
+  }, [detectedInAppBrowser, rawError, source, trackInteraction]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   // The field is focusable only once the disclosure has rendered open.
   useEffect(() => {
     if (emailOpen) emailInputRef.current?.focus({ preventScroll: true });
   }, [emailOpen]);
+
+  const handleCopyLink = async () => {
+    if (typeof window === 'undefined' || !navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted WebView context.
+    }
+  };
 
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,16 +122,33 @@ export default function SignInContent({ methods }: { methods: SignInMethods }) {
 
     setLoading(true);
     setErrorMessage(null);
-    trackInteraction('AuthFunnel', 'auth_start', source, { provider: 'email' });
+    trackInteraction('AuthFunnel', 'auth_start', source, {
+      provider: 'email',
+      ...(detectedInAppBrowser ? { inAppBrowser: detectedInAppBrowser } : {}),
+    });
     try {
       const result = await signIn('email', { email, callbackUrl, redirect: false });
       if (!result?.ok || result.error) {
+        trackInteraction('AuthFunnel', 'auth_error', source, {
+          provider: 'email',
+          error: result?.error ?? 'send_failed',
+          ...(detectedInAppBrowser ? { inAppBrowser: detectedInAppBrowser } : {}),
+        });
         setErrorMessage('Could not send magic link. Please try again.');
         return;
       }
+      trackInteraction('AuthFunnel', 'email_sent', source, {
+        provider: 'email',
+        ...(detectedInAppBrowser ? { inAppBrowser: detectedInAppBrowser } : {}),
+      });
       setEmailSent(true);
     } catch (error) {
       console.error('Email sign in error:', error);
+      trackInteraction('AuthFunnel', 'auth_error', source, {
+        provider: 'email',
+        error: 'client_exception',
+        ...(detectedInAppBrowser ? { inAppBrowser: detectedInAppBrowser } : {}),
+      });
       setErrorMessage('Could not send magic link. Please try again.');
     } finally {
       setLoading(false);
@@ -91,17 +159,25 @@ export default function SignInContent({ methods }: { methods: SignInMethods }) {
     if (loading) return;
     setLoading(true);
     setErrorMessage(null);
-    trackInteraction('AuthFunnel', 'auth_start', source, { provider });
+    trackInteraction('AuthFunnel', 'auth_start', source, {
+      provider,
+      ...(detectedInAppBrowser ? { inAppBrowser: detectedInAppBrowser } : {}),
+    });
     try {
       await signIn(provider, { callbackUrl });
     } catch {
+      trackInteraction('AuthFunnel', 'auth_error', source, {
+        provider,
+        error: 'client_exception',
+        ...(detectedInAppBrowser ? { inAppBrowser: detectedInAppBrowser } : {}),
+      });
       setErrorMessage('Could not start sign-in. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
-  const allowGoogle = methods.google && !isEmbeddedApp();
+  const allowGoogle = methods.google && !isEmbeddedApp() && !detectedInAppBrowser;
   const hasProvider = allowGoogle || methods.apple;
   if (emailSent) {
     return (
@@ -190,6 +266,24 @@ export default function SignInContent({ methods }: { methods: SignInMethods }) {
         {errorMessage && (
           <div className="mb-6 p-4 rounded-xl bg-[var(--md-error-container)] text-[var(--md-on-error-container)] text-sm">
             {errorMessage}
+          </div>
+        )}
+
+        {detectedInAppBrowser && methods.google && (
+          <div
+            role="note"
+            className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface-container)] px-3.5 py-2.5 text-xs text-[var(--md-on-surface-variant)]"
+          >
+            <span>
+              Opened in {detectedInAppBrowser}. Use email{methods.apple ? ' or Apple' : ''}, or open in Safari/Chrome for Google.
+            </span>
+            <button
+              type="button"
+              onClick={() => { void handleCopyLink(); }}
+              className="min-h-9 shrink-0 rounded-lg border border-[var(--md-outline-variant)] px-2.5 text-xs font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--md-primary)]"
+            >
+              {copied ? 'Copied' : 'Copy link'}
+            </button>
           </div>
         )}
 

@@ -130,3 +130,45 @@ export function embeddedAppPlatform(): EmbeddedAppPlatform | null {
 export function isEmbeddedApp(): boolean {
   return embeddedAppPlatform() !== null;
 }
+
+const IN_APP_BROWSER_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = [
+  [/FBAN|FBAV|FBIOS|FB_IAB|Messenger/i, 'Facebook / Messenger'],
+  [/Instagram/i, 'Instagram'],
+  [/WhatsApp/i, 'WhatsApp'],
+  [/LinkedInApp/i, 'LinkedIn'],
+  [/Snapchat/i, 'Snapchat'],
+  [/\bLine\//i, 'LINE'],
+  [/BytedanceWebview|Musical_ly|TikTok/i, 'TikTok'],
+  [/MicroMessenger/i, 'WeChat'],
+  [/\bTwitter\b/i, 'X'],
+];
+
+/**
+ * Identify embedded third-party in-app WebViews (WhatsApp, Messenger, Instagram,
+ * Android `; wv)`, iOS WebView without Safari) that Google OAuth rejects with
+ * `403 disallowed_useragent`. Returns a short label or `null` for real browsers.
+ */
+export function detectInAppBrowser(userAgent: string | null | undefined): string | null {
+  if (typeof userAgent !== 'string' || userAgent.length === 0) return null;
+  for (const [pattern, label] of IN_APP_BROWSER_PATTERNS) {
+    if (pattern.test(userAgent)) return label;
+  }
+  if (/Android/i.test(userAgent) && /;\s*wv\)/i.test(userAgent)) {
+    return 'in-app browser';
+  }
+  if (
+    /(iPhone|iPad|iPod)/i.test(userAgent)
+    && /AppleWebKit/i.test(userAgent)
+    && !/Safari\//i.test(userAgent)
+    && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(userAgent)
+  ) {
+    return 'in-app browser';
+  }
+  return null;
+}
+
+/** True when running inside a social/messaging in-app browser on the client. */
+export function isInAppBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return detectInAppBrowser(navigator.userAgent) !== null;
+}

@@ -41,6 +41,8 @@ interface TrackingEvent {
   timezone?: string;
 }
 
+const AUTH_FUNNEL_ACTIONS = new Set(['signin_view', 'auth_start', 'auth_error', 'email_sent']);
+
 const MAX_TRACKING_BODY_BYTES = 16 * 1024;
 const MAX_PAGE_DURATION_SECONDS = 24 * 60 * 60;
 
@@ -113,7 +115,8 @@ export async function POST(request: NextRequest) {
       const { sessionId, isNew } = await getOrCreateAnonymousSession(fingerprint);
 
       const authFunnelEvent = event.componentType === 'AuthFunnel'
-        && (event.action === 'signin_view' || event.action === 'auth_start')
+        && event.action
+        && AUTH_FUNNEL_ACTIONS.has(event.action)
         ? event.action
         : null;
       const eventType = authFunnelEvent ?? (event.action === 'signup_click'
@@ -226,6 +229,29 @@ export async function POST(request: NextRequest) {
         await updateDailyStats(userId, { pagesViewed: 1 });
       }
     } else if (type === 'interaction') {
+      // Auth funnel events from signed-in browsers (for example, OAuth/verification errors on /auth/signin).
+      if (event.componentType === 'AuthFunnel' && event.action && AUTH_FUNNEL_ACTIONS.has(event.action)) {
+        const funnelAction = event.action;
+        const funnelComponentId = event.componentId ?? null;
+        const funnelMeta = event.metadata ?? {};
+        after(async () => {
+          try {
+            await prisma.feedEvent.create({
+              data: {
+                userId,
+                eventType: funnelAction,
+                itemId: funnelComponentId,
+                itemType: 'AuthFunnel',
+                action: funnelAction,
+                metadata: funnelMeta,
+              },
+            });
+          } catch (err) {
+            logger.error('Failed to record auth funnel event', { userId, action: funnelAction, error: String(err) });
+          }
+        });
+      }
+
       // Image impression/reveal events → FeedEvent (consumed by audit:images).
       // Authenticated users get sessionFingerprint=null + userId set, which
       // is now allowed by the FeedEvent schema (2026-05-09 migration).
