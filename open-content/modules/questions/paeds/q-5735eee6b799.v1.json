@@ -1,0 +1,65 @@
+{
+  "id": "bank:cohort:paeds:q-5735eee6b799:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/paeds"
+  ],
+  "topics": [
+    "neonatology",
+    "neonatal-respiratory-distress"
+  ],
+  "questionType": "next-step",
+  "difficulty": "hard",
+  "stem": "A neonatal registrar in an NSW special care nursery reviews a 34-week baby at 6 hours of age, on CPAP at 7 cmH2O for two hours. Work of breathing has increased, with an expiratory grunt, subcostal recession and repeated apnoeas that need stimulation.\n\nPreductal saturation is 93% only in an inspired oxygen fraction of 0.55. Capillary pH is 7.18 with a normal base excess, and the carbon dioxide tension is 68 mmHg.\n\nWhat is the next respiratory step?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Continue this CPAP and repeat the gas in four hours",
+      "isCorrect": false,
+      "explanation": "The saturation is 93% only at an oxygen fraction of 0.55, and the gas shows a respiratory acidosis. That is failure of this CPAP, not a reason to wait four hours."
+    },
+    {
+      "label": "B",
+      "text": "Wean the oxygen toward air and reduce the pressure",
+      "isCorrect": false,
+      "explanation": "Weaning starts when the baby is in air, distress is absent and apnoeas are few and self-reverting. This baby has the opposite picture."
+    },
+    {
+      "label": "C",
+      "text": "Stop CPAP, because the saturation is 93%",
+      "isCorrect": false,
+      "explanation": "CPAP is stopped only after stability in air at a low pressure. A rising oxygen need with acidosis is deterioration, not a cue to take the support off."
+    },
+    {
+      "label": "D",
+      "text": "Extracorporeal membrane oxygenation before intubation",
+      "isCorrect": false,
+      "explanation": "ECMO is not the next airway step for this baby. The failure criteria are met by intubation and ventilation, with retrieval advice, not by bypassing the airway."
+    },
+    {
+      "label": "E",
+      "text": "Intubate and ventilate, and contact the retrieval service",
+      "isCorrect": true,
+      "explanation": "An oxygen fraction of 0.55, a pH of 7.18 and a carbon dioxide tension of 68 mmHg meet CPAP failure, including the retrieval thresholds. Ongoing care is intubation and ventilation, and the retrieval service is contacted."
+    }
+  ],
+  "context": "CPAP is failing when the inspired oxygen fraction needed to hold target saturation is above 0.4, or above 50% on the retrieval flowchart, or when there is respiratory acidosis.\n\nAn in-range saturation does not cancel that. Past the retrieval lines, the airway step is intubation and ventilation, and the higher-level service is contacted.\n\nWeaning and ceasing CPAP are for a baby in air with little work of breathing. Extracorporeal membrane oxygenation is not the step before the airway is secured.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "paeds",
+    "mirroredFrom": "md3:5735eee6b799f541",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-stabil"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "ebcbb4a8413e4c6d0919744e826fe670c23af2935e3d3e62b2754e46126d41f3"
+    }
+  }
+}

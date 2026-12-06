@@ -9,7 +9,7 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "hard",
-  "stem": "A 12-year-old boy is referred because his teachers say he is irritable, inattentive and sometimes dozes in class. He goes to bed at 9 pm with no devices in his room and is woken at 7 am, but wakes unrefreshed with a dry mouth. His mother hears loud snoring most nights, and he has recently started wetting the bed again. His BMI is above the 95th centile and his tonsils nearly meet in the midline. What is the most likely diagnosis?",
+  "stem": "A 12-year-old boy is referred because of irritability, inattention and occasional dozing in class. He sleeps from 9 pm to 7 am without devices in his room but wakes unrefreshed with a dry mouth. His mother hears loud snoring most nights, and he has recently started wetting the bed again. His BMI is above the 95th centile and his tonsils nearly meet in the midline.\n\nWhat is the most likely diagnosis?",
   "options": [
     {
       "label": "A",
@@ -39,7 +39,7 @@
       "label": "E",
       "text": "Sleep disordered breathing",
       "isCorrect": true,
-      "explanation": "Correct. Snoring, unrefreshing sleep, sleepiness, behaviour change and new bedwetting with obesity and large tonsils suggest obstructive SDB. Refer for a sleep study and ENT review."
+      "explanation": "Snoring, unrefreshing sleep, sleepiness, behaviour change and new bedwetting with obesity and large tonsils suggest obstructive SDB. Refer for a sleep study and ENT review."
     }
   ],
   "context": "In children, habitual snoring with daytime sleepiness, inattention or secondary enuresis, especially with large tonsils or obesity, suggests sleep disordered breathing.",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "64a2471e0ba65a4ceb7135db2af6cac22461386b0aafcb50b07c1c2946c0bd33"
+      "contentHash": "df468808c342b1223615ef03c8b0322ff1b2c4aeb26ab58037085b3067fc7f9f"
     }
   }
 }

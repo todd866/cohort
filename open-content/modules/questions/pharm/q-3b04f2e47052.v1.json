@@ -9,37 +9,37 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A 36-year-old is on the surgical ward the morning after laparoscopic inguinal hernia repair. He vomited once in recovery 14 hours ago but has since eaten breakfast without nausea and swallows tablets easily. Regular paracetamol 1 g six-hourly has so far been given intravenously. His cannula will stay in until the surgical team reviews him this afternoon. His nurse asks whether to keep paracetamol IV, “since the line is in anyway and IV works better”.\n\nHow should the next scheduled dose be given?",
+  "stem": "A 36-year-old is on the surgical ward the morning after laparoscopic inguinal hernia repair. He vomited once in recovery 14 hours ago but has since eaten breakfast without nausea and swallows tablets easily. Regular paracetamol 1 g six-hourly has so far been given intravenously. His cannula will remain until surgical review this afternoon, and his nurse asks whether to keep paracetamol IV because the line is still available.\n\nHow should the next scheduled dose be given?",
   "options": [
     {
       "label": "A",
-      "text": "Intravenously, because IV paracetamol gives better analgesia",
+      "text": "Continue IV paracetamol for more reliable analgesia",
       "isCorrect": false,
-      "explanation": "Once absorption is reliable, oral paracetamol gives comparable analgesia at the same dose. The IV route adds cost and preparation errors without a clinical gain."
+      "explanation": "IV paracetamol offers no useful route advantage here because he is swallowing and absorbing oral treatment."
     },
     {
       "label": "B",
-      "text": "Intravenously, as the cannula is staying in place anyway",
+      "text": "Continue IV doses until the cannula is removed",
       "isCorrect": false,
-      "explanation": "A cannula that happens to be in place does not make IV paracetamol better. Route should follow his ability to take tablets, and each IV dose still carries cost, preparation and dosing-error risks."
+      "explanation": "A retained cannula is not an indication for intravenous treatment when the oral route is reliable."
     },
     {
       "label": "C",
-      "text": "Orally at the scheduled time, continuing regular oral doses",
+      "text": "Give oral paracetamol on the regular schedule",
       "isCorrect": true,
-      "explanation": "He is eating, has no nausea and swallows tablets, so the oral route works. Switch now and keep the doses regular; the cannula can come out once the team confirms nothing else needs it."
+      "explanation": "Oral treatment is appropriate now that vomiting has resolved and food is tolerated; keep the regular analgesic base."
     },
     {
       "label": "D",
-      "text": "Intravenously until he has gone 24 hours without vomiting",
+      "text": "Replace paracetamol with a titrated IV opioid infusion",
       "isCorrect": false,
-      "explanation": "A single vomit in recovery that has since settled, with food tolerated, is not a barrier to the oral route. Waiting for an arbitrary vomit-free period keeps an unnecessary IV route."
+      "explanation": "Escalating to an opioid infusion adds risk without any evidence of pain uncontrolled by the existing regimen."
     },
     {
       "label": "E",
-      "text": "Orally, but only when he asks for pain relief from now on",
+      "text": "Change to oral paracetamol as needed",
       "isCorrect": false,
-      "explanation": "Changing the route is right, but changing regular paracetamol to as-needed removes the regular base of his multimodal analgesia on the first day after surgery, when pain is still expected."
+      "explanation": "The route is appropriate, but removing regular baseline analgesia on the first postoperative day is not the requested change."
     }
   ],
   "context": "Switch paracetamol from IV to oral as soon as the patient can swallow and absorb it, keeping it regular; IV gives no analgesic advantage once the oral route works, even when a cannula is still in place.",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "05989c146806f00c32a5ed27a58611d7269c33d41672df48a832860bcc97f5a8"
+      "contentHash": "0992ccae984ec7bebc8949e65ac8ee08e4566be0aa85e8584b2bb08d31d3f961"
     }
   }
 }

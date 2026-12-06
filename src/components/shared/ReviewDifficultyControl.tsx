@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { reviewChallengeLabel, normalizeReviewChallengeLevel } from '@/lib/study/review-challenge';
 import { ChipSelect } from '@/components/shared/Chip';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 export interface ReviewDifficultyControlProps {
   /** Current persisted preference, from -2 (foundations) to 2 (exam questions). */
@@ -72,6 +73,11 @@ export function ReviewDifficultyControl({
     if (!draftDirtyRef.current) setDraft(clamp(value));
   }, [open, value]);
 
+  useDismissLayer(open, () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  });
+
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -80,28 +86,22 @@ export function ReviewDifficultyControl({
         triggerRef.current?.focus();
       }
     };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      event.stopPropagation();
-      setOpen(false);
-      triggerRef.current?.focus();
-    };
     document.addEventListener('pointerdown', onPointerDown);
     // Keep mouse-only test tools and older embedded webviews on the same path.
     document.addEventListener('mousedown', onPointerDown as unknown as EventListener);
-    document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('mousedown', onPointerDown as unknown as EventListener);
-      document.removeEventListener('keydown', onKeyDown);
     };
   }, [open]);
 
   useEffect(() => {
     if (!open) return;
-    // Focus the native control so the popover is immediately keyboard usable.
-    const frame = window.requestAnimationFrame(() => sliderRef.current?.focus());
-    return () => window.cancelAnimationFrame(frame);
+    // Focus the native control synchronously on commit so the popover is
+    // immediately keyboard usable and a delayed animation frame cannot steal
+    // focus back after the learner moves to another control (e.g. tabbing back
+    // to the Options trigger and pressing Enter).
+    sliderRef.current?.focus();
   }, [open]);
 
   const blocked = disabled || offline || !ready;
@@ -141,6 +141,14 @@ export function ReviewDifficultyControl({
           id={panelId}
           role="dialog"
           aria-label="Review difficulty"
+          data-review-overlay="open"
+          onKeyDown={(event) => {
+            if (event.key !== 'Escape' || event.altKey || event.ctrlKey || event.metaKey || event.nativeEvent.isComposing) return;
+            event.preventDefault();
+            event.stopPropagation();
+            setOpen(false);
+            triggerRef.current?.focus();
+          }}
           className={`${embedded ? 'relative mt-2 w-full' : 'absolute left-1/2 right-auto top-full z-30 mt-[8px] w-[min(288px,calc(100vw-16px))] -translate-x-1/2 @min-[60rem]/review-toolbar:left-auto @min-[60rem]/review-toolbar:right-0 @min-[60rem]/review-toolbar:translate-x-0'} rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-[12px] text-[var(--md-on-surface)] shadow-lg`}
         >
           <div className="flex items-start justify-between gap-3">

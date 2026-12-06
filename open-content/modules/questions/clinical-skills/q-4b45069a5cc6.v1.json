@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A stable 58-year-old is to give consent today for a planned colonoscopy with possible polypectomy. She speaks conversational English but says she understands complex information best in Arabic. The treating doctor does not speak Arabic. She asks for her adult daughter, who is fluent in both languages and a pharmacist, to interpret, saying she would be more comfortable that way. A professional interpreter can join by phone in 20 minutes, and there is time for a full discussion today.\n\nHow should the consent discussion be conducted?",
+  "stem": "A stable 58-year-old is discussing elective colonoscopy with possible polypectomy at a NSW public hospital. She speaks conversational English but prefers Arabic for explaining medical risks, and the doctor does not speak Arabic. She asks her adult daughter, a pharmacist fluent in both languages, to interpret and remain with her. An accredited telephone interpreter is available in twenty minutes, leaving time for the planned discussion today.\n\nHow should the doctor conduct the consent discussion?",
   "options": [
     {
       "label": "A",
-      "text": "Respect her wish and ask her daughter to interpret",
+      "text": "Use the daughter to interpret and ask the patient to repeat the principal risks",
       "isCorrect": false,
-      "explanation": "Her preference matters, but family interpreting risks omissions and pressure; with a professional interpreter available today, it is not appropriate for consent."
+      "explanation": "Clinical training and bilingual fluency do not make a family member an accredited interpreter. Teach-back is useful but does not replace appropriate language access for consent."
     },
     {
       "label": "B",
-      "text": "Proceed in English, as she speaks conversational English",
-      "isCorrect": false,
-      "explanation": "Conversational English is not the same as understanding risks and alternatives; she has said she understands complex information best in Arabic."
+      "text": "Use the accredited interpreter with the daughter present if the patient wishes",
+      "isCorrect": true,
+      "explanation": "An accredited telephone interpreter can support a valid discussion in the patient's preferred language. The daughter can remain as support with the patient's agreement, without taking the interpreting role."
     },
     {
       "label": "C",
-      "text": "Ask a bilingual ward clerk to interpret the risks",
+      "text": "Defer the discussion to another day to obtain a face-to-face interpreter",
       "isCorrect": false,
-      "explanation": "Untrained staff are not accredited interpreters and their role conflicts with impartial interpretation."
+      "explanation": "Telephone interpreting is an accepted option; there is no stated communication barrier requiring postponement for face-to-face attendance."
     },
     {
       "label": "D",
-      "text": "Explain in English and give her an Arabic leaflet to sign",
+      "text": "Discuss risks in English and use the daughter to translate the consent form",
       "isCorrect": false,
-      "explanation": "A leaflet does not replace a two-way discussion in which her questions are answered."
+      "explanation": "Consent depends on understanding the discussion, not merely translating a form. Conversational English does not establish understanding of complex procedural risks."
     },
     {
       "label": "E",
-      "text": "Professional interpreter, daughter present as support",
-      "isCorrect": true,
-      "explanation": "Consent needs accurate, complete, impartial interpretation. A relative, however capable, may filter or soften information and is not bound by interpreter standards, and NSW policy limits family interpreting to emergencies when no professional is available. Her wish for support is met by having her daughter present while the interpreter interprets."
+      "text": "Use the accredited interpreter after asking the daughter to leave for the whole discussion",
+      "isCorrect": false,
+      "explanation": "An interpreter does not require exclusion of a support person whom the patient wants present. A private portion can be offered when needed, but automatic exclusion is unnecessary."
     }
   ],
-  "context": "For consent with a patient who needs another language, use a professional interpreter when one is available; family members may support the patient but should not interpret, except in emergencies.",
+  "context": "Use accredited interpreting for consent in the patient's preferred language; family support and interpreting are distinct roles.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +54,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "nsw-health-policies-manuals-documents-consent-to-medical-healthcare-46dc1d"
+      "sourceId": "nsw-health-pds-activepdsdocuments-pd2017-044-d38dd7"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "970003fbce079bd3a5f040767c6980027cbe3479405ef8c4c6faa655bbff0798"
+      "contentHash": "5ca9b46eb9d71d3dcdc8967829b5d1004e6406495701e51d897194d949602e81"
     }
   }
 }

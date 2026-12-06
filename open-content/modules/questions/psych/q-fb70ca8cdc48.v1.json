@@ -8,41 +8,47 @@
     "psych"
   ],
   "questionType": "mechanism",
-  "difficulty": "medium",
-  "stem": "A 17-year-old with severe anorexia nervosa is admitted for nutritional rehabilitation. On day 3 of increasing feeds she develops weakness and confusion. Phosphate is 0.35 mmol/L (reference 0.80–1.50), with normal sodium and potassium.\n\nWhat is the most likely mechanism?",
+  "difficulty": "hard",
+  "stem": "A 16-year-old girl with anorexia nervosa and a BMI of 13 kg/m² is admitted and started on continuous nasogastric feeds. Her phosphate on admission was 1.10 mmol/L (reference 0.80–1.50), although she had eaten very little for months. On day 3 she is weak and short of breath, and her blood results are shown below.\n\n| Test | Result | Reference range |\n| --- | --- | --- |\n| Phosphate | 0.38 mmol/L | 0.80–1.50 |\n| Potassium | 3.0 mmol/L | 3.5–5.0 |\n| Magnesium | 0.55 mmol/L | 0.70–1.10 |\n\nWhich mechanism best explains the fall in her phosphate?",
   "options": [
     {
       "label": "A",
-      "text": "Phosphate binding after calcium supplementation",
-      "isCorrect": false,
-      "explanation": "Calcium can bind phosphate in the gut, but no such exposure is described and the timing strongly supports a refeeding-related shift."
+      "text": "Insulin from the carbohydrate load, moving phosphate into cells",
+      "isCorrect": true,
+      "explanation": "Carbohydrate in the feeds stimulates insulin, which drives phosphate, potassium and magnesium into cells as glucose metabolism restarts. Starvation had depleted her body stores even though the serum level looked normal."
     },
     {
       "label": "B",
-      "text": "Insulin-mediated intracellular phosphate uptake",
-      "isCorrect": true,
-      "explanation": "Carbohydrate reintroduction stimulates insulin and intracellular phosphate use and uptake. Depleted reserves can then produce severe hypophosphataemia."
+      "text": "Adequate stores on admission, so the formula must lack phosphate",
+      "isCorrect": false,
+      "explanation": "Serum phosphate can be normal on admission even when body stores are depleted; the normal level gave false reassurance."
     },
     {
       "label": "C",
-      "text": "Reduced phosphate absorption due to steatorrhoea",
+      "text": "Dilution, as the feeds expand her extracellular fluid volume",
       "isCorrect": false,
-      "explanation": "Malabsorption may contribute to nutritional depletion, but it does not best explain the abrupt change after feeding begins."
+      "explanation": "Fluid shifts occur in refeeding, but dilution does not explain a fall of this size together with potassium and magnesium."
     },
     {
       "label": "D",
-      "text": "Phosphate release from injured skeletal muscle",
+      "text": "Increased renal phosphate loss as feeding raises her filtration rate",
       "isCorrect": false,
-      "explanation": "Cell injury releases phosphate into the circulation, which would not explain the characteristic fall soon after nutrition is restarted."
+      "explanation": "The fall comes from uptake into cells as insulin rises, not from urinary loss."
     },
     {
       "label": "E",
-      "text": "Increased phosphate loss through osmotic diuresis",
+      "text": "Glucagon released by feeding, increasing renal phosphate excretion",
       "isCorrect": false,
-      "explanation": "Osmotic diuresis can cause electrolyte loss, but there is no hyperglycaemic or polyuric syndrome to support it here."
+      "explanation": "Feeding raises insulin, not glucagon; glucagon is a hormone of fasting."
+    },
+    {
+      "label": "F",
+      "text": "Respiratory alkalosis from anxiety, shifting phosphate into cells",
+      "isCorrect": false,
+      "explanation": "Alkalosis can shift phosphate into cells, but nothing suggests hyperventilation; the fall follows carbohydrate feeding, which points to insulin."
     }
   ],
-  "context": "Refeeding syndrome causes insulin-mediated intracellular phosphate shift, risking weakness, cardiac dysfunction and neurological complications.",
+  "context": "Refeeding hypophosphataemia comes from insulin, released by carbohydrate, driving phosphate, potassium and magnesium into cells whose stores starvation has depleted. A normal serum level on admission does not mean normal body stores.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +60,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "rch-uploadedfiles-main-content-gastro-refeeding-syndrome-guideline-2b01ed"
+      "sourceId": "nsw-health-mentalhealth-resources-publications-nsw-eating-disorders-toolkit-3fb2b3"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "04bbc0837b2626e25271a747edfc7836d4eab1f90d21403652b69e5b39f56758"
+      "contentHash": "2cdf0bd54cec64ebd0e194d0d6c597c74a26c978e00f4d1b4ce75c2f9259bb82"
     }
   }
 }

@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:resp:q-1d2002f63490:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/resp"
+  ],
+  "topics": [
+    "respiratory",
+    "croup",
+    "management"
+  ],
+  "questionType": "management",
+  "difficulty": "medium",
+  "stem": "In the emergency department, a 2-year-old with croup has a barking cough and now has stridor audible at rest with marked increase in work of breathing. He has already received oral dexamethasone.\n\nWhat is the most appropriate next step?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Nebulised adrenaline now",
+      "isCorrect": true,
+      "explanation": "Stridor at rest with marked work of breathing is severe croup; nebulised adrenaline gives rapid temporary relief of airway oedema in addition to the steroid already given."
+    },
+    {
+      "label": "B",
+      "text": "Repeat oral dexamethasone",
+      "isCorrect": false,
+      "explanation": "A single dose of dexamethasone is sufficient; it does not act quickly enough to relieve severe obstruction in the next few minutes."
+    },
+    {
+      "label": "C",
+      "text": "Oral amoxicillin antibiotic",
+      "isCorrect": false,
+      "explanation": "Croup is viral, so antibiotics have no role; they neither treat the airway oedema nor address the obstruction."
+    },
+    {
+      "label": "D",
+      "text": "Nebulised salbutamol",
+      "isCorrect": false,
+      "explanation": "Salbutamol targets lower-airway bronchospasm and does not relieve the upper-airway oedema that causes croup stridor."
+    },
+    {
+      "label": "E",
+      "text": "Reassure and discharge home",
+      "isCorrect": false,
+      "explanation": "Stridor at rest indicates significant obstruction; discharging without treating the severe episode is unsafe, so safety-netting alone is inadequate."
+    }
+  ],
+  "context": "Stridor at rest with marked work of breathing requires urgent treatment. Nebulised adrenaline rapidly reduces airway swelling while dexamethasone takes effect.\n\nEscalate to a senior clinician for severe croup. Barking cough alone, without any history of stridor, does not routinely require corticosteroids.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "resp",
+    "mirroredFrom": "md3:1d2002f634906237",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "rch-croup-laryngotracheobronchitis"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "ed5b93a3e9587dddbba27fdbf8549f6b22e2b7c1826d906b0f76629d16f0e931"
+    }
+  }
+}

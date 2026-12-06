@@ -9,7 +9,7 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A 67-year-old man is an involuntary patient in a NSW mental health unit with severe depression and nihilistic delusions. Despite six weeks of venlafaxine at full dose with olanzapine, he has drunk almost nothing for two days and his creatinine is rising. He says he is already dead and declines all treatment, and cannot engage in a discussion of options. His wife says she will 'sign whatever helps'. The medical team is starting intravenous fluids.\n\nWhat should the treating psychiatrist arrange?",
+  "stem": "A 67-year-old man is an involuntary patient in a NSW mental health unit with severe depression and nihilistic delusions. Despite six weeks of venlafaxine at full dose with olanzapine, he has drunk almost nothing for two days and his creatinine is rising. He says he is already dead and declines all treatment, and cannot engage in a discussion of options. His wife says she will 'sign whatever helps'; the medical team is starting intravenous fluids.\n\nWhat should the treating psychiatrist arrange?",
   "options": [
     {
       "label": "A",
@@ -19,13 +19,13 @@
     },
     {
       "label": "B",
-      "text": "Assessment for ECT, with an urgent application to the Tribunal",
+      "text": "ECT assessment and an application to the Tribunal",
       "isCorrect": true,
       "explanation": "Psychotic depression with refusal of fluids is life-threatening and is the clearest indication for ECT. In NSW, ECT for an involuntary patient needs a determination by the Mental Health Review Tribunal, which can hear an urgent application."
     },
     {
       "label": "C",
-      "text": "ECT this week, with his wife's consent as person responsible",
+      "text": "ECT with his wife's consent as person responsible",
       "isCorrect": false,
       "explanation": "In NSW, ECT for an involuntary patient is authorised by the Mental Health Review Tribunal, not by a relative or guardian, whatever their wishes."
     },
@@ -54,11 +54,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "nice-guidance-ng222-chapter-recommendations-73ce61"
+      "sourceId": "nsw-health-mentalhealth-resources-publications-electroconvulsive-therapy-handbook-f8f4b2"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "10e76b08eae5610b81dc0b4882e2c6f9d90c798c67dfdc1576f5e6b69cc3d610"
+      "contentHash": "4020b3c0629ecee8255ff26226eac0d30b2d5192231363c25b3edffcb8940b25"
     }
   }
 }

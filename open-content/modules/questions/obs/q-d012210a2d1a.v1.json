@@ -7,42 +7,42 @@
   "topics": [
     "obs"
   ],
-  "questionType": "management",
+  "questionType": "mechanism",
   "difficulty": "hard",
-  "stem": "A 35-year-old presents in established labour at 39 weeks. A urine culture at 18 weeks grew group B Streptococcus at 10⁴ CFU/mL; she completed oral treatment and a test-of-cure culture was negative. A vaginal–rectal GBS swab at 36 weeks was also negative. She is afebrile, has intact membranes and no penicillin allergy.\n\nWhat should the admitting maternity doctor do for GBS prevention?",
+  "stem": "A baby boy born at 39 weeks is brought to the emergency department at 18 days of age with a temperature of 38.7 °C, irritability, poor feeding and a full fontanelle. His mother’s vaginal–rectal swab at 36 weeks grew group B streptococcus; she arrived in advanced labour, and intravenous benzylpenicillin was started 90 minutes before the birth. He was well during 48 hours on the postnatal ward. Blood and CSF cultures now grow group B streptococcus.\n\nWhy did intrapartum prophylaxis not prevent his infection?",
   "options": [
     {
       "label": "A",
-      "text": "Omit prophylaxis, as the 36-week swab supersedes the earlier urine result",
+      "text": "It was started too close to the birth to protect him",
       "isCorrect": false,
-      "explanation": "GBS bacteriuria at any count in this pregnancy marks heavy colonisation and is an indication for intrapartum prophylaxis; a later negative swab does not remove it."
+      "explanation": "Prophylaxis started this close to the birth is less effective against early-onset disease and would matter had he become unwell in his first days. At 18 days this is late-onset disease, which prophylaxis does not prevent however early it is started."
     },
     {
       "label": "B",
-      "text": "Omit prophylaxis, since treatment and a clear test of cure eradicated GBS",
+      "text": "It prevents streptococcal sepsis but not meningitis",
       "isCorrect": false,
-      "explanation": "Antenatal treatment does not eradicate genital-tract colonisation, which commonly recurs; a clear urine culture does not change the intrapartum indication."
+      "explanation": "Early-onset disease includes meningitis as well as sepsis and pneumonia, and prophylaxis reduces it; what prophylaxis does not prevent is disease that begins after the first week."
     },
     {
       "label": "C",
-      "text": "Start prophylaxis only if membranes remain ruptured for 18 hours or more",
+      "text": "It is given to treat the mother rather than the baby",
       "isCorrect": false,
-      "explanation": "Prolonged membrane rupture is a risk factor used when GBS status is unknown; her bacteriuria is already an indication."
+      "explanation": "Intrapartum antibiotics are prophylaxis for the newborn against early-onset disease, not treatment of the mother."
     },
     {
       "label": "D",
-      "text": "Give oral amoxicillin in labour to cover residual urinary colonisation",
+      "text": "Benzylpenicillin is too narrow to cover the organism",
       "isCorrect": false,
-      "explanation": "Intrapartum prophylaxis requires intravenous antibiotics to reach adequate levels before birth; oral treatment is not effective."
+      "explanation": "Benzylpenicillin is the recommended prophylaxis against group B streptococcus; the choice of drug is not why he became infected."
     },
     {
       "label": "E",
-      "text": "Start intravenous benzylpenicillin now and continue it until birth",
+      "text": "It targets first-week disease, not later infection",
       "isCorrect": true,
-      "explanation": "GBS bacteriuria in the current pregnancy is an indication for intravenous benzylpenicillin in labour, regardless of treatment or a later negative swab."
+      "explanation": "Correct. Prophylaxis reduces transmission around the birth and so reduces early-onset disease in the first week, but it has no notable effect on late-onset disease, which presents from seven days to 2–3 months, often as meningitis. At 18 days his illness is late-onset, so the timing of the prophylaxis does not explain it."
     }
   ],
-  "context": "GBS bacteriuria in the current pregnancy warrants intrapartum prophylaxis even after treatment and a later negative swab.",
+  "context": "Intrapartum antibiotic prophylaxis for group B streptococcus reduces early-onset disease (in the first week, mostly the first 48 hours) but has no notable effect on late-onset disease, which presents from seven days to 2–3 months, most often as sepsis or meningitis. Group B streptococcal disease is counted as early-onset under 7 days of age and late-onset from 7 days; neonatal sepsis from other organisms is usually split at 72 hours. Parents of babies at increased risk should be told the signs of infection and to seek help promptly.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "2a8e7c58620dc9fefa9c51a307ad9458bcc1c0bc943c8eea5c110a3ed3e9fa52"
+      "contentHash": "377297225604bd32d5eb11eaf84273fd03a489ef58d922c9c44391875e295353"
     }
   }
 }

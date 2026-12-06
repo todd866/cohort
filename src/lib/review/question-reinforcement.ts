@@ -254,6 +254,7 @@ export function buildPrimaryCardDraft(
       question.imageRole,
       question.imageUrl,
       lookupServingSidecar,
+      question.imageUrl ? question.stem : undefined,
     ) ? 'prompt' : null,
     curated: fromVariant,
   };
@@ -567,7 +568,7 @@ export async function ensureReinforcementCardsForQuestion(
 
   let primaryCardId: string | null = null;
   let created = false;
-  let updated = false;
+  let embeddingNeedsRefresh = false;
 
   if (primaryCard) {
     const updateData = computePrimaryCardUpdate(primaryCard, desiredPrimaryCard);
@@ -576,7 +577,8 @@ export async function ensureReinforcementCardsForQuestion(
         where: { id: primaryCard.id },
         data: updateData,
       });
-      updated = true;
+      // These four fields are the inputs to formatCardForEmbedding above.
+      embeddingNeedsRefresh = ['front', 'back', 'context', 'topics'].some(field => field in updateData);
     }
     primaryCardId = primaryCard.id;
   } else if (desiredPrimaryCard.curated) {
@@ -609,7 +611,7 @@ export async function ensureReinforcementCardsForQuestion(
         softDeleted[0].id,
       );
       primaryCardId = softDeleted[0].id;
-      updated = true;
+      embeddingNeedsRefresh = true;
     } else {
       const newCard = await prisma.card.create({
         data: {
@@ -653,7 +655,7 @@ export async function ensureReinforcementCardsForQuestion(
     }
   }
 
-  if (primaryCardId && (created || updated)) {
+  if (primaryCardId && (created || embeddingNeedsRefresh)) {
     // Best-effort embeddings in the background
     void upsertReinforcementEmbedding(primaryCardId, questionId, normalizedOptions.embed).catch((error) => {
       logger.warn('Failed to embed reinforcement card', { questionId, error: String(error) });

@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:paeds:q-3d25482071e7:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/paeds"
+  ],
+  "topics": [
+    "HEEADSSS",
+    "adolescent",
+    "psychosocial"
+  ],
+  "questionType": "basic-science",
+  "difficulty": "easy",
+  "stem": "A 15-year-old girl attends her general practitioner alone for recurrent tension headaches. After explaining confidentiality and its safety limits, you conduct a structured adolescent psychosocial screen. You ask about her school attendance, subjects she enjoys, learning difficulties, peer dynamics in class, and any part-time job or future career plans.\n\nWhich HEEADSSS assessment domain are you exploring?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Home environment and family safety",
+      "isCorrect": false,
+      "explanation": "Home explores living arrangements, household relationships and physical or emotional safety at home."
+    },
+    {
+      "label": "B",
+      "text": "Eating habits and body image",
+      "isCorrect": false,
+      "explanation": "Eating covers nutrition, dieting, weight concerns and disordered eating behaviours."
+    },
+    {
+      "label": "C",
+      "text": "Education and employment",
+      "isCorrect": true,
+      "explanation": "Education and employment covers school attendance, academic progress, learning needs and work or career plans."
+    },
+    {
+      "label": "D",
+      "text": "Suicide, depression and self-harm",
+      "isCorrect": false,
+      "explanation": "This domain evaluates mood, hopelessness, self-harm and suicidal ideation rather than schooling."
+    },
+    {
+      "label": "E",
+      "text": "Activities, peers and recreation",
+      "isCorrect": false,
+      "explanation": "Activities focuses on hobbies, sport, screen use and free-time socialising outside school or work."
+    }
+  ],
+  "context": "HEEADSSS structures adolescent psychosocial screening: Home, Education/Employment, Eating, Activities, Drugs, Sexuality, Suicide/depression and Safety.\n\nAsking open questions about school attendance, learning support and work plans maps directly to Education and Employment.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "paeds",
+    "mirroredFrom": "md3:3d25482071e74556",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "rch-engaging-with-and-assessing-the-adolescent-patient"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "9acc97214101a0cdbf14373a10804a64d88f2c1031b5c15e3df033dd20af21be"
+    }
+  }
+}

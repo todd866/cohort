@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:paeds:q-a2bab30d8440:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/paeds"
+  ],
+  "topics": [
+    "fluids",
+    "rehydration",
+    "calculation"
+  ],
+  "questionType": "investigation",
+  "difficulty": "medium",
+  "stem": "A 12 kg toddler with gastroenteritis is assessed as 5% dehydrated. Perfusion is normal, so no resuscitation bolus is needed; oral and nasogastric rehydration have failed, serum sodium is normal, and IV rehydration is planned using the RCH intravenous-fluid guideline.\n\nUsing the standard formula (rehydration volume = weight in kg x dehydration % x 10 mL), what is the fluid deficit to be replaced, and over what period?",
+  "options": [
+    {
+      "label": "A",
+      "text": "600 mL, replaced over 24 hours",
+      "isCorrect": true,
+      "explanation": "Correct. 12 kg x 5 x 10 mL = 600 mL deficit; the deficit is replaced gradually over 24 hours, in addition to maintenance fluids."
+    },
+    {
+      "label": "B",
+      "text": "600 mL, replaced over 4 hours",
+      "isCorrect": false,
+      "explanation": "The deficit is 600 mL, but the specified IV protocol replaces this 5% deficit over 24 hours; enteral rehydration uses different regimens."
+    },
+    {
+      "label": "C",
+      "text": "60 mL, replaced over 24 hours",
+      "isCorrect": false,
+      "explanation": "This omits the x10 mL factor; 12 x 5 x 10 = 600 mL, not 60 mL."
+    },
+    {
+      "label": "D",
+      "text": "1200 mL, replaced over 24 hours",
+      "isCorrect": false,
+      "explanation": "This uses 10% rather than the assessed 5% dehydration; the correct deficit is 12 x 5 x 10 = 600 mL."
+    },
+    {
+      "label": "E",
+      "text": "600 mL, given as an immediate bolus",
+      "isCorrect": false,
+      "explanation": "A deficit is replaced over 24 hours, not as a bolus; boluses are reserved for resuscitating a shocked child."
+    }
+  ],
+  "context": "The deficit formula is weight (kg) x dehydration % x 10 mL, which for a 12 kg child who is 5% dry gives 600 mL. The x10 converts the percentage of body weight (in kg) into millilitres.\n\nUnder this IV protocol, the 5% deficit is replaced over 24 hours and is added to maintenance fluids (and any oral intake is subtracted). Resuscitation boluses, if given, are excluded from this calculation.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "paeds",
+    "mirroredFrom": "md3:a2bab30d8440ea4d",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "rch-intravenous-fluids"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "3fdd6132b52b77096d00288727b0f1b063a543bab2fe6f78b4aa5562363d45f5"
+    }
+  }
+}

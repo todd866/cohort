@@ -52,11 +52,39 @@ export function isReviewedLocalAnatomyPath(value: string | null | undefined): bo
 /** Filename inside the open corpus: no nesting, no traversal, SVG only. */
 const OPEN_FIGURE_ASSET = /^[a-z0-9][a-z0-9-]*\.svg$/;
 
+/**
+ * Shared ASCII character-class constants for flat LITFL filenames.
+ * Both JS (`isLitflFigurePath`, `rewriteLitflFigureUrl`) and PostgreSQL `~`
+ * predicates compile their patterns directly from these constants so every
+ * disallowed ASCII and Unicode character (e.g. `é`, `🫀`, `ſ`, `K`) gets the
+ * exact same verdict in JS and SQL.
+ */
+export const LITFL_FILENAME_FIRST_CHAR_CLASS = 'a-zA-Z0-9';
+export const LITFL_FILENAME_BODY_CHAR_CLASS = 'a-zA-Z0-9-';
+export const LITFL_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'svg'] as const;
+
+function asciiCaseInsensitiveLiteral(text: string): string {
+  return [...text]
+    .map((ch) => (/[a-zA-Z]/.test(ch) ? `[${ch.toLowerCase()}${ch.toUpperCase()}]` : ch))
+    .join('');
+}
+
+/** Unanchored ASCII-only LITFL filename pattern (stem + image extension). */
+export const LITFL_FILENAME_PATTERN =
+  `[${LITFL_FILENAME_FIRST_CHAR_CLASS}][${LITFL_FILENAME_BODY_CHAR_CLASS}]*\\.(?:${LITFL_IMAGE_EXTENSIONS.map(asciiCaseInsensitiveLiteral).join('|')})`;
+
+/** Anchored ASCII-only LITFL filename regex source shared by JS and PostgreSQL `~`. */
+export const LITFL_FILENAME_ASCII_REGEX = `^${LITFL_FILENAME_PATTERN}$`;
+
+/** Anchored ASCII-only legacy public-R2 LITFL URL regex source shared by JS and PostgreSQL `~`. */
+export const LEGACY_PUBLIC_R2_LITFL_ASCII_REGEX =
+  `^${asciiCaseInsensitiveLiteral('https')}://${asciiCaseInsensitiveLiteral('pub')}-[a-fA-F0-9]{32}\\.${asciiCaseInsensitiveLiteral('r2')}\\.${asciiCaseInsensitiveLiteral('dev')}/${asciiCaseInsensitiveLiteral('litfl')}/(${LITFL_FILENAME_PATTERN})$`;
+
 /** Flat filename inside the LITFL teaching namespace: no nesting, no traversal, image extensions only. */
-const LITFL_FIGURE_ASSET = /^[a-z0-9][a-z0-9-]*\.(?:jpe?g|png|webp|svg)$/i;
+const LITFL_FIGURE_ASSET = new RegExp(LITFL_FILENAME_ASCII_REGEX);
 
 /** Legacy public R2 development URL pointing at a flat LITFL object. */
-const LEGACY_PUBLIC_R2_LITFL_URL = /^https:\/\/pub-[a-f0-9]{32}\.r2\.dev\/litfl\/([a-z0-9][a-z0-9-]*\.(?:jpe?g|png|webp|svg))$/i;
+const LEGACY_PUBLIC_R2_LITFL_URL = new RegExp(LEGACY_PUBLIC_R2_LITFL_ASCII_REGEX);
 
 /**
  * True for a validated same-origin LITFL figure path (`/figures/litfl/<filename>`).

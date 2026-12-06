@@ -9,40 +9,40 @@
   ],
   "questionType": "investigation",
   "difficulty": "medium",
-  "stem": "A breastfeeding woman, eight weeks after birth, has taken oral flucloxacillin for mastitis for three days. Her fever has settled, but a tender, firm 4 cm swelling persists in the upper outer quadrant of the breast with overlying redness. She is otherwise well and is still feeding from both breasts.\n\nWhich investigation should be arranged next?",
+  "stem": "A breastfeeding woman is reviewed after three days of appropriate oral antibiotics for mastitis. Fever and diffuse erythema have resolved, but a discrete deep tender lump remains and has not reduced after feeds. It is firm rather than fluctuant, and she has no nipple discharge or axillary lymphadenopathy. Her GP is considering a residual inflammatory mass, an infected galactocele or an abscess.\n\nWhich investigation should be arranged first to distinguish these possibilities?",
   "options": [
     {
       "label": "A",
-      "text": "Diagnostic mammography to exclude an underlying malignancy",
+      "text": "Diagnostic mammography followed by biopsy of any dense lactational tissue",
       "isCorrect": false,
-      "explanation": "Mammography is uncomfortable and hard to interpret in an inflamed lactating breast, and it does not answer whether there is a drainable collection."
+      "explanation": "Mammography can be appropriate in breast assessment, but ultrasound is the first way to characterise this focal inflammatory lump and look for a drainable collection."
     },
     {
       "label": "B",
-      "text": "Ultrasound of the affected breast to look for a collection",
-      "isCorrect": true,
-      "explanation": "A persistent localised mass after antibiotics suggests a breast abscess. Ultrasound confirms a collection and guides needle aspiration or drainage."
+      "text": "Breast-milk culture with imaging if a resistant organism is recovered",
+      "isCorrect": false,
+      "explanation": "Milk culture may guide antibiotics but cannot distinguish a collection from a solid inflammatory mass; a reassuring culture does not remove the need for imaging."
     },
     {
       "label": "C",
-      "text": "Breast-milk culture alone, continuing antibiotics until it settles",
-      "isCorrect": false,
-      "explanation": "Milk culture can guide antibiotic choice when mastitis fails to respond, but on its own it cannot show whether a collection needs drainage."
+      "text": "Targeted ultrasound of the persistent lump",
+      "isCorrect": true,
+      "explanation": "Ultrasound can distinguish fluid from solid inflammatory tissue and guide aspiration if a collection is found. A deep abscess need not be fluctuant or accompanied by continuing fever."
     },
     {
       "label": "D",
-      "text": "Full blood count, CRP and blood cultures to track the infection",
+      "text": "Needle aspiration using palpation",
       "isCorrect": false,
-      "explanation": "Blood tests may reflect inflammation, but they cannot show a collection or guide drainage, and she is systemically well."
+      "explanation": "The lesion may be solid or loculated, so blind aspiration before defining it is less appropriate than targeted ultrasound."
     },
     {
       "label": "E",
-      "text": "Contrast-enhanced breast MRI to map the extent of inflammation",
+      "text": "Contrast-enhanced breast MRI before attempting drainage or tissue sampling",
       "isCorrect": false,
-      "explanation": "MRI is not a first-line test for a suspected lactational abscess; ultrasound answers the question quickly and can guide treatment."
+      "explanation": "MRI is not the initial test for a persistent focal mass following mastitis when ultrasound can characterise the lesion and guide intervention."
     }
   ],
-  "context": "A persistent breast lump after antibiotics for lactational mastitis needs ultrasound to look for an abscess that can be aspirated or drained.",
+  "context": "Persistent focal swelling after mastitis needs ultrasound even if fever resolves and the mass is not fluctuant.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "7985919ba1fcbe956b1a60e4faf00c1bb87cee984849d20e00b17628e4965142"
+      "contentHash": "5cf723115fc5dd72803c03449f5e96446d78a88d28245d9f01cc0a8d8822d75b"
     }
   }
 }

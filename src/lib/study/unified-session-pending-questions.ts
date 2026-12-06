@@ -1,10 +1,12 @@
 import { appliedJurisdictionFromPayload } from '@/lib/jurisdiction-variant-serving';
+import { MD4_DECK } from '@/lib/md4-program';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getExcludedQuestionIds } from '@/lib/question-bank';
 import { getOpenIssueExclusions } from '@/lib/content-quality/open-issue-exclusions';
 import { userIdCanAccessPrivateSources } from '@/lib/questions/private-access';
 import { loadCurrentSessionContent } from './current-session-content';
+import { isYear4RelevanceAdmittedPayload } from './serve-decision-write';
 import { hydrateScheduledItems, type ScheduledItemHydrationData } from './unified-session-hydration';
 import { buildServableQuestionWhere } from './servable-pool';
 import type { SessionContext, UnifiedItem } from './unified-session-types';
@@ -154,13 +156,15 @@ export async function tryPendingQuestionSession(
       variantGroupId: string | null;
     }>;
     const currentById = new Map(currentRows.map((row) => [row.id, row]));
+    const isYear4Admitted = (decision: PendingQuestionDecision) =>
+      ctx.rotation === MD4_DECK && isYear4RelevanceAdmittedPayload(decision.payload);
     const policyEligible = decisions.filter((decision) => {
       const current = currentById.get(decision.itemId);
       if (!current || current.updatedAt >= decision.decidedAt) return false;
       if (current.rotation !== ctx.rotation
         && (!(ctx.crossSourceRotations ?? []).includes(current.rotation)
           || (ctx.maxCrossSourceItems ?? 0) < 1
-          || !current.moduleNodes?.includes(ctx.rotation))) return false;
+          || (!current.moduleNodes?.includes(ctx.rotation) && !isYear4Admitted(decision)))) return false;
       return true;
     });
     if (policyEligible.length === 0) return null;
@@ -172,6 +176,7 @@ export async function tryPendingQuestionSession(
       conceptId: '',
       conceptName: '',
       interventionReason: 'reinforcement' as const,
+      ...(isYear4Admitted(decision) ? { year4RelevanceAdmitted: true } : {}),
     }));
     const deliveryContext = {
       userId: ctx.userId,

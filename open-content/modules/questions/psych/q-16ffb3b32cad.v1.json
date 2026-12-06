@@ -9,40 +9,40 @@
   ],
   "questionType": "investigation",
   "difficulty": "medium",
-  "stem": "A paediatrician sees a 10-year-old whose teacher describes persistent distractibility, unfinished work and leaving his seat since Year 2. A classroom rating scale is elevated. His school report shows reading at the expected level. Hearing and vision are normal, and he sleeps well without snoring.\n\nWhat additional information is most useful before deciding whether he has ADHD?",
+  "stem": "A paediatrician assesses a 10-year-old whose current and previous teachers describe distractibility and unfinished work for two years. His parents report few problems during highly supervised homework, but a football coach mentions repeatedly missed instructions. Reading, hearing, vision and sleep are satisfactory, and a school rating scale is elevated. He can spend an hour on a favourite computer game.\n\nWhich additional information would best establish whether the symptoms meet the cross-setting requirement for ADHD?",
   "options": [
     {
       "label": "A",
-      "text": "A stimulant trial to see whether his classwork improves",
+      "text": "A repeat school scale to establish that the classroom score remains elevated",
       "isCorrect": false,
-      "explanation": "Improvement on a stimulant is not diagnostic, because stimulants improve attention in many children without ADHD. The diagnosis must be established first."
+      "explanation": "Repeated school observations establish persistence within one setting but do not resolve functioning elsewhere."
     },
     {
       "label": "B",
-      "text": "Whether he can concentrate on a favourite computer game",
+      "text": "A cognitive profile to compare working memory with his reading performance",
       "isCorrect": false,
-      "explanation": "Sustained attention to a highly rewarding game is common in ADHD and does not exclude it, so this adds little."
+      "explanation": "Cognitive testing may clarify a different question; a characteristic profile is not the required evidence of symptoms in more than one setting."
     },
     {
       "label": "C",
-      "text": "Formal cognitive testing for a specific learning disorder",
-      "isCorrect": false,
-      "explanation": "Learning disorders can mimic or coexist with ADHD and testing may help later, but reading at the expected level makes this less pressing, and it would not supply the missing evidence from other settings."
+      "text": "Obtain specific examples of symptoms and impairment at home and during football",
+      "isCorrect": true,
+      "explanation": "Detailed collateral can establish whether supports mask difficulties and whether symptoms impair functioning beyond school."
     },
     {
       "label": "D",
-      "text": "A repeat classroom rating scale from a second teacher",
+      "text": "The time he can maintain attention to an unfamiliar computer game at home",
       "isCorrect": false,
-      "explanation": "A second teacher adds a rater but not a setting; both reports still describe school only."
+      "explanation": "Attention varies with interest and reinforcement; performance on another game cannot establish or exclude the cross-setting clinical pattern."
     },
     {
       "label": "E",
-      "text": "Parent and coach reports on his symptoms and impairment",
-      "isCorrect": true,
-      "explanation": "ADHD requires symptoms in two or more settings, with impairment. Parent and coach reports provide evidence from home and an outside activity, which is the information still missing."
+      "text": "Determine whether a monitored stimulant trial improves classroom performance and home behaviour",
+      "isCorrect": false,
+      "explanation": "Response to a stimulant is not a diagnostic test for ADHD and should not replace a developmental and functional assessment."
     }
   ],
-  "context": "ADHD needs evidence of symptoms and impairment across settings; another rater in the same setting, or a response to medication, does not supply it.",
+  "context": "Assess symptoms across settings using concrete collateral, including how structure and support affect their expression.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "1c6796bbb11f1b96fa566180eb018b56afe4753b900f972152f14680cd55dbc1"
+      "contentHash": "1fc2f0933a3abfb27bcbef0217c78a2b748bcb844a92605e9dfd8633cb6486a8"
     }
   }
 }

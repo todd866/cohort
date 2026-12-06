@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "An ED doctor is called to a patient found unresponsive after taking opioid tablets. Respirations are 4/min and shallow, SpO₂ is 80% on room air, pupils are pinpoint and a carotid pulse is present. A nurse has gone for naloxone, which will take about two minutes; a bag-valve-mask and oxygen are at the bedside.\n\nWhich action should take immediate priority?",
+  "stem": "An ED doctor assesses a patient who is unresponsive after taking opioid tablets. An airway manoeuvre clears audible obstruction, but he continues to make very shallow breaths; a carotid pulse is present and bag-mask equipment is ready. Naloxone is being drawn up, and another clinician is preparing intubation equipment.\n\n| Observation | Result |\n| --- | --- |\n| Respiratory rate | 5/min |\n| Oxygen saturation on supplemental oxygen | 91% |\n| Pulse | 64/min |\n\nWhat should the doctor do next?",
   "options": [
     {
       "label": "A",
-      "text": "Apply high-flow oxygen by non-rebreather mask while awaiting naloxone",
+      "text": "Give naloxone and wait to see whether breathing improves before adding assisted ventilation",
       "isCorrect": false,
-      "explanation": "High-flow oxygen does little when he is barely breathing; the problem is ventilation, not oxygen supply. He needs assisted breaths."
+      "explanation": "Naloxone is indicated, but preparing and assessing reversal must not delay ventilation of this markedly hypoventilating patient."
     },
     {
       "label": "B",
-      "text": "Insert an intravenous cannula so naloxone can be given at once",
+      "text": "Proceed directly to rapid-sequence intubation before trying bag-mask support",
       "isCorrect": false,
-      "explanation": "Access is useful, and naloxone can also be given intramuscularly or intranasally. Neither should delay supporting breathing now."
+      "explanation": "Definitive airway control may become necessary if basic support is inadequate, but no failed bag-mask attempt or other stated indication justifies delaying available ventilation."
     },
     {
       "label": "C",
-      "text": "Start chest compressions while another nurse brings naloxone",
+      "text": "Increase oxygen and reassess breathing when the saturation improves",
       "isCorrect": false,
-      "explanation": "A carotid pulse is present, so this is respiratory rather than cardiac arrest. Compressions are not indicated."
+      "explanation": "Oxygen saturation on supplemental oxygen does not demonstrate adequate ventilation; a mask does not supply the breaths he needs."
     },
     {
       "label": "D",
-      "text": "Place in the recovery position and monitor oxygen saturation",
-      "isCorrect": false,
-      "explanation": "The recovery position protects the airway in someone breathing adequately. At 4 breaths/min with SpO₂ 80%, monitoring alone allows hypoxic injury."
+      "text": "Assist breathing by bag and mask while a colleague prepares naloxone",
+      "isCorrect": true,
+      "explanation": "Bag-mask ventilation addresses inadequate breathing immediately while the opioid antagonist is prepared and further airway needs are assessed."
     },
     {
       "label": "E",
-      "text": "Open the airway and give bag-mask ventilation with added oxygen",
-      "isCorrect": true,
-      "explanation": "Severe hypoventilation with a pulse needs immediate airway opening and bag-mask ventilation with oxygen. Titrated naloxone follows as soon as it arrives."
+      "text": "Start chest compressions while the team obtains a cardiac monitor",
+      "isCorrect": false,
+      "explanation": "A carotid pulse is present; the immediate problem is respiratory failure rather than established cardiac arrest."
     }
   ],
-  "context": "Severe opioid-related hypoventilation needs immediate airway and breathing support, with naloxone given promptly.",
+  "context": "In opioid poisoning, supplemental oxygen can conceal inadequate ventilation; support breathing while preparing naloxone.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "1bd3ccbb17bfbb03fdebbb384eb12eb8178c66fe695819823a3cb9a96c720ef6"
+      "contentHash": "a4065f78d0eaaf5d8739634309f85dcdadd5a92b770d37e88f20a66f90c9c950"
     }
   }
 }

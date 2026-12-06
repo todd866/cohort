@@ -27,6 +27,8 @@ import {
   scopedCardSqlPredicate,
   type CardReadScope,
 } from '@/lib/cards/read-repository.server';
+import { PRIVATE_SOURCE_FILE_PREFIX } from '@/lib/questions/source-policy';
+import { buildDeliverableClipSql } from '@/lib/study/media-review';
 
 export type ClusterCentroidFamily =
   | 'rotation-local'
@@ -1334,6 +1336,20 @@ export interface NearestAuthoredItem {
   quality: NearestAuthoredQualitySignal | null;
 }
 
+/**
+ * The calling learner's review-feed scope. Absent means the shared-catalog
+ * query with no learner filter — MCP author tools must always pass one.
+ * Owner-private cards stay excluded either way (`ownerUserId IS NULL`).
+ */
+export interface AuthoredCorpusScope {
+  /** Rotations whose card and question text this learner may receive. */
+  allowedRotations: readonly string[];
+  /** User.imageTier === 'copyright'. Standard learners do not receive tier-gated text. */
+  copyrightTier: boolean;
+  /** Review-feed private-source allowlist (`userIdCanAccessPrivateSources`). */
+  allowPrivateSources: boolean;
+}
+
 export interface NearestAuthoredItemsOpts {
   /** Input text to embed using the configured embedder for `map`. */
   text?: string;
@@ -1349,6 +1365,11 @@ export interface NearestAuthoredItemsOpts {
   minSimilarity?: number;
   /** Optional embedder override (used by tests or local lite embedders). */
   embedText?: (text: string, map: EmbeddingMap) => Promise<number[]>;
+  /**
+   * When set, card and question text is limited to this learner's review-feed
+   * rotations and copyright tier before it leaves Postgres.
+   */
+  corpusScope?: AuthoredCorpusScope;
 }
 
 interface NearestAuthoredSqlRow {
@@ -1366,6 +1387,26 @@ interface NearestAuthoredSqlRow {
   sample_size: number | null;
   discrimination_index: number | null;
   open_flag_count: number;
+}
+
+function authoredRotationSql(alias: 'c' | 'q', scope: AuthoredCorpusScope): Prisma.Sql {
+  const table = Prisma.raw(alias);
+  return Prisma.sql`AND ${table}.rotation = ANY(${[...scope.allowedRotations]}::text[])`;
+}
+
+/** Same tier gates as the review feed's card pool: prompt images and clips stay inside the copyright tier. */
+function authoredTierSql(alias: 'c' | 'q', scope: AuthoredCorpusScope): Prisma.Sql {
+  if (scope.copyrightTier) return Prisma.empty;
+  const table = Prisma.raw(alias);
+  return Prisma.sql`
+    AND (${table}."imageRole" IS NULL OR ${table}."imageRole" <> 'prompt')
+    AND (${table}."clipRole" IS NULL OR ${table}."clipRole" <> 'prompt' OR ${buildDeliverableClipSql(alias, false)})
+  `;
+}
+
+function authoredPrivateQuestionSql(scope: AuthoredCorpusScope): Prisma.Sql {
+  if (scope.allowPrivateSources) return Prisma.empty;
+  return Prisma.sql`AND (q."sourceFile" IS NULL OR NOT starts_with(q."sourceFile", ${PRIVATE_SOURCE_FILE_PREFIX}))`;
 }
 
 function validateQueryVector(vector: readonly number[], map: EmbeddingMap): readonly number[] {
@@ -1417,8 +1458,10 @@ async function resolveNearestQueryVector(
  * Vector arithmetic stays inside Postgres (HNSW cosine distance on the
  * requested map); zero raw vectors ever leave the database. Curated catalog
  * items only (`ownerUserId IS NULL` for cards; `excluded = false` and
- * unshelved for questions). Supports both Gemini 3072-d ('high', default) and
- * caller-supplied 768-d EmbeddingGemma vectors ('lite').
+ * unshelved for questions). When `corpusScope` is set, text is also limited
+ * to that learner's review-feed rotations and copyright tier. Supports both
+ * Gemini 3072-d ('high', default) and caller-supplied 768-d EmbeddingGemma
+ * vectors ('lite').
  */
 export async function nearestAuthoredItems(
   opts: NearestAuthoredItemsOpts,
@@ -1431,6 +1474,10 @@ export async function nearestAuthoredItems(
     ? Math.max(0, opts.minSimilarity)
     : 0;
   const rotation = opts.rotation?.trim() || null;
+  if (opts.corpusScope) {
+    const allowed = opts.corpusScope.allowedRotations;
+    if (allowed.length === 0 || (rotation !== null && !allowed.includes(rotation))) return [];
+  }
 
   const resolved = await resolveNearestQueryVector(opts, map);
   if (!resolved) return [];
@@ -1462,6 +1509,12 @@ export async function nearestAuthoredItems(
     : Prisma.empty;
   const questionRotationFilter = rotation
     ? Prisma.sql`AND q.rotation = ${rotation}`
+    : Prisma.empty;
+  const cardLearnerFilter = opts.corpusScope
+    ? Prisma.sql`${authoredRotationSql('c', opts.corpusScope)} ${authoredTierSql('c', opts.corpusScope)}`
+    : Prisma.empty;
+  const questionLearnerFilter = opts.corpusScope
+    ? Prisma.sql`${authoredRotationSql('q', opts.corpusScope)} ${authoredTierSql('q', opts.corpusScope)} ${authoredPrivateQuestionSql(opts.corpusScope)}`
     : Prisma.empty;
 
   const minSimWhere = minSim > 0
@@ -1495,6 +1548,7 @@ export async function nearestAuthoredItems(
           AND c."shelvedAt" IS NULL
           ${cardNonNullFilter}
           ${cardRotationFilter}
+          ${cardLearnerFilter}
         ORDER BY ce.${cardVecCol} <=> ${cardVecParam}
         LIMIT ${limit}::int
       ),
@@ -1531,6 +1585,7 @@ export async function nearestAuthoredItems(
           AND q."contentState" <> 'shelved'
           ${questionNonNullFilter}
           ${questionRotationFilter}
+          ${questionLearnerFilter}
         ORDER BY qe.${questionVecCol} <=> ${questionVecParam}
         LIMIT ${limit}::int
       ),

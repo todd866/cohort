@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "In a monitored maternity high-dependency area, a woman at 33 weeks has blood pressures of 176/116 and 172/114 mmHg 15 minutes apart. She has proteinuria and a persistent headache. Magnesium sulfate is running, and the obstetric and anaesthetic teams are present. She has severe asthma with a recent admission, but is currently breathing comfortably, has clear lungs and can swallow. The listed medicines are available.\n\nWhich medicine should the registrar select for prompt blood-pressure control?",
+  "stem": "A woman at 36 weeks has a blood pressure of 168/112 mmHg that remains high after 15 minutes of rest, with a headache and brisk reflexes. Her lungs are clear, the cardiotocograph is reassuring and she can swallow. She has severe asthma, with two admissions in the last year, and she uses an inhaled corticosteroid and a reliever. Magnesium sulfate has already been given for eclampsia prophylaxis.\n\nWhich antihypertensive best fits this presentation?",
   "options": [
     {
       "label": "A",
       "text": "Intravenous labetalol",
       "isCorrect": false,
-      "explanation": "Labetalol can treat acute severe hypertension, but its beta-blocking effects make it a poor choice in this patient with significant asthma."
+      "explanation": "Labetalol is a usual acute treatment, but it is avoided in poorly controlled or severe asthma."
     },
     {
       "label": "B",
-      "text": "Oral methyldopa",
+      "text": "Oral methyldopa as the acute dose",
       "isCorrect": false,
-      "explanation": "Methyldopa has a role in longer-term pregnancy blood-pressure control; its slower onset is unsuitable for this acute severe elevation."
+      "explanation": "Methyldopa can be used for hypertension in pregnancy, but its onset is too slow for this blood pressure."
     },
     {
       "label": "C",
-      "text": "Oral immediate-release nifedipine",
+      "text": "Oral short-acting nifedipine",
       "isCorrect": true,
-      "explanation": "Immediate-release oral nifedipine is an accepted acute option with close maternal and fetal monitoring. It provides prompt treatment without the beta-blockade concern raised by her asthma."
+      "explanation": "Oral short-acting nifedipine is a first-line treatment for severe hypertension and does not carry the asthma problem of labetalol."
     },
     {
       "label": "D",
-      "text": "Further intravenous magnesium bolus",
+      "text": "A further magnesium sulfate bolus",
       "isCorrect": false,
-      "explanation": "Magnesium addresses seizure risk; additional magnesium is not a substitute for an appropriate antihypertensive when severe blood pressure persists."
+      "explanation": "Magnesium has already been given to prevent a seizure. A further bolus is not the antihypertensive."
     },
     {
       "label": "E",
       "text": "Intravenous furosemide",
       "isCorrect": false,
-      "explanation": "Diuresis may be needed with pulmonary oedema, but that is not present here; routine furosemide is not the indicated response to isolated severe hypertension."
+      "explanation": "Furosemide is not the treatment of severe hypertension when the lungs are clear."
+    },
+    {
+      "label": "F",
+      "text": "Oral slow-release nifedipine tablet",
+      "isCorrect": false,
+      "explanation": "Slow-release nifedipine is used for non-severe hypertension. The acute oral preparation is the short-acting one."
     }
   ],
-  "context": "Acute severe pregnancy hypertension needs prompt treatment; the patient’s asthma can make nifedipine preferable to labetalol.",
+  "context": "Severe hypertension with severe asthma is treated with oral short-acting nifedipine rather than labetalol. Slow-release nifedipine is not the acute dose.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +60,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "nice-guidance-ng133-chapter-recommendations-85cb9e"
+      "sourceId": "qld-health-data-assets-pdf-file-0034-139948-g-hdp-7463b8"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8efa2a79f27325a59a1a12d9d0815cf9de4e824ac518be5c95f7fc0cf4baff34"
+      "contentHash": "00f542105319753a6edf30e1fd5662efc7dc0da6e83919f162a272fe3238e122"
     }
   }
 }

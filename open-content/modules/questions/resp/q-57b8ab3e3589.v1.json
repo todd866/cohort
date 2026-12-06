@@ -9,19 +9,19 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A 10-year-old girl with known asthma is brought to the emergency department. She can say only a few words at a time, is using her neck muscles to breathe and has oxygen saturation of 89% in room air. She is alert. She is given oxygen, back-to-back salbutamol via spacer and oral prednisolone. Twenty minutes later she is still working hard to breathe.\n\nWhich treatment should be added next, within this first hour?",
+  "stem": "A 10-year-old girl with known asthma is brought to the emergency department, able to say only a few words at a time and using her neck muscles to breathe. She is alert, with oxygen saturation of 91% in room air. She receives oxygen, repeated salbutamol via spacer and oral prednisolone. Twenty minutes later she is still working hard to breathe, without drowsiness or a silent chest.\n\nWhich treatment should be added next, within this first hour?",
   "options": [
     {
       "label": "A",
       "text": "IV magnesium sulfate bolus",
       "isCorrect": false,
-      "explanation": "IV magnesium is the next step if she fails to respond to salbutamol plus ipratropium. It is not given before the first-hour inhaled add-on."
+      "explanation": "IV magnesium is second-line: it can be considered early in severe asthma, but not in place of first-line ipratropium. She has not yet had ipratropium, so that comes first."
     },
     {
       "label": "B",
       "text": "IV aminophylline loading dose",
       "isCorrect": false,
-      "explanation": "Aminophylline is reserved for critical asthma not responding to other treatment, in an intensive care setting. Its toxicity outweighs benefit at this stage."
+      "explanation": "Aminophylline is a second-line IV option, given with cardiac monitoring only after salbutamol and ipratropium fail. Its toxicity outweighs benefit at this stage."
     },
     {
       "label": "C",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "04c2c044969d436ffccd1ff2f6433d4aa13f114ae6c07b7a5989e2dd443c3951"
+      "contentHash": "8a2add39803fbb1b05d39c43aa9f8dc9fa1146cb759a4c48e0b5ddc69055d822"
     }
   }
 }

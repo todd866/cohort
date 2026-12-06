@@ -9,11 +9,11 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "An otherwise healthy 5-month-old boy is on day 3 of bronchiolitis. He is taking about half his usual feeds and has had two wet nappies in 12 hours. His respiratory rate is 58/min with moderate subcostal recession, and scattered crackles and wheeze are heard throughout. Oxygen saturation is 92–93% in air, awake and asleep. He is alert, with no apnoeas. The paediatric registrar is admitting him to the ward.\n\nWhich initial plan is most appropriate?",
+  "stem": "An otherwise healthy 5-month-old boy is assessed by the paediatric registrar on day 3 of bronchiolitis. He takes about half his usual feeds and has had two wet nappies in 12 hours. His respiratory rate is 58/min with moderate subcostal recession, widespread crackles and wheeze, and oxygen saturation of 92–93% in air both awake and asleep. He is alert without apnoeas and is being admitted to the ward.\n\nWhich initial plan is most appropriate?",
   "options": [
     {
       "label": "A",
-      "text": "High-flow nasal oxygen for his work of breathing",
+      "text": "High-flow nasal oxygen for breathing effort",
       "isCorrect": false,
       "explanation": "High flow is for hypoxaemia not corrected by standard oxygen or for worsening respiratory failure. Moderate recession with saturations of 92–93% does not need it, and it does not address his poor feeding."
     },
@@ -21,13 +21,13 @@
       "label": "B",
       "text": "Low-flow oxygen to keep his saturations above 94%",
       "isCorrect": false,
-      "explanation": "Bronchiolitis guidelines recommend oxygen only when saturations stay below 90%. Chasing saturations above 94% prolongs oxygen use and admission without benefit."
+      "explanation": "The RCH bronchiolitis guideline recommends oxygen only when saturations stay below 90%. Chasing saturations above 94% prolongs oxygen use and admission without benefit."
     },
     {
       "label": "C",
       "text": "Nasogastric feeds, without supplemental oxygen",
       "isCorrect": true,
-      "explanation": "Correct. He is taking about half his feeds with fewer wet nappies, so he needs hydration support, and nasogastric feeds or fluids are preferred to IV in bronchiolitis. Saturations of 92–93% are above the 90% threshold, so oxygen is not needed yet."
+      "explanation": "He is taking about half his feeds with fewer wet nappies, so he needs hydration support, and nasogastric feeds or fluids are preferred to IV in bronchiolitis. Saturations of 92–93% are above the 90% threshold, so oxygen is not needed yet."
     },
     {
       "label": "D",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "407cd1988a2209c0aecd1a431736a68d4f7afb270ada135ef47bf30aeecf15d2"
+      "contentHash": "2cf55a6b8a2dbdc1cb84f7021303b375ec4f50b59b1458a9d1e35801174be20a"
     }
   }
 }

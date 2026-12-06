@@ -7,42 +7,42 @@
   "topics": [
     "anaes"
   ],
-  "questionType": "management",
+  "questionType": "mechanism",
   "difficulty": "medium",
-  "stem": "A ward medical officer responds to respiratory depression in a patient with a documented total laryngectomy. The patient has a pulse but is breathing only four times per minute; oxygen and bag-mask ventilation over the mouth and nose produce no chest rise. Expert airway help has been called, and the neck stoma is uncovered and patent, with no tube or obstructing material visible.\n\nHow should the officer provide ventilation now?",
+  "stem": "An adult with a documented total laryngectomy develops respiratory depression on a hospital ward. He has a pulse but is breathing four times per minute, and expert airway help has been called. Bag-mask breaths over the mouth and nose produce no chest movement despite a good seal, and inspection shows a patent neck stoma without a tube.\n\nWhich anatomical change best explains the failure of facial ventilation?",
   "options": [
     {
       "label": "A",
-      "text": "Insert an oral airway and repeat ventilation over the face",
+      "text": "The trachea still joins the pharynx, but gas escapes through an uncuffed neck opening.",
       "isCorrect": false,
-      "explanation": "An oral airway can relieve pharyngeal obstruction, but the upper airway no longer connects to the lungs after total laryngectomy."
+      "explanation": "An upper airway that remains connected to the trachea describes a tracheostomy, not a total laryngectomy. After total laryngectomy, facial ventilation cannot reach the lungs even with an effective face-mask seal."
     },
     {
       "label": "B",
-      "text": "Occlude the neck opening and use two-person face ventilation",
+      "text": "The upper airway remains connected to the lungs but is closed by an inflated tracheal cuff.",
       "isCorrect": false,
-      "explanation": "Occluding the stoma closes this patient’s only airway. A better facial seal cannot reconnect the surgically separated upper and lower airways."
+      "explanation": "A cuff is not responsible for the separation after total laryngectomy, and no tube is present here. The airway has been surgically separated from the mouth and nose."
     },
     {
       "label": "C",
-      "text": "Insert a supraglottic airway through the mouth",
+      "text": "The trachea remains attached to the pharynx, but both vocal folds are fixed in adduction.",
       "isCorrect": false,
-      "explanation": "An orally inserted supraglottic device cannot reach the lungs through an absent laryngeal connection. The patent stoma is the required access route."
+      "explanation": "Bilateral vocal-fold immobility can obstruct an intact larynx. Total laryngectomy removes the larynx and creates a separate tracheal opening at the neck."
     },
     {
       "label": "D",
-      "text": "Continue facial oxygen while waiting for the airway specialist",
-      "isCorrect": false,
-      "explanation": "Facial oxygen does not reach the lungs after total laryngectomy. Effective ventilation is needed immediately rather than waiting for specialist arrival."
+      "text": "The trachea ends at the skin and has no connection to the mouth or nose.",
+      "isCorrect": true,
+      "explanation": "Total laryngectomy brings the trachea to a permanent neck stoma and separates it from the upper airway. Gas delivered through that stoma can reach the lungs, whereas gas delivered to the face cannot."
     },
     {
       "label": "E",
-      "text": "Seal a small mask over the stoma and ventilate with oxygen",
-      "isCorrect": true,
-      "explanation": "After total laryngectomy the trachea ends at the neck stoma. A small mask with a suitable seal allows bag ventilation through this patent airway."
+      "text": "The oesophagus joins the stoma, diverting gas away from the trachea.",
+      "isCorrect": false,
+      "explanation": "The neck breathing stoma connects to the trachea, not the oesophagus. An oesophageal route would direct gas towards the gastrointestinal tract rather than provide a ventilation route to the lungs."
     }
   ],
-  "context": "After total laryngectomy, oxygen and ventilation must reach the lungs through the neck stoma.",
+  "context": "After total laryngectomy, the neck stoma is the route to the lungs; the mouth and nose are no longer connected to the trachea.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "2c1d3689f3f6a9501707ea043acaddeba3502baaafeb56e7227473e82c468a1e"
+      "contentHash": "f33ed52dbbfa7889b0d98c12895637ae0c083ce29211708f7f13361c4a4281b7"
     }
   }
 }

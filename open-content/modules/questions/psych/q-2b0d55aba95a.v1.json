@@ -9,37 +9,37 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A GP reviews a 42-year-old with longstanding pain, fatigue and palpitations that disrupt work. A liaison assessment has established somatic symptom disorder after considering medical and psychiatric contributors. There are no new symptoms, examination changes or red flags today. Care has become fragmented across urgent appointments with different clinicians, with repeated tests but little improvement in daily function. She wants a more useful plan.\n\nHow should ongoing care be organised?",
+  "stem": "A GP reviews a 42-year-old with longstanding pain, fatigue and palpitations that disrupt work. Liaison assessment has established somatic symptom disorder after considering medical and psychiatric contributors, and there are no new symptoms or red flags today. Care has become fragmented across urgent visits to different clinicians, with repeated tests but little improvement in daily function. She wants a plan that helps her return to ordinary activities.\n\nHow should ongoing care be organised?",
   "options": [
     {
       "label": "A",
-      "text": "Refer to separate specialists for each symptom before changing the plan",
+      "text": "Arrange coordinated inpatient investigations to exclude rare causes of each symptom",
       "isCorrect": false,
-      "explanation": "A targeted referral may be appropriate for a specific unresolved problem, but separate repeat referrals are unlikely to solve the current fragmentation. A coordinating clinician should keep the whole picture and function in view."
+      "explanation": "An inpatient search for rare disease is disproportionate without new findings after appropriate assessment. It can reinforce investigation-focused care without improving function."
     },
     {
       "label": "B",
-      "text": "Repeat the previous tests at each flare to provide renewed reassurance",
+      "text": "Offer prompt repeat testing at each flare through an agreed single specialist",
       "isCorrect": false,
-      "explanation": "Further tests should follow a clinical indication rather than be repeated automatically for reassurance. Unnecessary investigation can cause harm and leave the maintaining pattern of care unchanged."
+      "explanation": "Continuity is useful, but routine retesting at every flare perpetuates the existing unhelpful pattern. Investigations should respond to new clinical indications."
     },
     {
       "label": "C",
-      "text": "Arrange CBT, with GP visits only when new symptoms develop",
+      "text": "Begin CBT, with GP appointments triggered by new or worsening symptoms",
       "isCorrect": false,
-      "explanation": "CBT can support coping and function, but symptom-triggered GP visits alone lose the planned continuity needed here. Scheduled medical follow-up can coordinate goals and treatment while retaining earlier assessment for important changes."
+      "explanation": "CBT can help, but reserving GP visits for symptom escalation misses the benefit of planned continuity. Psychological and medical care should form a coordinated plan."
     },
     {
       "label": "D",
       "text": "Plan regular GP reviews, functional goals and safety-netting",
       "isCorrect": true,
-      "explanation": "Regular planned contact provides continuity without requiring a symptom crisis to obtain care. Agree practical functional goals, consider psychological support and explain which changes should prompt earlier reassessment."
+      "explanation": "Regular planned reviews support continuity, gradual functional recovery and reassessment when new signs arise. Care need not depend on an escalating symptom to obtain an appointment."
     },
     {
       "label": "E",
-      "text": "Continue brief urgent visits with whichever clinician is available",
+      "text": "Continue brief urgent visits with the available clinician",
       "isCorrect": false,
-      "explanation": "Urgent access remains available when clinically needed, but relying on brief symptom-triggered visits can perpetuate fragmented care. Planned follow-up creates space to review progress and coordinate treatment."
+      "explanation": "Ready access alone does not repair fragmented assessment and inconsistent plans. A regular clinician and scheduled follow-up provide a more coherent approach."
     }
   ],
   "context": "Persistent somatic symptoms benefit from coordinated, planned follow-up focused on function, with continued attention to clinically important changes.",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "d008d5258fc69b02e604e6b3c2335e51d09dfa26f03a7d1dd274d5068b49879d"
+      "contentHash": "4c2bf6d8e1c5f7b2dd25b9a2dddf348c1bb60b2100cd3145fcbbde4d92ddfe6a"
     }
   }
 }

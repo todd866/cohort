@@ -80,6 +80,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-a161706ddd74:v1",
+      "origin": "mdx:61af7bdef499a8894ba0f3d42421cabc",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A reported change in fetal movement strength or frequency should lead to [___], without a trial of food or drink at home.",
+      "back": "immediate assessment",
+      "context": "Movements differ between women and between pregnancies. A set count misses the woman whose own pattern has changed.\n\nShe should be seen even if a later check is reassuring. Trying food or drink first delays that assessment.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-a17f88fdd3c1:v1",
       "origin": "mdx:4952125146ead6f2511acb78b8b34a8a:blank-2",
       "discipline": "obs",
@@ -182,6 +197,21 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-a421c6667fce:v1",
+      "origin": "mdx:7b94794db27dd2d309ba4a666e93b66d:blank-0",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In normal pregnancy, arterial PaCO₂ is around [___] mmHg and HCO₃⁻ around 18-22 mmol/L.",
+      "back": "30",
+      "context": "Progesterone-driven hyperventilation lowers PaCO₂; the kidneys excrete bicarbonate in compensation, keeping pH near the upper limit of normal.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-387908d937c8",
+      "variantIndex": 0,
       "reference": null
     },
     {

@@ -9,40 +9,46 @@
   ],
   "questionType": "investigation",
   "difficulty": "hard",
-  "stem": "At a ten-week booking visit, a GP reviews a woman with laboratory-confirmed beta-thalassaemia trait; her ferritin is normal. Her partner, the baby’s father, is well. His full blood count from a recent insurance medical showed haemoglobin 152 g/L and MCV 88 fL. The couple want to understand the risk to the baby before deciding about invasive fetal testing.\n\nWhich investigation should the GP arrange next?",
+  "stem": "A woman at 10 weeks is a known carrier of beta-thalassaemia trait. Her partner's full blood count, arranged this week, shows a haemoglobin of 148 g/L and an MCV of 88 fL, both within the laboratory reference intervals. They hope to continue the pregnancy and ask whether anything else is needed before they decide about testing the pregnancy. No previous genetic result is available for him.\n\nWhat should be arranged next?",
   "options": [
     {
       "label": "A",
-      "text": "No partner testing, because his normal MCV excludes a relevant trait",
+      "text": "No partner test, because a normal MCV excludes a relevant haemoglobinopathy",
       "isCorrect": false,
-      "explanation": "Some clinically important carrier states, notably HbS, have normal red-cell indices; combined with her beta-thalassaemia trait, HbS would put the fetus at risk of sickle–beta-thalassaemia."
+      "explanation": "A normal blood count is not the carrier test. Haemoglobin electrophoresis is the study used when a haemoglobinopathy is possible."
     },
     {
       "label": "B",
-      "text": "Partner ferritin first, then haemoglobin studies only if it is low",
+      "text": "Ferritin for her partner, then haemoglobin studies only if the ferritin is low",
       "isCorrect": false,
-      "explanation": "Ferritin addresses iron deficiency, not carrier status; waiting on it delays the result that determines fetal risk."
+      "explanation": "Iron deficiency can lower the MCV. A normal count does not mean ferritin must be checked before electrophoresis."
     },
     {
       "label": "C",
-      "text": "Chorionic villus sampling now, on the basis of the maternal trait",
-      "isCorrect": false,
-      "explanation": "Invasive testing is offered after both parents are shown to carry relevant traits; the partner’s status is not yet known."
+      "text": "Haemoglobin electrophoresis or HPLC for her partner this week",
+      "isCorrect": true,
+      "explanation": "Her partner needs haemoglobin electrophoresis or HPLC even though his MCV is normal, before any invasive test of the pregnancy."
     },
     {
       "label": "D",
-      "text": "Maternal beta-globin gene sequencing before the partner is tested",
+      "text": "Chorionic villus sampling now, based on her trait alone",
       "isCorrect": false,
-      "explanation": "Her trait is already established; defining her mutation helps later fetal diagnosis but does not tell the couple whether the fetus is at risk."
+      "explanation": "Testing the pregnancy before his carrier status is known can lead to a procedure the result may not justify."
     },
     {
       "label": "E",
-      "text": "Arrange his haemoglobin studies now, despite a normal MCV",
-      "isCorrect": true,
-      "explanation": "When one partner is a carrier, the other needs haemoglobin studies (HPLC or electrophoresis) promptly, because a normal MCV does not exclude traits such as HbS."
+      "text": "Beta-globin sequencing for her before any test of her partner",
+      "isCorrect": false,
+      "explanation": "Her trait is already known. The missing information is his haemoglobin pattern, not another test of her."
+    },
+    {
+      "label": "F",
+      "text": "A repeat full blood count for him in a month, and studies only if the MCV falls",
+      "isCorrect": false,
+      "explanation": "Waiting for the MCV to fall misses carrier states that haemoglobin studies detect when the blood count is normal."
     }
   ],
-  "context": "When a pregnant woman carries beta-thalassaemia trait, test her partner with haemoglobin studies promptly; normal red-cell indices do not exclude traits such as HbS.",
+  "context": "When one partner has beta-thalassaemia trait, the other needs haemoglobin electrophoresis or HPLC even if the full blood count and MCV are normal.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "3a3f1564b12f26bdebef7cb7af25b3fa6d65bc336fa6088a65440e79c910dd03"
+      "contentHash": "df3806dd30933dabe25a3e8b72d07009ef3adb9aec1d136c84b79784441a7c28"
     }
   }
 }

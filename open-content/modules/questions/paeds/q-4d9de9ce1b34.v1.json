@@ -9,13 +9,13 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A 15-year-old girl in NSW attends her GP alone asking for contraception. She has been in a relationship for 4 months with a 16-year-old boy from her school and says the sex is wanted, with no pressure, drugs or alcohol involved. She can explain the options, their benefits and risks, and why she prefers the implant. She does not want her parents told. There are no other safety concerns.\n\nWhat is the most appropriate approach?",
+  "stem": "A 15-year-old girl in NSW attends her GP alone requesting contraception after 4 months in a relationship with a 16-year-old boy from school. She describes consensual sex without pressure, drugs or alcohol. She can explain the contraceptive options, their benefits and risks, and her preference for the implant. She does not want her parents told, and assessment identifies no other safety concerns.\n\nWhat is the most appropriate approach?",
   "options": [
     {
       "label": "A",
       "text": "Notify the Child Protection Helpline, as she is under 16",
       "isCorrect": false,
-      "explanation": "Under-16 sexual activity is not automatically reportable in NSW. With a similar-age partner, no coercion and no other concerns, the risk-of-significant-harm threshold is not met."
+      "explanation": "A consensual similar-age relationship does not automatically establish significant harm. Assess capacity, coercion and safety and apply NSW reporting duties to the findings rather than the age alone."
     },
     {
       "label": "B",
@@ -25,9 +25,9 @@
     },
     {
       "label": "C",
-      "text": "Assess her maturity and safety, then treat her confidentially",
+      "text": "Assess capacity and safety; provide confidential care",
       "isCorrect": true,
-      "explanation": "Correct. Assess her understanding, voluntariness and safety, including partner age and coercion. She is a mature minor with a similar-age partner, so provide contraception confidentially."
+      "explanation": "A young person who understands the proposed treatment may consent to contraception without parental permission. Assess coercion and risk of significant harm separately; her age alone does not mandate notifying parents or child protection."
     },
     {
       "label": "D",
@@ -42,7 +42,7 @@
       "explanation": "GPs can prescribe for a mature minor; referral delays care and is not required because of her age."
     }
   ],
-  "context": "In NSW a 15-year-old who understands the treatment and chooses freely can consent to contraception as a mature minor. Explore partner age, coercion and safety; a consensual relationship with a similar-age partner and no other concerns is not a mandatory report.",
+  "context": "A capable adolescent can consent to contraception confidentially; assess maturity, understanding and safety, and apply reporting duties when the facts meet the NSW threshold.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +54,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "nsw-health-policies-manuals-publications-consent-to-medical-healthcare-treatment-aa062c"
+      "sourceId": "rch-ide-guideline-index-engaging-with-and-assessing-the-adolescent-patient-76ba17"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "6834a80e10b5d0c3763eff23ac3eb31c33e9a7b82ac2be84099a10bb60133abc"
+      "contentHash": "00ac7654a47f3b36324f4e35c331c762ba9bbadb5e52602737e5334449f7503f"
     }
   }
 }

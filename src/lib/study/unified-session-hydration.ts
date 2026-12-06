@@ -237,7 +237,7 @@ export async function hydrateScheduledItems(
         // it rather than show a broken card. The `instant` lane already does
         // this; hydration serves the manifold, cache, rereview and
         // error-fallback lanes, which did not.
-        if (questionImageIsPrompt(card.imageRole, card.imageUrl) && !resolved) return null;
+        if (questionImageIsPrompt(card.imageRole, card.imageUrl, card.front) && !resolved) return null;
         // Same contract for the operative clip: a clip-as-prompt card's front
         // is "the step shown: [___]". Without the clip it is unanswerable, so
         // drop it rather than serve a cloze with an empty media pane.
@@ -308,6 +308,7 @@ export async function hydrateScheduledItems(
           conceptThreadAgeMs: item.conceptThreadAgeMs ?? null,
           conceptThreadInterveningExposures:
             item.conceptThreadInterveningExposures ?? null,
+          ...(item.year4RelevanceAdmitted === true ? { year4RelevanceAdmitted: true } : {}),
         };
       }
 
@@ -337,7 +338,7 @@ export async function hydrateScheduledItems(
       );
 
       const resolved = await resolveImage(question.imageUrl ?? null, session, trustOverride);
-      if (questionImageIsPrompt(question.imageRole, question.imageUrl) && !resolved) return null;
+      if (questionImageIsPrompt(question.imageRole, question.imageUrl, question.stem) && !resolved) return null;
       const questionClip = question.clipId ? clipMap.get(question.clipId) ?? null : null;
       if (question.clipRole === 'prompt' && !questionClip) return null;
       const imageAlternatives = await resolveImageAlternatives(
@@ -400,6 +401,7 @@ export async function hydrateScheduledItems(
           item.conceptThreadInterveningExposures ?? null,
         variantGroupId: question.variantGroupId ?? null,
         variantType: question.variantType ?? null,
+        ...(item.year4RelevanceAdmitted === true ? { year4RelevanceAdmitted: true } : {}),
       };
      } catch (err) {
        // One malformed item (bad image key, unparseable options) must not sink

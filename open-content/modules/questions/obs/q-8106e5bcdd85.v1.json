@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:obs:q-8106e5bcdd85:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "postpartum haemorrhage",
+    "tranexamic acid",
+    "genital tract trauma"
+  ],
+  "questionType": "management",
+  "difficulty": "hard",
+  "stem": "A 23-year-old gave birth at a rural hospital 2 hours and 35 minutes ago and has bled steadily since from a deep periurethral and labial laceration, with estimated loss now 1100 mL. The fundus is hard and central and the placenta was checked intact.\n\nPulse is 112/min and BP 104/64 mmHg while the GP obstetrician is suturing under local anaesthetic and retrieval to a regional centre is arranged. She has had no antifibrinolytic and has no history of thrombosis.\n\nWhich drug should the GP obstetrician order now?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Tranexamic acid if loss passes 2 L after transfer",
+      "isCorrect": false,
+      "explanation": "Waiting for 2 L and for transfer withholds an adjunct that works best early. Tranexamic acid is indicated for established PPH from trauma as well as atony."
+    },
+    {
+      "label": "B",
+      "text": "Oxytocin infusion to keep the uterus contracted",
+      "isCorrect": false,
+      "explanation": "An oxytocin infusion maintains tone, but this fundus is already hard and the source is a laceration, so it adds nothing to control of this bleeding."
+    },
+    {
+      "label": "C",
+      "text": "Tranexamic acid 1 g IV over 10 minutes, given now",
+      "isCorrect": true,
+      "explanation": "She gave birth less than three hours ago, so she is still within the treatment window, and tranexamic acid is given now alongside suturing and resuscitation. Benefit falls with delay, so it does not wait for transfer."
+    },
+    {
+      "label": "D",
+      "text": "None, as more than two hours have passed since birth",
+      "isCorrect": false,
+      "explanation": "Tranexamic acid is given as soon as PPH is diagnosed and within three hours of birth, and she is at about two and a half hours. Treating the window as already closed only adds delay."
+    },
+    {
+      "label": "E",
+      "text": "Calcium gluconate to restore her clotting before transfer",
+      "isCorrect": false,
+      "explanation": "Calcium is replaced for an ionised calcium below 1 mmol/L or during massive transfusion; she has had neither a low level nor a transfusion. Tranexamic acid is the drug due now."
+    }
+  ],
+  "context": "She has established traumatic PPH within three hours of birth, so tranexamic acid is given now while the tear is repaired.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:8106e5bcdd857433",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-pph"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "23396e68deb9b0fa9e6dffd60b79058a2585733e67a5b64a48aef7dcaf1e674f"
+    }
+  }
+}

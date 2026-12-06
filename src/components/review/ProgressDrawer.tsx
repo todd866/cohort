@@ -10,6 +10,8 @@ import { buildReviewHref } from '@/lib/review/review-intent';
 import { plainTopicStatus } from '@/lib/study/study-readout';
 import { useTopicReadiness } from './hooks/useTopicReadiness';
 import { cardsToDoLabel, planCardsToDo } from './ProgressPill';
+import { GuestSignInReminder } from './GuestSignInReminder';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 export const PROGRESS_SHEET_ID = 'review-progress-sheet';
 const MAX_FOCUS_TOPICS = 4;
@@ -48,6 +50,8 @@ interface ProgressDrawerProps {
   scoped?: boolean;
   /** True for an unauthenticated visitor: skips auth-only fetches and invents nothing. */
   isGuest?: boolean;
+  /** Lifetime deliberate answers recorded for this guest browser (powers the quiet sign-in line). */
+  guestAnswerCount?: number;
   /** Anchor chip element for positioning and keyboard focus return. */
   anchorRef?: RefObject<HTMLButtonElement | null>;
   /** Opens the daily study plan editor (cards a day). */
@@ -82,6 +86,7 @@ export function ProgressDrawer({
   bookedExam = null,
   feedMode = 'mixed',
   isGuest = false,
+  guestAnswerCount = 0,
   anchorRef,
   onEditPlan,
   onFocusTopic,
@@ -168,14 +173,10 @@ export function ProgressDrawer({
     }
   }, [open, anchorRef]);
 
+  useDismissLayer(open, () => dismiss(true));
+
   useEffect(() => {
     if (!open) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      event.preventDefault();
-      event.stopPropagation();
-      dismiss(true);
-    };
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
       if (!target) return;
@@ -183,10 +184,8 @@ export function ProgressDrawer({
       if (anchorRef?.current?.contains(target)) return;
       dismiss(true);
     };
-    document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('pointerdown', handlePointerDown);
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handlePointerDown);
     };
   }, [open, anchorRef, dismiss]);
@@ -283,6 +282,7 @@ export function ProgressDrawer({
         role="dialog"
         aria-label="Study progress"
         data-progress-sheet=""
+        data-review-overlay="open"
         data-anchored={desktopLeft != null ? '' : undefined}
         tabIndex={-1}
         style={desktopLeft != null ? ({ '--md-progress-sheet-left': `${desktopLeft}px` } as CSSProperties) : undefined}
@@ -333,6 +333,12 @@ export function ProgressDrawer({
             {sessionText}
           </span>
         </div>
+
+        <GuestSignInReminder
+          isGuest={isGuest}
+          answerCount={guestAnswerCount}
+          surface="progress-drawer"
+        />
 
         {(topics.length > 0 || topicsLearntLabel) && (
           <div className="mt-1.5 border-t border-[var(--md-outline-soft)] pt-2">

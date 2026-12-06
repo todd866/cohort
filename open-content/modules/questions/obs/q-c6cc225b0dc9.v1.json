@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A 26-year-old whose last period was six weeks ago presents to a regional emergency department with lower abdominal pain and right shoulder-tip pain; she fainted at home. Her pulse is 124 beats/min and blood pressure 104/68 mmHg lying, falling to 84/52 mmHg on sitting. Her abdomen is tender with guarding. Urine hCG is positive and serum hCG is 1,800 IU/L. The formal pelvic ultrasound list opens tomorrow morning.\n\nWhat should the gynaecology registrar arrange?",
+  "stem": "A 26-year-old whose last period was six weeks ago is brought to a rural hospital emergency department after fainting at home, with lower abdominal pain and right shoulder-tip pain. Her pulse is 124 beats/min and her blood pressure 104/68 mmHg lying, falling to 84/52 mmHg on sitting; her abdomen is tender with guarding. Serum hCG is 1800 IU/L, and a bedside scan shows an empty uterus with free fluid in the pouch of Douglas. The hospital can operate immediately with an obstetrician, anaesthetist, theatre team and blood products available; the nearest tertiary centre is 90 minutes away by road.\n\nWhat should the obstetrician do?",
   "options": [
     {
       "label": "A",
-      "text": "Intramuscular methotrexate, as her hCG is in the range it treats",
+      "text": "Intramuscular methotrexate, as her hCG is under 2000 IU/L",
       "isCorrect": false,
-      "explanation": "Methotrexate needs haemodynamic stability and no sign of rupture; a low hCG does not make it safe in a woman with a postural drop and peritonism."
+      "explanation": "Methotrexate needs a stable woman with no sign of rupture. Fainting, a postural drop, shoulder-tip pain, guarding and free fluid mean rupture at any hCG level."
     },
     {
       "label": "B",
-      "text": "Repeat serum hCG in 48 hours to confirm an abnormal pregnancy",
+      "text": "Road transfer to the tertiary centre for surgery there",
       "isCorrect": false,
-      "explanation": "Serial hCG is for stable women on the unknown-location pathway; waiting 48 hours with suspected rupture risks exsanguination."
+      "explanation": "A 90-minute road transfer leaves an unstable, bleeding woman without surgical control when her own hospital can operate now. She needs theatre where she is."
     },
     {
       "label": "C",
-      "text": "Admission for observation until tomorrow's formal pelvic ultrasound",
+      "text": "Admission for fluids and observation until a formal scan tomorrow",
       "isCorrect": false,
-      "explanation": "A postural drop, shoulder-tip pain and guarding point to intraperitoneal bleeding, so observation overnight delays haemorrhage control."
+      "explanation": "Her postural drop, fainting and peritonism show ongoing bleeding, and waiting overnight for a formal scan risks collapse."
     },
     {
       "label": "D",
-      "text": "Resuscitation and surgery in theatre today, without awaiting the scan",
+      "text": "Resuscitation and surgery here now, without further imaging",
       "isCorrect": true,
-      "explanation": "A positive pregnancy test with syncope, a postural drop, shoulder-tip pain and peritonism is a ruptured ectopic until proven otherwise: resuscitate and operate without waiting for imaging."
+      "explanation": "Signs of rupture with haemodynamic compromise make an ectopic surgical at any hCG level: resuscitate and take her to theatre without waiting for more imaging."
     },
     {
       "label": "E",
-      "text": "CT of the abdomen and pelvis to confirm haemoperitoneum before theatre",
+      "text": "Resuscitation and immediate laparotomy with hysterectomy for definitive bleeding control",
       "isCorrect": false,
-      "explanation": "CT delays theatre and adds radiation. The clinical picture is enough, and a bedside scan can be done without holding up surgery."
+      "explanation": "She needs surgical control of the suspected ruptured ectopic, but there is no evidence of a uterine source requiring hysterectomy. The operative findings determine the procedure; removing the uterus is not justified by this presentation."
     }
   ],
-  "context": "Compensated shock (tachycardia with a postural drop) plus shoulder-tip pain and peritonism in early pregnancy means a ruptured ectopic: resuscitate and operate, whatever the hCG.",
+  "context": "A ruptured ectopic with haemodynamic compromise (fainting, tachycardia, postural drop, peritonism) needs resuscitation and surgery where she is, at any hCG level. Methotrexate, observation, extra imaging and long transfers are unsafe.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "d834a0eaed676b376297d26b2fd7b659d9cc565b44a85edec07663c9d38ddeb3"
+      "contentHash": "8985804e3b2ef05bdd2e8b24176f2743007d7662baa15872891b4d3fc2720c70"
     }
   }
 }

@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A baby born at 35+5 weeks weighing 2.6 kg had a glucose of 2.1 mmol/L at two hours and was given glucose gel and a breastfeed. At four hours the midwife sees 20 seconds of rhythmic jerking of the right arm with lip-smacking. Bedside glucose is now 1.6 mmol/L, a laboratory sample has been sent, and the paediatric registrar can site a cannula.\n\nWhat should the registrar do?",
+  "stem": "A baby born at 37 weeks to a mother with insulin-treated gestational diabetes weighs 3.9 kg. At two hours her blood glucose was 2.2 mmol/L, and she was given glucose gel and a breastfeed. At four hours she has 20 seconds of rhythmic jerking of one arm with lip-smacking, and the bedside glucose is 2.0 mmol/L. A laboratory sample has been sent, and no cannula is in place.\n\nWhat should the registrar do?",
   "options": [
     {
       "label": "A",
-      "text": "A second dose of glucose gel and a breastfeed, rechecking in 30 minutes",
+      "text": "A second dose of glucose gel and another breastfeed",
       "isCorrect": false,
-      "explanation": "Glucose gel and a feed are for babies without symptoms; a seizure makes this critical hypoglycaemia that needs intravenous glucose."
+      "explanation": "Gel and a feed are for a well baby without signs. A seizure is critical hypoglycaemia and is not treated with gel alone."
     },
     {
       "label": "B",
-      "text": "Intravenous phenobarbitone for the seizure, then recheck glucose",
+      "text": "An intravenous phenobarbitone load, then a repeat glucose",
       "isCorrect": false,
-      "explanation": "The seizure is caused by the low glucose, so correcting it comes first; anticonvulsants are for seizures that persist once glucose is normal."
+      "explanation": "The seizure is the hypoglycaemia until proved otherwise. An anticonvulsant does not replace glucose."
     },
     {
       "label": "C",
-      "text": "Await the laboratory glucose before inserting a cannula",
+      "text": "No treatment until the laboratory glucose is back",
       "isCorrect": false,
-      "explanation": "Laboratory confirmation must not delay treatment of a symptomatic baby, and the sample has already been sent."
+      "explanation": "Do not wait for the laboratory. The bedside glucose and the seizure are enough to treat."
     },
     {
       "label": "D",
-      "text": "A formula top-up by nasogastric tube, rechecking in an hour",
-      "isCorrect": false,
-      "explanation": "Enteral feeds are too slow and unreliable for a baby who is seizing with a low glucose."
+      "text": "An intravenous 10% glucose bolus, then a 10% glucose infusion",
+      "isCorrect": true,
+      "explanation": "Symptomatic hypoglycaemia is treated at once with an intravenous 10% glucose bolus and an infusion. Site the cannula for that purpose."
     },
     {
       "label": "E",
-      "text": "An intravenous 10% glucose bolus, followed by a glucose infusion",
-      "isCorrect": true,
-      "explanation": "Symptomatic hypoglycaemia, here a seizure, needs urgent intravenous 10% glucose as a bolus followed by an infusion, with a recheck within 30 minutes."
+      "text": "Intramuscular glucagon, and no attempt at a cannula",
+      "isCorrect": false,
+      "explanation": "Glucagon is not a substitute for trying to give intravenous glucose. The plan is a cannula and 10% glucose."
+    },
+    {
+      "label": "F",
+      "text": "Glucose gel now, and intravenous glucose only if a cannula is already in",
+      "isCorrect": false,
+      "explanation": "Waiting for a cannula that already exists delays the bolus. Intravenous glucose is started by siting access now."
     }
   ],
-  "context": "A neonatal seizure with a low glucose is critical hypoglycaemia: give intravenous glucose at once rather than gel, feeds or an anticonvulsant.",
+  "context": "A neonatal seizure with a low glucose is critical hypoglycaemia. Treat at once with an intravenous 10% glucose bolus and infusion, without waiting for a laboratory result.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +60,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "qld-health-data-assets-pdf-file-0043-881899-g-hypogly-116e67"
+      "sourceId": "rch-clinicalguide-guideline-index-hypoglycaemia-guideline-26ee60"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8a1d13c3ffa435f00920dfd78e66471949bc473f8b40c404539c4db6f6f6e4e8"
+      "contentHash": "0e1cd776c13bafcf8dd79bf9810b175604cfebdf5d7ef7c950cba24bb2f283d3"
     }
   }
 }

@@ -33,6 +33,36 @@
       "variantGroup": null,
       "variantIndex": null,
       "reference": null
+    },
+    {
+      "id": "cohort:psych:c-dae3db7db49a:v1",
+      "origin": "mdx:5d98df8b67b6d42f7847a57323386eb4",
+      "discipline": "psych",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The phenomenological principle of [___] preconceptions requires clinicians to set aside diagnostic conclusions before exploring the patient's subjective experience.",
+      "back": "bracketing",
+      "context": "The student jumped to a label without exploring the nature, content, meaning, or impact of the voices.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:psych:c-dfd0702c5eae:v1",
+      "origin": "mdx:7282f0352b3dd97da6000d680fe1117a",
+      "discipline": "psych",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A mood-stabilising drug with a narrow therapeutic index, where the effective dose sits close to the toxic dose, is [___].",
+      "back": "lithium",
+      "context": "A narrow gap between helpful and harmful levels is why this drug needs regular blood-level checks and why dehydration or NSAIDs can quickly push it into toxicity.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:obs:q-e29cf9beaa40:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "postpartum haemorrhage",
+    "uterine atony",
+    "tranexamic acid"
+  ],
+  "questionType": "management",
+  "difficulty": "hard",
+  "stem": "In a hospital birth suite, a woman is bleeding heavily 20 minutes after a vaginal birth; estimated loss is 1200 mL. The placenta is complete. The obstetric registrar finds a soft, boggy uterus. Bimanual compression and an oxytocin bolus and infusion have been given, and bleeding continues.\n\nWhat drug should be given next?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Intravenous iron infusion",
+      "isCorrect": false,
+      "explanation": "Iron treats anaemia after the bleeding has stopped. It does nothing for active haemorrhage."
+    },
+    {
+      "label": "B",
+      "text": "Nifedipine 20 mg orally",
+      "isCorrect": false,
+      "explanation": "Nifedipine is a tocolytic. It relaxes the uterus and would worsen atonic bleeding."
+    },
+    {
+      "label": "C",
+      "text": "Tranexamic acid 1 g intravenously",
+      "isCorrect": true,
+      "explanation": "Correct. Tranexamic acid 1 g IV within 3 hours of birth reduces death from bleeding in PPH and is given early, alongside uterotonics."
+    },
+    {
+      "label": "D",
+      "text": "Enoxaparin 40 mg subcutaneously",
+      "isCorrect": false,
+      "explanation": "Thromboprophylaxis is held while she is actively bleeding."
+    },
+    {
+      "label": "E",
+      "text": "Magnesium sulfate 4 g IV",
+      "isCorrect": false,
+      "explanation": "Magnesium is for eclampsia prophylaxis and relaxes smooth muscle, which would not help uterine tone."
+    }
+  ],
+  "context": "Most postpartum haemorrhage is uterine atony, so the first steps are fundal massage or bimanual compression and oxytocin.\n\nTranexamic acid 1 g IV should be given early, within 3 hours of birth, alongside further uterotonics (ergometrine if no hypertension, carboprost, misoprostol).",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:e29cf9beaa40bd2b",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-pph"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "86b3575e8b9c4a1155e96c808e9e4f05f17bed2946e1f1af2968120d20c1fb5d"
+    }
+  }
+}

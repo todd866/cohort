@@ -42,7 +42,7 @@
       "explanation": "Recombinant factor VIIa is not routine in trauma haemorrhage; it is thrombogenic and has not improved survival."
     }
   ],
-  "context": "Tranexamic acid in trauma is given as early as possible and within 3 hours of injury; it is not started after 3 hours.",
+  "context": "In major trauma with active or suspected bleeding, tranexamic acid is given as early as possible and within 3 hours of injury; it is not started after 3 hours unless there is evidence of hyperfibrinolysis.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "519f168e0f2595b869bfe23816b3ce8412d86f888e302313043d9979ecbd2539"
+      "contentHash": "410dceb1664dcf360c1983f9170cd97800c576b14ef983f67852348a4bc60759"
     }
   }
 }

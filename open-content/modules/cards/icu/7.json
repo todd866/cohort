@@ -35,6 +35,21 @@
       "reference": null
     },
     {
+      "id": "cohort:icu:c-71a9af580c1d:v1",
+      "origin": "mdx:1b976715dc5c09ff1c9b36b84b8b72bc",
+      "discipline": "icu",
+      "cardType": "cloze",
+      "sourceComponent": "ClinicalPearl",
+      "front": "The peripheral vasopressor used in ED while awaiting central line access is [___].",
+      "back": "metaraminol",
+      "context": "Metaraminol is the temporising vasopressor in ED — peripheral 0.5–1 mg IV boluses to maintain perfusion while a central line and noradrenaline infusion are set up in ICU.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:icu:c-7212dea73cd2:v1",
       "origin": "mdx:2258eeec58db4829877c4c69ee24c5b8:blank-0",
       "discipline": "icu",
@@ -62,21 +77,6 @@
       "importance": 2,
       "variantGroup": "cohort:icu:g-98c9b7088340",
       "variantIndex": 2,
-      "reference": null
-    },
-    {
-      "id": "cohort:icu:c-751dd3f36b2f:v1",
-      "origin": "mdx:a5458787153c7b84d686bec05b2659dc",
-      "discipline": "icu",
-      "cardType": "cloze",
-      "sourceComponent": "ClinicalPearl",
-      "front": "The vital sign that rises earliest in deterioration and is most often omitted from observations is the [___].",
-      "back": "respiratory rate",
-      "context": "RR rises early in sepsis, PE, pulmonary oedema, and metabolic acidosis. Yet it's the most frequently omitted vital sign — always count it for a full 60 seconds.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
       "reference": null
     },
     {
@@ -227,21 +227,6 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
-      "reference": null
-    },
-    {
-      "id": "cohort:icu:c-796bfd544e60:v1",
-      "origin": "mdx:90423e1442c5a1d4592e4ac5a1cea192:blank-0",
-      "discipline": "icu",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Digoxin Fab indications: life-threatening [___] or hyperkalaemia (K⁺ >5.5 mmol/L).",
-      "back": "arrhythmias",
-      "context": "Digoxin blocks Na/K-ATPase pumps → intracellular sodium rises → cardiac arrhythmias. Extracellular potassium also rises (pump failure) → hyperkalaemia.\n\nBoth are indications for urgent Fab.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:icu:g-67625349c45d",
-      "variantIndex": 0,
       "reference": null
     },
     {

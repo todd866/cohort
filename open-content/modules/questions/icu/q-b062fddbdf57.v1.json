@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "Forty-eight hours after admission with pyelonephritis and sepsis, a 52-year-old is afebrile, eating and improving on intravenous piperacillin–tazobactam. Blood and urine grow the same Escherichia coli, susceptible to amoxicillin, cefalexin, trimethoprim–sulfamethoxazole, ciprofloxacin and piperacillin–tazobactam. Renal ultrasound shows no obstruction or abscess.\n\nWhat is the most appropriate antibiotic plan?",
+  "stem": "Forty-eight hours after admission with pyelonephritis and sepsis, a 52-year-old patient is afebrile and haemodynamically stable on intravenous piperacillin–tazobactam. Blood and urine grow the same Escherichia coli, susceptible to amoxicillin, ceftriaxone and piperacillin–tazobactam, and ultrasound shows no obstruction or abscess. Repeated vomiting still prevents reliable oral absorption, and the local guideline lists intravenous amoxicillin as appropriate directed treatment for this susceptible isolate.\n\nWhich directed antibiotic choice and route are most appropriate now?",
   "options": [
     {
       "label": "A",
-      "text": "Continue piperacillin–tazobactam to complete the whole course",
+      "text": "Continue piperacillin–tazobactam until repeat blood cultures confirm clearance",
       "isCorrect": false,
-      "explanation": "Continuing broad cover once susceptibilities are known adds resistance pressure and adverse effects without benefit."
+      "explanation": "The organism and susceptibilities are known and there is no uncontrolled focus. Bacteraemia alone does not justify continued empirical broad-spectrum cover until a repeat culture."
     },
     {
       "label": "B",
-      "text": "Narrow to the narrowest susceptible agent, then oral",
-      "isCorrect": true,
-      "explanation": "Cultures and clinical improvement at 48 hours allow narrowing from piperacillin–tazobactam to the narrowest effective agent the local guideline recommends, moved to the oral route once he can absorb it. Bacteraemia from a urinary source with no undrained focus does not need continued broad cover."
+      "text": "Change to once-daily intravenous ceftriaxone for a simpler complete treatment course",
+      "isCorrect": false,
+      "explanation": "Ceftriaxone is active, but a suitable narrower directed agent is available. Dosing convenience alone is not a reason to retain a broader spectrum."
     },
     {
       "label": "C",
-      "text": "Switch to oral ciprofloxacin, as it reaches the urine well",
+      "text": "Change to oral amoxicillin now because the isolate is susceptible and fever has settled",
       "isCorrect": false,
-      "explanation": "Ciprofloxacin would work, but it is broader than needed and is reserved for resistant organisms or allergy in Australian guidelines."
+      "explanation": "Amoxicillin is appropriate in spectrum, but repeated vomiting makes the oral route unreliable at present. Spectrum narrowing and route conversion are separate decisions."
     },
     {
       "label": "D",
-      "text": "Add gentamicin because the blood cultures were positive",
+      "text": "Add intravenous gentamicin because a positive blood culture requires two active agents",
       "isCorrect": false,
-      "explanation": "A susceptible organism with a controlled source does not need a second agent because it was in the blood."
+      "explanation": "An improving patient with a susceptible organism does not need combination therapy solely because blood cultures were positive. Gentamicin adds toxicity without an identified benefit here."
     },
     {
       "label": "E",
-      "text": "Stop antibiotics now that he is afebrile and eating",
-      "isCorrect": false,
-      "explanation": "Bacteraemic pyelonephritis needs a full course; improvement means narrowing, not stopping."
+      "text": "Change to intravenous amoxicillin and review oral conversion as vomiting resolves",
+      "isCorrect": true,
+      "explanation": "Culture-directed narrowing is appropriate now, while the intravenous route remains necessary because of vomiting. Review for oral conversion once absorption is reliable."
     }
   ],
-  "context": "Review empirical antibiotics at 48 hours: once cultures and clinical improvement allow, narrow to the narrowest effective agent and switch to oral, rather than continuing broad cover or reaching for another broad oral drug.",
+  "context": "Narrow empirical antibiotics when cultures permit, while deciding independently whether the patient can absorb oral therapy.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "d0be024864dbd973ad9eda42717aa2485d2cbf0ccfefbe8b9af92919ed31a41c"
+      "contentHash": "eb0d91492a5286d39211df7eacad59167808d88b5d70fb1df78c3f24cee8d08f"
     }
   }
 }

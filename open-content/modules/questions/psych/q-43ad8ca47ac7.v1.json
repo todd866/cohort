@@ -1,0 +1,64 @@
+{
+  "id": "bank:cohort:psych:q-43ad8ca47ac7:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/psych"
+  ],
+  "topics": [
+    "psych"
+  ],
+  "questionType": "management",
+  "difficulty": "medium",
+  "stem": "A 37-year-old woman’s panic disorder has responded to sertraline. She reached an effective dose eight weeks ago and has had no attacks for the last four weeks. She takes it every day without troublesome adverse effects. She tells her GP she would now like to come off it because she feels back to normal and dislikes depending on tablets.\n\nWhich medication plan should the GP recommend?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Halve the dose now and stop it within two weeks",
+      "isCorrect": false,
+      "explanation": "Stopping this early, and this quickly, risks both relapse and discontinuation symptoms. Remission of four weeks is too short to end treatment."
+    },
+    {
+      "label": "B",
+      "text": "Continue the current dose; taper months later",
+      "isCorrect": true,
+      "explanation": "After a response, an antidepressant for panic disorder is continued for about 12 months (RANZCP), then tapered gradually over weeks to months by agreement."
+    },
+    {
+      "label": "C",
+      "text": "Take sertraline only on days when an attack starts",
+      "isCorrect": false,
+      "explanation": "An SSRI has no as-needed role in panic disorder; its benefit depends on continuous daily treatment."
+    },
+    {
+      "label": "D",
+      "text": "Stop sertraline and keep diazepam for any attacks",
+      "isCorrect": false,
+      "explanation": "Benzodiazepines are not recommended for ongoing panic disorder treatment because of dependence and poorer long-term outcomes."
+    },
+    {
+      "label": "E",
+      "text": "Increase the dose now to protect against relapse",
+      "isCorrect": false,
+      "explanation": "She is in remission on the current dose with no breakthrough attacks; increasing it adds adverse effects without a reason."
+    }
+  ],
+  "context": "Continue an effective antidepressant for panic disorder for months beyond early remission, then withdraw it gradually by agreement.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "psych",
+    "mirroredFrom": "md3:43ad8ca47ac7e19a",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "nice-guidance-cg113-chapter-recommendations-e9ef7c"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "eaf04687392682fa3281f53bc0fd24de55ae53fab3e39c4e28c138db5de64f58"
+    }
+  }
+}

@@ -9,40 +9,40 @@
   ],
   "questionType": "knowledge",
   "difficulty": "medium",
-  "stem": "A 34-year-old plans to quit smoking. She smokes ten cigarettes a day, has her first within five minutes of waking and sometimes wakes at night to smoke. She has made two previous quit attempts. Her GP notes that ten a day is often called “light” smoking and wants to judge her dependence to guide NRT dosing.\n\nWhich conclusion about her dependence is best supported?",
+  "stem": "A GP assesses two people planning to stop smoking. Both smoke ten cigarettes daily and have similar smoking histories, but one waits until lunch while the other smokes within five minutes of waking. The early-morning smoker recently changed to a brand labelled “low tar” and thinks this means less dependence.\n\nWhich interpretation is best supported?",
   "options": [
     {
       "label": "A",
-      "text": "Low dependence, since she smokes fewer than fifteen cigarettes daily",
+      "text": "Similar dependence is likely because their daily cigarette totals are equal",
       "isCorrect": false,
-      "explanation": "Cigarette count alone understates dependence, particularly at lower-seeming amounts. The timing of the first cigarette better reflects nicotine need."
+      "explanation": "Consumption contributes to assessment but does not fully capture dependence; morning smoking timing differentiates these histories."
     },
     {
       "label": "B",
-      "text": "It cannot be judged until exhaled carbon monoxide is measured",
+      "text": "The low-tar brand is evidence of less nicotine dependence in its user",
       "isCorrect": false,
-      "explanation": "Carbon monoxide confirms recent smoking but does not grade dependence. The history already answers the question."
+      "explanation": "Tar labelling does not establish the amount of nicotine absorbed or the degree of dependence."
     },
     {
       "label": "C",
-      "text": "Low dependence, as two earlier quit attempts show good motivation",
+      "text": "Years of smoking should outweigh timing when comparing dependence",
       "isCorrect": false,
-      "explanation": "Quit attempts reflect motivation, not physiological dependence. They do not lower her nicotine need."
+      "explanation": "Years smoked inform cumulative exposure, whereas timing after waking better reflects current dependence in this comparison."
     },
     {
       "label": "D",
-      "text": "Significant dependence, shown by her first cigarette on waking",
+      "text": "The early first cigarette suggests greater current nicotine dependence",
       "isCorrect": true,
-      "explanation": "Smoking within five minutes of waking, and waking at night to smoke, indicate significant dependence despite only ten a day. This supports combination NRT rather than a light-smoker approach."
+      "explanation": "Time to first cigarette is a practical dependence marker; early smoking after overnight abstinence indicates a stronger nicotine need."
     },
     {
       "label": "E",
-      "text": "Best judged by the number of years she has smoked so far",
+      "text": "Exhaled carbon monoxide is needed before dependence can be compared",
       "isCorrect": false,
-      "explanation": "Years of smoking contribute to harm but are a poor marker of current nicotine dependence. Time to first cigarette is more informative."
+      "explanation": "Carbon monoxide is an exposure measure and is not required to interpret the dependence marker already present."
     }
   ],
-  "context": "Time to the first cigarette after waking is the most useful brief marker of dependence and can reveal significant dependence in someone who smokes relatively few cigarettes.",
+  "context": "Time to first cigarette after waking is a useful brief marker of nicotine dependence and can expose dependence in apparently light smokers.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "47c1d536036355d8596e2f1b615c5933d2d1848e38bcbbf1b7bf52c123411db6"
+      "contentHash": "c5d235ab764525c9483164fa1b102fa9d73fe311e0e004fe9036e8bc01921ec0"
     }
   }
 }

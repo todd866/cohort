@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 type KeyboardReviewItem = { type: string; options?: { label: string }[] };
-import { isEditableShortcutTarget, isInteractiveActivationTarget, shortcutNumber } from './keyboardTarget';
+import { hasOpenReviewOverlay, isEditableShortcutTarget, isInteractiveActivationTarget, shortcutNumber } from './keyboardTarget';
 
 /**
  * Left/Right already mean something here, so they must not also rewind.
@@ -97,11 +97,13 @@ export function useReviewKeyboard({
     const act = (e: ShortcutEvent) => {
       // A held key auto-repeats: that is not a decision. Left unguarded, one held
       // key grades hundreds of items in minutes and records each as real evidence.
-      if (disabled || e.repeat || document.querySelector('[aria-modal="true"]')) return;
+      // While any review overlay is open (or focus is inside the AI chat drawer),
+      // only Escape (closing the topmost overlay) and that overlay's own keys act.
+      if (disabled || e.repeat || hasOpenReviewOverlay(e.target)) return;
       if (isEditableShortcutTarget(e.target)) return;
-      // The tutor chat keeps its own keys, including while a message is focused.
-      if (e.target instanceof Element && e.target.closest('[data-ai-chat]')) return;
       if (rewindArrowBlocked(e.target) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+
+      const isPlainActivate = !e.shiftKey && (e.key === ' ' || e.key === 'Enter');
 
       // Let focused controls keep their native Enter/Space activation. Without
       // this, the window-level shortcut can skip/reveal/advance before the
@@ -146,9 +148,8 @@ export function useReviewKeyboard({
         return;
       }
       if (e.key === 'Escape' && canGoForward) {
-        // An open options or content dialog closes first. Escape then returns
-        // to the live item on the next press, once that dialog is gone.
-        if (document.querySelector('dialog[open], [role="dialog"]')) return;
+        // Any open overlay already returned above so Escape closes it first;
+        // once every overlay is gone, Escape returns to the live item.
         e.preventDefault();
         handleRewindEscape?.();
         return;
@@ -178,7 +179,7 @@ export function useReviewKeyboard({
             handleRevealAll();
             return;
           }
-          if (e.key === ' ' || e.key === 'Enter') {
+          if (isPlainActivate) {
             e.preventDefault();
             handleReveal();
           }
@@ -190,7 +191,7 @@ export function useReviewKeyboard({
           // advanced with no grade, so the memory model never heard about
           // them and their stability sat at its default forever. Space is a
           // grade in Anki, which is the muscle memory people arrive with.
-          if (e.key === ' ' || e.key === 'Enter') {
+          if (isPlainActivate) {
             e.preventDefault();
             // saved/queued mean this card's grade is already recorded and
             // saving means one is in flight, so advancing is the right
@@ -222,7 +223,7 @@ export function useReviewKeyboard({
           return;
         }
         if (!mcqResult) {
-          if (e.key === ' ' || e.key === 'Enter') {
+          if (isPlainActivate) {
             e.preventDefault();
             handleMcqSkip();
           } else {
@@ -243,7 +244,7 @@ export function useReviewKeyboard({
             handleMcqGrade(keyNum);
             return;
           }
-          if (e.key === ' ' || e.key === 'Enter') {
+          if (isPlainActivate) {
             e.preventDefault();
             handleNext();
           }
@@ -255,7 +256,7 @@ export function useReviewKeyboard({
           handleVideoRate(keyNum);
           return;
         }
-        if (e.key === ' ' || e.key === 'Enter') {
+        if (isPlainActivate) {
           e.preventDefault();
           handleVideoContinue();
         }
@@ -275,9 +276,8 @@ export function useReviewKeyboard({
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key === '/') {
-        if (!handleOpenShortcuts || disabled || e.repeat || document.querySelector('[aria-modal="true"]')) return;
+        if (!handleOpenShortcuts || disabled || e.repeat || hasOpenReviewOverlay(e.target)) return;
         if (isEditableShortcutTarget(e.target)) return;
-        if (e.target instanceof Element && e.target.closest('[data-ai-chat]')) return;
         e.preventDefault();
         handleOpenShortcuts();
         return;
@@ -292,7 +292,7 @@ export function useReviewKeyboard({
         if (armed) e.preventDefault();
         return;
       }
-      if (disabled || document.querySelector('[aria-modal="true"]') || isEditableShortcutTarget(e.target)) return;
+      if (disabled || flagMode || hasOpenReviewOverlay(e.target) || isEditableShortcutTarget(e.target)) return;
       armed = { key: e.key.toLowerCase(), target: e.target };
       root.dataset.shortcutPressed = String(n);
       e.preventDefault();
@@ -301,6 +301,7 @@ export function useReviewKeyboard({
       if (!armed || e.key.toLowerCase() !== armed.key) return;
       const { target } = armed;
       disarm();
+      if (hasOpenReviewOverlay(e.target) || hasOpenReviewOverlay(target)) return;
       act({ key: e.key, target, repeat: false, shiftKey: e.shiftKey, preventDefault: () => e.preventDefault() });
     };
 

@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A term newborn remains apnoeic during resuscitation. The team has corrected the mask seal and airway position and then delivered 30 seconds of effective positive-pressure ventilation with visible chest movement. ECG and auscultation confirm a heart rate of 50 beats/min.\n\nWhat is the next resuscitation step?",
+  "stem": "A term newborn is apnoeic and receives mask ventilation on the resuscitation platform. During the first 20 seconds there is no chest movement, after which a two-person mask hold produces visible chest movement with each inflation. Ten seconds of this effective ventilation have now been delivered and the heart rate remains low. The team has confirmed the heart rate by ECG and auscultation.\n\n| Observation | Result | Context |\n| --- | --- | --- |\n| Heart rate | 55 beats/min | Confirmed by ECG and auscultation |\n\nWhat should the team do next?",
   "options": [
     {
       "label": "A",
-      "text": "Continue ventilation alone for a further two minutes, then reassess",
+      "text": "Start 3:1 compressions now, counting ventilation from the first attempted inflation",
       "isCorrect": false,
-      "explanation": "Effective ventilation is essential, but a confirmed heart rate below 60 after 30 seconds of adequate ventilation is the threshold for adding chest compressions."
+      "explanation": "The compression threshold applies after at least 30 seconds of adequate ventilation; the first ineffective inflations do not satisfy that prerequisite."
     },
     {
       "label": "B",
-      "text": "Give intravenous adrenaline first, then start chest compressions",
+      "text": "Start 15:2 compressions now, using the two-rescuer infant arrest sequence",
       "isCorrect": false,
-      "explanation": "Adrenaline is considered when the heart rate remains below 60 despite effective ventilation and compressions. It is not the next step before compressions have begun."
+      "explanation": "The newborn algorithm prioritises effective ventilation and uses a 3:1 compression-to-ventilation ratio when compressions are indicated, not the general infant 15:2 sequence."
     },
     {
       "label": "C",
-      "text": "Change to CPAP and observe for spontaneous breathing efforts",
+      "text": "Give intravenous adrenaline while continuing the current mask ventilation",
       "isCorrect": false,
-      "explanation": "CPAP supports a spontaneously breathing infant. It cannot replace assisted ventilation in an apnoeic newborn with profound bradycardia."
+      "explanation": "Adrenaline is considered for persistent severe bradycardia after effective ventilation and coordinated compressions, not before completing the initial ventilation step."
     },
     {
       "label": "D",
-      "text": "Add chest compressions coordinated with ventilation at 3:1",
+      "text": "Continue effective ventilation to 30 seconds, then reassess for 3:1 compressions",
       "isCorrect": true,
-      "explanation": "Persistent heart rate below 60 despite confirmed effective ventilation requires compressions. A 3:1 ratio coordinates 90 compressions and 30 inflations per minute in neonatal resuscitation."
+      "explanation": "Only ten seconds of effective ventilation have occurred. Complete at least 30 seconds and add 3:1 compressions if the heart rate remains below 60 beats/min."
     },
     {
       "label": "E",
-      "text": "Start chest compressions with ventilation at a ratio of 15:2",
+      "text": "Change to CPAP for 30 seconds to recruit the lungs before reassessing",
       "isCorrect": false,
-      "explanation": "A 15:2 ratio is used in paediatric resuscitation contexts. The standard ratio for this newborn resuscitation at birth is 3:1."
+      "explanation": "CPAP supports a spontaneously breathing infant and does not replace positive-pressure ventilation for apnoea."
     }
   ],
-  "context": "If newborn heart rate remains below 60 after 30 seconds of effective ventilation, add coordinated chest compressions at 3:1.",
+  "context": "The neonatal compression decision follows at least 30 seconds of effective ventilation, not 30 seconds since the first ineffective attempt.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "2a9ef8afff66b78eb51c21306f2ae3402ad5fcc18f1533159f83cd8d0fd59474"
+      "contentHash": "50f81b89a298b0a41b3bb2ead3c4de8f0000d792537f1692fdd76785e7faef3d"
     }
   }
 }

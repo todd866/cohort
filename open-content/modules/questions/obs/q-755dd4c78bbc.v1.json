@@ -13,36 +13,36 @@
   "options": [
     {
       "label": "A",
-      "text": "Continue the multivitamin alone, as 0.5 mg already covers her recurrence risk",
+      "text": "Keep the multivitamin, as 0.5 mg covers her risk because anencephaly is not spina bifida",
       "isCorrect": false,
-      "explanation": "A previous neural-tube-defect pregnancy is a high-risk indication, and 0.5 mg is the usual-risk dose."
+      "explanation": "Anencephaly is a neural tube defect, and any previous neural-tube-defect pregnancy is a high-risk indication for 5 mg; 0.5 mg is the usual-risk dose."
     },
     {
       "label": "B",
-      "text": "Continue 0.5 mg now and change to 5 mg once a pregnancy test is positive",
+      "text": "Keep the multivitamin now and add folic acid 5 mg once a pregnancy test is positive",
       "isCorrect": false,
       "explanation": "The neural tube closes about four weeks after conception, often before a pregnancy is confirmed, so the higher dose must already be in place."
     },
     {
       "label": "C",
-      "text": "Take folic acid 5 mg daily from now until at least 12 weeks' gestation",
+      "text": "Add folic acid 5 mg daily to the multivitamin from now until at least 12 weeks' gestation",
       "isCorrect": true,
-      "explanation": "After a pregnancy affected by a neural tube defect, 5 mg of folic acid daily is started before conception and continued to at least 12 weeks. She can keep the multivitamin for its iodine."
+      "explanation": "After a pregnancy affected by a neural tube defect, 5 mg of folic acid daily is started before conception and continued to at least 12 weeks. Keeping the multivitamin keeps her iodine supplement."
     },
     {
       "label": "D",
-      "text": "Take two multivitamin tablets daily, giving 1 mg of folic acid each day",
+      "text": "Replace the multivitamin with folic acid 5 mg daily from now until 12 weeks' gestation",
       "isCorrect": false,
-      "explanation": "Doubling the multivitamin still falls far short of 5 mg and doubles every other ingredient."
+      "explanation": "The folic acid dose and timing are right, but stopping the multivitamin drops the iodine supplement recommended before and during pregnancy."
     },
     {
       "label": "E",
-      "text": "Continue 0.5 mg, as folic acid does not lower the risk of anencephaly",
+      "text": "Take two multivitamin tablets daily, giving 1 mg of folic acid each day",
       "isCorrect": false,
-      "explanation": "Anencephaly is a neural tube defect, and high-dose folic acid lowers the risk of recurrence."
+      "explanation": "Doubling the multivitamin still falls far short of 5 mg and doubles every other ingredient."
     }
   ],
-  "context": "A previous pregnancy affected by any neural tube defect, including anencephaly, calls for folic acid 5 mg daily from before conception to at least 12 weeks.",
+  "context": "A previous pregnancy affected by any neural tube defect, including anencephaly, calls for folic acid 5 mg daily from before conception to at least 12 weeks, alongside her iodine-containing supplement.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "d76bb35013c8811f48a9c5495807a105c8a2aa1c3ae42b2134382961356c260c"
+      "contentHash": "ddbeefeb0ec0d8ec3cb12e5987a3e955e8328a1a8de21229d06fe15597cf08ce"
     }
   }
 }

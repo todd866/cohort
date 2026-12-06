@@ -7,6 +7,7 @@ import { withDefaultQuestionServingPolicy } from '@/lib/questions/source-policy'
 import { userIdCanAccessPrivateSources } from '@/lib/questions/private-access';
 import { userIdCanAccessRequestedRotations } from '@/lib/personal-rotation-access';
 import { isSessionCandidateItem } from '@/lib/knowledge/session-candidate-scope';
+import { MD4_DECK } from '@/lib/md4-program';
 import { EXCLUDED_POOL_TOPICS } from './servable-pool';
 import type { UnifiedItem, SessionContext } from './unified-session-types';
 import { applyCardRowVariant, applyQuestionRowVariant, type AppliedJurisdictionVariant } from '@/lib/jurisdiction-variant-serving';
@@ -129,11 +130,19 @@ export function sessionSourceKey(type: 'question' | 'card', id: string): string 
   return `${type}:${id}`;
 }
 
-function currentSourceIsSessionCandidate(ctx: CurrentContentContext, source: CurrentSessionSource): boolean {
+function currentSourceIsSessionCandidate(
+  ctx: CurrentContentContext,
+  source: CurrentSessionSource,
+  year4AdmittedKeys: ReadonlySet<string>,
+): boolean {
+  const mappingMode = ctx.rotation === MD4_DECK
+    && year4AdmittedKeys.has(sessionSourceKey(source.type, source.id))
+    ? 'open'
+    : (ctx.crossSourceMappingMode ?? 'adjacent');
   return (ctx.weekFilter === null || source.week === ctx.weekFilter)
     && (source.practiceLocale == null || source.practiceLocale === ctx.practiceLocale) && isSessionCandidateItem(
     source.rotation, source.moduleNodes, ctx.rotation,
-    ctx.crossSourceRotations ?? [], ctx.crossSourceMappingMode ?? 'adjacent',
+    ctx.crossSourceRotations ?? [], mappingMode,
   );
 }
 
@@ -163,9 +172,15 @@ export function withCurrentSessionBody(item: UnifiedItem, source: CurrentSession
 /** Selected-ID point reads only. Each model fails closed independently. */
 export async function loadCurrentSessionContent(
   ctx: CurrentContentContext,
-  items: ReadonlyArray<Pick<UnifiedItem, 'type' | 'id'>>,
+  items: ReadonlyArray<Pick<UnifiedItem, 'type' | 'id'> & { year4RelevanceAdmitted?: boolean }>,
   options: { includeQuestionConcepts?: boolean; includeCardConcepts?: boolean; strict?: boolean } = {},
 ): Promise<Map<string, CurrentSessionSource>> {
+  const year4AdmittedKeys = new Set<string>();
+  for (const item of items) {
+    if ((item.type === 'card' || item.type === 'question') && item.id && item.year4RelevanceAdmitted === true) {
+      year4AdmittedKeys.add(sessionSourceKey(item.type, item.id));
+    }
+  }
   const questionIds = [...new Set(items
     .filter((item) => item.type === 'question')
     .map((item) => item.id)
@@ -316,7 +331,7 @@ export async function loadCurrentSessionContent(
   }
 
   const candidateSources = [...sources.values()].filter((source) =>
-    currentSourceIsSessionCandidate(ctx, source));
+    currentSourceIsSessionCandidate(ctx, source, year4AdmittedKeys));
   const accessByRotation = new Map<string, boolean>();
   await Promise.all([...new Set(candidateSources.map((source) => source.rotation))].map(async (rotation) => {
     const allowed = await userIdCanAccessRequestedRotations(ctx.userId, [rotation]).catch(() => false);

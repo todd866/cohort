@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A 27-year-old has 18 months of worsening dysmenorrhoea, cyclical pelvic pain and deep dyspareunia. She is tender in the posterior fornix, and transvaginal ultrasound is normal. Pregnancy and pelvic infection have been excluded, and NSAIDs have not helped enough. She wants contraception, has no contraindication to oestrogen, and asks her GP whether she needs a laparoscopy to prove the diagnosis before any treatment.\n\nWhat should the GP recommend?",
+  "stem": "A 27-year-old woman has had 18 months of worsening period pain, cyclical pelvic pain and deep pain with intercourse. The posterior fornix is tender, and a transvaginal ultrasound is normal. Pregnancy and pelvic infection have been excluded, and non-steroidal anti-inflammatory tablets have not controlled the pain. She wants contraception and has no contraindication to estrogen.\n\nWhat should her GP recommend?",
   "options": [
     {
       "label": "A",
-      "text": "Laparoscopy first, as a normal scan leaves the diagnosis unproven",
+      "text": "Laparoscopy first, because a normal ultrasound leaves the diagnosis unproved",
       "isCorrect": false,
-      "explanation": "A normal ultrasound does not exclude endometriosis, particularly superficial disease, and surgery is not needed before first-line hormonal treatment."
+      "explanation": "A normal ultrasound does not exclude endometriosis, and laparoscopy is not required before treatment."
     },
     {
       "label": "B",
-      "text": "A GnRH agonist, as first-line suppression of the endometriosis",
+      "text": "A gonadotrophin-releasing hormone agonist as the first medicine",
       "isCorrect": false,
-      "explanation": "GnRH agonists work but cause hypo-oestrogenic effects and bone loss; they are second-line after the pill or a progestogen."
+      "explanation": "A gonadotrophin-releasing hormone agonist is not the first medicine, and it is not contraception."
     },
     {
       "label": "C",
-      "text": "A copper IUD, giving contraception without hormonal side effects",
+      "text": "A copper intrauterine device, which avoids any hormonal effect",
       "isCorrect": false,
-      "explanation": "A copper IUD gives contraception but does not suppress endometriosis, and it can make periods heavier and more painful."
+      "explanation": "A copper device can worsen period pain. It does not treat suspected endometriosis."
     },
     {
       "label": "D",
-      "text": "Continuous combined pill or a progestogen, without surgery first",
+      "text": "A continuous combined pill or a progestogen, with no laparoscopy first",
       "isCorrect": true,
-      "explanation": "Suspected endometriosis can be treated empirically. A combined pill taken continuously, or a progestogen, suppresses the disease and gives her the contraception she wants, without laparoscopy first."
+      "explanation": "Suspected endometriosis can be treated with a continuous combined pill or a progestogen. Laparoscopy is not required first, and she needs contraception."
     },
     {
       "label": "E",
-      "text": "Repeat ultrasound after six months of NSAIDs, then reconsider",
+      "text": "A combined pill, but only after laparoscopy has confirmed endometriosis",
       "isCorrect": false,
-      "explanation": "NSAIDs have already not been enough, and repeating a normal scan delays treatment that can start now."
+      "explanation": "The pill is reasonable treatment. Waiting for a laparoscopy delays it for a diagnosis that can be treated empirically."
+    },
+    {
+      "label": "F",
+      "text": "Six more months of the same anti-inflammatory, then a repeat ultrasound",
+      "isCorrect": false,
+      "explanation": "The anti-inflammatory has already failed, and a normal ultrasound does not need to be repeated before treatment."
     }
   ],
-  "context": "Suspected endometriosis can be treated empirically with hormonal suppression (combined pill or progestogen); a normal ultrasound does not exclude it, and laparoscopy is not required first.",
+  "context": "Suspected endometriosis can be treated with a continuous combined pill or a progestogen. A normal ultrasound does not exclude it, and laparoscopy is not required first.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "62bd5f1c13b097b65d70551da451ff930a4c7332c4b0167e9babe01a7aee7ac2"
+      "contentHash": "b1c4b882582fcda47aa7728ccb61a41e68e0d3e0eecb7c789aefd822c390b7a2"
     }
   }
 }

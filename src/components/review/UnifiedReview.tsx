@@ -60,7 +60,6 @@ import { offlineUserKey } from '@/lib/offline/pack';
 import { ConfidenceButtons } from '@/components/shared/ConfidenceButtons';
 import type { ReviewFilter, ReviewItemType, ReviewMedia, ReviewTopic } from '@/lib/review/review-intent';
 import type { ReviewLoadTimer } from '@/lib/review/review-load-telemetry';
-import { GuestReviewLoginNudge } from '@/components/ui/LoginNudge';
 import { ImageBlurToggle } from '@/components/media/ImageBlurToggle';
 import { TalkVolumeStepper } from '@/components/tutor/TalkVolumeStepper';
 import { ReviewMediaToggles } from '@/components/media/ReviewMediaToggles';
@@ -92,6 +91,7 @@ import { ReviewKeyboardHelp, type ReviewShortcutContext } from './ReviewKeyboard
 import { CohortPrompt } from './CohortPrompt';
 import { CohortSearchOverlay } from './CohortSearchOverlay';
 import { ProgressPill } from './ProgressPill';
+import { guestReminderAnswerCount } from './GuestSignInReminder';
 import { ProgressDrawer, PROGRESS_SHEET_ID, type FocusTopicTarget } from './ProgressDrawer';
 import { reviewProgressPresentation } from './progress-presentation';
 import { progressRotationsForObjective } from './progress-rotation-filter';
@@ -107,6 +107,7 @@ import { itemUsesSidePane, reviewPaneKind, reviewShellWidthClass } from './revie
 import { genClientRequestId } from '@/lib/client-request-id';
 import { ChipSelect } from '@/components/shared/Chip';
 import { ConnectionIndicator } from '@/components/offline/ConnectionIndicator';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 const voiceReviewOff = () => false;
 /** The public voice stub is null; shared review needs only this capability seam. */
@@ -1140,32 +1141,29 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
     setDrawerOpen(false);
   }, [presentationKey, rewindScope]);
 
+  const mobileOptionsVisible = mobileOptionsOpen && !loading && items.length > 0 && Boolean(viewItem);
+
+  useDismissLayer(mobileOptionsVisible, () => {
+    setMobileOptionsOpen(false);
+    mobileOptionsTriggerRef.current?.focus();
+  });
+
   useEffect(() => {
-    if (!mobileOptionsOpen) return;
+    if (!mobileOptionsVisible) return;
     const closeOnOutsidePointer = (event: PointerEvent) => {
       if (mobileOptionsRef.current && !mobileOptionsRef.current.contains(event.target as Node)) {
         setMobileOptionsOpen(false);
       }
     };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      // A nested control closes first and returns focus inside Options.
-      if (mobileOptionsPanelRef.current?.querySelector('[role="dialog"]')) return;
-      event.preventDefault();
-      setMobileOptionsOpen(false);
-      mobileOptionsTriggerRef.current?.focus();
-    };
 
     document.addEventListener('pointerdown', closeOnOutsidePointer);
-    document.addEventListener('keydown', closeOnEscape);
     // Focus the panel, not its first control: focusing the review-mode
     // <select> makes iOS open its native picker the moment Options opens.
     mobileOptionsPanelRef.current?.focus();
     return () => {
       document.removeEventListener('pointerdown', closeOnOutsidePointer);
-      document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [mobileOptionsOpen]);
+  }, [mobileOptionsVisible]);
 
   // Flag state — F opens text input, Enter submits. Flags the item on screen,
   // including one the learner rewound to.
@@ -1240,7 +1238,7 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
 
   // Keyboard shortcuts
   useReviewKeyboard({
-    disabled: contentBrowserOpen || cohortPromptBlocked || drawerOpen,
+    disabled: contentBrowserOpen || cohortPromptBlocked || drawerOpen || mobileOptionsOpen || shortcutsOpen,
     // The required onboarding dialog owns the keyboard. Passing no item makes
     // Space/Enter/number shortcuts inert while its controls retain native
     // keyboard activation.
@@ -1553,6 +1551,14 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
   }
 
   const historyReader = reviewDialogs;
+  const guestAnswerCount = guestReminderAnswerCount({
+    isGuest: Boolean(isGuest),
+    allowUnverifiedPack: Boolean(allowUnverifiedPack),
+    isCohortHost,
+    serverCount: sessionProgress.guestAnswerCount,
+    reviewed,
+    statsTotal: stats.total,
+  });
 
   // Empty — API returned no content. If exhausted, show a real message
   // instead of an infinite spinner.
@@ -1571,6 +1577,8 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
           media={media}
           newRemaining={newRemaining}
           emptyReason={emptyReason}
+          isGuest={isGuest}
+          guestAnswerCount={guestAnswerCount}
           showRefresh={!boundedQueue}
           replay={boundedQueue}
           onFetch={() => fetchItems()}
@@ -1601,6 +1609,7 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
           focusRotation={focusRotation}
           canChooseFocus={!allowUnverifiedPack && studyableRotations.length > 0}
           isGuest={isGuest}
+          guestAnswerCount={guestAnswerCount}
           replay={boundedQueue}
           canBrowseHistory={!isCohortHost && !allowUnverifiedPack}
           onFetch={() => fetchItems()}
@@ -1827,57 +1836,58 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
         )}
 
         <div ref={mobileOptionsRef} className="relative ml-auto flex min-w-0 shrink-0 items-center gap-[4px] @min-[26rem]/review-toolbar:gap-[6px] @min-[60rem]/review-toolbar:gap-2">
-          <div
-            ref={mobileOptionsPanelRef}
-            id="review-mobile-options"
-            role={mobileOptionsOpen ? 'dialog' : undefined}
-            aria-label={mobileOptionsOpen ? 'Review options' : undefined}
-            tabIndex={mobileOptionsOpen ? -1 : undefined}
-            className={mobileOptionsOpen
-              ? 'absolute right-0 top-full z-50 mt-1 flex max-h-[min(70vh,calc(100dvh-8rem))] w-[min(18rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-3 text-sm shadow-xl outline-none'
-              : 'hidden'}
-          >
-            {!isCohortHost && !clusterScope && isAuthenticated && onReviewModeChange && mobileOptionsOpen && (
-              <div data-review-options-first className="@min-[60rem]/review-toolbar:hidden">
-                <ReviewModeSelector
-                practiceExamHref={!isCohortHost && process.env.NEXT_PUBLIC_PRACTICE_EXAMS_ENABLED === "true" ? "/practice-exam" : undefined}
-                  feedMode={feedMode}
-                  reviewFilter={reviewFilter}
-                  itemType={itemType}
-                  media={media}
-                  canAccessVideo={canAccessVideo}
-                  textOnly={textOnly}
-                  onChange={(next) => {
-                    setMobileOptionsOpen(false);
-                    handleReviewModeChoice!(next);
-                  }}
-                  newRemaining={newRemaining}
-                />
-              </div>
-            )}
-            {difficultyControl(true)}
-            {/* The chip names itself; a separate "Blur images" label beside a
-                "✓ Blur" chip said it twice (owner, 2026-10-07). */}
-            <div className="flex flex-wrap items-center gap-2">
-              <ImageBlurToggle />
-              {offerMediaChoice && (
-                <ReviewMediaToggles preferences={reviewMedia.preferences} onToggle={toggleReviewMedia} />
+          {mobileOptionsVisible && (
+            <div
+              ref={mobileOptionsPanelRef}
+              id="review-mobile-options"
+              role="dialog"
+              aria-label="Review options"
+              data-review-overlay="open"
+              tabIndex={-1}
+              className="absolute right-0 top-full z-50 mt-1 flex max-h-[min(70vh,calc(100dvh-8rem))] w-[min(18rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-3 text-sm shadow-xl outline-none"
+            >
+              {!isCohortHost && !clusterScope && isAuthenticated && onReviewModeChange && (
+                <div data-review-options-first className="@min-[60rem]/review-toolbar:hidden">
+                  <ReviewModeSelector
+                  practiceExamHref={!isCohortHost && process.env.NEXT_PUBLIC_PRACTICE_EXAMS_ENABLED === "true" ? "/practice-exam" : undefined}
+                    feedMode={feedMode}
+                    reviewFilter={reviewFilter}
+                    itemType={itemType}
+                    media={media}
+                    canAccessVideo={canAccessVideo}
+                    textOnly={textOnly}
+                    onChange={(next) => {
+                      setMobileOptionsOpen(false);
+                      handleReviewModeChoice!(next);
+                    }}
+                    newRemaining={newRemaining}
+                  />
+                </div>
               )}
-              <PracticeFollowUpToggle enabled={isAuthenticated && !isCohortHost} />
-              {aiAccess && reviewVoiceSupport && <TalkVolumeStepper />}
+              {difficultyControl(true)}
+              {/* The chip names itself; a separate "Blur images" label beside a
+                  "✓ Blur" chip said it twice (owner, 2026-10-07). */}
+              <div className="flex flex-wrap items-center gap-2">
+                <ImageBlurToggle />
+                {offerMediaChoice && (
+                  <ReviewMediaToggles preferences={reviewMedia.preferences} onToggle={toggleReviewMedia} />
+                )}
+                <PracticeFollowUpToggle enabled={isAuthenticated && !isCohortHost} />
+                {aiAccess && reviewVoiceSupport && <TalkVolumeStepper />}
+              </div>
+              {isCohortHost && searchTopics.length > 0 && (
+                <CohortSearchOverlay
+                  topics={searchTopics}
+                  activeTopicId={activeSearchTopicId}
+                  onSelect={handleSearchTopicSelect}
+                  onClear={handleSearchTopicClear}
+                  disabled={cohortPromptBlocked || cohortTurnPending}
+                />
+              )}
+              {!isCohortHost && isAuthenticated && <button type="button" aria-label="Browse content" aria-keyshortcuts="B" onClick={openContentBrowser} className="min-h-11 rounded-md px-2 text-left text-sm underline underline-offset-2">Browse content (B)</button>}
+              <button type="button" onClick={openShortcuts} className="min-h-11 rounded-md px-2 text-xs underline underline-offset-2">Shortcuts (?)</button>
             </div>
-            {isCohortHost && searchTopics.length > 0 && (
-              <CohortSearchOverlay
-                topics={searchTopics}
-                activeTopicId={activeSearchTopicId}
-                onSelect={handleSearchTopicSelect}
-                onClear={handleSearchTopicClear}
-                disabled={cohortPromptBlocked || cohortTurnPending}
-              />
-            )}
-            {!isCohortHost && isAuthenticated && <button type="button" aria-label="Browse content" aria-keyshortcuts="B" onClick={openContentBrowser} className="min-h-11 rounded-md px-2 text-left text-sm underline underline-offset-2">Browse content (B)</button>}
-            <button type="button" onClick={openShortcuts} className="min-h-11 rounded-md px-2 text-xs underline underline-offset-2">Shortcuts (?)</button>
-          </div>
+          )}
           {/* The one connection instrument (offline, weak link, queued
               answers) takes its own slot here and is otherwise absent.
               15 Oct 2026: a floating pill over this bar truncated its
@@ -1928,6 +1938,7 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
             onClose={() => setDrawerOpen(false)}
             anchorRef={progressPillRef}
             isGuest={isGuest}
+            guestAnswerCount={guestAnswerCount}
             reviewed={displayedProgress.kind === 'daily' ? displayedProgress.reviewed : serverReviewed}
             target={target}
             plan={displayedProgress.kind === 'daily' ? (sessionProgress.plan ?? null) : null}
@@ -2016,15 +2027,6 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
           >
             Retry save
           </button>
-        </div>
-      )}
-
-      {!allowUnverifiedPack && (
-        <div className="mx-auto max-w-2xl px-4 pt-4 sm:px-6 empty:hidden">
-          <GuestReviewLoginNudge
-            isGuest={isGuest}
-            reviewCount={stats.total}
-          />
         </div>
       )}
 
@@ -2273,11 +2275,7 @@ function UnifiedReviewBody({ rotations, week, rotationSizes, fetchSlots, feedMod
 /** Course change from the toolbar chip: a sheet over the review that Escape,
  * the scrim or Cancel closes, not a full-page replacement (2026-10-01). */
 function RotationChooserDialog({ rotations, current, onClose }: { rotations: string[]; current: string | undefined; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  useDismissLayer(true, onClose);
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center" onClick={onClose}>
       <div aria-hidden className="absolute inset-0 bg-[color-mix(in_srgb,var(--md-on-surface)_32%,transparent)]" />
@@ -2285,7 +2283,16 @@ function RotationChooserDialog({ rotations, current, onClose }: { rotations: str
         role="dialog"
         aria-modal="true"
         aria-label="Change rotation"
+        data-review-overlay="open"
         onClick={(event) => event.stopPropagation()}
+        onKeyDown={(event) => {
+          // The dismiss stack yields Escape to a focused text field (the
+          // "Something else" box); when the field does not use it, close here.
+          if (event.key !== 'Escape' || event.defaultPrevented) return;
+          event.preventDefault();
+          event.stopPropagation();
+          onClose();
+        }}
         className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-[var(--md-surface)] p-4 shadow-xl sm:rounded-2xl"
       >
         <RotationOnboarding rotations={rotations} current={current ?? ''} onDone={() => window.location.reload()} onSkip={onClose} />

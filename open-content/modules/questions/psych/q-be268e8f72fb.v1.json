@@ -25,9 +25,9 @@
     },
     {
       "label": "C",
-      "text": "Stop sertraline and begin antimanic treatment today",
+      "text": "Stop sertraline and initiate acute antipsychotic treatment",
       "isCorrect": true,
-      "explanation": "A full manic syndrome emerging on an antidepressant needs the antidepressant stopped and the mania actively treated, for example with an antipsychotic or mood stabiliser. Severity here, with admission needed, rules out observation alone."
+      "explanation": "A sustained, impairing manic syndrome needs active antimanic treatment as well as stopping the antidepressant. An antipsychotic is an appropriate acute treatment in this admission setting."
     },
     {
       "label": "D",
@@ -40,6 +40,12 @@
       "text": "Stop sertraline and observe for the mood to settle",
       "isCorrect": false,
       "explanation": "Stopping the precipitant is necessary but not sufficient when mania is this severe. He needs antimanic treatment now."
+    },
+    {
+      "label": "F",
+      "text": "Stop sertraline and start lithium, valproate and an antipsychotic",
+      "isCorrect": false,
+      "explanation": "Combination treatment can be needed for mania, but starting two mood stabilisers plus an antipsychotic adds unnecessary initial complexity. No inadequate response to a simpler antimanic regimen is described."
     }
   ],
   "context": "A manic syndrome emerging during antidepressant treatment calls for withdrawal of the antidepressant and treatment of the acute mania.",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "9dbd856ca5b399f37b5c46bcc5b083cd11e56d04c2f554e8a2b71a52a45d6c95"
+      "contentHash": "af42d9e2876b9a1cbbb291cc89ea7afa070f56b34f9c504ffd75663fc3213412"
     }
   }
 }

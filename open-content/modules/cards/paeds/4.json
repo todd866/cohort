@@ -110,6 +110,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-41a7aca55e5e:v1",
+      "origin": "mdx:2bf8de43b7ecc0d76575655a6676e328",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A 15-year-old with normal growth velocity, delayed bone age, and a parent who was a late bloomer is most likely to have [___] of growth and puberty.",
+      "back": "constitutional delay",
+      "context": "Constitutional delay is the normal-variant late-bloomer pattern: growth velocity remains normal, bone age lags behind chronological age, and the extra growing time preserves a normal adult-height prediction.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-41b636de4afe:v1",
       "origin": "mdx:5f7a22f3bfddc7f3521a7b250ddca2db:blank-1",
       "discipline": "paeds",
@@ -249,6 +264,36 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-42e82a367a85:v1",
+      "origin": "mdx:d74d9377b67a77e66789fa4d3876a33a",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The commonest cause of congenital adrenal hyperplasia is [___] deficiency.",
+      "back": "21-hydroxylase",
+      "context": "One enzyme block explains ~95% of cases: cortisol/aldosterone can't be made, so precursors shunt to androgens (virilising a female infant) and salt-wasting can cause neonatal adrenal crisis.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-4340115609dc:v1",
+      "origin": "mdx:83051480e5508e8c10b34508ddad167a:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Although clean catch is appropriate in a stable pre-continent child, the lowest-contamination sample up to 6 months is a suprapubic aspirate; [___] specimens should not be cultured.",
+      "back": "bag",
+      "context": "UTI is a common cause of fever without a focus in young children. Missing it can lead to recurrent infection and renal scarring, especially when urinary tract abnormalities are present.\n\nA clean catch suits a stable pre-continent child. Suprapubic aspirate has the lowest contamination up to 6 months.\n\nReserve aspirate when an uncontaminated sample is essential or treatment cannot wait. Midstream urine suits a toilet-trained child. Do not culture bag urine, because false-positive contamination is common.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-d3e361543a6e",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-434fde73bf91:v1",
       "origin": "mdx:0f4795cd92bda632f2ac647c624fd14a",
       "discipline": "paeds",
@@ -358,6 +403,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-448b7d5cbe0b:v1",
+      "origin": "mdx:8d30cfbcfd6e435734d44e09a4e8db43",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The preferred first-line osmotic maintenance laxative for childhood functional constipation, ahead of lactulose, is [___].",
+      "back": "macrogol",
+      "context": "After disimpaction, the goal is soft, painless stools long enough to break the withholding cycle. An osmotic laxative is first-line maintenance — paired with toileting routine and adequate fluid/fibre.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-4500ca1492cb:v1",
       "origin": "mdx:3840eb83d8b27066cd3ea986276f6ca1",
       "discipline": "paeds",
@@ -413,7 +473,7 @@
       "context": "An avulsed permanent tooth should be replanted urgently when appropriate.\n\nAn avulsed primary tooth is not replanted because insertion can damage the developing permanent successor.",
       "complexity": 3,
       "importance": 2,
-      "variantGroup": "cohort:paeds:g-24281945eded",
+      "variantGroup": "cohort:paeds:g-5c7c51448bfd",
       "variantIndex": null,
       "reference": null
     },

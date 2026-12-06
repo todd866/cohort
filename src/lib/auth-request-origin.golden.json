@@ -1,0 +1,391 @@
+{
+  "version": "public-origin-auth/v1",
+  "sentinel_host": "unlisted-host.invalid",
+  "default_configured_hosts": [
+    "app.example",
+    "alt.example"
+  ],
+  "providers": [
+    "email",
+    "google",
+    "apple"
+  ],
+  "golden_vectors": [
+    {
+      "id": "localhost_dev_unchanged",
+      "description": "Developer machine with no configured public hosts keeps the bind URL unchanged.",
+      "inputs": {
+        "method": "GET",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "host": "localhost:3000"
+        },
+        "configured_hosts": [],
+        "path_and_query": "/api/auth/signin/email?callbackUrl=%2Freview"
+      },
+      "expected": {
+        "method": "GET",
+        "path": "/api/auth/signin/email",
+        "query": "callbackUrl=%2Freview",
+        "public_origin": "http://127.0.0.1:3000",
+        "host": "127.0.0.1:3000",
+        "public_url": "http://127.0.0.1:3000/api/auth/signin/email?callbackUrl=%2Freview",
+        "is_sentinel": false,
+        "auth_links": {
+          "provider": "email",
+          "signin_url": "http://127.0.0.1:3000/api/auth/signin/email",
+          "callback_url": "http://127.0.0.1:3000/api/auth/callback/email",
+          "magic_link_url": "http://127.0.0.1:3000/api/auth/callback/email?token=dev-tok&email=dev%40app.example"
+        }
+      }
+    },
+    {
+      "id": "reverse_proxy_primary_host_post_preserved",
+      "description": "Regression for 2 Dec 2026 L09 bug: POST sign-in behind a reverse proxy replaces http://127.0.0.1:3000 with https://app.example while preserving POST, path, and query.",
+      "inputs": {
+        "method": "POST",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "x-forwarded-host": "app.example",
+          "host": "127.0.0.1:3000"
+        },
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/signin/email?callbackUrl=%2Freview"
+      },
+      "expected": {
+        "method": "POST",
+        "path": "/api/auth/signin/email",
+        "query": "callbackUrl=%2Freview",
+        "public_origin": "https://app.example",
+        "host": "app.example",
+        "public_url": "https://app.example/api/auth/signin/email?callbackUrl=%2Freview",
+        "is_sentinel": false,
+        "auth_links": {
+          "provider": "email",
+          "signin_url": "https://app.example/api/auth/signin/email",
+          "callback_url": "https://app.example/api/auth/callback/email",
+          "magic_link_url": "https://app.example/api/auth/callback/email?token=tok123&email=user%40app.example"
+        }
+      }
+    },
+    {
+      "id": "two_host_preservation_secondary_host",
+      "description": "Two-product single-process server: request addressed to alt.example emits links on alt.example and never crosses to app.example.",
+      "inputs": {
+        "method": "GET",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "x-forwarded-host": "alt.example",
+          "host": "127.0.0.1:3000"
+        },
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/callback/google?code=oauth-code&state=state-1"
+      },
+      "expected": {
+        "method": "GET",
+        "path": "/api/auth/callback/google",
+        "query": "code=oauth-code&state=state-1",
+        "public_origin": "https://alt.example",
+        "host": "alt.example",
+        "public_url": "https://alt.example/api/auth/callback/google?code=oauth-code&state=state-1",
+        "is_sentinel": false,
+        "auth_links": {
+          "provider": "google",
+          "signin_url": "https://alt.example/api/auth/signin/google",
+          "callback_url": "https://alt.example/api/auth/callback/google",
+          "magic_link_url": "https://alt.example/api/auth/callback/google?code=oauth-code&state=state-1"
+        }
+      }
+    },
+    {
+      "id": "host_header_fallback_when_forwarded_absent",
+      "description": "When X-Forwarded-Host is absent, a listed Host header resolves to https://<host>.",
+      "inputs": {
+        "method": "GET",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "host": "alt.example"
+        },
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/signin/apple?callbackUrl=%2Fhome"
+      },
+      "expected": {
+        "method": "GET",
+        "path": "/api/auth/signin/apple",
+        "query": "callbackUrl=%2Fhome",
+        "public_origin": "https://alt.example",
+        "host": "alt.example",
+        "public_url": "https://alt.example/api/auth/signin/apple?callbackUrl=%2Fhome",
+        "is_sentinel": false,
+        "auth_links": {
+          "provider": "apple",
+          "signin_url": "https://alt.example/api/auth/signin/apple",
+          "callback_url": "https://alt.example/api/auth/callback/apple",
+          "magic_link_url": "https://alt.example/api/auth/callback/apple?state=apple-state"
+        }
+      }
+    },
+    {
+      "id": "forged_host_header_maps_to_sentinel",
+      "description": "Forged Host header with no matching X-Forwarded-Host maps to https://unlisted-host.invalid instead of leaking or echoing the attacker host.",
+      "inputs": {
+        "method": "POST",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "host": "evil.example"
+        },
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/signin/email?callbackUrl=%2F"
+      },
+      "expected": {
+        "method": "POST",
+        "path": "/api/auth/signin/email",
+        "query": "callbackUrl=%2F",
+        "public_origin": "https://unlisted-host.invalid",
+        "host": "unlisted-host.invalid",
+        "public_url": "https://unlisted-host.invalid/api/auth/signin/email?callbackUrl=%2F",
+        "is_sentinel": true,
+        "auth_links": {
+          "provider": "email",
+          "signin_url": "https://unlisted-host.invalid/api/auth/signin/email",
+          "callback_url": "https://unlisted-host.invalid/api/auth/callback/email",
+          "magic_link_url": "https://unlisted-host.invalid/api/auth/callback/email?token=tok-forged"
+        }
+      }
+    },
+    {
+      "id": "forged_host_header_overridden_by_listed_forwarded_host",
+      "description": "When the reverse proxy sets a listed X-Forwarded-Host, a forged or internal Host header is ignored.",
+      "inputs": {
+        "method": "GET",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "x-forwarded-host": "app.example",
+          "host": "evil.example"
+        },
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/callback/email?token=tok123&email=user%40app.example"
+      },
+      "expected": {
+        "method": "GET",
+        "path": "/api/auth/callback/email",
+        "query": "token=tok123&email=user%40app.example",
+        "public_origin": "https://app.example",
+        "host": "app.example",
+        "public_url": "https://app.example/api/auth/callback/email?token=tok123&email=user%40app.example",
+        "is_sentinel": false,
+        "auth_links": {
+          "provider": "email",
+          "signin_url": "https://app.example/api/auth/signin/email",
+          "callback_url": "https://app.example/api/auth/callback/email",
+          "magic_link_url": "https://app.example/api/auth/callback/email?token=tok123&email=user%40app.example"
+        }
+      }
+    },
+    {
+      "id": "unlisted_host_maps_to_sentinel",
+      "description": "Unlisted forwarded and Host headers map deterministically to the sentinel host unlisted-host.invalid.",
+      "inputs": {
+        "method": "GET",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "x-forwarded-host": "staging.example",
+          "host": "staging.example"
+        },
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/callback/email?token=tok456"
+      },
+      "expected": {
+        "method": "GET",
+        "path": "/api/auth/callback/email",
+        "query": "token=tok456",
+        "public_origin": "https://unlisted-host.invalid",
+        "host": "unlisted-host.invalid",
+        "public_url": "https://unlisted-host.invalid/api/auth/callback/email?token=tok456",
+        "is_sentinel": true,
+        "auth_links": {
+          "provider": "email",
+          "signin_url": "https://unlisted-host.invalid/api/auth/signin/email",
+          "callback_url": "https://unlisted-host.invalid/api/auth/callback/email",
+          "magic_link_url": "https://unlisted-host.invalid/api/auth/callback/email?token=tok456"
+        }
+      }
+    },
+    {
+      "id": "missing_headers_with_configured_hosts_maps_to_sentinel",
+      "description": "Missing X-Forwarded-Host and Host headers never fall back to the loopback bind address when configured_hosts is non-empty.",
+      "inputs": {
+        "method": "POST",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {},
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/signin/email"
+      },
+      "expected": {
+        "method": "POST",
+        "path": "/api/auth/signin/email",
+        "query": null,
+        "public_origin": "https://unlisted-host.invalid",
+        "host": "unlisted-host.invalid",
+        "public_url": "https://unlisted-host.invalid/api/auth/signin/email",
+        "is_sentinel": true,
+        "auth_links": {
+          "provider": "email",
+          "signin_url": "https://unlisted-host.invalid/api/auth/signin/email",
+          "callback_url": "https://unlisted-host.invalid/api/auth/callback/email",
+          "magic_link_url": "https://unlisted-host.invalid/api/auth/callback/email"
+        }
+      }
+    },
+    {
+      "id": "forwarded_host_chain_case_and_port_normalized",
+      "description": "Comma-separated proxy chain, uppercase host, and explicit :443 port normalize cleanly to the canonical configured host while preserving POST and query.",
+      "inputs": {
+        "method": "POST",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "x-forwarded-host": "ALT.EXAMPLE:443, internal-proxy.local",
+          "host": "127.0.0.1:3000"
+        },
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/signin/google?prompt=select_account"
+      },
+      "expected": {
+        "method": "POST",
+        "path": "/api/auth/signin/google",
+        "query": "prompt=select_account",
+        "public_origin": "https://alt.example",
+        "host": "alt.example",
+        "public_url": "https://alt.example/api/auth/signin/google?prompt=select_account",
+        "is_sentinel": false,
+        "auth_links": {
+          "provider": "google",
+          "signin_url": "https://alt.example/api/auth/signin/google",
+          "callback_url": "https://alt.example/api/auth/callback/google",
+          "magic_link_url": "https://alt.example/api/auth/callback/google?prompt=select_account"
+        }
+      }
+    },
+    {
+      "id": "authority_injection_rejected_to_sentinel",
+      "description": "Malformed userinfo/authority injection in X-Forwarded-Host is rejected and maps to the sentinel host.",
+      "inputs": {
+        "method": "GET",
+        "bind_url": "http://127.0.0.1:3000",
+        "headers": {
+          "x-forwarded-host": "app.example@evil.example",
+          "host": "127.0.0.1:3000"
+        },
+        "configured_hosts": [
+          "app.example",
+          "alt.example"
+        ],
+        "path_and_query": "/api/auth/callback/apple?state=s1"
+      },
+      "expected": {
+        "method": "GET",
+        "path": "/api/auth/callback/apple",
+        "query": "state=s1",
+        "public_origin": "https://unlisted-host.invalid",
+        "host": "unlisted-host.invalid",
+        "public_url": "https://unlisted-host.invalid/api/auth/callback/apple?state=s1",
+        "is_sentinel": true,
+        "auth_links": {
+          "provider": "apple",
+          "signin_url": "https://unlisted-host.invalid/api/auth/signin/apple",
+          "callback_url": "https://unlisted-host.invalid/api/auth/callback/apple",
+          "magic_link_url": "https://unlisted-host.invalid/api/auth/callback/apple?state=s1"
+        }
+      }
+    }
+  ],
+  "provider_vectors": [
+    {
+      "id": "no_providers_configured",
+      "description": "When no provider credentials are configured, no sign-in provider is enabled.",
+      "credentials": {
+        "email": false,
+        "google": false,
+        "apple": false
+      },
+      "expected_enabled_providers": []
+    },
+    {
+      "id": "email_only_configured",
+      "description": "Only email is enabled when only email credentials are configured.",
+      "credentials": {
+        "email": true,
+        "google": false,
+        "apple": false
+      },
+      "expected_enabled_providers": [
+        "email"
+      ]
+    },
+    {
+      "id": "email_and_google_configured",
+      "description": "Email and Google are enabled; unconfigured Apple is hidden.",
+      "credentials": {
+        "email": true,
+        "google": true,
+        "apple": false
+      },
+      "expected_enabled_providers": [
+        "email",
+        "google"
+      ]
+    },
+    {
+      "id": "all_three_providers_configured",
+      "description": "All three providers (email, google, apple) are enabled when all credentials are configured.",
+      "credentials": {
+        "email": true,
+        "google": true,
+        "apple": true
+      },
+      "expected_enabled_providers": [
+        "email",
+        "google",
+        "apple"
+      ]
+    },
+    {
+      "id": "oauth_only_without_email",
+      "description": "Google and Apple are enabled while unconfigured email is hidden.",
+      "credentials": {
+        "email": false,
+        "google": true,
+        "apple": true
+      },
+      "expected_enabled_providers": [
+        "google",
+        "apple"
+      ]
+    }
+  ],
+  "_source": "constraint specs/golden/public_origin_auth.json @ 20bdaad (vendored; refresh from that repo, do not edit here)"
+}

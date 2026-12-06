@@ -65,21 +65,6 @@
       "reference": null
     },
     {
-      "id": "cohort:icu:c-c1c712e5af6d:v1",
-      "origin": "mdx:6a4ac0ceb04b829f01adad7874d7c10f",
-      "discipline": "icu",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Under PACSA, a single normal troponin allows safe discharge only if symptoms resolved >[___] before the blood draw.",
-      "back": "6 hours",
-      "context": "The Australasian Chest Pain Algorithm (PACSA) uses high-sensitivity troponin to risk-stratify ED chest pain.\n\nIf symptoms are recent (<6 h), either repeat the troponin at 1-3 h (according to the local accelerated protocol) or admit for serial sampling.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
-      "reference": null
-    },
-    {
       "id": "cohort:icu:c-c21cdeb4bedd:v1",
       "origin": "mdx:07aba8d3f02e052c6b9284e07e806b7d:blank-0",
       "discipline": "icu",

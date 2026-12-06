@@ -20,6 +20,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-2095fed9caa5:v1",
+      "origin": "mdx:88999c186fb45a156223cada782fe0ab:blank-0",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Epiglottitis is classically caused by [___] — rare now due to vaccination; child is toxic, drooling, in tripod posture.",
+      "back": "Hib",
+      "context": "Hib epiglottitis was once common in 2-7 year olds but has been nearly eliminated by routine Hib vaccination. Now consider it in unvaccinated children, immigrants, and unusual organisms (Group A Strep, S. aureus).\n\nTripod posture (sitting forward with neck extended, mouth open) optimises airway patency in the face of supraglottic obstruction.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-85c6bf5a533b",
+      "variantIndex": 0,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-20c2ebe1e191:v1",
       "origin": "mdx:d03524e5e7f6545646ffc8d502235264:blank-0",
       "discipline": "paeds",
@@ -171,6 +186,21 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-f62d7596d75c",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-22b7117e22fe:v1",
+      "origin": "mdx:8eb6e4a4e86e4e50bf2f43ab308d116d:blank-0",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Two serious complications of osteomyelitis are spread to the adjacent joint causing [___], and limb-length discrepancy from damage to the adjacent growth plate.",
+      "back": "septic arthritis",
+      "context": "Untreated or chronic osteomyelitis spreads to the neighbouring joint and damages the adjacent growth plate, so a delayed presentation risks both an infected joint and a future limb-length problem.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-3e86b09fc6e0",
+      "variantIndex": 0,
       "reference": null
     },
     {
@@ -579,6 +609,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-28e31c9f0727:v1",
+      "origin": "mdx:abbdd9ff5e087db251a0b26564b8b478",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Secondary-survey history in trauma uses the [___] mnemonic.",
+      "back": "AMPLE",
+      "context": "AMPLE is the secondary-survey history mnemonic: Allergies, Medications, Past history, Last meal, Events/environment (mechanism and prehospital care).\n\nIt belongs after the primary survey unless the child is too unstable — then you gather what you can from bystanders and paramedics while resuscitating.\n\nMechanism and prehospital treatments often arrive twice: in AT-MIST and again in AMPLE Events — redundancy is intentional so nothing is lost.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-28e3c332a3ce:v1",
       "origin": "mdx:a5049c337527276cc5387963dfea4e00:blank-1",
       "discipline": "paeds",
@@ -680,6 +725,21 @@
       "complexity": 1,
       "importance": 2,
       "variantGroup": "cohort:paeds:g-f6e72399dd4c",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-2a8714ac6095:v1",
+      "origin": "mdx:f636cfebe8fd30d1733cbd9393d70d4d",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "SCFE in a young or slim child prompts investigation for an underlying [___] cause.",
+      "back": "endocrine",
+      "context": "A slip before puberty, or in a child who is not overweight, is not ordinary SCFE — it points at an endocrine cause weakening the physis.\n\nHypothyroidism, growth hormone deficiency, panhypopituitarism and renal osteodystrophy all do it. So an atypical slip earns thyroid function and a renal panel, not just a pin.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-2c50ed52a3c7",
       "variantIndex": null,
       "reference": null
     },

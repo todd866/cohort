@@ -18,7 +18,9 @@ import { createHash } from 'node:crypto';
 import type { GeneratedCard } from '@/lib/card-generator';
 import { classifyCardProvenance } from './rights-provenance';
 import {
-  assignDiscipline,
+  assessmentSourceMarker,
+  assignMirrorDiscipline,
+  type MirrorDisciplineRule,
   COHORT_DISCIPLINES,
   COHORT_MODULE_ROTATION,
   sharedWordRuns,
@@ -74,6 +76,8 @@ export interface MirrorCardDecisionInput {
   /** Repo-relative MDX path the card was parsed from. */
   sourcePath: string;
   frontmatterSource: string | null;
+  frontmatter?: Readonly<Record<string, unknown>>;
+  disciplineRules?: readonly MirrorDisciplineRule[];
   /** The content/modules/<slug>/ folder, when the file lives in the discipline tree. */
   folderDiscipline: string | null;
   /** Blocking card-quality findings (validator errors, blocking warnings, context caps). */
@@ -107,15 +111,17 @@ export function decideMirrorCard(input: MirrorCardDecisionInput): MirrorCardDeci
     frontmatterSource: input.frontmatterSource,
   });
   if (rights.provenance === 'import') reasons.push(`import: ${rights.reason}`);
+  const assessment = assessmentSourceMarker(input.sourcePath, input.frontmatter?.cite);
+  if (assessment) reasons.push(`import: USyd assessment source "${assessment}"`);
   if (ASSESSMENT_ROTATIONS.has(card.rotation) || card.topics.some((t) => ASSESSMENT_HEADING.test(t))) {
     reasons.push('USyd assessment material');
   }
 
   const folder = input.folderDiscipline && DISCIPLINES.has(input.folderDiscipline)
     ? (input.folderDiscipline as CohortDiscipline) : null;
-  const discipline = folder ?? assignDiscipline({
-    modulesAttr: (card.moduleNodes ?? []).map((n) => n.split('/').pop()).join(','),
-    rotation: card.rotation,
+  const discipline = assessment ? null : folder ?? assignMirrorDiscipline({
+    kind: 'card', path: input.sourcePath, rotation: card.rotation, moduleNodes: card.moduleNodes,
+    topics: card.topics, frontmatter: input.frontmatter, rules: input.disciplineRules,
   }).discipline;
   if (!discipline) reasons.push('no discipline');
 
@@ -211,6 +217,10 @@ export interface PublicMirrorCard {
 const sha = (value: string) => createHash('sha256').update(value).digest('hex');
 const OPAQUE_STABLE_ID = /^mdx:[0-9a-f]{32}(?::blank-\d+)?$/;
 
+export function mirrorCardOrigin(stableId: string): string {
+  return OPAQUE_STABLE_ID.test(stableId) ? stableId : `md3:${sha(stableId).slice(0, 16)}`;
+}
+
 export function toPublicCard(
   card: GeneratedCard & { stableId: string },
   discipline: CohortDiscipline,
@@ -219,7 +229,7 @@ export function toPublicCard(
   const openImage = card.imageUrl && options.isOpenFigure(card.imageUrl) ? card.imageUrl : null;
   return {
     id: `cohort:${discipline}:c-${sha(card.stableId).slice(0, 12)}:v1`,
-    origin: OPAQUE_STABLE_ID.test(card.stableId) ? card.stableId : `md3:${sha(card.stableId).slice(0, 16)}`,
+    origin: mirrorCardOrigin(card.stableId),
     discipline,
     cardType: 'cloze',
     sourceComponent: card.sourceComponent,

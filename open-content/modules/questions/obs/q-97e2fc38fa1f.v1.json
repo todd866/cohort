@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:obs:q-97e2fc38fa1f:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "PPH",
+    "4 T's",
+    "causes"
+  ],
+  "questionType": "recall",
+  "difficulty": "easy",
+  "stem": "The '4 T's' describe causes of postpartum haemorrhage.\n\nWhat is the MOST common cause, accounting for approximately 70% of cases?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Temperature - infection",
+      "isCorrect": false,
+      "explanation": "There is no fifth T for temperature; the four causes are Tone, Trauma, Tissue, and Thrombin. Atony is by far the most common."
+    },
+    {
+      "label": "B",
+      "text": "Thrombin - coagulopathy",
+      "isCorrect": false,
+      "explanation": "Coagulopathy (inherited, acquired, dilutional) accounts for ~1% of cases — the rarest of the four; atony dominates at ~70%."
+    },
+    {
+      "label": "C",
+      "text": "Tissue - retained placenta",
+      "isCorrect": false,
+      "explanation": "Retained placental fragments contribute ~10% of cases by preventing uterine contraction; less common than primary atony, which accounts for ~70%."
+    },
+    {
+      "label": "D",
+      "text": "Trauma - genital tract lacerations",
+      "isCorrect": false,
+      "explanation": "Trauma is less common than atony overall, but may coexist with it. Do not wait to exclude one cause completely before assessing another."
+    },
+    {
+      "label": "E",
+      "text": "Tone - uterine atony",
+      "isCorrect": true,
+      "explanation": "Inadequate uterine contraction is the most common cause. Assess and treat tone while the team continues resuscitation and evaluates other causes."
+    }
+  ],
+  "context": "The four Ts organise cause assessment: tone, trauma, tissue and thrombin. Atony is the most common cause; quoted proportions are approximate and causes can coexist.\n\nResuscitation, escalation and cause-directed assessment proceed together. Reassess the response rather than treating the mnemonic as four mutually exclusive diagnoses.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:97e2fc38fa1fd178",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-pph"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "715b90b2a87b9252ad32d27b34d911dd94a5f93bc8b9027db74a1e3fb81f19e4"
+    }
+  }
+}

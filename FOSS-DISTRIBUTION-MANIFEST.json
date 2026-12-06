@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "boundaryPolicy": "foss/distribution-policy.json",
-  "boundaryPolicySha256": "43c751d7a3e3a220263f6709950d3e82ca4e4c117472fec9c3c197abcd9b3efd",
-  "reviewedPathsSha256": "3fe2cd7588527a6d405e9705e2193e7b8125534de87e91127af7170db9391518",
-  "fileCount": 3001,
-  "totalBytes": 266710042,
+  "boundaryPolicySha256": "5870fb097b96233ce64ae0844b630161a2a905faaa89f7ce2ff3f55a4110fb28",
+  "reviewedPathsSha256": "036b4c0ed8e7680886ca248746c7a2e52a4641b0219ca30c664fba716926a568",
+  "fileCount": 2966,
+  "totalBytes": 266910383,
   "files": [
     {
       "path": ".env.example",
@@ -120,15 +120,15 @@
     },
     {
       "path": "foss/distribution-paths.txt",
-      "bytes": 159718,
-      "sha256": "3fe2cd7588527a6d405e9705e2193e7b8125534de87e91127af7170db9391518",
+      "bytes": 157298,
+      "sha256": "036b4c0ed8e7680886ca248746c7a2e52a4641b0219ca30c664fba716926a568",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "foss/distribution-policy.json",
       "bytes": 372370,
-      "sha256": "43c751d7a3e3a220263f6709950d3e82ca4e4c117472fec9c3c197abcd9b3efd",
+      "sha256": "5870fb097b96233ce64ae0844b630161a2a905faaa89f7ce2ff3f55a4110fb28",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -2878,8 +2878,8 @@
     },
     {
       "path": "open-content/modules/cards-release-v1.json",
-      "bytes": 304568,
-      "sha256": "b1e8fbcf8c9068f32d4bce98eabed3b70499a7cc7c0e6e23c8f845dfe3b19433",
+      "bytes": 323518,
+      "sha256": "f4cc7f169d611d922c615cb7772bfafb9c454b265b8b40d47b9057462271535e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -2941,8 +2941,8 @@
     },
     {
       "path": "open-content/modules/cards/anatomy/8.json",
-      "bytes": 8058,
-      "sha256": "a220d8632a2b6849764ec183fe66478f87a8803dcc4344157a24594cd476b334",
+      "bytes": 8654,
+      "sha256": "39e5e7b4aa7fb525e1532cb9b9832087f9785b257c0a6c66021e9fd433d5ced4",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -2996,6 +2996,13 @@
       "licence": "CC-BY-4.0"
     },
     {
+      "path": "open-content/modules/cards/em/7.json",
+      "bytes": 805,
+      "sha256": "d2c67a107eb13d2bd1fdebf95650e18e2cb4e587578bba0aabd1d9ea8094750a",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
       "path": "open-content/modules/cards/gynae/0.json",
       "bytes": 1175,
       "sha256": "ebbbf0456ea252525c9de4e152ef3a7492e57883281578e166eb9645f33ce9a7",
@@ -3017,16 +3024,23 @@
       "licence": "CC-BY-4.0"
     },
     {
+      "path": "open-content/modules/cards/gynae/3.json",
+      "bytes": 760,
+      "sha256": "af576915f443d58bd4cab16b0bcbb66c41c7b69d1f3535624a296a8fd2a8143a",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
       "path": "open-content/modules/cards/gynae/4.json",
-      "bytes": 1055,
-      "sha256": "ef28ff71101acb7fcdc45a5056c7b6ed1a3e3664cc1f15b729d45722a406f30b",
+      "bytes": 1654,
+      "sha256": "7e1f05deb61ed0e69844c4917cb3c080608aafffda8fd7ecad54654e61740281",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/gynae/5.json",
-      "bytes": 2132,
-      "sha256": "40926f8d2bca1d5fb6abc6901d004c2f9ed2d11fca0652376e3eb47a1bcdbf4e",
+      "bytes": 3864,
+      "sha256": "d7f4edf71b35c42a7887d9a0d157f6474548e880005a493c1efe1439e68f6718",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3034,6 +3048,13 @@
       "path": "open-content/modules/cards/gynae/6.json",
       "bytes": 1453,
       "sha256": "0833d06efc65f7cc48226ca9cc2545643158da0551aef37cb2cb5479b08ef906",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/cards/gynae/7.json",
+      "bytes": 807,
+      "sha256": "062e26d2b1a3c01c4e26a39c04a38def47e55d406ee8226226c72c441da77e2c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3081,22 +3102,22 @@
     },
     {
       "path": "open-content/modules/cards/icu/0.json",
-      "bytes": 22755,
-      "sha256": "8d899b0799575e38eef0dfdb8a9f5bb88ef0fa87c6fd8c099b783cdf8e4ebf85",
+      "bytes": 22072,
+      "sha256": "b043549e4a80241a0d12442b8bb7a52898d7879b2afe342f86d8fa93c6a13943",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/icu/1.json",
-      "bytes": 31240,
-      "sha256": "3bc95d72dddf0de050988fa573a088e364d1aec9e7a9dee0334a168ee2e7f94b",
+      "bytes": 29618,
+      "sha256": "4a16f4b8d3fe62f7c2f3a0bd151e3849cc820764b4adbf409cdec3030ab696a6",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/icu/2.json",
-      "bytes": 21649,
-      "sha256": "f51439e764dd3b3d186890c6bef9702187a2b30cc8a1ca951864c87a19cff208",
+      "bytes": 21032,
+      "sha256": "c1485faf389b923fec99f115dd1dfd6d0aeefcf000d3e28d5250a9fa24d79bde",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3109,36 +3130,36 @@
     },
     {
       "path": "open-content/modules/cards/icu/4.json",
-      "bytes": 21196,
-      "sha256": "2a9e244aa2fa26429b74d309da96e6c30ee77d0b618908007269f04a28ee2fc2",
+      "bytes": 21104,
+      "sha256": "a8a45aeb5b48dbf9b408dd5eee0d93b85070181ed9b23cb487ec06f3c0cc175f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/icu/5.json",
-      "bytes": 18113,
-      "sha256": "fd2bc119a1e2b6724baf3674fba072f961174d4c3f1b11ec8a1acfe6a14e3e9f",
+      "bytes": 17199,
+      "sha256": "960b54a5b39ea207ac4231e2285861a9e6e7b140276d2b4f9e0cca027c33aadf",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/icu/6.json",
-      "bytes": 23056,
-      "sha256": "70eb2ad8927b3cadc66906bca0526c49055a385c0a24f56f67d6a5c7c8626276",
+      "bytes": 21422,
+      "sha256": "06a72bfaad7ced3cabf5e0e7362ed6db78e9fe2de818c1859f7838658062e52f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/icu/7.json",
-      "bytes": 21856,
-      "sha256": "416795a4a7b05fe534606a05bf747b0c76ac2727b25e9006a5ea125a2a2ddd06",
+      "bytes": 21128,
+      "sha256": "1efa4655da274ba1a1766e8376d5ce58a0fa56f01e0359c7d8a6496adf0973bc",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/icu/8.json",
-      "bytes": 16836,
-      "sha256": "58e064f68d40d516315c2f9462b15479c05223a0d5b527aace18d208be44d883",
+      "bytes": 16008,
+      "sha256": "b4f299a65dacb581cda9a768dd53dbf8c6625eeb92092d4170b78214cc1ffc90",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3151,22 +3172,22 @@
     },
     {
       "path": "open-content/modules/cards/icu/a.json",
-      "bytes": 16502,
-      "sha256": "1c92ae2e5aa6f8e0d3f61c24a9966cbb50e6972df439ce7532441f2bd580bc9a",
+      "bytes": 17118,
+      "sha256": "7070add5516fc2399aded430d267f6cdca2eb7af163f36f73d3578590ce1312f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/icu/b.json",
-      "bytes": 21502,
-      "sha256": "6291dee6bf0b588f89ef826319cee2415bc511ab8ebf542e6ac5c19629da7476",
+      "bytes": 22143,
+      "sha256": "5462ec5bf0680d9f101966b3b52b9f6941b42937a4ad067e8fa1d50f004a6d8c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/icu/c.json",
-      "bytes": 31218,
-      "sha256": "faadce5afe6e11a965a5ff690ef10bbd0eedfbdafd8f9f2a34f20073dd4500e9",
+      "bytes": 30454,
+      "sha256": "a93729d2720095b3038c317fee782040f6dd2a65a504886f6d1c312546197ba3",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3179,8 +3200,8 @@
     },
     {
       "path": "open-content/modules/cards/icu/e.json",
-      "bytes": 22925,
-      "sha256": "40ea5d6039d845df6ad2ef9f1129a48fc0eb40d1e612f920e69e721aefdd0a57",
+      "bytes": 22242,
+      "sha256": "a8aae9135ef1eaa2521b66f9a8c7db0afbd0f2901c32e56e76bc7cfa6d9cc636",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3193,232 +3214,232 @@
     },
     {
       "path": "open-content/modules/cards/obs/0.json",
-      "bytes": 16987,
-      "sha256": "9692e43392c4d9311d879948076be8f11235ac848a291781a7285515447d2d1e",
+      "bytes": 17832,
+      "sha256": "48db73f13610754026ad3eaa2e7091ae065c6acd7e18440132b3212f1e9e92c0",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/1.json",
-      "bytes": 21573,
-      "sha256": "ae7338dba580c4d3267aa0f8286975affa058b96609f83a885e09c9d78dc3c74",
+      "bytes": 24593,
+      "sha256": "ae644639fe8370a6739511f9d7bfba9086ed5c6607920e19725daaf856fc03cc",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/2.json",
-      "bytes": 24452,
-      "sha256": "1a865e33cfd5dd109e0eb06cb79e37f2e31c58ba2078bc1ce08c13b55fe6a0eb",
+      "bytes": 27372,
+      "sha256": "906eeff2b9111f41d42815531e3da4d3d504aea693bc6ec89f7edd1094cdcab1",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/3.json",
-      "bytes": 26153,
-      "sha256": "2c4a34afc3fe4660bcd64a81e80ade01951f46c693cfc26606a76025e5633ca7",
+      "bytes": 26899,
+      "sha256": "bf21caa21f536d810abd7dedb7723f5d0af3176ad6d5aaa423b13756a8ea5afd",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/4.json",
-      "bytes": 13793,
-      "sha256": "9bb4cffaf35e1fd680f14dca3c625a75f3e8b7cfb507111859c8ab8e309050bc",
+      "bytes": 16248,
+      "sha256": "6c38e43be20fd696ab5824d76297f08d5f1c07f51883ba16e403f14fbfdba199",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/5.json",
-      "bytes": 28884,
-      "sha256": "3d4b5a19b33073993c5fd0fe2fc84e891c135bf8ff71415626ffba731c480b5b",
+      "bytes": 33078,
+      "sha256": "f910b4185642ba41b245723b586a1ff286874162c02d5374b8b8c760870aed4b",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/6.json",
-      "bytes": 26873,
-      "sha256": "62bbad7f285ffea5a91b8ed74ff55583e95f5635a83760caaa8dd4b3e8b3c4b8",
+      "bytes": 31441,
+      "sha256": "c49e4cf292c2d8190711f492fb403e7a1d5eb990b8448d6fe9e4a8c3eb4cb375",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/7.json",
-      "bytes": 23867,
-      "sha256": "ba2d62b986e216e7741d1ea3b38ae67c3b469cd03e33f286ab0273ee10cf1537",
+      "bytes": 29711,
+      "sha256": "975393dd8bc1cd80c660741486e641a1de835f9c30ee8724d2319255f1848b54",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/8.json",
-      "bytes": 17620,
-      "sha256": "da589e6e624e12076ed731114e2c696cb63566b8da81f72711aed025f2dc45e6",
+      "bytes": 21930,
+      "sha256": "8c28237cb6c56a33ee8130919935a8a2184e2235b8cffa4ea9c2b0bb037eefaa",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/9.json",
-      "bytes": 25213,
-      "sha256": "5ae1e704c30c00a40b2057953ec5129ce49b7f25481ffe6698f08a3d42f30b4e",
+      "bytes": 29421,
+      "sha256": "c031ebad0a52e5444cf975fb15da10566c4d018903904e244664406ca7d40e97",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/a.json",
-      "bytes": 35312,
-      "sha256": "1c52dc5d450a2d04836387942cda7ebdf4b0afed8e0237b0f264cf97f4e15adc",
+      "bytes": 36721,
+      "sha256": "7f9a3984eb556565b9f3b72c05926739e2fa69f4c78da20a694e5de9b465fbe3",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/b.json",
-      "bytes": 26957,
-      "sha256": "b1ab2fed2307b54d6da46fe00fccbf6a1d66622843a6fde186ba7fdd8b683732",
+      "bytes": 27763,
+      "sha256": "efc41ce6e1c4e909c08ca0198b333371371107a8ba251460087b3f99bf2f59ae",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/c.json",
-      "bytes": 21007,
-      "sha256": "f41fcffafa5342e9ab095d3f1b651242ffc2dde9b82bf642b79779217e10e1da",
+      "bytes": 21762,
+      "sha256": "2c0d7f9b460af215ca3a2d65263ac414a6213bcbce5c313d24c6c3d52d519b0d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/d.json",
-      "bytes": 23340,
-      "sha256": "c25b9bb6981c5c7df5271598674ea73e38b37f44a3409ea0ef90c440c461c4bf",
+      "bytes": 26944,
+      "sha256": "68cd1c22b60cad11cdb2408b01819cba652d115556ff160fc471373a0364be0e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/e.json",
-      "bytes": 21452,
-      "sha256": "dba68f9941ad9afc9b902ba6ab83751b69d81115463d1430040f62d4d24eb61c",
+      "bytes": 25637,
+      "sha256": "9e5ba60efcf7b2cebf65b454d352644d270fab61fc1e07dc86280b4c7512104e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/obs/f.json",
-      "bytes": 27649,
-      "sha256": "8c7f0866cdd5388ded44cf67bf0b9fce22a79e14c787b3e687ffc15cff136bc1",
+      "bytes": 31727,
+      "sha256": "a2b7d2114567a1f789af3fb3c0def4e830e51a778647b5055931526e475ca8de",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/0.json",
-      "bytes": 59520,
-      "sha256": "607bf3a0f5903d5ecbda901c3ee1df382bdb2e9ca773506548e32673df96e3d1",
+      "bytes": 65250,
+      "sha256": "caa9626fe98991da02887c4aab4fe6cb77fd8b03c6715bb7deca0b6c8081e8a3",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/1.json",
-      "bytes": 73839,
-      "sha256": "1108493e8d235be34368632a9f9b3ece515dc18c9fa06785583fc65b104b4a54",
+      "bytes": 74859,
+      "sha256": "c4917c7aeae60329fcf8d36ebe3f89c8609cc2bf2f5d5eede7efc1d7c6b1a3bb",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/2.json",
-      "bytes": 65694,
-      "sha256": "6dcfd2583c4a1c5c5f19bd1d1cbd6ddd0f7315c654a95ec308840e2c8ff9147c",
+      "bytes": 69113,
+      "sha256": "49e3ef7e131e51d5c3db6a456ac354b75e36e6f18552f204e494d9fe7705d7ea",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/3.json",
-      "bytes": 60793,
-      "sha256": "d1b42582497e5a697c05fb177dbfcb09ecdb8b5b1548f738405ced8b0c755985",
+      "bytes": 64568,
+      "sha256": "85d266cebb24a8b7359b7185d9b4d37351efaf4157785d96e5593f5d5cb01e9d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/4.json",
-      "bytes": 69804,
-      "sha256": "23db04c8a84075af2a6c9c2e532695f07ac3dfd01b638ad80e5f58eb29e4bf67",
+      "bytes": 73084,
+      "sha256": "278ca4106a79ec7b8c49bb1d0b8e30df8a79f8d38e9d16e2fa3a3cde3ad46c77",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/5.json",
-      "bytes": 60574,
-      "sha256": "e749a323ec29abc81bb057a4c6924228983e2a8055de9bef71c01510cfd3e2e1",
+      "bytes": 64750,
+      "sha256": "2ad96add7785ee7b2521d6ca849f1e970b3456d10f0fc27b59e463c46481e72d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/6.json",
-      "bytes": 51696,
-      "sha256": "c2703db20af67e4f0ed7a27ac721da3dc6f99bb12f3715d30403c0eea88bec80",
+      "bytes": 59513,
+      "sha256": "870c85fecb760b45e35ce520f0b0235ddccc55fc6d49e21be7ae2c5af1d34483",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/7.json",
-      "bytes": 58203,
-      "sha256": "5a2674d0b71c82416b60d57d8745b79df686f474ed5a2259e6a896bd0549c827",
+      "bytes": 61759,
+      "sha256": "a18e0a3f963c7ec04f9715a7d3f1a2553723444cc81e14c670f8d82ce6635d46",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/8.json",
-      "bytes": 48695,
-      "sha256": "abeeecb34edd479739649019e50bd5a57592ae729be2b83d9c67a1271b16e883",
+      "bytes": 52339,
+      "sha256": "3f94748e15797184ecc8ed9b73af372ec2943fa420f772871cda7564cfebe3ca",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/9.json",
-      "bytes": 61536,
-      "sha256": "0ffba61f8dfc173e7e0588b8ebbad680da923c8067a508c949a5be3c2bf5c0c3",
+      "bytes": 63139,
+      "sha256": "ce6658d5aa19055dfab40e9d4909b2c9adfefb74375912d2987b5efde08c10bb",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/a.json",
-      "bytes": 60889,
-      "sha256": "de7b577eed4a7a776a3479adb180a147923dfd5c1dc39225ccaa8498b644d131",
+      "bytes": 62653,
+      "sha256": "ad9e957bffb03575945f9cb307d5ff3d8d57994cb354273e134020a0cc5f066d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/b.json",
-      "bytes": 57070,
-      "sha256": "93ef73e756807367337aaf1999696526949df28d55c97b6a0963fe45ca8bc677",
+      "bytes": 60420,
+      "sha256": "4385ed4720d1a65a1de83643029b29e26d1c777ee2bfc216f3a68c9b16e30d36",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/c.json",
-      "bytes": 56163,
-      "sha256": "1f14bafe6e926c01f3134533bfe484814b467fcdc3458fd4638b63297735a18d",
+      "bytes": 60116,
+      "sha256": "c9f5d76d2bd9da9b1c430ade38bce7f3cf69d3f463f373ec260a98fc05bd8e21",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/d.json",
-      "bytes": 47835,
-      "sha256": "f31aad31c7b7f2e78440185ef8cae862947ede5406bc5a06831d7319c9a8a377",
+      "bytes": 47987,
+      "sha256": "8dc83882ce2f913ea4dd38bbc2e03bd6bbaf9b7e9040906033fb94044503d432",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/e.json",
-      "bytes": 61685,
-      "sha256": "5fa3c3839a53431cb3faf76666ca38d2a974f1fe78d3c873b6e6ef25b9eb8bd1",
+      "bytes": 66979,
+      "sha256": "41cc8b4502e3898e30f6fb830904c30e8c46fd113e527e99524674bb3b59734e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/paeds/f.json",
-      "bytes": 62288,
-      "sha256": "062ff30286ea0781b93374f9c9c31f58d537793ab29d9bb9e15995b51859d2a0",
+      "bytes": 67027,
+      "sha256": "e8310bea90e735fe16460dbdc83fbe5beaa8d845f7c204f8cd73bcb9f02def2f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/psych/0.json",
-      "bytes": 4808,
-      "sha256": "d16bbc0d8c12734dbf432ad587c1e090300eeb33d698e958f13c05ce9db44035",
+      "bytes": 5461,
+      "sha256": "8c1c5d4906587fb2ede7d16c7cd58a78239377463431600807a8221c89be556f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3445,43 +3466,43 @@
     },
     {
       "path": "open-content/modules/cards/psych/4.json",
-      "bytes": 1842,
-      "sha256": "ee5a95afd7a0bae609fd493fac48d49e1cf5b9788250d22e9180aac852b31352",
+      "bytes": 2470,
+      "sha256": "709527445c61a1fb90ba099d16ec254d8605ac66eee770d0e8f342bfbaced22f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/psych/5.json",
-      "bytes": 4933,
-      "sha256": "5d9d1b4560ad96c7b67397830e92dc3d48fff9092413dcd248067a1549234c89",
+      "bytes": 6296,
+      "sha256": "ad1d3f016e899f946fb1fa5737894643c25a862ac6ca80377baaed78bfd9124a",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/psych/6.json",
-      "bytes": 3761,
-      "sha256": "aba6ebaa6c55d2e798e4f1310399ff45087da2f04f2bbffff73a210298e8010c",
+      "bytes": 4382,
+      "sha256": "798833297bc1f57d4d527dc222389ad09c6d842abeacc973e5b47239c3104d21",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/psych/7.json",
-      "bytes": 2955,
-      "sha256": "f0cff3023cef77d3dd937aacf6fe3352682e0970c6d7fb29bb7d28a9b9707801",
+      "bytes": 3606,
+      "sha256": "f75cd59df7e47c6ab6966dcfd2259219f4841a2e48c21c078ce723336510b169",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/psych/8.json",
-      "bytes": 3493,
-      "sha256": "fec92598a9ac53415d0e72d78782d9304fa2edd04be1668f36e84b2fd60b70a3",
+      "bytes": 4196,
+      "sha256": "22ce5478c02d2bc38bac2f853f98e044b7d367dbd4a1e20db49a3d5eb27c2e72",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/cards/psych/9.json",
-      "bytes": 2372,
-      "sha256": "3d0e6f60a1fcc3a81e710a5f4e7bd8646b58fac10a4b7725ef7bb6aefa3f5052",
+      "bytes": 3647,
+      "sha256": "6ccef3ca6dc6627ccc57931a9dd872d1db8842dd46b9add44d71a0a6deeb5fd8",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3494,8 +3515,8 @@
     },
     {
       "path": "open-content/modules/cards/psych/b.json",
-      "bytes": 3117,
-      "sha256": "8838fd66649c50e5f00d577edb763c2856434c350dbcfc86eae1e44a18a4a790",
+      "bytes": 3880,
+      "sha256": "4add06c2fc013141549016a76971a4f4afde245812c306072a62d2715d1de6e8",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3508,8 +3529,8 @@
     },
     {
       "path": "open-content/modules/cards/psych/d.json",
-      "bytes": 1483,
-      "sha256": "6bff7930ebd0ed17ac165787aae789cb8f350832c852b461379943d0a88a2964",
+      "bytes": 2833,
+      "sha256": "5b637c7acd8212872cad1db7d04feaf0a7f207890327d8d8aff911329e0edc12",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3522,8 +3543,8 @@
     },
     {
       "path": "open-content/modules/cards/psych/f.json",
-      "bytes": 3371,
-      "sha256": "1f42db06f852e4014851c7e06249b4db0e917e27513bf51820f93e5cf30fb7db",
+      "bytes": 4052,
+      "sha256": "2bf3e7c171b3c1fc493b6ba0cc91b7339dddf5eb3fde58977be3aa2ce76b9e62",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3566,6 +3587,13 @@
       "path": "open-content/modules/cards/surgery/d.json",
       "bytes": 1425,
       "sha256": "5be153db77cdbb1b4d4c2bf7442158ab4f63251801a7f8451bdceeb37c78d278",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/cards/surgery/e.json",
+      "bytes": 808,
+      "sha256": "c8385ef1872f400027080e972aed647a332200e4e2ed5f8eadc158e2a0034955",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3907,8 +3935,8 @@
     },
     {
       "path": "open-content/modules/questions/anaes/q-616dd1516485.v1.json",
-      "bytes": 2803,
-      "sha256": "8727d2bcb7095510c06052c8ab5113b8f1b8f175eada806b07c67467e37af301",
+      "bytes": 3144,
+      "sha256": "16459579ec844a09e3ff166031867d137e915139c2378294bbf7448d65b092a6",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3923,13 +3951,6 @@
       "path": "open-content/modules/questions/anaes/q-9d701b0991f2.v1.json",
       "bytes": 2783,
       "sha256": "0ecdfc932233e8e3778fafb68e330bd80ac36ef66b65d036529dcc9507218bfc",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/anaes/q-c0a45a110e0b.v1.json",
-      "bytes": 2717,
-      "sha256": "a7b04fb7471afb86445a892e76808889008e0454c2e1923845c99ce0722d12c0",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3955,9 +3976,16 @@
       "licence": "CC-BY-4.0"
     },
     {
+      "path": "open-content/modules/questions/cardio/q-c3a0ccd78154.v1.json",
+      "bytes": 2570,
+      "sha256": "af55eaa7e1b0c12f2c44eb81886d5ae19b85b322698e4e142925dbecef3d77e2",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
       "path": "open-content/modules/questions/cardio/q-f769a4f5cf12.v1.json",
-      "bytes": 2945,
-      "sha256": "81a9cbb4e977fb8f44992d8e64fc7a581fb59bf4b7a237d76c3f95cdbfa8470b",
+      "bytes": 3095,
+      "sha256": "1ea5744b63da6fddeba66ada5c74eaf8f31da2a6a18da579ec1532b4b352ecc7",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -3970,57 +3998,22 @@
     },
     {
       "path": "open-content/modules/questions/clinical-skills/q-4b45069a5cc6.v1.json",
-      "bytes": 3170,
-      "sha256": "a38ca7d161198c47f846971f617f8d7efc9776cf05767322aa44a7bdfbe729f2",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/clinical-skills/q-6300a55e40a8.v1.json",
-      "bytes": 2722,
-      "sha256": "d5e2256806705a0f2a47d74d3a8825bd6feb4263a21ff8c63919139a0959eaae",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/clinical-skills/q-997e64087e9a.v1.json",
-      "bytes": 3063,
-      "sha256": "4a7241b2b059234affe328fe4d405eff58d41a0d2be3b79b7f2e8d602d4b5c3c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/derm/q-6831a3607696.v1.json",
-      "bytes": 2559,
-      "sha256": "90d9420b6cd520d0e964d502c8a146f8145547b862b652817b123d13e29a645d",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/derm/q-7a0bb302ec36.v1.json",
-      "bytes": 2827,
-      "sha256": "ee03a0aa495659e8089b945628875f173a7861df2f5914c45fe0d5c9e4d174c7",
+      "bytes": 3195,
+      "sha256": "5d45fb152c230a19f53744b91c41f0cfa5b042779f019970c35ec99b711b4cea",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/derm/q-9424e51959b7.v1.json",
-      "bytes": 2598,
-      "sha256": "744b31b3a1e8efaf7d5900f4d4a39a68fdfda8aba29a0d9aac71eb1636a79c74",
+      "bytes": 2584,
+      "sha256": "0bccf50ecd17cb0adf8147e8df6d488f283618889af9285f53eac6b24d4f8558",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/derm/q-c259d8812082.v1.json",
-      "bytes": 2728,
-      "sha256": "1935d3f55b525dbe458820722b0462b7c037255a37fe9749745fbc46dc3e26c3",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/derm/q-c63b0236a4b4.v1.json",
-      "bytes": 2716,
-      "sha256": "8835ad94f443409e17d1e021393b710fe81e3d7000415841977d69efd81f15f3",
+      "bytes": 2718,
+      "sha256": "3c368336afa40e48fe0f7b40ebdcb426d7ba26d0d9deb994542d96f7df088750",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4040,22 +4033,15 @@
     },
     {
       "path": "open-content/modules/questions/em/q-10207d85187e.v1.json",
-      "bytes": 2857,
-      "sha256": "d94075149682a18f084762f7f1853ef920f1b32251fa33e6e4d3ce6a5e759f64",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/em/q-2c1a086ad9a5.v1.json",
-      "bytes": 2908,
-      "sha256": "4d49863839d6d2c2bd8e11f48f666a675197e78e77f096a7301faa7c8da94774",
+      "bytes": 2797,
+      "sha256": "f6d5171249422fe8e53e6b4a2ce800c4a7ea933f720f370df3d2a3d1d4362f92",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/em/q-3af4e12a1c35.v1.json",
-      "bytes": 2905,
-      "sha256": "0f27955712a2b4da822b7687c73b159b9724d5559a171491c1f924c4071369ee",
+      "bytes": 3014,
+      "sha256": "d8c67ecb92ff10d5b7bcd4469184c4341dcbfd0d64fcde0e1968de562bb9d0e0",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4068,8 +4054,8 @@
     },
     {
       "path": "open-content/modules/questions/em/q-5b80a9fb50c2.v1.json",
-      "bytes": 2832,
-      "sha256": "63adeb594d512ff9d1c423ce6a45d7c1d8235590b8ddc2984cb964b1f99fa265",
+      "bytes": 2919,
+      "sha256": "1bbf7c70cf343d9f0e8bdb12a4ad5f5eae724096d3a47ce870cc48dcf0146f4a",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4077,13 +4063,6 @@
       "path": "open-content/modules/questions/em/q-64ab23af47ee.v1.json",
       "bytes": 3276,
       "sha256": "1aaa56da11486aa6e27fbed5d27f28abb78238d39f147dbbd8b7b88bece339a5",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/em/q-6727d5f7c873.v1.json",
-      "bytes": 2892,
-      "sha256": "4c9896f80434afd5eba539e3cbbf2ef59de162f7144ce1f993102d8508207a1c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4110,8 +4089,8 @@
     },
     {
       "path": "open-content/modules/questions/em/q-9e5769028416.v1.json",
-      "bytes": 2262,
-      "sha256": "d65edcc1fa9005e9a0fc88b1d1513e8d7beafea1098591268eaa62fc503bef63",
+      "bytes": 2267,
+      "sha256": "13daaecde846ed1f1c35bf3087c0e14f5ed417e64073248dbc7af5e95b53e508",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4132,7 +4111,7 @@
     {
       "path": "open-content/modules/questions/em/q-aad4dc33d9c6.v1.json",
       "bytes": 3047,
-      "sha256": "1fea2c989c1917a315d6227b3a2f3225438de53a0ea9e61d4904dc852cbc32eb",
+      "sha256": "ae7bff6d96fe3e522b8824afc9521c62be6f82d0b7aaaa55b65095b0389ba726",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4159,8 +4138,8 @@
     },
     {
       "path": "open-content/modules/questions/em/q-c40588ff9655.v1.json",
-      "bytes": 2934,
-      "sha256": "cc2645ac770f688f54791d0455ca2bf946b54aabed7073c4bf1a0fadcd25dcd9",
+      "bytes": 3072,
+      "sha256": "bb349a66e17b022896ff88ab54b1c472a8347f10baf159f11c21d9da5f815dc5",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4173,8 +4152,8 @@
     },
     {
       "path": "open-content/modules/questions/em/q-f7110f16e0d2.v1.json",
-      "bytes": 2466,
-      "sha256": "84f5514932277ff7d456e61b6055b3cf4be0c3089fdd2c8c4c23a7db7986c15a",
+      "bytes": 2463,
+      "sha256": "90a027d2f2cd722be5585310dd11e12733d843028c60ce723808ccbd5848d558",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4200,44 +4179,16 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/endo/q-1b968d4d8939.v1.json",
-      "bytes": 3443,
-      "sha256": "b68f92772957c0f381878f0c7e49bf67fe91f22a79acc658b1450e35dd2205f9",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/endo/q-1d0fa177a5fc.v1.json",
-      "bytes": 3406,
-      "sha256": "49a9562f8568d0b9778f42ca468ebce20b1309d438416666294b8b168178a3ed",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/ent/q-602dcada2c3c.v1.json",
-      "bytes": 2661,
-      "sha256": "994fd80853c1f34a41c1938b5b4dea5af09b78c3e5714464838d8a33222c890c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/ent/q-bdd1301324b7.v1.json",
-      "bytes": 2742,
-      "sha256": "0fb5b0dd0d1a0b874d6e0bed5e43230dddb5a286f88f1e8bfafb9909215da00a",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/ent/q-e7fdb0e475a2.v1.json",
-      "bytes": 2613,
-      "sha256": "a8cb299273fd1f9a2083502821d1c955ac17c5f5b4b24d41c7f4bb2879ded661",
+      "bytes": 2723,
+      "sha256": "05a7b50c6acf7434c900f4f332d836586bb46be7519eaa338191ff8aa497f6ad",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/ent/q-f53977a78db5.v1.json",
-      "bytes": 3050,
-      "sha256": "0d365176620ce664b1e7f21f509c4ec5e0511e84059f2d00d50cb64e097facfc",
+      "bytes": 3209,
+      "sha256": "1de4690350cb2211e2955ca30f322dd97391c2f2e30871de916e30733a8a54ad",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4249,44 +4200,16 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/gi/q-052be6968478.v1.json",
-      "bytes": 2721,
-      "sha256": "8649d2d8bfff17478c27ce08d20fc9def65dc75b802f7fbfe1abf72bd56352d4",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/gi/q-2622d78526f8.v1.json",
-      "bytes": 2966,
-      "sha256": "d0d8e7a43abdb42a4b94b925521b7a1572c9f37d707cf1420f75e5246ea90a14",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/gi/q-31d75c869321.v1.json",
       "bytes": 3157,
-      "sha256": "3933509bd4b9410c1d81f08d0c6391ec1d54c2931413c9d98af635d3fbdef67b",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/gi/q-3c4585b15b33.v1.json",
-      "bytes": 2846,
-      "sha256": "c7bd1eab89fa94c52068fcc59d0c86866ba088cc53b0c2d1bc9f5a20ed1dbd24",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/gi/q-677e6c46e6ae.v1.json",
-      "bytes": 3013,
-      "sha256": "e23c2729c8562449e89208c5387071e3802c1c31fe963b9a97616a4c93392e8c",
+      "sha256": "1671b30288dc4538f86f0d06b717f1f27c4b2b445b7fd13bade36aeb7badb0f4",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/gi/q-6ff4a5a91247.v1.json",
-      "bytes": 2976,
-      "sha256": "623df64481c7e307cb18786e0382a34ec3764f00167242b510bfdd8c457f14ae",
+      "bytes": 2973,
+      "sha256": "dfd7c52bf29e66f97469862420c252b7107abaff803e0fabd70c6746d001e323",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4313,8 +4236,8 @@
     },
     {
       "path": "open-content/modules/questions/gi/q-eb0f3f46eddc.v1.json",
-      "bytes": 2788,
-      "sha256": "7c609c138b258e4225d9a48c0de9f7e148b1ecd7a5aed0d48b796893864eab62",
+      "bytes": 2777,
+      "sha256": "c9ee27ae0e77985a0b6bc05775f938cb82caaca185386b693f144f579488865b",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4327,29 +4250,22 @@
     },
     {
       "path": "open-content/modules/questions/gynae/q-00f31008c33e.v1.json",
-      "bytes": 2824,
-      "sha256": "0c8bf87c220d9d46d09d56a5ef2f89aabcfe6eac8c7a9343e53fce7a893435c2",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/gynae/q-03bfc629e022.v1.json",
-      "bytes": 2626,
-      "sha256": "4a5c3711e17dfe594a89d99a4e6aa997fccee5f9515375ffc92adef820201027",
+      "bytes": 3008,
+      "sha256": "de7cdc6d2b4532a9874b8ab3e0ea3d391db351cb32a76e4d7c034868c79047f7",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/gynae/q-0dd0f8a65ab4.v1.json",
-      "bytes": 2789,
-      "sha256": "42cd15bd1fbcfa6cc31019a6b0e871f15a3dec7c4071610488b702d5b8df0d70",
+      "bytes": 3729,
+      "sha256": "d9763c3c4b899b00695949dcf5a3d78aa622233172b49140e5e47e09e6314f73",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/gynae/q-21fc8eea6717.v1.json",
-      "bytes": 2933,
-      "sha256": "d77e180c8e2a24acd9a3b7161fb65a137486d518fe939d6d2e1e7686b3bc2101",
+      "bytes": 3045,
+      "sha256": "8868a466e9a3d8ab5dbb4c0b9d72ccb2905b35f4653f358635fb115054863a6d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4362,15 +4278,15 @@
     },
     {
       "path": "open-content/modules/questions/gynae/q-3287ab1a85e0.v1.json",
-      "bytes": 2643,
-      "sha256": "152f6cb9ace576f3a6e178f4aad772ccb397acaba1ac4f20a8698aaf515a925c",
+      "bytes": 3439,
+      "sha256": "85eb946c09171b5b1265c9d080e4528c529646b5964ec5540514602620b7ca80",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/gynae/q-37a17f2e9b09.v1.json",
-      "bytes": 2712,
-      "sha256": "ea599bd82a420e27278b235dd8c454ad71761b6b427f5436890f53d4b6ca651d",
+      "bytes": 2706,
+      "sha256": "bce9692716cb3a42c836f758d7c1dfe8227419debb6d12eb716da2f64cd893ea",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4378,13 +4294,6 @@
       "path": "open-content/modules/questions/gynae/q-4538199d03e4.v1.json",
       "bytes": 2669,
       "sha256": "5922bce967e0fd27ba6814343ed4545ee9472122c57854aa7962b9660effe3e2",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/gynae/q-52d9117e499e.v1.json",
-      "bytes": 2912,
-      "sha256": "c6600beef44eac12e9a3525547383cc9825c763f0a5b63078f6c97c53166aeac",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4397,22 +4306,22 @@
     },
     {
       "path": "open-content/modules/questions/gynae/q-84e8722fb59c.v1.json",
-      "bytes": 3016,
-      "sha256": "78106386166948d6441937cbd87682c6663cd874e1a4145dbce832563bbcdd9a",
+      "bytes": 3017,
+      "sha256": "5402f5ba60d882205bbacb88df52add07ce7f77a66c5e9ff91adce76db9db081",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/gynae/q-865b97c2f951.v1.json",
-      "bytes": 3052,
-      "sha256": "0bb6d2872e713ba694d58ff16b94fc7759c4a43da80e977b0730b427aeb06b19",
+      "bytes": 2899,
+      "sha256": "8d6d989c22b566a96eee845d938863dfcdaf26108cb981d34e7537925d22e0d1",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/gynae/q-c54fe8d380a8.v1.json",
-      "bytes": 2685,
-      "sha256": "8f276e8fea0073e60039a4640f9482606e50a011c3704ac54149056d2a321a08",
+      "bytes": 2529,
+      "sha256": "4d7467d94040bf65025c15a16fe7b5ea260610c9752a36c2be3f7b9716ceac82",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4425,15 +4334,8 @@
     },
     {
       "path": "open-content/modules/questions/haem/q-6b53d13b3ed1.v1.json",
-      "bytes": 2685,
-      "sha256": "d511b175b8513507b13eb523ad48f9e7b78040e34bca1c4296025f9cba0c4fe4",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/haem/q-909c753fd041.v1.json",
-      "bytes": 3125,
-      "sha256": "a15def8c9dc69d0d905cedc0ba882891886b0ab523a151c41e6766791fda576a",
+      "bytes": 2688,
+      "sha256": "b9ffca84b9ba8ca8f741c7596828b198b5c880fc6eaab709afde4a85c7d55a00",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4452,44 +4354,9 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/haem/q-cc0b08f534d5.v1.json",
-      "bytes": 2713,
-      "sha256": "8fac30de23f2acac394dece3b3c38d1da6472aeb653bb021e75d2cccdfec1a37",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/haem/q-da51bb4c26d3.v1.json",
-      "bytes": 3545,
-      "sha256": "3bf46ad6a225ae62597b54e9211299d51f94e52929701cf68bb5af6668c576f7",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/haem/q-ff5446fda320.v1.json",
-      "bytes": 2987,
-      "sha256": "74253f4a5ff5a8f4951d3c5dbc9339e62ffdba2dd111a5312c7e9530ff881405",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/icu/q-47b697c9e6cb.v1.json",
-      "bytes": 2815,
-      "sha256": "21082632a87f7c580e9e4bbf618b68634d76cfd1f7a4c64e155a6bbaedcb598c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/icu/q-4fcda8c1dbfb.v1.json",
       "bytes": 2849,
       "sha256": "ceb62f05fe8daddca0a49a6327c4682461df103a37684a18beeea9f1db063b25",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/icu/q-688b9ea8a346.v1.json",
-      "bytes": 2939,
-      "sha256": "be1d1c5b06a802e3cb3ed6c110302fa4898ded5de3015514d632089b8edbd3c7",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4502,15 +4369,15 @@
     },
     {
       "path": "open-content/modules/questions/icu/q-b062fddbdf57.v1.json",
-      "bytes": 2934,
-      "sha256": "3c9708779744e65ae56e7af16d119502d433b4f96f1004b46adf74451ac0619b",
+      "bytes": 3249,
+      "sha256": "02d53279ba44d1dc3c1886bccc72143ae2601c69103a171ab64087fbe6427655",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/icu/q-b0f5e483efda.v1.json",
-      "bytes": 3033,
-      "sha256": "bfa9a2477eb051ae6f89ef76b31c557e49c8c25a1dbe31ec781592f4d50d0f0d",
+      "bytes": 3029,
+      "sha256": "046718fc14c46aff60403ce409fcd160c4e54787a449f607ad96198101372c7a",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4537,22 +4404,22 @@
     },
     {
       "path": "open-content/modules/questions/icu/q-fd38f898db5b.v1.json",
-      "bytes": 2895,
-      "sha256": "08b60d2cc9c311089edc830e8fe35616c871cbe729f5d034229dafd3e676f09b",
+      "bytes": 3355,
+      "sha256": "9afbb4a01b99d3d9a2353c49db6e4d264fd50fc3d513b61af66cdda679b367d9",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/id/q-12d634c33e97.v1.json",
-      "bytes": 2670,
-      "sha256": "949d17a93cfc77cf5e948bd7eeabc437c9740a10b92c7239bee04eeb54c08be8",
+      "bytes": 3571,
+      "sha256": "091bf01735617add18d5da7d7cd47c9f70a85e69fa78738aec5b75c5a51c9acd",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/id/q-19716629f845.v1.json",
       "bytes": 3360,
-      "sha256": "397a223f141c413a44d91752f8c0734e50d129115eb20f3d607e3632779b5fd8",
+      "sha256": "63188fbda6a1c8637725ebb56b5633c9ca127edb9fc7c8757d7096b519769ae5",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4564,23 +4431,16 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/id/q-2a4681555eb0.v1.json",
-      "bytes": 3152,
-      "sha256": "fdde96e6ed9dad45fdad4e33a75d940012b0fee5f825adda4f8d416ff6242da8",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/id/q-2aced91b910b.v1.json",
-      "bytes": 2985,
-      "sha256": "d8b19cdce3eaa754c70146e3cb8138b6f265d5d5e43cea975a2b8437096597b5",
+      "bytes": 3105,
+      "sha256": "14a1c41fd3fea442c60cf647c3651e04582084f68eed63d857d3ed0d80fac0d7",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/id/q-2d69bcec21f3.v1.json",
-      "bytes": 2787,
-      "sha256": "b9d0d76996c198bbb2913bea285d10759d89477cf823ba9485706ae4b962d84d",
+      "bytes": 2762,
+      "sha256": "072e8fa559fba86d81c7bf0f4bfed8979d6dc883ad1f77fe682532eff7e4c5c7",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4600,22 +4460,22 @@
     },
     {
       "path": "open-content/modules/questions/id/q-882862cfd6d6.v1.json",
-      "bytes": 2711,
-      "sha256": "3db3bfa2428f9844d7b193a9c41ae197622c00aaaa22be586dedba2cd02eceaa",
+      "bytes": 3244,
+      "sha256": "51ff4af75702c1a7aeaa583695c2a88a7e048a2975db896bedb56eb55b32e498",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/id/q-93396611e097.v1.json",
       "bytes": 3163,
-      "sha256": "8e8072a3923bb24eb011f8da282666b7eb2fd6f3a5cd9ce052ea9c4f01fca5d6",
+      "sha256": "ce4e9ffc3209d9b0504149ddf4d74df858584baa03c382ecb09f52c767e56aae",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/id/q-9c1baec568f6.v1.json",
-      "bytes": 3374,
-      "sha256": "4355bd7cfb7464bcb587e77d6f9bda136d819b9085ebfdb2b25e10b3b7dd0210",
+      "bytes": 3638,
+      "sha256": "e43e27629bca39fb818a2b98fc62d0c86cd62ecadc1dc447196561061a67a57e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4628,8 +4488,8 @@
     },
     {
       "path": "open-content/modules/questions/id/q-a5c46703bcb2.v1.json",
-      "bytes": 2732,
-      "sha256": "e3fda244979dedb5d2bd27cdd38c86486b3a2a5697f0a2418e140e2e0e29a824",
+      "bytes": 2897,
+      "sha256": "9c08217967abb603d87b46895de03db979a0d607f6b4e0ad975ef218a9edda34",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4642,15 +4502,8 @@
     },
     {
       "path": "open-content/modules/questions/id/q-aa32a11438af.v1.json",
-      "bytes": 3677,
-      "sha256": "048075f28aca425f8ec80d4ed751ec468a0b4e73c0d49bca3c48857ffb640810",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/id/q-e7d8c12e0712.v1.json",
-      "bytes": 2776,
-      "sha256": "99c4bfb00a4a187d643389ee2b047dc3ee014f50d8c60aff18d6a9162d698967",
+      "bytes": 3003,
+      "sha256": "3e4e4901341d383e16449f699226552be9ca2b8aa2c7544a542b92676a815511",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4670,8 +4523,8 @@
     },
     {
       "path": "open-content/modules/questions/msk/q-24e69c790dab.v1.json",
-      "bytes": 3453,
-      "sha256": "0dffe662ed5991b1f3582f2cbbf2cff9d04b8be0055bc88b15d5fe867145cc04",
+      "bytes": 3220,
+      "sha256": "d603c3a4936ec828259cf75636a4dcfbda219fc3bffc05fb24d2249c679eb67f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4679,13 +4532,6 @@
       "path": "open-content/modules/questions/msk/q-44a1060a7ed0.v1.json",
       "bytes": 2667,
       "sha256": "c3d2baae47c04a847956ddfd721652646c4aa1767a808890a3e028390f86c443",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/msk/q-48187679b45e.v1.json",
-      "bytes": 3782,
-      "sha256": "dfd60da8729ec9867ad572cedf763c1eb30064ed9b9ad688434495e9549bcbb2",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4699,14 +4545,14 @@
     {
       "path": "open-content/modules/questions/msk/q-7fb6b98132d7.v1.json",
       "bytes": 3763,
-      "sha256": "78d3a5b5e7ff5eab335cc0ac336be98fa9f2d667ecc5358f1ebba0e608be48fd",
+      "sha256": "aeaa725e3490989563be2dcbe4ebb3a624e4b302b98f42c5f7753f02fc5e255f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/msk/q-8cd9e086dc6b.v1.json",
-      "bytes": 2571,
-      "sha256": "231bd4d943b7bb83dd8025f9017f4dc10214dc36d2ca5b2fb7be042a6aee8486",
+      "bytes": 2574,
+      "sha256": "b77d0ee63a5cb28247dfcd0cf7a5c44f19f6bbbf97ce91c39efa42012ccdc791",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4727,49 +4573,49 @@
     {
       "path": "open-content/modules/questions/msk/q-cf6be98f1d6b.v1.json",
       "bytes": 3556,
-      "sha256": "8eac62ec89cd849ed268dd23b7daa0814fc35cce41375337280bdb5a78fa6f70",
+      "sha256": "3bfb4f3502f621929338cc2def7fa3a2207515ee39184a8acb52a06685bf5aa8",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/msk/q-d6a709d03f7c.v1.json",
-      "bytes": 3445,
-      "sha256": "b99759b6c3345c8d335a5f7205899ae80722068231ebb35f8bdda94e8bf5141e",
+      "bytes": 3208,
+      "sha256": "6eb2966b9ebbed3e572e9d7bb173b09bd9e13194572a9723b0c9f8d06b30fcbe",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/neuro/q-02337108391f.v1.json",
-      "bytes": 3089,
-      "sha256": "0ad5c4bc243ffa35c22057170065f833d77aa032d4c50895f61b69b96d3b51f2",
+      "bytes": 3351,
+      "sha256": "42f4971b53823160259a6593089dd3ce9581c39faf7934f2e2915715d3cbcf77",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/neuro/q-1f4169ace279.v1.json",
-      "bytes": 3058,
-      "sha256": "83b5687e051abbe5aeced82b097146ff24e0c64f22684b8438be20940eaa3018",
+      "bytes": 3051,
+      "sha256": "04a363b9957dd17122179de2cf9f9ecc91baf336b8d5c43572229b1a323816af",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/neuro/q-33e88502808c.v1.json",
-      "bytes": 2988,
-      "sha256": "9ecab8310a1f8d1b126f78494ad418c5d8a83aad5e064e8a72cce4da95e84266",
+      "bytes": 2694,
+      "sha256": "5a974d805b0fe3b8f6453079dba2eea3412cded13c4d157c1ae91f9e0ade81ba",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/neuro/q-7946cad3fe4b.v1.json",
-      "bytes": 3053,
-      "sha256": "b932744f21e8f22e6d164b8cc68ee53d6e36f254b1d77b252ac210595cc4668c",
+      "bytes": 2690,
+      "sha256": "4c7c22ff418efbcfa026134ff8e9f15dfe6e80602e49fde3620dd7df7b68aa15",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/neuro/q-85f2d5a60cc1.v1.json",
-      "bytes": 2600,
-      "sha256": "24fdf51ee1bedd98ba2802ec5c72e8b739597926869f4f50d381ecee2024185f",
+      "bytes": 2711,
+      "sha256": "e2b49400b79a845eacdc00612b99f56d0432a05d55f34bf09d30fcae5db38e37",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4777,13 +4623,6 @@
       "path": "open-content/modules/questions/neuro/q-88b253c3c80f.v1.json",
       "bytes": 2966,
       "sha256": "722de6f23df48bc8ea4db687cef59b03cac32bea3c7e09308ce19015c55b62a6",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/neuro/q-a0d38f66a63f.v1.json",
-      "bytes": 3326,
-      "sha256": "46b3b2aac5e137692c6d3d4538f20c42a6dfb70ea07ea65e3db66d88c096bfda",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4810,36 +4649,22 @@
     },
     {
       "path": "open-content/modules/questions/obs/q-00692a609aea.v1.json",
-      "bytes": 2918,
-      "sha256": "51fd39ac16b61bb98adbbfc3114f58f3972055c1e9d47265f28e88a8b40ab52a",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-01abbc9fc09e.v1.json",
-      "bytes": 3078,
-      "sha256": "b47881566d07b0f1948880c3f9639756e90780874a08da059fd21bc50f471191",
+      "bytes": 3065,
+      "sha256": "87e8d2cc6afa5f0491a627549bfc9aca2ddc1bf1769b070f4bc294fdb522d628",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-0808b624b859.v1.json",
-      "bytes": 2869,
-      "sha256": "cecd462ed37da88770f15327a403818723e59f3659a8a6e02bb04f50e890c1ec",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-0e9661c511a8.v1.json",
-      "bytes": 2932,
-      "sha256": "273b9af3ce37bd5cfee42ae47737beeb4e531b36dfcf05d9e13b96ab637ecb21",
+      "bytes": 3493,
+      "sha256": "89afccb8b2ccc899bd3ea0439986dc2d014291e5d9aad50e4c6af347aa732c3e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-14aa89625f7c.v1.json",
-      "bytes": 2767,
-      "sha256": "54cadc5111afadc6ff9287c271e6cdd9c14b7dbc0e2875b95d808b4c76af3253",
+      "bytes": 2878,
+      "sha256": "1c70dfebb644178b0686ff3517580182639a8c83749d2918e95d14af72c8bac4",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4851,6 +4676,13 @@
       "licence": "CC-BY-4.0"
     },
     {
+      "path": "open-content/modules/questions/obs/q-1a9439717a6d.v1.json",
+      "bytes": 3066,
+      "sha256": "5ae97b3e0c9b3a83b5bb202cf3a3bbbe19c495f099f3f541280d5508f80e5060",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
       "path": "open-content/modules/questions/obs/q-1a97625f3c0a.v1.json",
       "bytes": 3031,
       "sha256": "6547fcba36b8834bfbd00c0eaa4bbdb3c6d75857368a76a095d54aba189073d0",
@@ -4858,23 +4690,9 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-1ef3f80fa653.v1.json",
-      "bytes": 2445,
-      "sha256": "5cb828490bb75b79088bf227edd752350f931a5e7fd8063698f43c9feaf63892",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/obs/q-21a5c546e59a.v1.json",
       "bytes": 2795,
       "sha256": "7d6abf9411f872b2e64776799327579a4c629058525f80de5423f4a2f3aaee85",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-224256abbc0a.v1.json",
-      "bytes": 2733,
-      "sha256": "5cb79f943ef2f2b7a3cce0ea980aae9928ac7cba2beea09cc6e559880ffb5837",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4894,8 +4712,8 @@
     },
     {
       "path": "open-content/modules/questions/obs/q-2634a2a95f19.v1.json",
-      "bytes": 3044,
-      "sha256": "083c9cf641df48a0a4a1344dc63eeb4a122bf42fb7c808b9bff91274ccaf2f6a",
+      "bytes": 3751,
+      "sha256": "7282b0dd017696d63acfaa74e7e37be83432e75156bcd7c4f8b89bc893b12c83",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4908,22 +4726,15 @@
     },
     {
       "path": "open-content/modules/questions/obs/q-2968856bf3dd.v1.json",
-      "bytes": 2538,
-      "sha256": "c41a577178ff0a739c8552ef607e7a3a6189e186995c832040d68dc1c8f56419",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-2fb7857fd230.v1.json",
-      "bytes": 2828,
-      "sha256": "ea3218cca735ebfb849f467cc85914c19bf6a9829647b4aace15912bb811cf18",
+      "bytes": 3178,
+      "sha256": "d626ff5942fe81a1ccb108599d0377151dba3393f41c3b08048b0658107d2da0",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-33533f34663c.v1.json",
-      "bytes": 2990,
-      "sha256": "b0ecc982075c93b807ea524bc7f3113c17c7cd8a61fe13e36d62a75601bade47",
+      "bytes": 3068,
+      "sha256": "9da32ae23da2d8b6fcda35e59b931893fde5a609c9ad29500c735d2730a2d383",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4935,23 +4746,9 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-37648a282a78.v1.json",
-      "bytes": 2691,
-      "sha256": "ef05c8e26b554333f0d6697a059c48cf8f92cc3edba7337fc90d122582b5af16",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-3992839d8950.v1.json",
-      "bytes": 2772,
-      "sha256": "d44222c2739afe24b5fe7292cd6f8e9860e97432103f43eb52feaad49e473b91",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/obs/q-3a92c883816d.v1.json",
-      "bytes": 2896,
-      "sha256": "2a04a0034d4b993b3c207a717ad64859ad4cbb81168d295b1db7ae1202421d0c",
+      "bytes": 3026,
+      "sha256": "d1aecb0cb794d3747c1db7e59e6f733af05d6b50db1114ba4909c77a04e7feb5",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4964,8 +4761,8 @@
     },
     {
       "path": "open-content/modules/questions/obs/q-4c0352c97a0a.v1.json",
-      "bytes": 2818,
-      "sha256": "fff262753ddf652dc45774ff323091e9c4f61031704e64a681c63656c3194eda",
+      "bytes": 2910,
+      "sha256": "f09c34f80b5eda80bef525a399dde680c72647e623ef204858eec4336b82a813",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -4978,64 +4775,71 @@
     },
     {
       "path": "open-content/modules/questions/obs/q-5001823cdfb5.v1.json",
-      "bytes": 2695,
-      "sha256": "92822f256834f3b709b9df01364da6237fd2de81c95ad1b83a356c3fb34c2390",
+      "bytes": 3001,
+      "sha256": "56c7f614d0a29e8042f0cd724f199f66782535f7711abc49c68688ef68301b6c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-5386057967f2.v1.json",
-      "bytes": 2870,
-      "sha256": "ae4e70348c7f04ab45d17c876f4e1d4fc61d9d8312ae3776cb781e94475c74ec",
+      "path": "open-content/modules/questions/obs/q-5fd5d9ce9f34.v1.json",
+      "bytes": 2818,
+      "sha256": "a7b7a2f4dc0f03ea10564a784d2894df6f0689daef4ee6bd3458844cb1d4b82c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-63fd608f14b3.v1.json",
-      "bytes": 2959,
-      "sha256": "fd1031080334c2f8e44ef8005cfac867205ec13e79c6d28ad725059bb3cfc030",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-66e6c8c6eb33.v1.json",
-      "bytes": 2860,
-      "sha256": "7d7d374afb406f4d934560936cc710fe12c2b1164e355019a008c722fd25fce0",
+      "bytes": 2800,
+      "sha256": "146259f8836abf494a1803d99b2b214c2757b20d63b11620b0fe2f96579a6bde",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-67ba7e1569eb.v1.json",
-      "bytes": 3012,
-      "sha256": "7c2b5862446c48012ccc8ef1cf09efab284d2398d545a6ea37022a3df5bf7a0c",
+      "bytes": 3209,
+      "sha256": "ef07c8b733be5642fcc0a3a8f44545bde4393194ad1221a97c7f38feb5627338",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-705e7a136a75.v1.json",
       "bytes": 2866,
-      "sha256": "f8eed64ffd1ca4c5701e836a814524ac315b96b126b5e40ccf267aa105f357bd",
+      "sha256": "4fde2a2b9691dfb7e8f7a92ec9238e13545921076e97bfe9ffa5765ab6e8152c",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/questions/obs/q-71e503bbb5e9.v1.json",
+      "bytes": 2739,
+      "sha256": "0c3800bd7ec3952a030cc0dfffdc63c23c6f8eed4784811dab72f5ee70dd6f6e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-72c7d0821bd1.v1.json",
-      "bytes": 2773,
-      "sha256": "dcaffc1d8b4325e397f73e61401fd9452864d9e11767973cee99aabf2eff5b3c",
+      "bytes": 2758,
+      "sha256": "3e680c877d919625d3d42863ac74a7caca36ce43ac4c79024241a1a7079233dc",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-755dd4c78bbc.v1.json",
-      "bytes": 2798,
-      "sha256": "98f19e2bdd6f0d0f4cb9f81ad1b6b84ef6be57cb325ec14bcfa42de4a42c8fba",
+      "bytes": 3004,
+      "sha256": "cbc2a3f05a1173250508b6b0d09d0e38c382191314911f620a7ede522d9c7096",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-7815eceb8139.v1.json",
-      "bytes": 2881,
-      "sha256": "79c5094b4a9aa4da3621e2b5863723a23c9cc8e90bd40fc9b915662e9f793a18",
+      "bytes": 3024,
+      "sha256": "44e490734da6acbfe50f6d0870b5c35ca7b85a97800110b6f1d5ff1b92683386",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/questions/obs/q-787842f1909e.v1.json",
+      "bytes": 3697,
+      "sha256": "ad35b2e9d9b230bd6c7b8c7b9df3242028971cec18f056679c008eb44235a1cd",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5047,37 +4851,23 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-837334873d31.v1.json",
-      "bytes": 2780,
-      "sha256": "74634f1d80ded77bba3eb3824c7d01ab5066efb4514f9a71c330c7e9d74534d3",
+      "path": "open-content/modules/questions/obs/q-8106e5bcdd85.v1.json",
+      "bytes": 3052,
+      "sha256": "0190e6fe7d1b47aa4aa60ef7c6493acde2c403380a7c67ca4e919220f88fd038",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-889b1259aed9.v1.json",
-      "bytes": 3249,
-      "sha256": "c4b8e466cc15cf7ae4d4a578f0c068bf9366563e12f5344ca035d4cc4811c32a",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-8a3b3c63515b.v1.json",
-      "bytes": 3022,
-      "sha256": "62712acd408ffea94ace6ad36d3df6f5b2a5a371b9e03eafc6914433d29160ff",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-922675f5e95d.v1.json",
-      "bytes": 3100,
-      "sha256": "77c67926f63d52bd4755ae0fbfbaf77c697612155d90b0f4fada7362beabe090",
+      "bytes": 3182,
+      "sha256": "6aea62fa145941de04d8540902c6738459fcb563114514f4712bdd764ab5f9f2",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-931316265fb1.v1.json",
-      "bytes": 2741,
-      "sha256": "645dba452295f92ff790bd82639400b61d69d78d08a52b578bbfae9cf3e8ff5a",
+      "bytes": 2920,
+      "sha256": "f0c087a83868c2c20e8c5a87de3fc10c33d4d1354dc7948c8551f3c8463a21b8",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5089,9 +4879,23 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-96437d005668.v1.json",
-      "bytes": 2678,
-      "sha256": "a7fbfb9f0e7d5de05ba6a7a320ce8c166e601f49cc92a5a7bc64edfd95556d7a",
+      "path": "open-content/modules/questions/obs/q-960d74bda35a.v1.json",
+      "bytes": 3217,
+      "sha256": "8d5994664dc787305adc35b680851923830efa7cb5766c8b2a9f9eaf0075fceb",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/questions/obs/q-97e2fc38fa1f.v1.json",
+      "bytes": 2504,
+      "sha256": "166d571a2db5d7d45353c759dc119b57e28f5d074e1e63e4fd8c191f7cc749a2",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/questions/obs/q-98c159b3b635.v1.json",
+      "bytes": 3479,
+      "sha256": "50b1d5ffcc4a6cbc0764dcd4bb523a8487a26c6e1374fd2c4e25da8b2236fa8e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5104,15 +4908,15 @@
     },
     {
       "path": "open-content/modules/questions/obs/q-9f15727928f7.v1.json",
-      "bytes": 2939,
-      "sha256": "c363eeee301d71468b4dc02d1c87b68506e908ed0dfaa5d94647c179cf23198c",
+      "bytes": 3204,
+      "sha256": "d485dd46375593447e6c505419f50e1d4556e45a447a9ff651b80eef8f382fde",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-a869036ddc39.v1.json",
-      "bytes": 2842,
-      "sha256": "f4269bd026ff4a675de47246a953087d2784154a87c845d7dbc4acf860c95ecf",
+      "path": "open-content/modules/questions/obs/q-a5582b12acaf.v1.json",
+      "bytes": 2921,
+      "sha256": "dfb13cdcb81a71be2f5ae470a12ec55ee30956efd66177fb54c7d5397c8df929",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5132,57 +4936,50 @@
     },
     {
       "path": "open-content/modules/questions/obs/q-b658a422ef74.v1.json",
-      "bytes": 2797,
-      "sha256": "e173ef88fc4837721ea44d02ceb2b0342747208c4a1e13761282e051b81a19e5",
+      "bytes": 3012,
+      "sha256": "b628588327267556d57cd13e58452d1c96f62bfcc3f670c1a11909ad50104a06",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-c3dea8bd5b63.v1.json",
-      "bytes": 2621,
-      "sha256": "1c6902c7bb321327a59c1968980a5c71069d0e9edebd740b86a46b0ef02a66da",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-c54b64df4ee1.v1.json",
-      "bytes": 2904,
-      "sha256": "d9565cc464631090a583fd85985d4040feb8b8c8e4e50d5a83b828b745ed7253",
+      "bytes": 2843,
+      "sha256": "b74fd59afca489aba6a1e614a01d364bffa2967b29f97245fe8806d5a9bfd806",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-c6259ced4053.v1.json",
-      "bytes": 2674,
-      "sha256": "6b627c238d8fc7cef4c4cc22f827c45e7611a95108b5f046d81f6b2878f65797",
+      "bytes": 3035,
+      "sha256": "0051d3a5a16fe553c444e27d8077bb407619716f4d183b3620e409e3a6aa5fdc",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-c6cc225b0dc9.v1.json",
-      "bytes": 2956,
-      "sha256": "2bcb712a4da1e73aa24c175f7a984b254ce5a2cfffd62cc617dfcb2bb6862c0a",
+      "bytes": 3284,
+      "sha256": "63914b81c98c7b3ffe899947d6dccafeb1353a75e56422bbf0d98b3e07347931",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-c7acd00c84a1.v1.json",
-      "bytes": 2743,
-      "sha256": "4171830cb3f9b74f5032df6e14d6af7935a09ae53d8bad579a88d773b183c09b",
+      "bytes": 3092,
+      "sha256": "22508e51514c0c2c3c270b24e896ef20f849ebb3fd6387d14f3ae1db2cd75a92",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-cc5dd5a78b31.v1.json",
-      "bytes": 2845,
-      "sha256": "3a31aa9d5409a9629efcf7dfd50896a38b397f9b2acacffc8bf6ee91cd4def47",
+      "bytes": 2963,
+      "sha256": "4cead6f6dd3e0905cf3d72fdf199999e147274600f04b5d1436e3e3571f207e1",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-cdb7dc97e566.v1.json",
-      "bytes": 2826,
-      "sha256": "7908ca9a0be6c0c7dfac9a5108e0d715d67c6ce0b48d17cdfc900155531c863e",
+      "bytes": 3229,
+      "sha256": "3756a78e91fce8e4ed2bbd70260dfad5a84de8e316fd2c7cba413683d9cc6c17",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5194,30 +4991,16 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-cf711996ad63.v1.json",
-      "bytes": 2947,
-      "sha256": "e33979068a2442e2e8663fa4b997bd611f98ce0f7627b0bbde90437d8f20fa69",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/obs/q-d012210a2d1a.v1.json",
-      "bytes": 2844,
-      "sha256": "f945ed380a1ce634608553f080cb1b4d35705405b3bebd514c0c6deabea3c90e",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-d47c3d820c03.v1.json",
-      "bytes": 2807,
-      "sha256": "54f3fbb1bbfc5c88936c49ebee377342e825790a60e825e6ecc7292a4f82dd90",
+      "bytes": 3569,
+      "sha256": "1886ab6501b5650600d1b6ef3360ae8ffeedbc1c13a6d3f1db6157788e9074de",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-d59be2e5d01c.v1.json",
-      "bytes": 2880,
-      "sha256": "478a4bde10c414cf36f0a0eeefa6626bde4c26faa5d7f155deb09db86d4e2485",
+      "bytes": 3112,
+      "sha256": "d8e755b8dc20d107478feaeeec6312681cbd945c2ca3ff2a4afe3459781abb2a",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5230,50 +5013,43 @@
     },
     {
       "path": "open-content/modules/questions/obs/q-d82f3535e250.v1.json",
-      "bytes": 2956,
-      "sha256": "d56db7e3083e2a4d5d937ef2d15d14e7b48cc02d5e532383cf13ee90c6ccd86b",
+      "bytes": 2964,
+      "sha256": "ba8d4987cf7dbad1be74399ce5329fd39d80ddeb60340f0a6ba7e3b880a21f16",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-de3395724842.v1.json",
-      "bytes": 2868,
-      "sha256": "f0d1e3027bfd11d437e013b7ab462d15755abd7db1f97b84237fe144c1820cd6",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-de96842cd6e1.v1.json",
-      "bytes": 2933,
-      "sha256": "b175046141383225544f356fd9845bc43886cf9d87d1786780b0159c97cfd9e2",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-e043703dab1e.v1.json",
-      "bytes": 2789,
-      "sha256": "1aafc6574202965204cfbe8b5bc113de031b3fcbf499c8f5442ba2945a7f5ddb",
+      "bytes": 3094,
+      "sha256": "af67b6203a5b51370a4cf0e7f533e10029d61b9a77447dea9bd1078605293dbb",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-e18c4ea3b680.v1.json",
-      "bytes": 2972,
-      "sha256": "707d4a6a89883549873927f5541209bc72645e9a845320146dbe4e40097fee89",
+      "bytes": 2793,
+      "sha256": "57a7c11c4dc1e1e1265b3c30d0d85e027c1f879e129e6d9633a3045764de32d2",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/questions/obs/q-e29cf9beaa40.v1.json",
+      "bytes": 2485,
+      "sha256": "e0e627caa737999c2c727094c62f8787a7b682317e20192971573a850613bff8",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-e367ba145a2d.v1.json",
-      "bytes": 2993,
-      "sha256": "d319b0d662d4d89df960bb5ddca67e25309178b4300b9dd833678f238262985c",
+      "bytes": 3000,
+      "sha256": "549f6f74872b23df798918aeeff5cb552234fdd0718b91724c6e555c01234c0c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/obs/q-e8af87bb59a1.v1.json",
-      "bytes": 2725,
-      "sha256": "5b8df8fb2578c4b5a07f11b8ddf92cb0b9ae266ebd118b316d1e413417baeaa9",
+      "bytes": 2549,
+      "sha256": "5facf9b13017a7128ebc9af525480ad220ea3fac009e97eb3f2e79cead8a2a1d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5285,30 +5061,16 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-eeea6b5e15b3.v1.json",
-      "bytes": 2398,
-      "sha256": "85cb93c3deaf0ac2d967379a6ae5044cecbf96c2a930186d16692357a9b5fe16",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/obs/q-f243ef8f6899.v1.json",
-      "bytes": 2901,
-      "sha256": "64bdd6053950e8211ba395e80a145bcc625a4ea38f84db9d9e88d6228b23265f",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/obs/q-fedc477c8a4b.v1.json",
-      "bytes": 2858,
-      "sha256": "fcdaeb6030c53e05e3af1e1d245a0300787e0023a630c8f9a3e465a5b5ae4cce",
+      "bytes": 3049,
+      "sha256": "b903a92b872e0ac12f2474f0d4f9e01a41feacf48cb89db7a96e04ee75c3dd8e",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/obs/q-ffb2c29d58bf.v1.json",
-      "bytes": 2728,
-      "sha256": "06e4d2a50dc45b90e3c5dfa7bf57ab36c23cdc4a76904f21067196ad47ed8c2e",
+      "path": "open-content/modules/questions/onc/q-47f7e554a4df.v1.json",
+      "bytes": 3212,
+      "sha256": "a2cdb40e075247fad9effa3e90891117ef9441eb22ed95ef8010c3b5629fceee",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5316,13 +5078,6 @@
       "path": "open-content/modules/questions/onc/q-96f242005729.v1.json",
       "bytes": 2336,
       "sha256": "6a67c9a8003d9b02adb72049fa1815dc10688d99a0d70fbd41acd9fcbf8735cd",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/ophth/q-46956acc086f.v1.json",
-      "bytes": 2992,
-      "sha256": "9a5f985b86140f0648df06424817136706b436fa842aaba08947af7eb5dc877f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5342,15 +5097,22 @@
     },
     {
       "path": "open-content/modules/questions/ophth/q-caf44379d79d.v1.json",
-      "bytes": 2761,
-      "sha256": "8c98669ac830e894f1c21e832beac4730a6c079baf6726ea95eb8a9e4bcb2c11",
+      "bytes": 2925,
+      "sha256": "833c47db40c1d1d9d85c4c2f0d1cc0dafca4e8a6b6466629304c18a3e5f0fad2",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/ophth/q-d310133074d1.v1.json",
-      "bytes": 2672,
-      "sha256": "10181f1a0e11f636365019739a9393bd13cff74ed3e3f54de4435865aa9d9d63",
+      "bytes": 2748,
+      "sha256": "c1852e54e026f099bf9d0264e36f92fedab7c57c4e5140e356ac882c3f40b930",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/questions/paeds/q-015e5628e5f2.v1.json",
+      "bytes": 3817,
+      "sha256": "1fd923420e6d85ee4fc472c670b465872aca0c8c98a81e339678d48da7f2b292",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5370,22 +5132,22 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-0981a61b9795.v1.json",
-      "bytes": 3233,
-      "sha256": "2f50cb3fc40303d43e7b3c16ef83bf241417e0b0c9faae5c3280198af237f02f",
+      "bytes": 3234,
+      "sha256": "491f13cc4a73124142588b1ea011b7e0e93e61404ef42baf254411593ab80075",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-1002df7e2c74.v1.json",
-      "bytes": 3286,
-      "sha256": "85637b436c8b2860416d70fe3079e660ee3f570412f6cc4bbcbb096183f06f3c",
+      "bytes": 3259,
+      "sha256": "0c1e0055d7e0b8ecb70c1c3f2912beae27ed577e0672c3bc330b51a12179f998",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-125a24423cb9.v1.json",
-      "bytes": 2320,
-      "sha256": "cef7b007b8e47ba19bd58df382542212cb4b48eebee61acff92f46222576f721",
+      "bytes": 2592,
+      "sha256": "e1d0021005a039b8a679489928b2a00f4f06bda495b460e7501ffbc840f1b1a3",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5439,6 +5201,13 @@
       "licence": "CC-BY-4.0"
     },
     {
+      "path": "open-content/modules/questions/paeds/q-280afcd439af.v1.json",
+      "bytes": 3593,
+      "sha256": "92fd13a0a6ef62f49da4e1faec683f0b67279bb85c50f6083494d4e63bf072bb",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
       "path": "open-content/modules/questions/paeds/q-2bc53f350af9.v1.json",
       "bytes": 2501,
       "sha256": "ecea32cef039b870722e09302b319cd5264afcea84391c6bd9cbebeb08a22dde",
@@ -5448,21 +5217,21 @@
     {
       "path": "open-content/modules/questions/paeds/q-2f513f97a7c7.v1.json",
       "bytes": 2848,
-      "sha256": "27bde3a9a07c949f467bed29278f9cef310ba6124da1c7bfa87440dd0f91ebb5",
+      "sha256": "3c6100210fcefea417c51c3eb77eaa91505a8188df98b2535b74c7ef77fe4c0c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-2fd6e742bab6.v1.json",
-      "bytes": 2816,
-      "sha256": "825d8da797fc5d8e6c58d231104095ed146ef9bf91f75d8f58b0f8617e20e1b6",
+      "bytes": 3124,
+      "sha256": "d4f37a193f79f7ea975ba7dfd13ffa38b21d77d61dbacd86ee0220a005d16491",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-306b9516302c.v1.json",
-      "bytes": 2892,
-      "sha256": "21f6a81ac7750bd38a6773df6ddbb5d70fc853afe238da80a8410ebd0c24937b",
+      "bytes": 2897,
+      "sha256": "64f13ac63201c6c5d2b8c6749e4d138b942a654a30e566ebadff1dde6033ae67",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5481,6 +5250,13 @@
       "licence": "CC-BY-4.0"
     },
     {
+      "path": "open-content/modules/questions/paeds/q-3d25482071e7.v1.json",
+      "bytes": 2635,
+      "sha256": "518019597c1c5b4fd80bac51d68bc5a394dcb6d39d0bef2add0e293fc5fa8844",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
       "path": "open-content/modules/questions/paeds/q-44dd6125feba.v1.json",
       "bytes": 2819,
       "sha256": "8f076e35ccdd2c11a17ba9ff5f4189d8476d2daad275d9468655978baaf36b23",
@@ -5489,15 +5265,15 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-4b1c4da98823.v1.json",
-      "bytes": 2875,
-      "sha256": "c69ac520b6ff7ab6e06b1554fb57b55d044b58ba7936f12b2f49b2da1b335777",
+      "bytes": 2879,
+      "sha256": "4e0ccf08fb44f7bb70afe7f364f181ec19415cd5c816afeb98253c03487b811c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-4b50c9df63dd.v1.json",
-      "bytes": 2722,
-      "sha256": "8ef7f958848e2bd5bd2d081a6e7869de9862f9bd266dfae9a24e8002bb08a581",
+      "bytes": 2957,
+      "sha256": "2c62ef2892b71b9d2bda61b787e43a695c7c1b1f963acb36a4d7babd9c0ca721",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5510,8 +5286,8 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-4d9de9ce1b34.v1.json",
-      "bytes": 2989,
-      "sha256": "76d65e15a888a5b5270ee6a808ad73bed7f0d70094e4b3169785871ee86e2baf",
+      "bytes": 2970,
+      "sha256": "93cc1f283930b6cf1118ecf0c043dd5518870b11c12e4c628c9b093382897bea",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5523,9 +5299,9 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/paeds/q-510c450eb7d3.v1.json",
-      "bytes": 2737,
-      "sha256": "b89cae2c7b16281de90e743a0fe3795fdc5303f8167bf74bedcaa1ba7643311f",
+      "path": "open-content/modules/questions/paeds/q-5735eee6b799.v1.json",
+      "bytes": 3299,
+      "sha256": "a98556cc58590536d70fb33c4c7ba1e89855715913b0ca5fc31d5c330a71d599",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5538,8 +5314,8 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-6b1f7f97240f.v1.json",
-      "bytes": 2912,
-      "sha256": "4a63b41ae75a323b769f9464ed842c6b021cf99002c4f3f42ac397d14ef1cecb",
+      "bytes": 3028,
+      "sha256": "1a79bf84bad7480903f98a2162f118814f3cd318a862c1e38cf0270f048508a4",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5565,23 +5341,23 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/paeds/q-833abc5a0f5c.v1.json",
-      "bytes": 2522,
-      "sha256": "e4b549a0a06803df9c6c0dce6c03c49e407bc7d14474f241b3416613d2bf3d22",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/paeds/q-850200a9472b.v1.json",
-      "bytes": 2953,
-      "sha256": "26b43fb740ebdace88ac5187b1a76585a5a43e39b5a2add057a751fc97a2c87f",
+      "bytes": 2958,
+      "sha256": "13fc7364728ab3495a1212506e69186eb1a621a080f2561e80e405d9fd0a0e51",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-884eb5eb1494.v1.json",
-      "bytes": 2757,
-      "sha256": "5bc6acc2ed0310ac04b1d6c891b0c5fcc7b0db071d5289798663b105e7f3eeb7",
+      "bytes": 2755,
+      "sha256": "f66d0daa2c2718fbcbd227635ac65e44ed0aea6621be99ff614e4c3b4d039480",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "path": "open-content/modules/questions/paeds/q-8acc2f4756f3.v1.json",
+      "bytes": 3042,
+      "sha256": "ef025a6c5d17890a60585fefaf604bb32dbede93f99abec71ee8230b49dc3f89",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5594,8 +5370,8 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-92a85ac03d30.v1.json",
-      "bytes": 3296,
-      "sha256": "3adf6f181fbd5e1493c4b13b6ae3127c8d53220e3f37aea97d229eecf31c27a3",
+      "bytes": 3295,
+      "sha256": "b7eefd1df5f11407d6661c4b7790be2cd07a056e2ec7848c8fa8d9d4f9554b55",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5629,8 +5405,8 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-9a7be786b7db.v1.json",
-      "bytes": 2803,
-      "sha256": "b5cb78619744847ebdfaa66a7306f74cbf55d31a1f664d861f0fb69d702c2cc8",
+      "bytes": 2765,
+      "sha256": "1da16197d976ae2eee656e5dc84778e3a68df0ef08f8ae3daf768fb96c528dd2",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5656,16 +5432,16 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/paeds/q-a7d7fade2b83.v1.json",
-      "bytes": 2944,
-      "sha256": "f7638c4713f816a64d3842f22379e9ed877e0355d376517eca433186c039bbbb",
+      "path": "open-content/modules/questions/paeds/q-a2bab30d8440.v1.json",
+      "bytes": 2783,
+      "sha256": "47aef55d3d7a0caf71c7c8caeb108f1bf196c9d9802d351d06a237108ebe0b3a",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/paeds/q-aa2038388db3.v1.json",
-      "bytes": 2768,
-      "sha256": "75df5c026cd38b8789ab0d91de059033558d73a683c4f9aa6d379ee2e2f1a070",
+      "path": "open-content/modules/questions/paeds/q-a7d7fade2b83.v1.json",
+      "bytes": 2944,
+      "sha256": "f7638c4713f816a64d3842f22379e9ed877e0355d376517eca433186c039bbbb",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5678,15 +5454,15 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-aff58684c1f4.v1.json",
-      "bytes": 2319,
-      "sha256": "1cec1959986499ec64cada793c20d63fc41ff63a7eff048f118fdfd9b9a719c2",
+      "bytes": 2530,
+      "sha256": "45d45c4354bb63014708261968195c07611cb643207f62795ccc4960117301f6",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-b0ff575fc690.v1.json",
-      "bytes": 3263,
-      "sha256": "a52f0f91c9980366917a75c11192bedb753173a875905ec224b560e76910af71",
+      "bytes": 2857,
+      "sha256": "282cd00ef0a056c0dc867fbbf27c230b9f35f8f5ca4fa956ec43de3f82181643",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5698,16 +5474,16 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/paeds/q-b9f658e12029.v1.json",
-      "bytes": 2551,
-      "sha256": "aeadf472e677d5784672db4bfa57de014f52111b591cec24e9b2aeef6ce90a77",
+      "path": "open-content/modules/questions/paeds/q-b877d0f5ff9d.v1.json",
+      "bytes": 3368,
+      "sha256": "7373c0c467943b1bce6c226c28d46821d9c2ccd13663eeba855c36d8386b6f3d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/paeds/q-be05a4b2bd63.v1.json",
-      "bytes": 3035,
-      "sha256": "e68135cf600b35c90cdd2cdcd36213db92c34ff222aa3460e763480390407490",
+      "path": "open-content/modules/questions/paeds/q-b9f658e12029.v1.json",
+      "bytes": 2551,
+      "sha256": "aeadf472e677d5784672db4bfa57de014f52111b591cec24e9b2aeef6ce90a77",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5720,15 +5496,8 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-c0ea925094b5.v1.json",
-      "bytes": 2799,
-      "sha256": "88f0f131176be464279876dc0bc8022a1359c1e31492d679d444aef7a74bd139",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/paeds/q-c81dfa125e97.v1.json",
-      "bytes": 2693,
-      "sha256": "82ab6c2fdabe19f557abbb2bcc9b542041d6ecdfcc2d8f3d56ad4739c382cd5b",
+      "bytes": 2940,
+      "sha256": "8f254abeb2835ac43c97e331331a21ff348282130f66605d9b320df417bd37fa",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5741,15 +5510,15 @@
     },
     {
       "path": "open-content/modules/questions/paeds/q-d008fcaa1a6d.v1.json",
-      "bytes": 2785,
-      "sha256": "fdb6114636c16637998b2a28d55ac4da035422f706b5302ab238471f15ff50ec",
+      "bytes": 3154,
+      "sha256": "12f36465671054b220aa41356778222d325940af4552fd8a2ce2d6f1a730c0f5",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-e0210958502c.v1.json",
-      "bytes": 3261,
-      "sha256": "296a8de2b3dd12a13c89db9dadd9caa708b582aa4c726eb013e60191929d5a7a",
+      "bytes": 3256,
+      "sha256": "79c7d2a0cf3b5053e5077cccc19968c5c0f6280b245d3e571627a08803ccd2cf",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5771,13 +5540,6 @@
       "path": "open-content/modules/questions/paeds/q-e7db971bf7fe.v1.json",
       "bytes": 3013,
       "sha256": "722b6564e13d2e527d4195b7fcc21fa50e6104bd1fb25b51b64fcf0305ce63db",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/paeds/q-eb140e9a7555.v1.json",
-      "bytes": 2582,
-      "sha256": "96aa4aa183a51587d4acbeeaff00cf8cb01a90edaff02994f666253aa05f3c7c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5805,14 +5567,14 @@
     {
       "path": "open-content/modules/questions/paeds/q-f430dc3a1f37.v1.json",
       "bytes": 3331,
-      "sha256": "947cb901fb6040e90a1f34a57072ddc761c51b7de4d8780d0a37da8ac6b47faf",
+      "sha256": "2e400d12537feed2b48f356d13bb7fd4912ae0b29d3e050214ed535c7015a3f1",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/paeds/q-f4a1654f57eb.v1.json",
       "bytes": 2919,
-      "sha256": "be78efbf91fa899f5c64ab5f76ae8933abb704e36038ec14d0ca823c006f1028",
+      "sha256": "ff0c815a98bc3a0d57a9d254ebd44025abb5c05eb7be563c176515c74e67b43a",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5825,8 +5587,8 @@
     },
     {
       "path": "open-content/modules/questions/pharm/q-3b04f2e47052.v1.json",
-      "bytes": 3173,
-      "sha256": "afc617d2a2ea996df856f5f50a6f169b8b5bf19e7b01e60bcd82bce92fab823c",
+      "bytes": 2731,
+      "sha256": "6cf476c9e02912c2972c24e41c0056e99446b025a6569b3346b36fa6f1cb6a67",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5852,20 +5614,6 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/pharm/q-a93347ab59b8.v1.json",
-      "bytes": 2952,
-      "sha256": "3dfb63960b6475c38d9b8d2c7c8f785f01573f786dbad9a1b87ad782b69ce6a9",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/pharm/q-b0e747b5da54.v1.json",
-      "bytes": 3149,
-      "sha256": "644a440885b784ced68cf19aa4455fb067d2ea5ca3e62ff9f10114c748b7a34c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/pharm/q-fd5582fb9fe7.v1.json",
       "bytes": 2923,
       "sha256": "37f559e9c3e450aa0baca2f986f0af102bed6edab42d23292567df1ac7d239ce",
@@ -5874,8 +5622,8 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-00444be12fce.v1.json",
-      "bytes": 2687,
-      "sha256": "ca89f8c93cc7ce3988f4e17cd5d9179723c32fa5b3f11b1b7588060e8a777d48",
+      "bytes": 2684,
+      "sha256": "e7acc07d0a971993b7d7e70c0ad2a7def2e4a19e6cbeca9db3922fa01bfb1994",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5887,16 +5635,9 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/psych/q-0dc28f51b49e.v1.json",
-      "bytes": 2777,
-      "sha256": "b949b63fe5d7e901b17d663c32fa9fbdf0d66a2ed300ca0355817ddc4d16ea2c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/psych/q-0de5750157bf.v1.json",
-      "bytes": 3035,
-      "sha256": "2cb2254d359e32337d6bf21dcaa34f59e2639c0cd1e4aa15bfa54efafcbfca95",
+      "bytes": 3023,
+      "sha256": "b67de18e3625363e8682e4c2a0bfc488c4e343f5a797df65cebd91f4e5fa7ac1",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5909,29 +5650,29 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-16ffb3b32cad.v1.json",
-      "bytes": 2807,
-      "sha256": "4ec99361b0fa45baa2b7700d41f1a9350dffc80a96626897ba3de2718bdb3347",
+      "bytes": 2950,
+      "sha256": "855155d476ed76438cbfbd8ceace235a4b4ce1b7753e27dbb2938b5e849a20ad",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-1a9221ebda10.v1.json",
-      "bytes": 2985,
-      "sha256": "6c54e2679669e55e0793aa2c5a311a510ce0c853002a02998577dcd429adc266",
+      "bytes": 2956,
+      "sha256": "3dcc16efeff5f5b2b9d44a993ed980b489c97a22f22dc55e0017290ba340f9da",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-1cd4ea56330b.v1.json",
-      "bytes": 2704,
-      "sha256": "20010b2beb4c05357026730dac8b24852a86ad4878313dcc8bb59a79759ce83b",
+      "bytes": 2948,
+      "sha256": "75e908130913e5d7dcb50bf94adef6790889a8e678f0850b4b14074ae3546da8",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-208121942cb3.v1.json",
-      "bytes": 2980,
-      "sha256": "baba719c30cfba8c5e2c6f8474efc51bbfb0cbca6ae7c19d388ab7b3282964f9",
+      "bytes": 2899,
+      "sha256": "10a5280c3c78f34acfc2ed7380d363970e8e127b8dfb8956477e58530c367e37",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5944,8 +5685,8 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-2108e3d5b265.v1.json",
-      "bytes": 2825,
-      "sha256": "a9a00c1c951b89d05f94ceba14c59319514a0b1f09a587baf6d6cf7757c6cc83",
+      "bytes": 2714,
+      "sha256": "67d66551f14825cbeda26e105289b64984bfdaca006bcacc4559663e9c558c3b",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5965,8 +5706,8 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-2b0d55aba95a.v1.json",
-      "bytes": 3359,
-      "sha256": "a4caca2df1c8cd1a0a4c91a70c503b4a6458b871fc8382d5a769461f00770cf2",
+      "bytes": 3138,
+      "sha256": "cc033a9a2f88e7fe19c1e1c70017cb4b6bf5cfc32037991999ac30b72ed92204",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5979,15 +5720,8 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-38e77f130148.v1.json",
-      "bytes": 3366,
-      "sha256": "8b320d5d2f83f79dc6efee3bedeee9357e72f861f28585e7a8c61525256a336c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-404bc8e2f937.v1.json",
-      "bytes": 3354,
-      "sha256": "1d1f13c9457e6f0678c44f367aec38f4f5dd56b117efa343327af3ef08675a79",
+      "bytes": 3499,
+      "sha256": "cd6eb3da6a608176167ffe91034c12a1286546ec008809aed1eba117540e4db1",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -5999,16 +5733,23 @@
       "licence": "CC-BY-4.0"
     },
     {
+      "path": "open-content/modules/questions/psych/q-43ad8ca47ac7.v1.json",
+      "bytes": 2669,
+      "sha256": "a7b31b691892d4287e721fdfdc541394e3f09c5c09863c2729562f9b08f1f393",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
       "path": "open-content/modules/questions/psych/q-43d7e758f5c1.v1.json",
-      "bytes": 3116,
-      "sha256": "1c83aa146a53a6ce5e3467f5c29344ecf2a9a5675bae3e6940a3b0aea06b9bf9",
+      "bytes": 3130,
+      "sha256": "d2b4dcf0ff254c4cabcdc531a78e2522ae44f778685a8a4b6dc344931aaed656",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-44f3b61dd21a.v1.json",
-      "bytes": 2845,
-      "sha256": "76dff485aaa1a331bb70122761cc49a9a137ff76b52c2911a3400cd7d3a52bd1",
+      "bytes": 3157,
+      "sha256": "92fbdaa669b5669b2dc3037a5d2e4e95d29b8a9695ec011c3f68ee34a66f4a8c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6021,29 +5762,15 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-4a23c71aa17f.v1.json",
-      "bytes": 3155,
-      "sha256": "2dfeca88acc0280500bff096fe7d0faccc55646a914c70111893f6f33127b05a",
+      "bytes": 3125,
+      "sha256": "04a00dcff8a6bc5c1b0c1580b3dce481c8109a8751a05a16d52bdebdc2d40d57",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-4ef7dd5647d5.v1.json",
-      "bytes": 3229,
-      "sha256": "d28ed4b3bc5c75999c03e68a868698ac056999e61e8d1e4e231c4daf851a1d64",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-571a4d0493e0.v1.json",
-      "bytes": 2972,
-      "sha256": "994ada4e45141455700c404ffef77c9e41808a91a83729b038a17abb917eb184",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-5a3f7632e649.v1.json",
-      "bytes": 3054,
-      "sha256": "54664119c48a0c1eab742c6272a910f91c8390f9c863b6d74678890ff3b9a29a",
+      "bytes": 3200,
+      "sha256": "39b05a059d4546408b81fc9ad637e7263d6e836e96102e56974b1d52ef5c1db2",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6056,15 +5783,8 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-5ea18170c48f.v1.json",
-      "bytes": 2456,
-      "sha256": "9fc2ea9028b2076a39ddecd1ce9f0163704c4fc3798a741c15c6eb42f952d436",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-5f0453429b84.v1.json",
-      "bytes": 2838,
-      "sha256": "9cdafe9af930b771d34e2d316cd987f2aaca9cf45716b5748420da4cb2012e48",
+      "bytes": 3204,
+      "sha256": "b700975010f644ef96599231a30c04da25ede733d13119794c6ba547708002af",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6077,64 +5797,50 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-641029d60b67.v1.json",
-      "bytes": 3062,
-      "sha256": "b547db09c427e32843d399eb58a1216cabb140798d1b89933d034078e41a955e",
+      "bytes": 3060,
+      "sha256": "cd11a258f1ef5f035b3f713ce8ef0892580b2f2dc271e23ceebf836410449757",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-65bcdfa17981.v1.json",
-      "bytes": 2958,
-      "sha256": "3c2485e5f65932dd9c8350be4ba966fb2e717dbccc428e00287c6c17ea266755",
+      "bytes": 3032,
+      "sha256": "22e15539d5c802b92b8c3c681fb607c7d7d9ee5c1457f54018d37198c56ad133",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-70a32c2d6472.v1.json",
-      "bytes": 3044,
-      "sha256": "c0eda09787be48dc66faea26733bdcaee571d673d08acc79be9084aed50e2b58",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-73b465e44a70.v1.json",
-      "bytes": 3298,
-      "sha256": "b8db9d2485bbd180b88453741593ff023eccb47b3d43ebf5a70eaaac1b775610",
+      "bytes": 3042,
+      "sha256": "e0950bf4072cc6613e7ee4ff8c013beb5d486e7196e052ac27862be7e02656ee",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-73d40d00d868.v1.json",
-      "bytes": 2563,
-      "sha256": "00ab6cbca32154ce2318975940345b2e0ac0da513738668d4c06d1393b118c07",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-7638b433a839.v1.json",
-      "bytes": 3476,
-      "sha256": "7a0cf82de086708a9d097dfa5b1589b230967769f8beb8660587a17656f6c25c",
+      "bytes": 3369,
+      "sha256": "352d2587cc5ef300f8971e674f0ffbe65aa54b473381dbe39bd3037abe116fb2",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-76f3c82ff3d9.v1.json",
-      "bytes": 2983,
-      "sha256": "6fac5290d71c01d5aacd5fe738e43287e4853cdd55161f2ccf76edeebf816632",
+      "bytes": 2979,
+      "sha256": "f4f4cb204f6a7ae1b763827f0925e31d4a6aceff922cc5d648cc8c2a83625a41",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-77eb1e7793e5.v1.json",
-      "bytes": 3179,
-      "sha256": "1ed4e572694e9f33368debf4969f606504a42d5ba769aa31f47bb7b2ce67b32a",
+      "bytes": 2761,
+      "sha256": "7338d5e7e3be96abb2480dc967fcfd9a3b30a83a818fc9320507bb392a1adf37",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-847f9016d8d0.v1.json",
-      "bytes": 2847,
-      "sha256": "6a1fcb9c5c9efe61d9291ee50cd0067cd217f89455f4e63c8acba71ff1614ffc",
+      "bytes": 2846,
+      "sha256": "0467ffd65be337d42fec8c27517ecaee991f4b96c5c1b507b68eac441d029178",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6153,13 +5859,6 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/psych/q-8aa007f3f385.v1.json",
-      "bytes": 3262,
-      "sha256": "564b0589abab8dd3317c03c218d56e44eece5a5f277f767edd451271fc9d747c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/psych/q-8aa54e32385f.v1.json",
       "bytes": 2782,
       "sha256": "626b124cb9bc5e1f43ba30af62e35d2d9216821a9777185adb69a76685f45d41",
@@ -6168,22 +5867,15 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-8c59807d6276.v1.json",
-      "bytes": 3373,
-      "sha256": "fe3a4b31c4f808ba66bf10a9ad7fd72fd31148ac6f2f13653dc9c5b85ac0e0bc",
+      "bytes": 3795,
+      "sha256": "1e822f639f571ca89645a3f95d400a4f16aa8bb7a7ff3f29f094d72d7226ebab",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-8ef812a566b4.v1.json",
-      "bytes": 2810,
-      "sha256": "fce38366cad91b3c9dc06c2c5b8ceb7299d7f5e8d4c3ce502dc063885b3b0332",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-92c7113a946f.v1.json",
-      "bytes": 2909,
-      "sha256": "a6006dc8e5446b602667483c8f90a45a58ae37ddf0849b7b91fa9fdc5f25f2a1",
+      "bytes": 2893,
+      "sha256": "1373f282149f4c731b71f5d2bcd003a7dc7b66a5208703c1c38957e78ebda658",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6202,23 +5894,9 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/psych/q-963d3478cb3d.v1.json",
-      "bytes": 2864,
-      "sha256": "1cfb11e4d6493c13199fab5a6384489315abdff46fcffa8bd00e911d65f9443e",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-a0e1576ab2dd.v1.json",
-      "bytes": 3408,
-      "sha256": "92c068ddcd3d6c7934aa6af4e57bc4221dc86024c6206e7ffb91a20c33343b6c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/psych/q-a1b5eced2fd5.v1.json",
       "bytes": 2828,
-      "sha256": "47b5c147d7cad6c411adf8bb16f2617f634df177351688e15a8f1b476545fe31",
+      "sha256": "93b0096a4c75c350aa3a9186845cac3a7f9ea4a4ec49918377ee1fbc81040782",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6231,36 +5909,29 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-a6d2f0ca01d7.v1.json",
-      "bytes": 2757,
-      "sha256": "051f03d933aab9b8802384b50d0c74d4fcaa17c8d589691cadef97474fedfed3",
+      "bytes": 2975,
+      "sha256": "acffe1792323aa7f9e58bbece3571a5dddd0f3739b5558db0268edbf8fdaec31",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-adfe8a6482dc.v1.json",
-      "bytes": 2851,
-      "sha256": "b21a898ebacbe7cff41ed8d0deb60e3646ef6197d79d5e1784fe509748cde482",
+      "bytes": 2665,
+      "sha256": "c4ba253f9c54f1307fb78894e4d7b536cbb5f393619c82f3babe90448e7e653f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-aeea4d7fda7e.v1.json",
-      "bytes": 3080,
-      "sha256": "b784013f2d0da3ee3da083a4e0edb8c463a093addea237a23c7454dfde6f3ed9",
+      "bytes": 3071,
+      "sha256": "a5a87094e73d0b3d6015d128598a1a2b19713b955bf456d73b7ae8e325883342",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-af4863f406d9.v1.json",
-      "bytes": 3020,
-      "sha256": "f712c629e084ad7c4002f1594a561b4b24fcf48467e8b88df7e71ea6807ccbd3",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-b3e59281e483.v1.json",
-      "bytes": 2989,
-      "sha256": "2797e3ff0900aab8db5b17cd1b89ea64e59261de6527abe57ab6f9e14e5fc952",
+      "bytes": 2730,
+      "sha256": "4b592098b744c9f64f0fe2b03a10c7d55b0790276902527578f8f4aa9209ec24",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6280,50 +5951,43 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-ba355f731524.v1.json",
-      "bytes": 3177,
-      "sha256": "7205ad3b6e5e0a4800cada5bad06451629ce2c27bcb6351611e3f852dfe8c8d2",
+      "bytes": 3174,
+      "sha256": "b6883c3b9e4b9ff32ca30a66a5199a2b11c14f75b7498b98ac2dfb15fbfb809f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-be268e8f72fb.v1.json",
-      "bytes": 2859,
-      "sha256": "3f7da5b9b99fd8425d005d2ad5b38b1feaa6973222aa6211647e07e263b76f08",
+      "bytes": 3190,
+      "sha256": "5975c91ff91ba89c310326977e6502e6fce835e9f4b40247f525757509f8b439",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-be364ac8e043.v1.json",
-      "bytes": 2956,
-      "sha256": "2abb4e6af1f319946cf6b950a1098145bb9e4a3d296be33ad1efe439161d7c3c",
+      "bytes": 2783,
+      "sha256": "a04472b47af3299cdac557a319a553a21cd00d25148fc4342d19c10f2ce78b2d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-bfa33f6f0829.v1.json",
-      "bytes": 3092,
-      "sha256": "486a000f1a11a325e5bbad6c7e204fc7d016670c66cd15d1c241267dfb4be16c",
+      "bytes": 3081,
+      "sha256": "2abac07a19f02e31de34f97409145a053f0f640b5b76c131da4ff661cc332fbd",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-c0cf8cf0531d.v1.json",
-      "bytes": 2842,
-      "sha256": "0236f5587dcc0c59ae83204f686bd10bc1e9be1952418666773ff1ae5178a7c9",
+      "bytes": 2845,
+      "sha256": "5e1890f74b77b69174c64139e58b977a8810405d273c65f8c4c6e659d20a3cf9",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-c423a69ac134.v1.json",
-      "bytes": 3487,
-      "sha256": "6b61e0d1b3fadd9e4ffd4ee17fd579a4bf69c8b6b1f440e91b8df675507449f0",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-c48e1b601709.v1.json",
-      "bytes": 3147,
-      "sha256": "e61889345dfdaeda5d4297aa2957dfab422c4e12987df4c03793d7351e366170",
+      "bytes": 3385,
+      "sha256": "fd3d64e4aa58d2830219b172f12ca846c78a78e940c188f8452b5064c8dac37b",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6336,8 +6000,8 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-c9a018f1b7d6.v1.json",
-      "bytes": 3258,
-      "sha256": "355aa6d90f777046e57465f0d060d15cffa3dcdae7d748483c9def19c65b6cd9",
+      "bytes": 2881,
+      "sha256": "46dbd575c761466e712437562acd152d46d92cf741a3de70b4f57044a160e2c6",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6356,30 +6020,9 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/psych/q-d08c2618614b.v1.json",
-      "bytes": 2815,
-      "sha256": "55ac789c3fc694ec103f9727f7dfd9987805aa8fb7b27324f317077ac24feb2a",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-d6100ff4685e.v1.json",
-      "bytes": 3343,
-      "sha256": "f3c3c5fa852252a340a081ab06930b2ea454ac516820e597eaf615086f127bd5",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-d6124f3658f9.v1.json",
-      "bytes": 3068,
-      "sha256": "0efff53d6d983c3590770dd1c9ce3d39c434b94a307782cb5ec2069fe8ef97de",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/psych/q-d653013a14f6.v1.json",
-      "bytes": 2847,
-      "sha256": "e53217791e9fea4b839876bbeb22937372c758803733bee1d768457059842563",
+      "bytes": 3323,
+      "sha256": "a4a301208017e71d1553ed0a8a473371116c77f708e008988e49e709f086a647",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6387,20 +6030,6 @@
       "path": "open-content/modules/questions/psych/q-d69e24d32711.v1.json",
       "bytes": 3123,
       "sha256": "0121ab320be217dd90a8c244fb72148cf714f60f0652f684fbbc3a5674a8a884",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-d8b9db9e40a1.v1.json",
-      "bytes": 3292,
-      "sha256": "df805be10b727b412a3b05b5327a70f4b0e774fe8ccc22af19c34aaf8cf5ec15",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/psych/q-e11247909c1d.v1.json",
-      "bytes": 2815,
-      "sha256": "16553df3f00183460a46c991224163c251c381b87ef86f40e0955b7434ce5b01",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6413,36 +6042,36 @@
     },
     {
       "path": "open-content/modules/questions/psych/q-e54e7fffce27.v1.json",
-      "bytes": 3045,
-      "sha256": "297dc1300b89bfe34998a9e345d7345e7f8f99aff0713f193c3f283faaa3adda",
+      "bytes": 2732,
+      "sha256": "de4d27abd4459ff3a1d90507c76f5dbd1776d8ee0840620664843a0d578f5cd6",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-f79ed82a7af7.v1.json",
-      "bytes": 3172,
-      "sha256": "6369d347d117f6e49ad90a6c4b9530ecd708d5bac316ecc25d37d4b96954a216",
+      "bytes": 3171,
+      "sha256": "4fda9b1ca1dc921a887addee1f1fdaef8d2d1f01a7bd6db53845dd8d8d0c941d",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-f88e58333c6e.v1.json",
-      "bytes": 3086,
-      "sha256": "860f1b53e5896b5d51cba826db2513ee070b475237a9e6680f6a91ad0b6310fb",
+      "bytes": 3368,
+      "sha256": "479d5af7806c7fd10b08af114dc7c8b9d8d4c654adacd23bd9985eca298b538a",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-fb0079e98758.v1.json",
       "bytes": 2681,
-      "sha256": "51efff276eb243ecd096d66a95e0571265a79b743979c82b9fd7cc43c58eaa5c",
+      "sha256": "121a0da9b5c708a2654ba80f1ab5d3f25e475dea4bc8940c76ba2074ab094893",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/psych/q-fb70ca8cdc48.v1.json",
-      "bytes": 2599,
-      "sha256": "bf093fa83d376ee807beb6633f75465a5d1d2cf04df5644a992c30de6cd3b730",
+      "bytes": 3329,
+      "sha256": "a031a4c926f7898a2cf76a7f08635a23289d6ca8e4656fca40243d0a0df21c8c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6469,8 +6098,8 @@
     },
     {
       "path": "open-content/modules/questions/renal/q-0ca0a907d247.v1.json",
-      "bytes": 2545,
-      "sha256": "12f7f0d06d799dc14580b9a41a63f6f96a9baac31d870894ae3b34c6f5ce1dde",
+      "bytes": 2548,
+      "sha256": "4f52aaca30a5985074e08c73bd33c1125aff0a8f6f485942935b4dc0cb1098cd",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6496,6 +6125,13 @@
       "licence": "CC-BY-4.0"
     },
     {
+      "path": "open-content/modules/questions/resp/q-1d2002f63490.v1.json",
+      "bytes": 2629,
+      "sha256": "97af7bdc95a526a89a47e4855c5662b7b4ff73c2ec14d10297b6825aedc7df85",
+      "mode": "0644",
+      "licence": "CC-BY-4.0"
+    },
+    {
       "path": "open-content/modules/questions/resp/q-20cef5fee080.v1.json",
       "bytes": 2673,
       "sha256": "388f443a1f9e6ccc2c860a96583ec1d3d47f0494e16efd8b4fd056cd501867ac",
@@ -6504,15 +6140,8 @@
     },
     {
       "path": "open-content/modules/questions/resp/q-3083961e05f5.v1.json",
-      "bytes": 3082,
-      "sha256": "886516aa2bbe6eb58a0d2b9371c825b127c52d0a8607c1da4ac2d9b16f86d51c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/resp/q-3711e4867bbc.v1.json",
-      "bytes": 2745,
-      "sha256": "cb6581e9e931691be9093692b2710c589b832e7d0733aaac008533bb865242a8",
+      "bytes": 3071,
+      "sha256": "a1ef0beda23f13c69d448610d7cb892b709e9da80b18dd952fd27cc1702c627c",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6526,28 +6155,28 @@
     {
       "path": "open-content/modules/questions/resp/q-4afdbbb0b432.v1.json",
       "bytes": 2819,
-      "sha256": "67790995ca4144d044091d697cfc604cb321d1f87f2e9790fb87c09f133df1c3",
+      "sha256": "8c45a8249cb6d855369eb57419d743b3bf9aad4480f2565157f53d107c31d36a",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/resp/q-57b8ab3e3589.v1.json",
-      "bytes": 2711,
-      "sha256": "6d868fb9593194b94b458d09adb89986f165122ef76dc5adf83467cba860a85e",
+      "bytes": 2780,
+      "sha256": "903dc80612a0096e1b299f9e11ef1f8531d5050dca40d5c286da76d9508328e7",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/resp/q-58c006f2e0c9.v1.json",
-      "bytes": 2964,
-      "sha256": "4c06ebd255f30c156e0eb1a35f10a361ccd033e6d8a63798325e7df4bf1c0d7f",
+      "bytes": 2944,
+      "sha256": "47837ba31239cc3a1c53353927d0100b1e7f2c49211aad6a5193574c44b4eb03",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/questions/resp/q-683163a2a25e.v1.json",
-      "bytes": 2767,
-      "sha256": "2a9530e472ba23d3c4ed1966f97b9b4729f582d6dbd7d9c6ac30d8e71d3e64a8",
+      "bytes": 2622,
+      "sha256": "ac163af6b855c63cac29bc6eba8fe277ddb0813a667504929c66ac48e9e104a9",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6560,8 +6189,8 @@
     },
     {
       "path": "open-content/modules/questions/resp/q-bdf39910e711.v1.json",
-      "bytes": 3638,
-      "sha256": "4b255944569f9cbefb0db659f789e48bf593b3b379cf14fc2155b6b31a856872",
+      "bytes": 3654,
+      "sha256": "8d5992c28a556c5857a39d79af92e9d2d4e453b052e93566fcf0f639544144f6",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6587,23 +6216,9 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/surgery/q-1bfb8c77e07d.v1.json",
-      "bytes": 3029,
-      "sha256": "9d3ac053ff81ec6a853542eb17a3b9aa74c4b178a1db0a9b3e4a766a4148fbd6",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/surgery/q-26833bce2a1e.v1.json",
-      "bytes": 3316,
-      "sha256": "b144bd2709ad78abeaf853955b60fe1b2655e30b990ba9d7b086621f1655660e",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/surgery/q-38a164ae2a00.v1.json",
-      "bytes": 2418,
-      "sha256": "c566bcfdb1b158deb3450e43af202851aead7004169a214cf8c8ae8742a57d2a",
+      "bytes": 3029,
+      "sha256": "86b9410a155dd30f55f2ca8c56f2ad87bf4888c86eb0d788d499f22893d189cb",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -6615,13 +6230,6 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/surgery/q-8ca9665c6882.v1.json",
-      "bytes": 3532,
-      "sha256": "41012616fb94b53ab70710dfb128389d96b37d3711f17cf53e603c327de002ed",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/questions/surgery/q-9c3716b81718.v1.json",
       "bytes": 2948,
       "sha256": "a6b0e1de4cfdeba107b328b55740085cdeeacf754472939cd7c42f6e3c7c13e5",
@@ -6629,30 +6237,16 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/modules/questions/surgery/q-a3800d85de96.v1.json",
-      "bytes": 3108,
-      "sha256": "d1ffc8ad5a575b0ca3588c149938b03faec9a5be7e031d5efd0bc41f1dc4e4e4",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/modules/questions/surgery/q-c0eedb4fd362.v1.json",
-      "bytes": 2748,
-      "sha256": "b19073a095176d0df9cb76f71f58623615dd88e1a1b9e9adb8fe148fd7a59fc1",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/modules/release-v1.json",
-      "bytes": 100427,
-      "sha256": "ca22850ce77bfb4ef27c7af400f4544009e36f5fd513e02b5429999875e4a039",
+      "bytes": 83646,
+      "sha256": "309dba6be955e39c523fba269d3f8395df8d4ef86a8707b81479ce19e81d2430",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/modules/sources.json",
-      "bytes": 106499,
-      "sha256": "0b3c34087c0c3f2923c037cb87ace0cc111f4f2de2172aaab8e7dd871f329fad",
+      "bytes": 87745,
+      "sha256": "4dc73bb2b6db808e6240dd4ae8ede8aeae3fbc204049d2713b0625d08a0d03dd",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -11508,6 +11102,48 @@
       "licence": "MIT"
     },
     {
+      "path": "prisma/migrations/20261202100000_item_year4_relevance/migration.sql",
+      "bytes": 1748,
+      "sha256": "b774153e228880b5c1aea12b7a40745d336e4f9f90e8a077c0b676fbb4a329ba",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "prisma/migrations/20261202140000_item_year4_relevance_lookup_idx/migration.sql",
+      "bytes": 623,
+      "sha256": "fdff0a9cc03c344c29b6f3eb831ab8dbd0167f6538020a143e57bf2e970c4629",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "prisma/migrations/20261202160000_figure_serving_policy/migration.sql",
+      "bytes": 1478,
+      "sha256": "15e62828aa1f061ca4d9bede236bfe1cb486508e6b69a3b2eb565c0d17e923ba",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "prisma/migrations/20261202180000_normalized_image_key_columns/migration.sql",
+      "bytes": 3997,
+      "sha256": "e7b3dac8a94765e4c27cf9dab00d1298746c6804d0bcd3357a5ee4bc4fe06552",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "prisma/migrations/20261202180100_card_normalized_image_key_idx/migration.sql",
+      "bytes": 796,
+      "sha256": "452995a6b319b8cbddfd1e5906934afca0145a58fe83cc2f2bf87bacd60aa11a",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "prisma/migrations/20261202180200_question_normalized_image_key_idx/migration.sql",
+      "bytes": 812,
+      "sha256": "eb646471d7e36b1c0568c82059bc3f436e73389198675e4cc26b7e10250b28a1",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "prisma/migrations/migration_lock.toml",
       "bytes": 127,
       "sha256": "d6bae7899f05da956e1070ba5703455503208ef79e161acb18c93bfe3c6cd236",
@@ -11620,6 +11256,13 @@
       "licence": "MIT"
     },
     {
+      "path": "prisma/schema/figure-serving-policy.prisma",
+      "bytes": 1968,
+      "sha256": "127b6b21a227695a7b8c7b21bcc64200ec82ca55ff1a0bdf9f5f180681f1ce3e",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "prisma/schema/progress.prisma",
       "bytes": 18069,
       "sha256": "ad5074699dfd1c691c5046d8c61bbad028d5ab17bbf04dd0a27551424356ce63",
@@ -11665,6 +11308,13 @@
       "path": "prisma/schema/video.prisma",
       "bytes": 4059,
       "sha256": "eb6e35b00bd32857dc5bd3257ce1d54a95d18dade9c7d517ad55c34ace19dfa1",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "prisma/schema/year4-relevance.prisma",
+      "bytes": 2127,
+      "sha256": "c3dbaa93a583febacc1c7d26aaa8a7bf26d46440631ef687c7cae407b4359855",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -11734,7 +11384,7 @@
     {
       "path": "README.md",
       "bytes": 8160,
-      "sha256": "8f75719f25aa052b4799e5d650a281d4da12016a1b356a417faaddf9df15617d",
+      "sha256": "45fe925ffe017eeb22c23912c590f3ced637a2755ce86ecb0fed9606182ed90f",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -11922,8 +11572,8 @@
     },
     {
       "path": "scripts/foss/distribution.ts",
-      "bytes": 112288,
-      "sha256": "2d2a55faef957ef0f0648e52bc11e54cf49a9c6bec737a41418c53ede100497f",
+      "bytes": 112494,
+      "sha256": "ecc16dc50c7856250bb0ba5d0d146597a99f2233484337f880d85fc9bb840d4e",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12370,8 +12020,8 @@
     },
     {
       "path": "src/app/api/auth/[...nextauth]/route.ts",
-      "bytes": 79,
-      "sha256": "f8e7087d134bc2a07fc98aeba38af50a5eec925664f17e780fb65355cc0aa780",
+      "bytes": 509,
+      "sha256": "8e04b3a6eeb2d7010a60aba8b6b02aabc9e94d88434427a5087cff04ab824574",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -12727,8 +12377,8 @@
     },
     {
       "path": "src/app/layout.tsx",
-      "bytes": 7622,
-      "sha256": "3402347b5034bb64cf8d69dc7e92cd79ae318252cfc2d03080966b4d75e53aae",
+      "bytes": 7790,
+      "sha256": "2dcc4eee1afe5faf7d226f2cac9501889693ed6a7f75c792828dc7350faf6acd",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13070,8 +12720,8 @@
     },
     {
       "path": "src/components/AppShell.tsx",
-      "bytes": 4773,
-      "sha256": "f0eab9aaa0d6700ce1c84f93463f32812b7980456c1b9a943b4f3b8fbca61706",
+      "bytes": 5173,
+      "sha256": "77591b29bcf6bd153a4485595df2298341bede8009ad3cd9f468aa98d5200876",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13252,8 +12902,8 @@
     },
     {
       "path": "src/components/content/DecodedTerm.tsx",
-      "bytes": 4474,
-      "sha256": "86f0edeccb56562b7b9895ad105a0ead03f3dcca66af8d06bb9d1d70d31d9b20",
+      "bytes": 5597,
+      "sha256": "1d248ba2812cc3dbdb28b8d3a532450b8deda1f50cae33c053bf9ba32891288a",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13602,8 +13252,8 @@
     },
     {
       "path": "src/components/media/SensitiveMediaGate.tsx",
-      "bytes": 6371,
-      "sha256": "3e4751e50c8e4290755aace1200acbd86f75f523ca57f5676b37a3db2e7ad54f",
+      "bytes": 6449,
+      "sha256": "badefb4eadd55f9ec2f76c591eb395790fcf230677f09ba562227c4edbe8912b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13679,8 +13329,8 @@
     },
     {
       "path": "src/components/offline/ConnectionIndicator.tsx",
-      "bytes": 8703,
-      "sha256": "ddf5ed0c3696a8d32acdf3ae37e6558a3b0cd8cf1951e9baa5d9d551296c5d00",
+      "bytes": 8875,
+      "sha256": "cdb75c07c6cbf7af8c025ad3d0d9579f598ba304fab69cf0bea94f70cc0c7399",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13798,8 +13448,8 @@
     },
     {
       "path": "src/components/review/CardImage.tsx",
-      "bytes": 48879,
-      "sha256": "4a4505c2d80c4d0546d87b44ae3bc2da0ff9a404a02d6dab88ec65c1c2cbca78",
+      "bytes": 48937,
+      "sha256": "adf52b78e85b0878de4db10239aff9e84e14595484672e83c79396757bd7e4b9",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13882,8 +13532,8 @@
     },
     {
       "path": "src/components/review/CohortSearchOverlay.tsx",
-      "bytes": 7205,
-      "sha256": "b402117e3f06935be31b5c70d235b13ecb68903565bf4cd9ab1c2bcd26a22931",
+      "bytes": 7417,
+      "sha256": "8758777b3ecca22216a033541e7b250ada99788fbde02598dd78d56245a665e0",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13896,8 +13546,8 @@
     },
     {
       "path": "src/components/review/FlagOverlay.tsx",
-      "bytes": 3578,
-      "sha256": "945d3b828fbfcb9e009c179dd3e2ff74f841d345e9c3cc93712e92eefebfd62f",
+      "bytes": 3898,
+      "sha256": "2e05167169c583e522d93b6a460c5b849598046078b85e68fdf2f54406525ebc",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -13933,6 +13583,13 @@
       "path": "src/components/review/GroupReviewParts.tsx",
       "bytes": 14822,
       "sha256": "4c446e4d44f2c83e2f8550ccfbffdd746dc3d2497c1aeb9addf10516f22751dd",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/components/review/GuestSignInReminder.tsx",
+      "bytes": 13474,
+      "sha256": "fe819de904bb213a8da3ff6cd16df2ac6825ec176df3ecb9d8fd3ae1fe225766",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14043,8 +13700,8 @@
     },
     {
       "path": "src/components/review/hooks/useGroupReviewKeyboard.ts",
-      "bytes": 4254,
-      "sha256": "87908c11e4690b14292815d7a95d277a5173266236b7ddcdfa88136ea5427f21",
+      "bytes": 4317,
+      "sha256": "a96ac8688d8f5f5ead061806a4dab8318ddae95f2a2f3426b95a07d08bed6850",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14071,8 +13728,8 @@
     },
     {
       "path": "src/components/review/hooks/useReviewKeyboard.test.ts",
-      "bytes": 30917,
-      "sha256": "1e5502b4dd705a7086a99d6d9a590135a4a01e34cb115ceb88e7bc4c42df5aff",
+      "bytes": 47602,
+      "sha256": "f50d8b8d58a7446f4405e1063803078b2f25ab6b47ae343b90640ab008cad032",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14099,8 +13756,8 @@
     },
     {
       "path": "src/components/review/hooks/useSessionProgress.ts",
-      "bytes": 24454,
-      "sha256": "15c38a8c2171438eca080687075522924c75153a39792d9dcdc6c6caf90e0d24",
+      "bytes": 25498,
+      "sha256": "9441d36c19a3d7ab81ec878ed846f4ee027d8b774dc834d62417d6366bfa3e90",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14190,8 +13847,8 @@
     },
     {
       "path": "src/components/review/ProgressDrawer.tsx",
-      "bytes": 14893,
-      "sha256": "429d9b17e504d001bc32f7b6b80c5aa3b8770af455fe09eb27af28119bcfb374",
+      "bytes": 15107,
+      "sha256": "d5aa662310bf0b97eb9ddc35e95934cc696c74e9ce38acb1ab10475c3c17aa45",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14246,8 +13903,8 @@
     },
     {
       "path": "src/components/review/ReviewKeyboardHelp.tsx",
-      "bytes": 6708,
-      "sha256": "8474f5b1b98cadc3e0e3050acaf771da61f97fa2b341e113a2d91595293bc247",
+      "bytes": 6849,
+      "sha256": "8f6e2145a557faca4b69a5ae2fec444dce754969562c31f185363399cd27b3cd",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14295,8 +13952,8 @@
     },
     {
       "path": "src/components/review/SessionEmptyState.tsx",
-      "bytes": 17394,
-      "sha256": "47ff61393e1ab5b2f0272b5dc153039f6caeb5adb4fb86c4fd7534409322b3be",
+      "bytes": 18219,
+      "sha256": "463f24d1e68c6d3e2aa8d31bc8d70b72d720ea27d521cc8da41273f48c177a09",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14323,8 +13980,8 @@
     },
     {
       "path": "src/components/review/StationDrawer.tsx",
-      "bytes": 8406,
-      "sha256": "df2f4bfa03506eff151d03b82fd136de952e2dac5f08ced7d021995e25a0cf60",
+      "bytes": 8439,
+      "sha256": "9f630fc42017677d6e662af47df427f4fbe4f63e80c38995f458c0568e4095c4",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14337,15 +13994,15 @@
     },
     {
       "path": "src/components/review/UnifiedReview.test.tsx",
-      "bytes": 52971,
-      "sha256": "75a7061019a7ab8c57bd8656b32890c3d5f6c36268641d1b3fe8310e7857a17f",
+      "bytes": 53248,
+      "sha256": "2f9ac6a95ec2b83e084c2659a73d3c170029a51af14cbc62c2e64df2d7240a9d",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/review/UnifiedReview.tsx",
-      "bytes": 107848,
-      "sha256": "f66aa9e80ab3426e3a751a663ccac10e2c429582e8b97afc2a542210246581cb",
+      "bytes": 108086,
+      "sha256": "7c6367c873b397c2d860c34a0f6b9b2849013884cd9c59b384005ee75cb37b2d",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14463,8 +14120,8 @@
     },
     {
       "path": "src/components/shared/AnatomyReviewFigure.tsx",
-      "bytes": 8935,
-      "sha256": "251f3028027098ede9d2bd38238c28cc037e7603ed8e7bbffae614cd8add3321",
+      "bytes": 9065,
+      "sha256": "831338f172610f0a38cfc2e7f935e2225ca191d383eef6fcafb919d31a66948c",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14484,8 +14141,8 @@
     },
     {
       "path": "src/components/shared/CohortPrompt.tsx",
-      "bytes": 6532,
-      "sha256": "6027af022fd2ad46c7e68095018da81d42a041cf3521736341300aeb1aec6be4",
+      "bytes": 6567,
+      "sha256": "9de6311e07ac5982083f1cc097bc450bffdd24c05eeb4a49734a9288a5007c35",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14505,8 +14162,8 @@
     },
     {
       "path": "src/components/shared/keyboardTarget.ts",
-      "bytes": 1543,
-      "sha256": "b8fdacd551050093ef3d24c3c6fd37b1734d1ae33d215ebf548009cc3604ca92",
+      "bytes": 5281,
+      "sha256": "12e3a9f6bab9e8315ca01aec889458886461352d1e5fd23e790288bb8859bc94",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14596,29 +14253,36 @@
     },
     {
       "path": "src/components/shared/ReviewDifficultyControl.tsx",
-      "bytes": 7910,
-      "sha256": "5a9f7bc4bfc09ecb4ff832bb1c6678a5dafdf5fdf4a12f828916ef91520cd519",
+      "bytes": 8236,
+      "sha256": "19cd10cdc3c4de7aaae63876a76419e194fbcda3dec824e1fa0ee64f1ae8d353",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/components/shared/reviewDismissStack.ts",
+      "bytes": 5811,
+      "sha256": "cadb4abd9f5ae046ef22f9923482fae65edbea69d90325bcd21ae9ccfbbfc1d7",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/shared/ReviewModulePicker.tsx",
-      "bytes": 4903,
-      "sha256": "920f76212939b67085cafdf2913b987648576e437fef2672affb6459ef62a081",
+      "bytes": 5002,
+      "sha256": "824523b236da0258a22b203807947f43def09dfee2217d47f751e27ec32f6b47",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/shared/ReviewNavigation.tsx",
-      "bytes": 19778,
-      "sha256": "6e16bff10f3d8a27459e3a1fbc3cd900ba23ecac4c8092d4ffbc1727586691f9",
+      "bytes": 20028,
+      "sha256": "bad88404dc836618669a9a7f42f125f8dc7e0018ed8a8732e59b2f249b872acc",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/shared/ReviewOptions.tsx",
-      "bytes": 1881,
-      "sha256": "54473b050990349be176da7caa54cb9eb270ed83a66d2bacede595b6bf0bad2b",
+      "bytes": 1831,
+      "sha256": "c4a287cc1b11b99dd4b3ee5f2fb247d60609909b446db21049b53d5e50d252d7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14680,8 +14344,8 @@
     },
     {
       "path": "src/components/shared/useReviewKeyboard.ts",
-      "bytes": 12947,
-      "sha256": "cb608accd280e8115f59fa960e4de0a4edc9f4b9a0f922489719ef49d860c219",
+      "bytes": 12841,
+      "sha256": "8509fac95baecbbf44495e3dfa9a02fd99aef106bfcb2bb71ef27380fd12a762",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14778,15 +14442,15 @@
     },
     {
       "path": "src/components/study/ContentBrowser.tsx",
-      "bytes": 14706,
-      "sha256": "3cc6b3c1eeb0f2253deff1c61f10b80beb5eaba4513976e0d1ad4ac4efcf9910",
+      "bytes": 15018,
+      "sha256": "0f74c2b4c53e02d50e7021d17504a0a2b484ff4691bf419ee70593a15afd4cb1",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/components/study/ContentBrowserDialog.tsx",
-      "bytes": 2324,
-      "sha256": "cdb5dc805642875d49db0f14118ad74c59d5e40857d978dfe5b0b71cb03b6ff6",
+      "bytes": 2372,
+      "sha256": "de0ed25ea84e3cf9dce39fcd25d4cd1531c2c663eb61f27a8cbf10daeadc6bb5",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14890,8 +14554,8 @@
     },
     {
       "path": "src/components/ui/InlineMagicLink.tsx",
-      "bytes": 3283,
-      "sha256": "15a90df820159513306900e8796a08de3c3bfe0db4254cd7132989f4240754b3",
+      "bytes": 3979,
+      "sha256": "54f7e4778897af1c250487dec97ddec172effc7ad14372b326be50b821d1f57e",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -14913,6 +14577,13 @@
       "path": "src/components/ui/RouteSkeleton.tsx",
       "bytes": 1775,
       "sha256": "eb4a3cf939ac2a0fd8df3c702271dd118858d66ae49bd777bf8ade2c44c57a96",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/components/WebSignInMethodsContext.tsx",
+      "bytes": 815,
+      "sha256": "e2e883fd8d3def5dc49a758cccb740178e477d305d2df5b07712703a4a5ffc52",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15141,6 +14812,13 @@
       "licence": "MIT"
     },
     {
+      "path": "src/lib/apple-client-secret.ts",
+      "bytes": 2675,
+      "sha256": "af6b56f6d9d315d7af466c96b317ded8d4493aa74525b1db4a97ab3054f575eb",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "src/lib/assessment-attempt-recorder.ts",
       "bytes": 5469,
       "sha256": "a525a8e12b6d0408c849cba1bbf904a996e42fa67800e9a9c0a7c5bee704153a",
@@ -15254,8 +14932,8 @@
     },
     {
       "path": "src/lib/auth-callback.ts",
-      "bytes": 593,
-      "sha256": "979b529495f4ae0443253c51d88019c7573bf7729df83f4923590366438ee3fc",
+      "bytes": 841,
+      "sha256": "fb7209ecfedbf7569bb92f046b03fe81e2455d55147a71bcece460724844180b",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15277,6 +14955,20 @@
       "path": "src/lib/auth-oauth-linking.ts",
       "bytes": 1500,
       "sha256": "cdabac7426c734f27ed3a472abee95b95d8f2ede093cea40f86c1e75f928a3a9",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/auth-request-origin.golden.json",
+      "bytes": 14200,
+      "sha256": "2756ec6ff4187d4dd215badb3319c1f2badac1e61d3f5564f753a3b8b06e1d60",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/auth-request-origin.ts",
+      "bytes": 1023,
+      "sha256": "ee7cbafd8ee7f4ee9235947fbbd7b266ff61b0a2b8540ce8fc4df8f71225cfb5",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15317,8 +15009,8 @@
     },
     {
       "path": "src/lib/auth.ts",
-      "bytes": 10593,
-      "sha256": "36266f926ce53ad1d57fc37e15b83b8668826bfc0cd6e346ea351902839946bd",
+      "bytes": 10647,
+      "sha256": "f12ecbcd0cc2279096b02227d1f622f98af1b7d755681b77e92886cbc4943e79",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15380,15 +15072,15 @@
     },
     {
       "path": "src/lib/card-extractors.ts",
-      "bytes": 37569,
-      "sha256": "51ffad100b14e114565d7cde9d47ff93c77a7b050674767faedd3c01eb327730",
+      "bytes": 39925,
+      "sha256": "f8709b9d749448ffd9ff081cfd418b0e5b7ce1bc3d13f838cd042a9a34a732f8",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/card-generator.ts",
-      "bytes": 16629,
-      "sha256": "06cdc5c5ab8d3b7e7f76ecda5b0989c4ed71c24e60ef01517ed7647ec5af17c3",
+      "bytes": 16647,
+      "sha256": "3681bcdb6f7aec4fa3c6f59cb967acbf70d0f56e19b17aceaf415943fe41a3d4",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -15940,15 +15632,15 @@
     },
     {
       "path": "src/lib/content/cohort-mirror-cards.ts",
-      "bytes": 18523,
-      "sha256": "a38a546dfb57b820a8adebc42ad0d768f742ca2b67398116572f22fd43c0389d",
+      "bytes": 19047,
+      "sha256": "124d7181ba790468c6ae29131c07471eb1c66d8c207ebb0055cc50be1523af3e",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/content/cohort-mirror.ts",
-      "bytes": 14346,
-      "sha256": "1a3215f4e393a2eac72278e486e78572bda600c43f0678c45935ce7c05a48493",
+      "bytes": 19131,
+      "sha256": "7eb125291e15be72ffb29afb3f2b374fe8f990d9ca746a285db1fe8668b6b26a",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16527,6 +16219,41 @@
       "licence": "MIT"
     },
     {
+      "path": "src/lib/figures/image-key-sql.ts",
+      "bytes": 3567,
+      "sha256": "5f22f76f3dc11d510aae7592fedc2e840f47c155eb0102dbf6d546dd62e2fa73",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/figures/image-key.ts",
+      "bytes": 3436,
+      "sha256": "05324032ad93cb5dd2948bdce60339b85afd98bcc1a3469ae2d49ca788fcaef3",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/figures/indexed-media-readiness.server.ts",
+      "bytes": 18167,
+      "sha256": "fc3221536975a8edbc222a997958e322557040aa87a7ecf881547800abc8ae7c",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/figures/litfl-manifest.json",
+      "bytes": 2649,
+      "sha256": "a9bc05fed63c361b2198b9c985042de1926de1ebb00d126370c927aa8e5082b0",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/figures/litfl-manifest.ts",
+      "bytes": 905,
+      "sha256": "346ec2886c65d8797701c1f1f445c3859afa007322dc0a74584eacc6e4054476",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
       "path": "src/lib/figures/open-figure-access.test.ts",
       "bytes": 4105,
       "sha256": "5786727c57d49c435426ab986191230a9ef7241c853144308a14edbc2130b636",
@@ -16535,8 +16262,8 @@
     },
     {
       "path": "src/lib/figures/open-figure-access.ts",
-      "bytes": 5505,
-      "sha256": "9c0cf2bcd4145f00cf2764575eaa08ee0dd8d39449269064c1c833cd19a62864",
+      "bytes": 7027,
+      "sha256": "20424f5e679ddae1f3895298446e6cfd7f378d09b001467abf3c01384376de52",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16598,8 +16325,8 @@
     },
     {
       "path": "src/lib/figures/prompt-policy.ts",
-      "bytes": 3759,
-      "sha256": "3e900102a886ffe460e03ee8568d93caedbb8073f76597f20c66639afeefa553",
+      "bytes": 5873,
+      "sha256": "1da060e2c3ee0a1d3d4f3268d33a2f8ce7330be2bb43b0026cea5050b6ddd4a1",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16626,8 +16353,8 @@
     },
     {
       "path": "src/lib/figures/resolve.ts",
-      "bytes": 6582,
-      "sha256": "177d646d36be11d56362ebc1159d1006cd8c262442bccb4f5314b8090d080768",
+      "bytes": 6658,
+      "sha256": "5012e4a9acc7d9c98f47e4500893f83430ddd5787a90cbe68c67a15fd1fdd29f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16642,6 +16369,13 @@
       "path": "src/lib/figures/serving-index.ts",
       "bytes": 2255,
       "sha256": "43ce0071a90c8a174dcfc083f758745c01e25b97dab8effc50fe683d5a8dec05",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/figures/serving-policy-rows.ts",
+      "bytes": 11738,
+      "sha256": "466a82f076b0e93c8c75bcb06fbfe916b8058015b9e5e5047a6e88819b7fd164",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -16668,8 +16402,8 @@
     },
     {
       "path": "src/lib/figures/withdrawn-figures.ts",
-      "bytes": 4716,
-      "sha256": "3ef192d54732d0d6dcdcc26794f0c8e69c43a4d2038d3b17037f3ba2083b00fa",
+      "bytes": 4903,
+      "sha256": "a91bb3b4b631b318e7d61d29033efee3206f392b97095c99065b4cc0902ab656",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17025,8 +16759,8 @@
     },
     {
       "path": "src/lib/knowledge/bulk-candidates.ts",
-      "bytes": 52829,
-      "sha256": "1ad332b443206bf4eb37a79ab257aa783de16ba585dd9ff5c5311f8816f573c7",
+      "bytes": 53552,
+      "sha256": "29a37bdeadeaeab4a6c2b2519b3dcc0ae127c56e7701bfda3c8b5f8f9f67ab68",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17459,8 +17193,8 @@
     },
     {
       "path": "src/lib/knowledge/unified-scheduler-cluster-session.ts",
-      "bytes": 43827,
-      "sha256": "6ad0e5e36772c3ea74f1cc742fae48b4790a594589ab532bd021a543f9ef83bc",
+      "bytes": 50988,
+      "sha256": "529624e572540b214b0c90be51264c559de162c6357cd05c4a9d800ee29ced13",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17480,8 +17214,8 @@
     },
     {
       "path": "src/lib/knowledge/unified-scheduler-phase-backfill.ts",
-      "bytes": 26002,
-      "sha256": "eef4bf04da04bd25697f2f21b1a31452938aec7bc197ed73ce0e00e6a3489852",
+      "bytes": 26085,
+      "sha256": "d9abda931f672fe7a5e9fc0705ae582770dd672f0fe7175030af74089a543716",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17543,8 +17277,8 @@
     },
     {
       "path": "src/lib/knowledge/unified-scheduler-queries.ts",
-      "bytes": 23243,
-      "sha256": "28092eb4b91beee2813ea8807577d41b0e9feb46e626d87d82a8cbe8f5f92674",
+      "bytes": 50760,
+      "sha256": "2124dbbce9bc74d0a4b7e3980f21be321cb566f3dde54a298666998d0ff3857f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17564,8 +17298,8 @@
     },
     {
       "path": "src/lib/knowledge/unified-scheduler-types.ts",
-      "bytes": 18883,
-      "sha256": "68808a566e535df42d365add3f53fbb6a861cacdb6e98c7c4399a8d73862ddca",
+      "bytes": 19166,
+      "sha256": "5fc391a7df8ebd8f6bb7a61fb91b2433786b899f8f71090d1aca7854c43c1228",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17823,8 +17557,8 @@
     },
     {
       "path": "src/lib/manifold/exam-relevance-backfill.ts",
-      "bytes": 11155,
-      "sha256": "414a11637753af86150fa8577b73df55cfeb032f1a70639f7e7d041753e3790e",
+      "bytes": 11575,
+      "sha256": "642c69c59810c081b07bd2308219cab01ad4457adfedfc6311ee096518ac68e7",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17935,8 +17669,8 @@
     },
     {
       "path": "src/lib/manifold/scoring.ts",
-      "bytes": 57861,
-      "sha256": "131ee2a1239c9119e70a79a6a81daf2b2d1b3038fb32d9cd5b52e31583dfb5f3",
+      "bytes": 60534,
+      "sha256": "093a94dc82e2330909e54fece4ce4e7203c6aeccc075384ec03a39c33ed65066",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -17958,6 +17692,13 @@
       "path": "src/lib/manifold/sparse-regions.ts",
       "bytes": 11766,
       "sha256": "113416dfed2fff112d256bc4d28be61b22ba4f5f6cc132d27d1436ea7470f533",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/manifold/year4-relevance.ts",
+      "bytes": 19829,
+      "sha256": "41e2a619ddd242f7cf759170740e3274a2bfeb1164aafbdcb2e39591dfbc74da",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18558,8 +18299,8 @@
     },
     {
       "path": "src/lib/question-bank/load.ts",
-      "bytes": 13278,
-      "sha256": "3d9cd20a13be0d702ba887e2f4dc7fc2d7a146fe10f92f3d0685dcd018a8fb02",
+      "bytes": 13528,
+      "sha256": "5976969ab2816bfb5342c4b3a81d8048e8682238daf6eb3c2c21dc5efad34397",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18810,8 +18551,8 @@
     },
     {
       "path": "src/lib/request-url.ts",
-      "bytes": 3528,
-      "sha256": "d6cf9dc92705bd191ca841138565f0fa5b79d136f4ee63e995aec86081452c67",
+      "bytes": 3791,
+      "sha256": "fb3b613f94da89313195cb88e9e0d725c25f30b1070e1a1bd014e183b1e127f9",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -18999,8 +18740,8 @@
     },
     {
       "path": "src/lib/review/question-reinforcement.ts",
-      "bytes": 26754,
-      "sha256": "6fac6d06ee4ea0763e875458bda3e3e10aa76bdc2b271464f24e3f64d6a947a8",
+      "bytes": 27007,
+      "sha256": "96481d5e26ed4bf09eb2a0352ea1a9b5e6d5a3719558aae7d4bc5190ea919afe",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19552,8 +19293,8 @@
     },
     {
       "path": "src/lib/study/current-session-content.ts",
-      "bytes": 14305,
-      "sha256": "b7e148152148b34fb283e4df5211dc39e5c6cf16136b5e268e4a7ce22dce64ad",
+      "bytes": 14878,
+      "sha256": "5648ba79cbccba121ff260d1f7d8d69a3357ee4260c81fccc0ddc9d8026dc39e",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19608,8 +19349,8 @@
     },
     {
       "path": "src/lib/study/due-backlog.ts",
-      "bytes": 9647,
-      "sha256": "8368573de6b885fd3ad40bc70b4ece098327bd127f8b725d325eb934bde91a9b",
+      "bytes": 12923,
+      "sha256": "afe1108f382e1d7b773458634470cc53ea98b89e94af889ebbf527f373af7357",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19727,8 +19468,8 @@
     },
     {
       "path": "src/lib/study/media-review.ts",
-      "bytes": 3945,
-      "sha256": "644b40a3a4fccabcc37c6930cd700f58a90b1e8a19a613e8641bfd7eeaec27e9",
+      "bytes": 25157,
+      "sha256": "aff67a42d9b2b9c9b032b7d19cbfa5effe42e296fda6a94dec39e8c719dac67c",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -19874,8 +19615,8 @@
     },
     {
       "path": "src/lib/study/relearn.ts",
-      "bytes": 10960,
-      "sha256": "33859378d461232a932a47164e9e4d3c62bdeeea89bde1382d71032c735fb05d",
+      "bytes": 14102,
+      "sha256": "ecd7d1c04a45332b32c1886f0247f64ff3a64b4e7c2546455035f1d21c589c63",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20049,8 +19790,8 @@
     },
     {
       "path": "src/lib/study/serve-decision-write.ts",
-      "bytes": 34222,
-      "sha256": "31e81a9f14b2fa1cd6ab12b4656967f16caae4a309c14ce6f488eac7287702c0",
+      "bytes": 34877,
+      "sha256": "3b7a74617bf09a2b71f5cd332b7f74b63ad88277a9b38e9f3b1a3f8aa7949f1d",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20308,15 +20049,15 @@
     },
     {
       "path": "src/lib/study/unified-session-hydration.ts",
-      "bytes": 19416,
-      "sha256": "47f6fa16f0dbb215f46f2c143ca5af137c57668ed2b3ef982d1d31580f2dbe64",
+      "bytes": 19627,
+      "sha256": "de5ba5ac1d5cd2df979fc4a38c3ef5e3564ebefb13364504d9e44e8e7556e86d",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/study/unified-session-instant.ts",
-      "bytes": 66478,
-      "sha256": "157d710c35ef9976233fed8d387c4711c393e778cf31247f3f249f1ada427ed5",
+      "bytes": 66535,
+      "sha256": "76b83140bac3657733050efefe9afdaefa5ac2a9970f7d6b5eea8f1a3649b71f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20350,8 +20091,8 @@
     },
     {
       "path": "src/lib/study/unified-session-pending-questions.ts",
-      "bytes": 11693,
-      "sha256": "2b95124252e2465eec6f1c74306068b78dacfdc7f95028c8375ec14d7684332b",
+      "bytes": 12076,
+      "sha256": "97d03a1cd0bca69222afa29d2600f3a408977e30979aa95dae9b32fe0f219861",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20371,15 +20112,15 @@
     },
     {
       "path": "src/lib/study/unified-session-rereview.ts",
-      "bytes": 12457,
-      "sha256": "f131c5381b1d28f04b45e0d425dff3e352a85eab01a7a1604aa85c4b0af1406c",
+      "bytes": 14630,
+      "sha256": "7a3cff8c8fc48a742bd8e9781b90c070f1bcf114c130f897e434baaa539332f4",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/study/unified-session-review-filter.ts",
-      "bytes": 22725,
-      "sha256": "75a80580611a458d5d0b037f8284e10efb57af20eb5e300c946ffb2219b0e3c1",
+      "bytes": 22737,
+      "sha256": "05abbe05830b8a51951e6ae13f74a3bdae1d5c92a404702e7dae5d2a24db1165",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20399,8 +20140,8 @@
     },
     {
       "path": "src/lib/study/unified-session-types.ts",
-      "bytes": 19645,
-      "sha256": "b54d4733efff09a534a30b7f4dc1d4032d0f86d39b01da9e321b5046058c550f",
+      "bytes": 19980,
+      "sha256": "bd4310ab209ed1e0d93831d0f6c1c6f45a96f86d393e6fdad5a6755c9c39468f",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20408,6 +20149,20 @@
       "path": "src/lib/study/universal-recall-delivery.ts",
       "bytes": 4955,
       "sha256": "1b5164341fa4dd08f978a3ae25391bf4f740b2da8905f736dd02464e8918ebdd",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/study/year4-relevance-selection.ts",
+      "bytes": 17223,
+      "sha256": "2fe790aaea422444e813d68367166528fd53b1b17edbb8061ce4434753653fa4",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/study/year4-relevance.server.ts",
+      "bytes": 31863,
+      "sha256": "8589e100d86a2bd97a0adfd41d6f7070486cb983c940967bfed512a78ef8a279",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20917,8 +20672,8 @@
     },
     {
       "path": "src/lib/web-sign-in-methods.server.ts",
-      "bytes": 392,
-      "sha256": "6b04b125d8abdc4616cd85548238c1c0b30b13aa8d1681580a83534441d61d11",
+      "bytes": 580,
+      "sha256": "b126082e3fdc7c8b675b25acab14bfb683dc04bce479372421bf94000a5766d3",
       "mode": "0644",
       "licence": "MIT"
     },

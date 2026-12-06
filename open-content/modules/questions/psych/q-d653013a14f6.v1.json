@@ -7,42 +7,42 @@
   "topics": [
     "psych"
   ],
-  "questionType": "management",
+  "questionType": "investigation",
   "difficulty": "medium",
-  "stem": "An emergency doctor is planning discharge after appropriate observation of a man who survived a heroin overdose. He is alert, has decision-making capacity and agrees to an addiction appointment tomorrow. He lives with a friend who is willing to learn overdose first aid. The man says, “Naloxone saved me.”\n\nWhat should be added to the discharge plan?",
+  "stem": "An emergency doctor treats a 29-year-old found unresponsive after snorting a powder sold as cocaine. He has pinpoint pupils and a respiratory rate of 4/min, and ventilation followed by naloxone restores normal breathing. His admission urine sample produces the results below, prompting a discussion of whether the laboratory result contradicts the clinical diagnosis.\n\n| Urine test | Result | Reference |\n| --- | --- | --- |\n| Opiates (immunoassay) | Not detected | Not detected |\n| Cocaine metabolite (immunoassay) | Detected | Not detected |\n| Benzodiazepines (immunoassay) | Not detected | Not detected |\n| Specimen validity (creatinine) | Not dilute | Not dilute |\n\nWhich explanation best reconciles the findings?",
   "options": [
     {
       "label": "A",
-      "text": "A naloxone kit kept by him, to use on himself if he becomes drowsy",
+      "text": "Cocaine metabolites blocked recognition of morphine by the assay",
       "isCorrect": false,
-      "explanation": "A person who is overdosing is usually unable to give naloxone to himself. The friend who will be present needs the supply and training."
+      "explanation": "A positive cocaine screen does not establish interference with the opiate assay. The clinical findings suggest an additional opioid exposure."
     },
     {
       "label": "B",
-      "text": "Take-home naloxone with overdose-response training for him and his friend",
+      "text": "Fentanyl exposure not detected by the routine opiate immunoassay",
       "isCorrect": true,
-      "explanation": "Naloxone at home with a trained person likely to be present is what makes rescue possible. Both he and his friend should know how to recognise an overdose and respond."
+      "explanation": "Routine opiate immunoassays principally detect morphine-related compounds and may miss fentanyl. A targeted opioid assay is needed to test this possibility."
     },
     {
       "label": "C",
-      "text": "A naloxone prescription to fill after tomorrow’s addiction-clinic appointment",
+      "text": "Naloxone accelerated elimination of morphine from the sample",
       "isCorrect": false,
-      "explanation": "Relapse and overdose can occur before tomorrow’s appointment, and unfilled prescriptions often go unused. He should leave with naloxone in hand."
+      "explanation": "Naloxone reverses receptor effects rather than removing opioids from urine. It does not explain a negative morphine-based screen."
     },
     {
       "label": "D",
-      "text": "Oral naltrexone to take if he relapses, to block any heroin taken",
+      "text": "Heroin exposure because the assay detects only prescribed opioids",
       "isCorrect": false,
-      "explanation": "Naltrexone taken after recent heroin use precipitates withdrawal and does not reverse an overdose in progress. It is not a rescue medicine."
+      "explanation": "Routine opiate immunoassays detect morphine-related compounds, including heroin metabolites, rather than separating prescribed from illicit opioids. Timing and assay cut-offs can affect detection, but the proposed prescription-only distinction is false."
     },
     {
       "label": "E",
-      "text": "Resuscitation and recovery-position teaching for his friend, without a naloxone kit",
+      "text": "Low urine concentration reduced the assay’s sensitivity to morphine",
       "isCorrect": false,
-      "explanation": "Resuscitation skills without naloxone leave his friend unable to reverse opioid respiratory depression. Education and supply belong together."
+      "explanation": "The specimen validity result argues against dilution as the explanation. A valid negative test still cannot exclude substances outside its detection range."
     }
   ],
-  "context": "Overdose survivors and likely witnesses should leave with practical access to naloxone and the skills to respond.",
+  "context": "A negative routine opiate immunoassay does not exclude fentanyl or other opioids outside the assay’s detection range; interpret it alongside the toxidrome.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +54,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "nsw-health-aod-professionals-publications-handbook-nurses-aod-34eeed"
+      "sourceId": "nsw-health-aod-publications-nsw-clinical-guidelines-opioid-132984"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "eec2672a072ac5a5f0f29fbe7ac7dc823d0218d087873907901f30695a1ecbf9"
+      "contentHash": "e903267e254173d1a04d528638cae915919751f5fbf41cdf50d29f881cd1d4e8"
     }
   }
 }

@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "An adult in ventricular fibrillation has just received a single shock. Immediately afterwards the monitor shows an organised narrow-complex rhythm at 70/min. The patient remains unresponsive without purposeful movement, and end-tidal CO₂ has stayed at 18 mmHg without an abrupt rise. There is no arterial line. A team member says, 'Organised rhythm — let's check for a pulse.'\n\nWhat should the leader direct immediately?",
+  "stem": "An adult in ventricular fibrillation has just received a single shock during resuscitation. Immediately afterwards the monitor shows an organised narrow-complex rhythm at 70/min, but the patient remains unresponsive without normal breathing or purposeful movement. End-tidal CO₂ remains at 18 mmHg without an abrupt rise and there is no arterial line. A team member suggests checking for a pulse because the rhythm is organised.\n\nWhat should the leader direct immediately?",
   "options": [
     {
       "label": "A",
-      "text": "Pause for a 12-lead ECG of the new rhythm",
+      "text": "Observe capnography for another thirty seconds",
       "isCorrect": false,
-      "explanation": "A 12-lead ECG belongs after return of spontaneous circulation. Stopping compressions for it now reduces coronary and cerebral perfusion."
+      "explanation": "Waiting for a spontaneous capnography change interrupts perfusion without evidence that circulation has returned. Resume compressions and monitor for physiological evidence during CPR."
     },
     {
       "label": "B",
-      "text": "Deliver a second shock while the pads are on",
+      "text": "Repeat the shock before organised activity deteriorates",
       "isCorrect": false,
-      "explanation": "The rhythm is no longer shockable, and shocks are not stacked; analysis occurs at the next two-minute check."
+      "explanation": "An organised rhythm is not an indication for another shock. Resume CPR while awaiting the scheduled reassessment unless signs of circulation appear."
     },
     {
       "label": "C",
-      "text": "Stop CPR, as the rhythm shows return of circulation",
+      "text": "Check a carotid pulse while withholding ventilation",
       "isCorrect": false,
-      "explanation": "An organised rhythm does not prove a cardiac output. Immediately after a shock the myocardium is often stunned and produces little or no output."
+      "explanation": "Withholding ventilation does not make an immediate pulse check the correct next action. Without physiological evidence of return of circulation, CPR resumes immediately after a single shock."
     },
     {
       "label": "D",
-      "text": "Check a central pulse for up to 10 seconds now",
+      "text": "Check the carotid pulse for ten seconds",
       "isCorrect": false,
-      "explanation": "A pulse check straight after the shock interrupts compressions when output is unlikely. It is done at the next rhythm check unless there are signs of life, such as purposeful movement or an abrupt sustained rise in end-tidal CO₂."
+      "explanation": "Routine immediate post-shock pulse checks delay compressions and can be unreliable. Reassess at the planned rhythm check or earlier if convincing signs of ROSC appear."
     },
     {
       "label": "E",
-      "text": "Resume compressions for two minutes at once",
+      "text": "Resume CPR for the next two-minute cycle",
       "isCorrect": true,
-      "explanation": "After a shock, resume compressions immediately for two minutes, whatever the rhythm, unless the patient shows signs of life. The rhythm and pulse are reassessed at the next scheduled check."
+      "explanation": "Resume compressions immediately after the shock and continue the two-minute cycle. A sudden CO₂ rise, arterial waveform or other convincing evidence of circulation could justify an earlier check."
     }
   ],
-  "context": "After a shock, resume CPR immediately for two minutes without a rhythm or pulse check, even if an organised rhythm appears, unless there are clear signs of life.",
+  "context": "An organised post-shock rhythm alone does not establish ROSC; resume CPR immediately unless there is convincing evidence of circulation.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "87d4996533eecb52ad57a5aa012d8551037af032933daf0b10efb50f31cfd6e3"
+      "contentHash": "639aa89d82357afd4bbd67541516f78a3a3cb6ce337d4fe054a748a2fa92eff1"
     }
   }
 }

@@ -113,6 +113,11 @@ export default async function RootLayout({
   // answering "could anything need importing?" here costs nothing and lets the
   // client skip a no-op authenticated round trip on every steady-state load.
   const guestClaimPending = await hasGuestUserCookie();
+  const baseSignInMethods = webSignInMethods();
+  const signInMethods = {
+    ...baseSignInMethods,
+    google: baseSignInMethods.google && !embeddedApp,
+  };
 
   return (
     <html lang="en" suppressHydrationWarning data-md3-embed={embeddedApp ?? undefined} className={`${geistSans.variable} ${geistMono.variable}`}>
@@ -155,7 +160,7 @@ export default async function RootLayout({
         className="antialiased min-h-screen"
       >
         <Providers guestClaimPending={guestClaimPending}>
-          <AppShell isCohortHost={isCohortHost} googleSignIn={webSignInMethods().google && !embeddedApp}>{children}</AppShell>
+          <AppShell isCohortHost={isCohortHost} googleSignIn={signInMethods.google} signInMethods={signInMethods}>{children}</AppShell>
           {/* Inside Providers: it reads the session to bind the offline pack to
               an account, and useSession outside the provider is undefined. */}
           <OfflineShellWarm isCohortHost={isCohortHost} embeddedApp={Boolean(embeddedApp)} />

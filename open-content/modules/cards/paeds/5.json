@@ -5,6 +5,21 @@
   "attribution": "MD3 contributors",
   "cards": [
     {
+      "id": "cohort:paeds:c-5009d4d27ebf:v1",
+      "origin": "mdx:5872b322755f213a1df67177e1a7dc66:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Toddler's fracture: spiral/oblique fracture of the tibial shaft in a child aged 1-3 after minor twisting; initial X-ray often negative — periosteal reaction appears at [___] days.",
+      "back": "7-10",
+      "context": "A toddler's fracture is a non-displaced spiral/oblique fracture of the distal tibial shaft in a newly walking child (1-3y) after minor torsion. Child refuses to weight-bear, often minimal swelling.\n\nInitial X-ray may be negative; periosteal reaction can appear at 7-10 days. Give analgesia. A boot or backslab may help comfort, but many uncomplicated fractures heal without immobilisation.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-d15a025a1a56",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-501265cbc058:v1",
       "origin": "mdx:0d9fdea0eba1a37c951a1dd1b299af95",
       "discipline": "paeds",
@@ -403,6 +418,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-556db9caa0f8:v1",
+      "origin": "mdx:969f3f96ae8ebc57c047ff94e3445497",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Pain on ANY passive movement of the joint points to septic arthritis; focal bone tenderness with a joint that still moves points to [___].",
+      "back": "osteomyelitis",
+      "context": "Septic arthritis and osteomyelitis sit beside each other and the examination separates them before any scan does.\n\nIn septic arthritis the joint is held still and ANY passive movement hurts. In osteomyelitis the tenderness is over bone, the adjacent joint still moves, and the child may weight bear.\n\nThat changes who you call: the first is a surgical emergency needing aspiration and washout, the second is usually treated medically.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-66c0d443ff8a",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-561bf1b6c98f:v1",
       "origin": "mdx:373511d0316919408ee3f20912127c1a",
       "discipline": "paeds",
@@ -674,6 +704,21 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-f62d7596d75c",
       "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-5a95719e1560:v1",
+      "origin": "mdx:93252ddc5748655f39a85a3825a21da4:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Failure to thrive (faltering growth): weight below the 3rd centile or crossing 2+ centile lines; most common cause is [___] rather than an underlying disease.",
+      "back": "non-organic",
+      "context": "FTT (faltering growth) is clinical — weight <3rd percentile, weight crossing 2+ centile lines downward, or weight-for-length <5th percentile (trends matter more than single measurements).\n\nDominant cause is NON-ORGANIC — inadequate caloric intake from feeding difficulties, insufficient food offered, psychosocial factors.\n\nWorkup: detailed feeding history, growth velocity, targeted bloods (FBC, iron studies, coeliac screen, TSH, urinalysis).",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-0104e0cef676",
+      "variantIndex": 1,
       "reference": null
     },
     {
@@ -993,6 +1038,21 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-55cb8cefbb8a",
       "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-5f70a229da07:v1",
+      "origin": "mdx:df8f1e24fbd3098d8d4cb63577061f87",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Upward and outward lens subluxation, opposite the direction seen in homocystinuria, points to [___].",
+      "back": "Marfan syndrome",
+      "context": "Ectopia lentis is a major Marfan criterion, classically UPWARDS and outwards; in HOMOCYSTINURIA it goes DOWNWARDS and inwards. Both give tall, long-limbed children with scoliosis and a high arched palate.\n\nSeparating them matters: homocystinuria causes thrombosis and intellectual disability, is treatable with pyridoxine, betaine and a methionine-restricted diet, and is on the newborn screen; Marfan is not.\n\nIn Marfan it obliges an ECHO: aortic root dilatation kills. Serial imaging, beta blocker or ARB, elective root replacement, no contact sport. Revised Ghent: ectopia lentis plus root dilatation is diagnostic.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {

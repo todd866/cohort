@@ -6,6 +6,10 @@ import { isExperimentalPath } from '@/lib/experiments';
 import { Navigation } from '@/components/Navigation';
 import { ConnectionBanner } from '@/components/ConnectionBanner';
 import { CohortHostProvider } from '@/components/CohortHostContext';
+import {
+  WebSignInMethodsProvider,
+  type WebSignInMethods,
+} from '@/components/WebSignInMethodsContext';
 
 function SkipToMainContent() {
   return (
@@ -22,10 +26,12 @@ export function AppShell({
   children,
   isCohortHost = false,
   googleSignIn = false,
+  signInMethods,
 }: {
   children: React.ReactNode;
   isCohortHost?: boolean;
   googleSignIn?: boolean;
+  signInMethods?: WebSignInMethods;
 }) {
   const pathname = usePathname();
   const isExperimental = isExperimentalPath(pathname);
@@ -125,9 +131,17 @@ export function AppShell({
     </>
   );
 
+  const resolvedSignInMethods: WebSignInMethods = signInMethods ?? {
+    google: googleSignIn,
+    apple: false,
+    email: false,
+  };
+
   return (
     <CohortHostProvider isCohortHost={isCohortHost}>
-      {shell}
+      <WebSignInMethodsProvider methods={resolvedSignInMethods}>
+        {shell}
+      </WebSignInMethodsProvider>
     </CohortHostProvider>
   );
 }

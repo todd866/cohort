@@ -31,15 +31,21 @@
     },
     {
       "label": "D",
-      "text": "Oral amoxicillin with probenecid",
+      "text": "Intramuscular ceftriaxone given daily",
       "isCorrect": false,
-      "explanation": "Oral amoxicillin with probenecid is not the recommended early-syphilis regimen in pregnancy. The sustained exposure supplied by long-acting benzathine benzylpenicillin is what matters."
+      "explanation": "Ceftriaxone is an option when penicillin cannot be used. She has no penicillin allergy, and benzathine benzylpenicillin is the treatment relied on to prevent congenital syphilis."
     },
     {
       "label": "E",
       "text": "Intravenous benzylpenicillin every 4 hours",
       "isCorrect": false,
       "explanation": "IV benzylpenicillin is used for neurosyphilis and certain other specialist indications. With uncomplicated secondary disease and no neurological or ocular features, the routine regimen is benzathine benzylpenicillin IM."
+    },
+    {
+      "label": "F",
+      "text": "Benzathine benzylpenicillin deferred until after birth, to avoid a Jarisch–Herxheimer reaction",
+      "isCorrect": false,
+      "explanation": "Untreated syphilis can go on infecting the fetus, so treatment is given now. The reaction, which can bring contractions or fetal heart-rate changes, is anticipated and monitored rather than avoided by delay."
     }
   ],
   "context": "Early syphilis in pregnancy is treated with intramuscular benzathine benzylpenicillin with urgent specialist coordination.",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "413a75ec03237bd3e7760b0c1e36d1afcdf2ae456ebb3b1f3eddb4f39db8162c"
+      "contentHash": "46f4245133405166eb9df7e35afe98e721a6642f66ed50783b6ea11be21c4d28"
     }
   }
 }

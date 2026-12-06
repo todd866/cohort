@@ -547,7 +547,7 @@ async function hydrateRows(
         error: String(error),
       });
     }
-    if (questionImageIsPrompt(card.imageRole, card.imageUrl) && !resolved) return null;
+    if (questionImageIsPrompt(card.imageRole, card.imageUrl, card.front) && !resolved) return null;
     const clip = card.clipId ? clipMap.get(card.clipId) ?? null : null;
     if (card.clipRole === 'prompt' && !clip) return null;
 

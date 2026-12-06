@@ -65,6 +65,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-859173e55aa6:v1",
+      "origin": "mdx:64efdf92bdb6bff573d09a37a54b57c6",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Postcoital bleeding with mucopurulent discharge and fever is a non-pregnancy cause of pelvic pain called [___].",
+      "back": "pelvic inflammatory disease",
+      "context": "Those bedside features come from the genital tract: unprotected sex, discharge, bleeding after sex, pain, and fever. Miscarriage and cyst rupture do not produce that cluster.\n\nAn early pregnancy can be present as well. Naming the infection matters, because managing the pregnancy alone will not account for the discharge.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-85ceb6f5e177:v1",
       "origin": "mdx:6c1fc2386ff3f0558ce0af6e3883f6be:blank-1",
       "discipline": "obs",
@@ -118,6 +133,21 @@
       "front": "While awaiting an ambulance at home for suspected cord prolapse, the recommended maternal position is [___].",
       "back": "knee-chest",
       "context": "Cord compression can interrupt fetal blood flow. At home, call an ambulance immediately and use knee-chest positioning while waiting; do not handle or push back the cord.\n\nIn hospital, knee-chest or left lateral head-down positioning can reduce compression alongside manual elevation of the presenting part. Positioning must not delay birth.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-8704295317ca:v1",
+      "origin": "mdx:ded5917f7eb2a716b7555850a114d75f",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The period of highest venous thromboembolism risk in pregnancy is the first [___] after birth.",
+      "back": "6 weeks",
+      "context": "Pregnancy raises clotting factors and slows venous return from the legs. Birth then adds vessel injury, and caesarean adds surgery and immobility.\n\nThat is why the risk of clots peaks after delivery rather than during pregnancy.",
       "complexity": 1,
       "importance": 2,
       "variantGroup": null,
@@ -245,6 +275,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-8b3ff8cdec01:v1",
+      "origin": "mdx:77b33ff022b13177e215716410921801:blank-1",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Down syndrome is caused by trisomy 21. The chromosome involved is the smallest of the 22 [___] pairs. Risk rises with maternal age.",
+      "back": "autosome",
+      "context": "Maternal age drives aneuploidy risk — oocyte meiotic spindle errors accumulate (non-disjunction during meiosis I dominates).\n\nT21 (Down) is the commonest viable autosomal trisomy. Chromosome 21 is the smallest autosome; size alone does not explain viability. [NIH overview](https://health.nih.gov/health-topics-a-z/down-syndrome).",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-aa3b525cab8c",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-8bb91507c4f7:v1",
       "origin": "mdx:81c1a55717cff1cace88ea0f0dbf990c",
       "discipline": "obs",
@@ -257,6 +302,36 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-8cb25c30d2dc:v1",
+      "origin": "mdx:93aa394f3212c7966f1b6e44d2abc844",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "After an instrumental birth, bleeding continues. The uterus is firm. Genital tract injury belongs to the four-T category [___].",
+      "back": "trauma",
+      "context": "NSW CEC May 2025: persistent bleeding with a firm uterus requires assessment for trauma, retained tissue and clotting problems. After an instrumental birth, genital tract trauma is an important branch.\n\nDo not keep treating assumed atony without reassessment.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-8d406ecd0fc2:v1",
+      "origin": "mdx:95b23b6f2aa4a7c1c545895c1a1d6aac:blank-0",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Severe-range hypertension in pregnancy: SBP ≥[___] or DBP ≥110 mmHg; treat urgently to reduce maternal stroke risk.",
+      "back": "160 mmHg",
+      "context": "Severe-range HTN in pregnancy (SBP ≥160 or DBP ≥110) is a hypertensive emergency — cerebral autoregulation breaks down, vasculature can't constrict adequately.\n\nTreat acutely: IV hydralazine 5-10 mg, IV labetalol 20 mg (avoid in asthma), or oral nifedipine IR 10 mg — repeat q15-30 min until BP <160/110.\n\nDon't aim for normotension: a precipitous drop collapses pressure-dependent uteroplacental perfusion, causing fetal distress. Aim for SBP 130-150 and DBP 80-90, then oral (methyldopa, labetalol, nifedipine SR).",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-fc8e60f05324",
+      "variantIndex": 0,
       "reference": null
     },
     {

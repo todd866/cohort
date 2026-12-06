@@ -129,21 +129,6 @@
       }
     },
     {
-      "id": "cohort:obs:c-b2584319e3e6:v1",
-      "origin": "mdx:10e1bd3e6997be7fe9b7b87111452e46:blank-0",
-      "discipline": "obs",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "AIHW reported [___] stillbirths per 1,000 Australian births in 2023; the 2022 Care Standard estimates 20-30% could have been prevented with high-quality care.",
-      "back": "8.7",
-      "context": "AIHW reports 8.7 per 1,000 in 2023. The 2022 Care Standard estimates 20–30% potentially preventable with high-quality care; these are different measures.\n\n[AIHW](https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/contents/stillbirths-neonatal-deaths/dashboard).\n\n[Care Standard](https://www.safetyandquality.gov.au/standards/clinical-care-standards/stillbirth-clinical-care-standard).",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:obs:g-01a4684fb5f0",
-      "variantIndex": 0,
-      "reference": null
-    },
-    {
       "id": "cohort:obs:c-b27047d47433:v1",
       "origin": "mdx:b4a548a65f2197ae45646f636fd0ae4c",
       "discipline": "obs",
@@ -155,21 +140,6 @@
       "complexity": 3,
       "importance": 2,
       "variantGroup": "cohort:obs:g-2aea0758b9ee",
-      "variantIndex": null,
-      "reference": null
-    },
-    {
-      "id": "cohort:obs:c-b3a403801ef0:v1",
-      "origin": "mdx:700c23046b054830e14d75acd1583022",
-      "discipline": "obs",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "The full and detailed newborn assessment is completed within [___] and always before discharge.",
-      "back": "48 hours",
-      "context": "The first look is immediately after birth and any resuscitation. The full assessment is a later, complete examination, not that delivery-room glance.\n\nIt is done within 48 hours and always before discharge. If the baby is unwell or premature, the timing is staged as clinically indicated.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": null,
       "variantIndex": null,
       "reference": null
     },
@@ -219,6 +189,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-b4b78ae05788:v1",
+      "origin": "mdx:95b23b6f2aa4a7c1c545895c1a1d6aac:blank-2",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Severe-range hypertension in pregnancy: SBP ≥160 mmHg or DBP ≥110 mmHg; treat urgently to reduce maternal [___] risk.",
+      "back": "stroke",
+      "context": "Severe-range HTN in pregnancy (SBP ≥160 or DBP ≥110) is a hypertensive emergency — cerebral autoregulation breaks down, vasculature can't constrict adequately.\n\nTreat acutely: IV hydralazine 5-10 mg, IV labetalol 20 mg (avoid in asthma), or oral nifedipine IR 10 mg — repeat q15-30 min until BP <160/110.\n\nDon't aim for normotension: a precipitous drop collapses pressure-dependent uteroplacental perfusion, causing fetal distress. Aim for SBP 130-150 and DBP 80-90, then oral (methyldopa, labetalol, nifedipine SR).",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-fc8e60f05324",
+      "variantIndex": 2,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-b51c7de93dda:v1",
       "origin": "mdx:87345698ebb64c0d7634530392d5f3a0:blank-1",
       "discipline": "obs",
@@ -249,33 +234,18 @@
       "reference": null
     },
     {
-      "id": "cohort:obs:c-b5fe3498c6a0:v1",
-      "origin": "mdx:10e1bd3e6997be7fe9b7b87111452e46:blank-1",
+      "id": "cohort:obs:c-b551c4291024:v1",
+      "origin": "mdx:505f184555be2ef78ec8229ea7a83e43",
       "discipline": "obs",
       "cardType": "cloze",
       "sourceComponent": "KeyPoint",
-      "front": "AIHW reported 8.7 stillbirths per 1,000 Australian births in 2023; the 2022 Care Standard estimates [___]% could have been prevented with high-quality care.",
-      "back": "20-30",
-      "context": "AIHW reports 8.7 per 1,000 in 2023. The 2022 Care Standard estimates 20–30% potentially preventable with high-quality care; these are different measures.\n\n[AIHW](https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/contents/stillbirths-neonatal-deaths/dashboard).\n\n[Care Standard](https://www.safetyandquality.gov.au/standards/clinical-care-standards/stillbirth-clinical-care-standard).",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:obs:g-01a4684fb5f0",
-      "variantIndex": 1,
-      "reference": null
-    },
-    {
-      "id": "cohort:obs:c-b65561bfcffb:v1",
-      "origin": "mdx:e69580b8cdd4c4d39a301a5da6b9562c:blank-1",
-      "discipline": "obs",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Routine Australian cervical screening uses HPV testing every [___]. If the virus is detected on a clinician-collected cervical sample, reflex cytology informs follow-up.",
-      "back": "5 years",
-      "context": "Eligible women with a cervix are screened from 25; an exit test at 70–74 decides whether screening can stop. Symptoms need diagnostic assessment, not the routine interval.\n\nReflex means automatic: when HPV is found on a clinician-collected sample, the lab runs cytology on the same specimen. Self-collected vaginal samples cannot provide cytology.\n\nHPV 16/18 needs colposcopy, where cytology can be taken. Other oncogenic types need a cervical sample and follow cytology and risk-specific pathways.",
+      "front": "A woman at 35 weeks has a BP of 164/110 mmHg that is still severe 15 minutes after the first reading. NSW ACI lists oral nifedipine for acute severe hypertension; the formulation is [___].",
+      "back": "immediate-release",
+      "context": "The NSW guide includes oral immediate-release nifedipine among acute short-acting options. It is not interchangeable with modified-release nifedipine.\n\nThe guide flags Australian access through the Special Access Scheme; availability must be checked rather than assumed.",
       "complexity": 1,
       "importance": 2,
-      "variantGroup": "cohort:obs:g-592f8fe56a84",
-      "variantIndex": 1,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {
@@ -309,6 +279,25 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-b90c3506dc33:v1",
+      "origin": "mdx:344825a241309fe6c7ad4e1543314488",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A clinically stable woman attending an early pregnancy service has an incomplete miscarriage and chooses medical management. Which medication should be given? [___]",
+      "back": "misoprostol",
+      "context": "For medical care of a stable incomplete miscarriage, the recommended regimen is misoprostol. Misoprostol is a prostaglandin E1 analogue that ripens the cervix and stimulates uterine contractions.\n\nUse 600 micrograms by the sublingual or buccal route, or 800 micrograms vaginally, buccally, or sublingually.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": {
+        "title": "Miscarriage, Recurrent Miscarriage and Ectopic Pregnancy (C-Gyn 38)",
+        "publisher": "RANZCOG",
+        "url": "https://ranzcog.edu.au/wp-content/uploads/Miscarriage-Ectopic-Pregnancy.pdf"
+      }
+    },
+    {
       "id": "cohort:obs:c-b997d0119411:v1",
       "origin": "mdx:f6c042bf217a55cfda8304f1f0b7d821:blank-1",
       "discipline": "obs",
@@ -320,6 +309,21 @@
       "complexity": 1,
       "importance": 2,
       "variantGroup": "cohort:obs:g-b8e65a6ffccf",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-b9fa4e88b8d6:v1",
+      "origin": "mdx:9f8ec397bbf85cba9218b499a598e734:blank-1",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In placental abruption, visible bleeding may not reflect severity; tissue factor released from a concealed retroplacental clot can trigger [___].",
+      "back": "DIC",
+      "context": "In abruption, blood may dissect between the placenta and uterine wall WITHOUT escaping through the cervix — concealed haemorrhage.\n\nThe concealed component drives DIC: thromboplastin from the disrupted placenta enters maternal circulation, triggering consumption coagulopathy, and the trapped retroplacental clot extends the disruption further.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-a3b1799bea3a",
       "variantIndex": 1,
       "reference": null
     },
@@ -426,6 +430,21 @@
       "importance": 2,
       "variantGroup": "cohort:obs:g-1b1d56fde1f9",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-bf12465f12b8:v1",
+      "origin": "mdx:09836861da48b51dddc5cbc63ca6771f",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Cardiac output rises in pregnancy through increases in both stroke volume and [___].",
+      "back": "heart rate",
+      "context": "The rise in cardiac output starts in the first trimester. Stroke volume climbs with the expanding blood volume, and the resting pulse also rises.\n\nThe heart remodels like an athlete's: the left ventricle enlarges to handle the extra volume.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {

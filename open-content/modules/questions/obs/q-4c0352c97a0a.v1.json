@@ -7,42 +7,48 @@
   "topics": [
     "obs"
   ],
-  "questionType": "management",
+  "questionType": "knowledge",
   "difficulty": "medium",
-  "stem": "An early-pregnancy registrar reviews a 29-year-old at 10 weeks. Repeat transvaginal ultrasound has established a nonviable intrauterine pregnancy; the gestational sac remains in the uterus. She has no bleeding, fever or haemodynamic compromise. After discussing expectant, medical and surgical care, she chooses medical treatment and has reliable follow-up. Both medicines are available and she has no contraindication to either.\n\nWhich regimen should the registrar offer?",
+  "stem": "A 34-year-old in her first pregnancy has light spotting at 9 weeks. Ultrasound shows an intrauterine sac, an embryo with a crown-rump length of 14 mm and no cardiac activity, confirmed by a second sonographer. She is well and has no medical conditions. She has been going to the gym most days and had intercourse last week, and she is worried those caused the loss.\n\nWhich explanation is the most likely?",
   "options": [
     {
       "label": "A",
-      "text": "Misoprostol alone, with a further dose if required",
+      "text": "Too little progesterone from the corpus luteum",
       "isCorrect": false,
-      "explanation": "Misoprostol alone is used for incomplete miscarriage, but combination treatment is preferred for this retained missed miscarriage when both drugs are suitable."
+      "explanation": "Luteal progesterone is not the usual explanation of a single confirmed first-trimester loss, and it is not investigated after one miscarriage."
     },
     {
       "label": "B",
-      "text": "Mifepristone alone, with review after 48 hours",
+      "text": "Antiphospholipid antibodies damaging the placenta",
       "isCorrect": false,
-      "explanation": "Mifepristone primes the uterus; used alone, it does not constitute the recommended combined regimen for evacuating a missed miscarriage."
+      "explanation": "Antiphospholipid testing belongs to the assessment of recurrent miscarriage, not a first loss in a well woman."
     },
     {
       "label": "C",
-      "text": "Misoprostol followed by mifepristone 48 hours later",
+      "text": "The recent exercise and intercourse",
       "isCorrect": false,
-      "explanation": "This reverses the sequence: mifepristone precedes the prostaglandin to improve treatment success."
+      "explanation": "The history does not make the gym or intercourse the explanation of this loss."
     },
     {
       "label": "D",
-      "text": "Mifepristone and misoprostol taken together initially",
-      "isCorrect": false,
-      "explanation": "The recommended regimen separates the drugs, allowing mifepristone pretreatment before misoprostol."
+      "text": "A chance chromosomal abnormality in the embryo",
+      "isCorrect": true,
+      "explanation": "A chromosomal abnormality in the embryo is the usual explanation of a single early pregnancy loss. Parental karyotype and antiphospholipid tests are not the next step after one loss."
     },
     {
       "label": "E",
-      "text": "Mifepristone followed by misoprostol 48 hours later",
-      "isCorrect": true,
-      "explanation": "Mifepristone pretreatment followed by misoprostol improves completion compared with misoprostol alone in missed miscarriage. A 48-hour interval is within current Australian guidance and matches NICE."
+      "text": "A balanced chromosomal rearrangement in one parent",
+      "isCorrect": false,
+      "explanation": "A parental rearrangement is considered after recurrent loss, not after a first miscarriage."
+    },
+    {
+      "label": "F",
+      "text": "An intrauterine infection acquired at the gym",
+      "isCorrect": false,
+      "explanation": "Nothing in the history suggests infection, and the gym is not the source of this loss."
     }
   ],
-  "context": "Medical management of missed miscarriage uses mifepristone before misoprostol; do not substitute the incomplete-miscarriage regimen.",
+  "context": "A first early pregnancy loss is usually a chance chromosomal abnormality in the embryo. Exercise and intercourse do not cause it, and recurrent-loss tests are not indicated.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "098a370a6c75bd725632861694ea8f30bc2eee183ecf66ae5ae6b6ff115dfa32"
+      "contentHash": "ff08d39e7f0917d0dfa1de30df7df8059fcefa9cf388299b75ebe8d0e78ceba8"
     }
   }
 }

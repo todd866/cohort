@@ -226,6 +226,8 @@ function listJsonFiles(
 
 export function loadQuestionBankFromDisk(options: {
   bankDir?: string;
+  /** Planned generated files keyed by absolute path, for validation before writing. */
+  plannedFiles?: ReadonlyMap<string, string>;
   /**
    * Permit a domain tree such as `questions/<domain>/<item>.json`.
    * Defaults false so the private-bank rotation registry remains fail-closed.
@@ -239,7 +241,7 @@ export function loadQuestionBankFromDisk(options: {
 } {
   const bankDir = options.bankDir ?? DEFAULT_QUESTION_BANK_DIR;
 
-  if (!fs.existsSync(bankDir)) {
+  if (!options.plannedFiles && !fs.existsSync(bankDir)) {
     // Sentinel error (not silent-empty): a missing bankDir — e.g. an unresolved
     // `question-bank` symlink in a worktree (the 2026-06-11 incident) — must NOT
     // be treated as "zero questions", which would retire the entire live bank at
@@ -252,11 +254,9 @@ export function loadQuestionBankFromDisk(options: {
     };
   }
 
-  const files = listJsonFiles(
-    bankDir,
-    bankDir,
-    options.allowUnregisteredRootDirs === true,
-  ).sort();
+  const files = (options.plannedFiles ? [...options.plannedFiles.keys()] : listJsonFiles(
+    bankDir, bankDir, options.allowUnregisteredRootDirs === true,
+  )).sort();
   const questions: CuratedQuestion[] = [];
   const errors: string[] = [];
   const questionVideoRepairs = loadQuestionVideoRepairs();
@@ -264,7 +264,7 @@ export function loadQuestionBankFromDisk(options: {
   for (const filePath of files) {
     let parsed: unknown;
     try {
-      parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      parsed = JSON.parse(options.plannedFiles?.get(filePath) ?? fs.readFileSync(filePath, 'utf8'));
     } catch (err) {
       errors.push(`${filePath}: invalid JSON (${err instanceof Error ? err.message : 'unknown error'})`);
       continue;

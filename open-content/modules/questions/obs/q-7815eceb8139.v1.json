@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "Forty minutes after a vaginal birth with active management of the third stage, the placenta has not delivered despite two attempts at controlled cord traction by an experienced midwife, with an empty bladder. Blood loss is now 650 mL with a steady trickle; the uterus is contracted, her pulse is 104 beats/min and blood pressure 112/70 mmHg. The obstetric registrar arrives; an anaesthetist and theatre are available.\n\nWhat is the most appropriate plan?",
+  "stem": "Forty minutes after a vaginal birth, an oxytocic has been given and the placenta has not delivered. Controlled cord traction has been tried twice after the bladder was emptied, and a trickle of blood continues from a uterus that feels contracted. Cumulative loss is 650 mL and the bleeding has not stopped. Her pulse is 104 beats/min and her blood pressure is 112/70 mmHg, with intravenous access already in place.\n\nWhat is the most appropriate next plan?",
   "options": [
     {
       "label": "A",
-      "text": "Inject oxytocin into the umbilical vein and wait another 30 minutes",
+      "text": "Oxytocin into the umbilical vein, then review in 30 minutes",
       "isCorrect": false,
-      "explanation": "Umbilical vein oxytocin is not recommended for retained placenta, and waiting prolongs the haemorrhage."
+      "explanation": "Umbilical-vein oxytocin is not a substitute for removal when traction has failed and bleeding continues."
     },
     {
       "label": "B",
-      "text": "Manual removal in the birth room now, using nitrous oxide for analgesia",
+      "text": "Manual removal in the birth room, using nitrous oxide",
       "isCorrect": false,
-      "explanation": "Nitrous oxide does not provide adequate anaesthesia for manual removal from the uterus."
+      "explanation": "Manual removal from the uterus needs anaesthesia in theatre. Nitrous oxide in the birth room is not adequate."
     },
     {
       "label": "C",
-      "text": "Give ergometrine, then repeat controlled cord traction with more force",
-      "isCorrect": false,
-      "explanation": "Ergometrine can cause a sustained contraction that traps the placenta, and forceful traction risks snapping the cord or inverting the uterus."
+      "text": "Manual removal under regional or general anaesthesia",
+      "isCorrect": true,
+      "explanation": "After failed controlled cord traction, with ongoing bleeding, the placenta is removed manually in theatre under anaesthesia. The bladder has already been emptied."
     },
     {
       "label": "D",
-      "text": "Start an oxytocin infusion and allow another hour for spontaneous delivery",
+      "text": "An oxytocin infusion and another hour for spontaneous delivery",
       "isCorrect": false,
-      "explanation": "An infusion may support tone while theatre is arranged, but waiting another hour with ongoing bleeding is unsafe."
+      "explanation": "An infusion may support tone on the way to theatre. Another hour of waiting leaves the bleeding going."
     },
     {
       "label": "E",
-      "text": "Manual removal in theatre under regional or general anaesthesia",
-      "isCorrect": true,
-      "explanation": "A placenta retained after active management and repeated traction, with 650 mL lost and ongoing bleeding, needs manual removal in theatre under regional or general anaesthesia, with resuscitation meanwhile."
+      "text": "Hysterectomy for a morbidly adherent placenta",
+      "isCorrect": false,
+      "explanation": "Hysterectomy is for haemorrhage that cannot be controlled or for an adherent placenta found at removal. She has not yet had the placenta removed."
+    },
+    {
+      "label": "F",
+      "text": "Further controlled cord traction under nitrous oxide",
+      "isCorrect": false,
+      "explanation": "Traction has already failed twice. Repeating it under nitrous oxide delays removal while she continues to bleed."
     }
   ],
-  "context": "Retained placenta with ongoing bleeding after active management and failed traction: resuscitate and remove it manually in theatre under regional or general anaesthesia.",
+  "context": "A placenta that will not deliver with controlled cord traction, with ongoing bleeding, is removed manually in theatre under anaesthesia.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +60,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "qld-health-data-assets-pdf-file-0015-140136-g-pph-0e6f42"
+      "sourceId": "ranzcog-wp-content-uploads-management-postpartum-haemorrhage-f8c9ae"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "301a4adcccbc59584f3c5e047acfefdf9b5883bfc201d35d49d59e5d77258cd0"
+      "contentHash": "1b439919760c4ed19633eedc20c999eb355bbba88da1e66da902065b865c8ca3"
     }
   }
 }

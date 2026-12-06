@@ -1,4 +1,5 @@
 import NextAuth from 'next-auth';
+import { appleClientSecret } from './apple-client-secret';
 import { webSignInMethods } from './web-sign-in-methods.server';
 import Apple from 'next-auth/providers/apple';
 import Google from 'next-auth/providers/google';
@@ -117,7 +118,7 @@ if (webMethods.apple) {
   providers.push(
     Apple({
       clientId: process.env.APPLE_ID,
-      clientSecret: process.env.APPLE_SECRET,
+      clientSecret: appleClientSecret(),
       // Safe because allowOAuthSignIn enforces verified email for Apple.
       allowDangerousEmailAccountLinking: true,
     })

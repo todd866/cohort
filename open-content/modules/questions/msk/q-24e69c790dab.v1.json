@@ -9,19 +9,19 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A 13-year-old boy who plays basketball 5 times a week has had 2 months of pain below his right kneecap during jumping and kneeling. It settles with rest and does not wake him at night. There is a prominent, tender bony lump over the right tibial tubercle; the left tubercle is also prominent but not painful. The lower pole of the patella is not tender. There is no effusion, the knee moves fully, the hip examination is normal and he is otherwise well. His parents are worried the lump is a growth and want him to stop sport until it has been scanned.\n\nWhat is the most appropriate management?",
+  "stem": "A 13-year-old boy who plays basketball 5 times a week has had 2 months of pain below his right kneecap during jumping and kneeling, relieved by rest and never waking him at night. Examination shows a tender prominent right tibial tubercle and a prominent but painless left tubercle, without tenderness at the lower patellar pole. He is well, with full knee movement, no effusion and a normal hip examination. His parents fear a tumour and want him to stop sport until he has imaging.\n\nWhat is the most appropriate management?",
   "options": [
     {
       "label": "A",
       "text": "Knee radiograph and MRI to exclude a tumour before any advice",
       "isCorrect": false,
-      "explanation": "Bone tumours around the knee cause pain at rest or at night, swelling beyond the normal outline of the bone, or systemic symptoms. He has activity-related pain at a typical site, with the other tubercle also prominent, so imaging is not needed and would only delay advice."
+      "explanation": "Rest or night pain, atypical progressive swelling or systemic features would prompt investigation. The focal activity-related tibial-tubercle pain and otherwise normal examination support a clinical diagnosis without routine imaging."
     },
     {
       "label": "B",
-      "text": "Explain it, reduce jumping load, and play on as pain allows",
+      "text": "Explain the diagnosis and adjust activity to pain",
       "isCorrect": true,
-      "explanation": "Correct. Activity-related pain over a prominent, tender tibial tubercle in a jumping adolescent, with a normal knee and hip, is Osgood-Schlatter disease, a traction apophysitis. It is self-limiting and settles as the growth plate fuses. Explain this, reduce jumping and kneeling load, use ice and simple analgesia, add quadriceps and hamstring stretching, and let him keep playing within pain. The bump may persist."
+      "explanation": "The focal tibial-tubercle findings fit Osgood-Schlatter disease. Reduce painful jumping and kneeling, use simple symptom relief and allow tolerable activity; the prominence can persist after pain settles."
     },
     {
       "label": "C",
@@ -33,7 +33,7 @@
       "label": "D",
       "text": "Above-knee cast for 6 weeks to rest the tibial tubercle",
       "isCorrect": false,
-      "explanation": "Immobilisation is not used: it weakens the quadriceps and does not speed recovery."
+      "explanation": "A six-week cast is disproportionate for this ambulant child with activity-related symptoms and full joint movement. Begin with modification of painful loading and symptom relief."
     },
     {
       "label": "E",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "f6f86724c2955b12987682a8e5ceab011ea4ecb06e86b85e10c2f14771821bd8"
+      "contentHash": "ca2d7786d27454c2a8d3b9ce918687c26ae02208a929ca4d1fbc8f524a920d45"
     }
   }
 }

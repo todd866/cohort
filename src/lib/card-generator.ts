@@ -123,7 +123,7 @@ export interface GeneratedCard {
   variantIndex?: number | null;
   /** 'cloze-blank' for v1 variants. */
   variantType?: string | null;
-  /** Reviewed abbreviation expansions, supplied by the stableId-bound sidecar. */
+  /** Item-specific MDX expansions, overridden by a reviewed stableId-bound sidecar when present. */
   abbreviations?: Record<string, string> | null;
 }
 

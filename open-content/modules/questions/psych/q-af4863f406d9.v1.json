@@ -9,40 +9,40 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "hard",
-  "stem": "A 24-year-old who smoked cannabis every night for three years stopped five days ago before starting a new job. She is irritable and anxious, has little appetite, and lies awake for hours despite feeling exhausted, with vivid dreams when she does sleep. She feels ‘flat’ and has cried twice this week, but enjoyed a friend’s birthday dinner on Saturday. She had a depressive episode two years ago. She has not felt elevated or needed less sleep, and uses no alcohol or other drugs.\n\nWhich explanation best fits?",
+  "stem": "A 24-year-old stopped nightly cannabis use five days ago before starting a new job. Since then she has been irritable, has little appetite and sleeps poorly with vivid dreams, although she feels tired during the day. A depressive episode two years ago began with poor sleep, and she worries it is returning, but she still enjoys seeing friends and the current symptoms began after stopping cannabis.\n\nWhich explanation best fits the current pattern?",
   "options": [
     {
       "label": "A",
-      "text": "Recurrent major depressive episode",
+      "text": "Recurrence of a major depressive episode",
       "isCorrect": false,
-      "explanation": "A past episode raises the stakes and she does feel flat. But the symptoms began within days of stopping cannabis, have lasted under a week rather than two, and she can still enjoy things, so a major depressive episode is not established. Review her if low mood persists beyond the expected course of withdrawal."
+      "explanation": "A recurrence warrants follow-up if symptoms persist, but the brief cessation-linked course and broader withdrawal cluster currently favour cannabis withdrawal."
     },
     {
       "label": "B",
-      "text": "Hypomanic episode",
+      "text": "An adjustment disorder with depressed mood",
       "isCorrect": false,
-      "explanation": "She is exhausted rather than needing less sleep, and has no elevated mood or increased activity."
+      "explanation": "Starting a job is a stressor, but the specific substance-cessation timeline and characteristic symptoms offer a better explanation."
     },
     {
       "label": "C",
-      "text": "Cannabis withdrawal syndrome",
-      "isCorrect": true,
-      "explanation": "Irritability, anxiety, poor appetite, insomnia and vivid dreams beginning within days of stopping daily cannabis are cannabis withdrawal, which usually peaks in the first week and settles over one to two weeks."
+      "text": "A hypomanic episode with irritable mood",
+      "isCorrect": false,
+      "explanation": "Feeling tired after poor sleep differs from a reduced need for sleep, and no increase in activity or other hypomanic syndrome is described."
     },
     {
       "label": "D",
-      "text": "Generalised anxiety disorder",
+      "text": "A primary insomnia disorder associated with anxiety",
       "isCorrect": false,
-      "explanation": "Generalised anxiety disorder requires months of excessive worry; anxiety that began within days of stopping cannabis is better explained by withdrawal."
+      "explanation": "The sleep problem is part of a recent multisymptom cessation syndrome rather than established primary insomnia."
     },
     {
       "label": "E",
-      "text": "Chronic insomnia disorder",
-      "isCorrect": false,
-      "explanation": "Insomnia here is one part of a broader syndrome, and chronic insomnia disorder requires at least three months of symptoms."
+      "text": "Cannabis withdrawal with sleep disturbance",
+      "isCorrect": true,
+      "explanation": "Sleep disturbance, irritability and poor appetite beginning within days of stopping regular cannabis fit withdrawal."
     }
   ],
-  "context": "Cannabis withdrawal causes irritability, anxiety, poor appetite, insomnia and vivid dreams within days of stopping regular use; duration and preserved enjoyment separate it from a depressive relapse.",
+  "context": "Cannabis withdrawal can produce irritability, anxiety, poor appetite, insomnia and vivid dreams soon after stopping regular use.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "d2a92461b5ac9108dc444c77742f2056f69a649908876c7a0aa271ec5ebf486e"
+      "contentHash": "dd66256a585930fc4bff31467624a1b36bb1d313a75ceae93452533fb235e023"
     }
   }
 }

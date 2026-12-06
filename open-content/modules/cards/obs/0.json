@@ -80,6 +80,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-05199fde0e63:v1",
+      "origin": "mdx:0b419ad2c4f620c96cfd45735ce06c58",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "When HIV is first diagnosed at the booking visit and the woman is not already on treatment, urgent specialist referral arranges prompt initiation of [___].",
+      "back": "antiretroviral therapy",
+      "context": "Specialist review is how treatment starts. It is not an optional extra booked after the morphology scan.\n\nThe same review plans testing and care for the baby. Waiting for a routine later visit spends the weeks in which treatment lowers transmission.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-0556123f6911:v1",
       "origin": "mdx:366b15d4368b664ec6dde334ffa7e5ae:blank-1",
       "discipline": "obs",
@@ -155,21 +170,6 @@
       "reference": null
     },
     {
-      "id": "cohort:obs:c-090886f79227:v1",
-      "origin": "mdx:f142962dbb2944761b8df71c596e6086:blank-1",
-      "discipline": "obs",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Normal pregnancy arterial blood gas (ABG) shows a chronic compensated respiratory alkalosis with PaCO₂ around [___] mmHg and HCO₃⁻ around 18-22 mmol/L.",
-      "back": "30",
-      "context": "The driver is progesterone, which acts on the central respiratory chemoreceptors to raise tidal volume by ~40% (rate is unchanged). The kidneys then excrete bicarbonate to keep pH near the upper limit of normal.",
-      "complexity": 1,
-      "importance": 2,
-      "variantGroup": "cohort:obs:g-862e7c5092bd",
-      "variantIndex": 1,
-      "reference": null
-    },
-    {
       "id": "cohort:obs:c-0919df15dfa8:v1",
       "origin": "mdx:6692b6996ee90e105267d0391faef675",
       "discipline": "obs",
@@ -196,6 +196,21 @@
       "complexity": 1,
       "importance": 2,
       "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-0a04dc2c6060:v1",
+      "origin": "mdx:877e2d5ccee9362e2034c71604a03d75",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "After 30 seconds of initial drying, warmth, and stimulation, an apnoeic term newborn with heart rate 80 bpm needs prompt mask positive-pressure ventilation starting in [___] O₂.",
+      "back": "21%",
+      "context": "Persistent newborn bradycardia below 100 bpm means the lungs have not aerated yet; room air suffices initially at term.\n\nChest compressions wait until effective mask ventilation fails to lift the heart rate above 60 bpm.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-b6dec7dfe8c4",
       "variantIndex": null,
       "reference": null
     },

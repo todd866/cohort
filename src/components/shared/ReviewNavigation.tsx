@@ -5,6 +5,7 @@ import type { ComponentType, KeyboardEvent, MouseEvent as ReactMouseEvent, React
 import { useTheme } from '@/components/ThemeProvider';
 import { MD3_MARK_DIGITS, MD3_MARK_LETTERS } from '@/lib/brand/md3-mark';
 import { COHORT_MARK_DOT, COHORT_MARK_LETTER } from '@/lib/brand/cohort-mark';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 export interface CommandPaletteAction {
   id: string;
@@ -37,6 +38,8 @@ function ReviewCommandPaletteDialog({
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  useDismissLayer(true, onClose);
+
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null;
     inputRef.current?.focus();
@@ -62,13 +65,13 @@ function ReviewCommandPaletteDialog({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+    if (event.key === 'Escape' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.nativeEvent.isComposing) {
       event.preventDefault();
       event.stopPropagation();
       onClose();
       return;
     }
-    if (event.key === 'Escape') {
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       event.stopPropagation();
       onClose();
@@ -86,7 +89,7 @@ function ReviewCommandPaletteDialog({
       setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
       return;
     }
-    if (event.key === 'Enter' && safeIndex >= 0) {
+    if (event.key === 'Enter' && !event.shiftKey && safeIndex >= 0) {
       event.preventDefault();
       event.stopPropagation();
       runAction(filtered[safeIndex]);
@@ -105,6 +108,7 @@ function ReviewCommandPaletteDialog({
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
+        data-review-overlay="open"
         onKeyDown={handleKeyDown}
         className="w-[min(28rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] text-[var(--md-on-surface)] shadow-xl"
       >

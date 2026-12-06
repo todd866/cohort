@@ -9,7 +9,7 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "An inpatient psychiatrist assesses a 52-year-old with eight weeks of pervasive depression, anhedonia and psychomotor slowing. She is convinced that a minor bookkeeping error means she has bankrupted every family in her town. The belief developed during the depression; there has been no psychosis outside mood episodes and no history of mania. She is eating and drinking, is not catatonic and has no current suicidal intent. After discussing ECT and medication options, she prefers medication.\n\nWhich initial drug strategy is most appropriate?",
+  "stem": "An inpatient psychiatrist assesses a 52-year-old with eight weeks of depression, anhedonia and psychomotor slowing. She believes a minor bookkeeping error has bankrupted every family in her town, a conviction that began during this depressive episode. There has been no mania or psychosis outside mood episodes, and she is eating and drinking without catatonia or current suicidal intent. After discussing ECT and medication she prefers medication.\n\nWhich initial drug strategy is most appropriate?",
   "options": [
     {
       "label": "A",
@@ -39,7 +39,13 @@
       "label": "E",
       "text": "Sertraline with olanzapine",
       "isCorrect": true,
-      "explanation": "An antidepressant–antipsychotic combination treats the depressive and psychotic components. ECT remains an effective alternative, particularly if illness becomes life-threatening or a rapid response is needed."
+      "explanation": "Sertraline with olanzapine is a supported example of an antidepressant–antipsychotic combination for psychotic depression. ECT remains an effective alternative, particularly when a rapid response is needed."
+    },
+    {
+      "label": "F",
+      "text": "Sertraline, olanzapine and lithium",
+      "isCorrect": false,
+      "explanation": "Lithium augmentation may be considered in selected resistant depression, but no adequate combined-treatment trial has yet failed. Starting three medicines adds burden without a stated indication."
     }
   ],
   "context": "For unipolar depression with psychotic features, antidepressant–antipsychotic combination treatment is an appropriate pharmacological strategy.",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8a4f35c12f67336a9f063eff3ebb016419ce82b289f08174cef00d0ea1f390ba"
+      "contentHash": "9de6f4928da9e3af431c35361940b0ac9334a7d89256413420d880b288ddc9ba"
     }
   }
 }

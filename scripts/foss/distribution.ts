@@ -400,7 +400,9 @@ export const PROTECTED_PUBLIC_FALLBACKS: ReadonlyArray<Readonly<{
     licence: 'CC-BY-4.0',
     // 2026-10-22: logo, front-page pointer, and counted module rows.
     // 2026-11-15: module card count 1,994 -> 2,136 (mirror regenerated); no other change.
-    sha256: '8f75719f25aa052b4799e5d650a281d4da12016a1b356a417faaddf9df15617d',
+    // 2026-12-02: cards 2,136 -> 2,267 and questions 392 -> 330 (cards and questions refreshes); no other change.
+    // 2026-12-06: module card count 2,267 -> 2,269 (mirror regenerated); no other change.
+    sha256: '45fe925ffe017eeb22c23912c590f3ced637a2755ce86ecb0fed9606182ed90f',
   },
   {
     // MD3 preference persistence is excluded from the public build.

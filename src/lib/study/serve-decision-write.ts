@@ -299,6 +299,19 @@ function inheritedConceptThreadPayload(
 }
 
 /**
+ * Server-written provenance recorded on ServeDecision.payload when the Year 4
+ * Mix relevance selector admitted an item from an entitled companion rotation.
+ */
+export function isYear4RelevanceAdmittedPayload(payload: unknown): boolean {
+  return Boolean(
+    payload
+    && typeof payload === 'object'
+    && !Array.isArray(payload)
+    && (payload as Record<string, unknown>).year4RelevanceAdmitted === true,
+  );
+}
+
+/**
  * The substitute shadow describes the card that was served, so it stays valid
  * when a cache-build decision is delivered. Recall, challenge, and novelty
  * observations do not, and stay omitted.
@@ -317,6 +330,7 @@ function deliveredPayload(
     // A preference receipt is immutable selection provenance, not a recall estimate.
     ...(parentPayload && typeof parentPayload === 'object' && !Array.isArray(parentPayload)
       && parentPayload.reviewChallenge ? { reviewChallenge: parentPayload.reviewChallenge } : {}),
+    ...(isYear4RelevanceAdmittedPayload(parentPayload) ? { year4RelevanceAdmitted: true } : {}),
     ...(slot ? { repetitionSlot: slot as Prisma.InputJsonValue } : {}),
     ...extra,
   };
@@ -410,9 +424,11 @@ function buildRow(
     || item.reviewChallenge
     || item.media
     || item.jurisdictionVariant
+    || item.year4RelevanceAdmitted === true
     ? {
       // Which reviewed state variant the learner saw; the grade reads it back.
       ...(item.jurisdictionVariant ? { jurisdictionVariant: { ...item.jurisdictionVariant } } : {}),
+      ...(item.year4RelevanceAdmitted === true ? { year4RelevanceAdmitted: true } : {}),
       // Grade-conditioner context, read back by the record handler alongside
       // predictedRecall so the grade path needs no history read.
       ...(item.conditioning ? { conditioning: item.conditioning } : {}),

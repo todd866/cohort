@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A 30-year-old at nine weeks has an incomplete miscarriage confirmed at an early pregnancy clinic, with 28 mm of retained tissue on ultrasound. She is afebrile, her pulse is 78 beats/min, her bleeding is light and her haemoglobin is 121 g/L, and she lives 15 minutes from the hospital. Her mother is urging a curette 'to protect her fertility', but she would rather avoid tablets or a procedure if that is safe.\n\nWhat should the gynaecology registrar recommend?",
+  "stem": "A 31-year-old woman at nine weeks attends the early pregnancy service after heavy bleeding overnight that has settled to a light loss. Ultrasound shows an incomplete miscarriage with 32 mm of retained tissue. She is afebrile, her pulse and blood pressure are normal and her haemoglobin is 124 g/L (reference 115 to 155), and she lives 20 minutes from the hospital. She wants to avoid an operation and medicines if that can be done safely.\n\nWhat should the gynaecology registrar recommend?",
   "options": [
     {
       "label": "A",
-      "text": "Expectant care, with review in about a week and clear return advice",
-      "isCorrect": true,
-      "explanation": "Expectant care suits a stable, afebrile woman with an incomplete miscarriage who prefers it and can reach care. Review in about 7 to 10 days confirms completion, and she returns sooner for heavy bleeding, pain or fever."
+      "text": "Surgical aspiration tonight, because the tissue is more than 30 mm",
+      "isCorrect": false,
+      "explanation": "No tissue measurement makes surgery compulsory. She is stable and afebrile, so surgery is a choice, not a requirement."
     },
     {
       "label": "B",
-      "text": "Surgical aspiration, since retained tissue over 15 mm rarely passes",
+      "text": "Misoprostol today, because expectant care is only for a missed miscarriage",
       "isCorrect": false,
-      "explanation": "No tissue-size cut-off makes expectant care unsafe in a stable woman; many incomplete miscarriages complete without treatment."
+      "explanation": "Expectant care is suited to an incomplete miscarriage. Misoprostol is an option, not a requirement, when she wants to avoid medicines."
     },
     {
       "label": "C",
-      "text": "Surgical aspiration, to protect her chance of a future pregnancy",
-      "isCorrect": false,
-      "explanation": "Fertility is similar after expectant, medical and surgical management, so a curette is not needed to protect it."
+      "text": "Expectant care, with a planned review and clear reasons to return",
+      "isCorrect": true,
+      "explanation": "A stable woman with an incomplete miscarriage may choose expectant care. It needs a planned review and advice on when to return."
     },
     {
       "label": "D",
-      "text": "Misoprostol, as waiting carries a higher risk of uterine infection",
+      "text": "Discharge today, with no planned review if the bleeding stays light",
       "isCorrect": false,
-      "explanation": "Infection rates are similar with each approach. Misoprostol is an option, not a safer default, and she would rather avoid tablets."
+      "explanation": "Expectant care without follow-up misses heavy bleeding, infection and tissue that does not pass."
     },
     {
       "label": "E",
-      "text": "Admission for observation until the retained tissue has passed",
+      "text": "Admission until the tissue passes, and antibiotics until discharge",
       "isCorrect": false,
-      "explanation": "A stable woman with light bleeding does not need admission; expectant care is outpatient with planned review."
+      "explanation": "She does not need admission or antibiotics. Her observations are normal and she is afebrile."
+    },
+    {
+      "label": "F",
+      "text": "Antibiotics alone, then a repeat ultrasound before any other plan",
+      "isCorrect": false,
+      "explanation": "This is not treated as infection. Antibiotics do not empty the uterus, and a delay for a repeat scan is not the plan she needs today."
     }
   ],
-  "context": "Expectant management is a safe choice for a stable, afebrile woman with an incomplete miscarriage who prefers it and can reach care.",
+  "context": "A stable, afebrile woman with an incomplete miscarriage may choose expectant care. It needs a planned review, and no tissue size makes surgery mandatory.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "0a34a6dac2c8c2a37a1a1304423babda8c6ed7a071e5882acd90dbe8931b7d32"
+      "contentHash": "e6bb0f4d256ba55d7cef2ac41a0a615f77b71c6355c15ec44f42f7cd3e5d1128"
     }
   }
 }

@@ -1,0 +1,65 @@
+{
+  "id": "bank:cohort:obs:q-960d74bda35a:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "obstetrics",
+    "postpartum-haemorrhage"
+  ],
+  "questionType": "management",
+  "difficulty": "medium",
+  "stem": "The registrar in the birth suite is called to a 31-year-old woman 35 minutes after a vaginal birth at term, who is still bleeding with a measured loss of 1800 mL. The placenta was complete, the fundus is being rubbed, oxytocin has been given and she has already received 2 L of warmed crystalloid.\n\n| Measurement | Result | Reference / notes |\n|---|---|---|\n| Blood pressure | 84/48 mmHg | — |\n| heart rate | 128 beats/minute | — |\n| oxygen saturation | 98% on oxygen at 10 L/minute | — |\n\nThe haemoglobin is not yet back.\n\nWhat should the registrar do next?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Activate the major haemorrhage protocol and transfuse red cells now",
+      "isCorrect": true,
+      "explanation": "She is still bleeding and hypotensive after 2 L of crystalloid. Activate the protocol and give blood; do not wait for the haemoglobin."
+    },
+    {
+      "label": "B",
+      "text": "Infuse another litre of crystalloid and recheck the blood pressure",
+      "isCorrect": false,
+      "explanation": "Another litre would exceed 2 L of crystalloid while blood is the priority. Further crystalloid can dilute clotting factors."
+    },
+    {
+      "label": "C",
+      "text": "Delay transfusion until the haemoglobin and coagulation results return",
+      "isCorrect": false,
+      "explanation": "Active bleeding is transfused on the clinical picture. Waiting for the haemoglobin delays restoration of oxygen-carrying capacity."
+    },
+    {
+      "label": "D",
+      "text": "Give intramuscular ergometrine and defer blood products until the fundus firms",
+      "isCorrect": false,
+      "explanation": "A further uterotonic does not replace the blood already lost. She is unstable, so red cells are not deferred until the fundus firms."
+    },
+    {
+      "label": "E",
+      "text": "Move her to the postnatal ward once an oxytocin infusion is running",
+      "isCorrect": false,
+      "explanation": "Ongoing bleeding with hypotension is not postnatal-ward care. She needs a major haemorrhage response in the birth suite."
+    }
+  ],
+  "context": "Measured loss underestimates bleeding, and pregnancy expands blood volume, so hypotension means the reserve is already used.\n\nAfter about 2 L of crystalloid, more clear fluid dilutes fibrinogen and platelets. Blood restores oxygen carriage and clotting factors.\n\nNSW activates its Massive Haemorrhage Protocol when bleeding continues and loss reaches 1500 mL. She has lost 1800 mL and is hypotensive.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:960d74bda35adb82",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-pph"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "88e1f48427ddbfd8f772e851e376df0b14b159a95f6ee648141f57e0d4a0546d"
+    }
+  }
+}

@@ -88,6 +88,21 @@
       }
     },
     {
+      "id": "cohort:paeds:c-8221d0f28838:v1",
+      "origin": "mdx:140b09ea24251617f422e3bb066381ab",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Clusters of pearly, umbilicated papules in a well child are molluscum; management is [___] rather than destructive treatment, because they clear on their own within 18 months.",
+      "back": "reassurance",
+      "context": "Molluscum is a benign poxvirus causing clusters of firm, skin-coloured papules with a central dimple (umbilication).\n\nIn immunocompetent children the lesions resolve spontaneously over months — destructive treatment is optional, not routine.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-831afb655d16:v1",
       "origin": "mdx:425c1b7c9f7a089234246112dbe914fa:blank-0",
       "discipline": "paeds",
@@ -332,6 +347,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-87d43f5d4f95:v1",
+      "origin": "mdx:095f06e8f40ac2649f494322479c6b2c",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A well, afebrile 4-year-old has limped for two days. Observation with GP review in 48 hours is a safe plan only if the family returns at once for fever or refusal to [___].",
+      "back": "bear weight",
+      "context": "Observation is a plan, not the absence of one, and stating it that way is what separates it from indecision.\n\nWhere the differential is dominated by self-limiting causes and the child is well, the passage of time is itself diagnostic: benign causes resolve and serious ones declare themselves.\n\nWhat makes it a plan is that it is bounded — a named review interval, named return thresholds, and a stated expectation of what should have happened by then.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-66c0d443ff8a",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-87da3ad3f627:v1",
       "origin": "mdx:6084956f06904ea5b975cec1827208b8",
       "discipline": "paeds",
@@ -373,6 +403,21 @@
       "complexity": 1,
       "importance": 2,
       "variantGroup": "cohort:paeds:g-133ef24ab659",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-8864086a4e8d:v1",
+      "origin": "mdx:91060f99bc69040baa29f2c3ebe29f8b",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A 3-year-old born at 28 weeks toe-walks with scissoring legs. MRI looks for periventricular [___].",
+      "back": "leukomalacia",
+      "context": "Toe-walking with stiff, crossing legs in a child born very early is the gait of white-matter injury beside the ventricles.\n\nMRI is the picture that shows it. A normal later childhood does not exclude it when the gait is this pattern.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": null,
       "variantIndex": null,
       "reference": null
     },
@@ -450,25 +495,6 @@
       "variantGroup": "cohort:paeds:g-b3b5a3a87dc5",
       "variantIndex": 1,
       "reference": null
-    },
-    {
-      "id": "cohort:paeds:c-8a62a95a90f1:v1",
-      "origin": "mdx:413643527d55d595872a84fe69990c2f",
-      "discipline": "paeds",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "HSP is usually supportive, but significant abdominal pain or GI involvement is treated with [___].",
-      "back": "corticosteroids",
-      "context": "Most HSP is managed supportively, but significant GI involvement (severe colicky abdominal pain, GI bleeding) is the indication to add corticosteroids.\n\nCorticosteroids shorten the abdominal pain and may reduce the intussusception risk. Renal involvement is the main determinant of long-term prognosis.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
-      "reference": {
-        "title": "IgA vasculitis (Henoch-Schönlein purpura)",
-        "publisher": "The Royal Children's Hospital Melbourne",
-        "url": "https://www.rch.org.au/clinicalguide/guideline_index/HenochSchonlein_Purpura/"
-      }
     },
     {
       "id": "cohort:paeds:c-8a6f83b6d93d:v1",
@@ -625,6 +651,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-8ce6c5830048:v1",
+      "origin": "mdx:dc82cad28473a27dfc5464ee92a2e825",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A fully immunised 5-year-old has fever, drooling and stridor, and epiglottitis is confirmed in theatre. Hib vaccination makes this a [___] or another organism, not a reason to have doubted the diagnosis.",
+      "back": "vaccine failure",
+      "context": "Epiglottitis is rare since Hib vaccination, so the cases that appear are the unimmunised, the incompletely immunised and vaccine failures.\n\nNon-typeable Haemophilus influenzae, Streptococcus pyogenes and Staphylococcus aureus now account for a growing share of them.\n\nNothing about the airway management changes with the organism: no throat examination, no cannula, no lying the child down; theatre with anaesthetics and ENT, then cultures and ceftriaxone once the airway is secure.",
+      "complexity": 4,
+      "importance": 3,
+      "variantGroup": "cohort:paeds:g-85c6bf5a533b",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-8d0ff7c59de7:v1",
       "origin": "mdx:e67798e8f98da268a320560ca2d20360:blank-1",
       "discipline": "paeds",
@@ -756,6 +797,21 @@
       "complexity": 2,
       "importance": 2,
       "variantGroup": "cohort:paeds:g-d07123713e45",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-8fb2a3fe17f0:v1",
+      "origin": "mdx:b59c6ee516267270d279fed867cbc4d4:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A high reticulocyte count points to blood loss or haemolysis, whereas a low count points to a marrow [___] problem.",
+      "back": "production",
+      "context": "Reticulocytes are immature red cells just released from marrow, so their count is a live readout of marrow output. This is the single best bedside split of the anaemia differential.\n\nHigh count = marrow is working, so red cells are being lost or destroyed faster than made (bleeding, haemolysis). Low/normal count = the marrow itself is the bottleneck (deficiency, suppression, infiltration).",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-b11958e4bdbf",
       "variantIndex": 1,
       "reference": null
     },

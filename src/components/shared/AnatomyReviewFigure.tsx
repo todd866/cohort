@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { CLIENT_FETCH_DEADLINE_MS, fetchWithDeadline } from '@/lib/fetch-with-deadline';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 import type { AnatomyFigureId, AnatomyFigureTarget } from '@/lib/cohort/anatomy-figure-catalogue';
 export type { AnatomyFigureTarget } from '@/lib/cohort/anatomy-figure-catalogue';
@@ -142,9 +143,10 @@ export function AnatomyReviewFigure({ figureId = 'abducens-local', target, revea
 
   useEffect(() => { if (expanded) dialogRef.current?.focus(); }, [expanded]);
   const close = () => { setExpanded(false); triggerRef.current?.focus(); };
+  const expandedVisible = expanded && Boolean(visibleDisplay);
+  useDismissLayer(expandedVisible, close);
   const trap = (event: KeyboardEvent<HTMLDivElement>) => {
     event.stopPropagation();
-    if (event.key === 'Escape') { event.preventDefault(); close(); return; }
     if (event.key === 'Tab' && closeRef.current) { event.preventDefault(); closeRef.current.focus(); }
   };
 
@@ -156,6 +158,6 @@ export function AnatomyReviewFigure({ figureId = 'abducens-local', target, revea
       {visibleDisplay && !failed && <button ref={triggerRef} type="button" aria-label="Enlarge anatomy figure" title="Enlarge" className="absolute bottom-2 right-2 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[var(--md-surface)]/90 text-[var(--md-on-surface)] shadow" onClick={() => setExpanded(true)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5M3 3l6 6M21 3l-6 6M21 21l-6-6M3 21l6-6" /></svg></button>}
     </div>
     {caption && <figcaption className="mt-2 text-xs text-[var(--md-on-surface-variant)]">{caption}</figcaption>}
-    {expanded && visibleDisplay && <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[var(--md-scrim)]/80 p-4" role="presentation" onClick={close}><div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={visibleDisplay.alt} className="max-h-[92vh] max-w-5xl rounded-2xl bg-[var(--md-surface)] p-3 shadow-2xl outline-none" onClick={(event) => event.stopPropagation()} onKeyDown={trap}><div className="flex justify-end"><button ref={closeRef} type="button" className="rounded-md px-2 py-1 text-sm underline" onClick={close}>Close</button></div><img src={visibleDisplay.figure.url} data-source={visibleDisplay.figure.src} alt={visibleDisplay.alt} className="max-h-[82vh] w-full object-contain" /></div></div>}
+    {expanded && visibleDisplay && <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[var(--md-scrim)]/80 p-4" role="presentation" onClick={close}><div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={visibleDisplay.alt} data-review-overlay="open" className="max-h-[92vh] max-w-5xl rounded-2xl bg-[var(--md-surface)] p-3 shadow-2xl outline-none" onClick={(event) => event.stopPropagation()} onKeyDown={trap}><div className="flex justify-end"><button ref={closeRef} type="button" className="rounded-md px-2 py-1 text-sm underline" onClick={close}>Close</button></div><img src={visibleDisplay.figure.url} data-source={visibleDisplay.figure.src} alt={visibleDisplay.alt} className="max-h-[82vh] w-full object-contain" /></div></div>}
   </figure>;
 }

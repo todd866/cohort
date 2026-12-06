@@ -13,36 +13,36 @@
   "options": [
     {
       "label": "A",
-      "text": "Add donepezil to counter the drugs’ cognitive effects",
+      "text": "Add donepezil and retain the current medicines",
       "isCorrect": false,
-      "explanation": "Adding donepezil treats a drug adverse effect with another drug and can cause bradycardia and falls. Removing the cause comes first."
+      "explanation": "Adding donepezil creates a prescribing cascade before addressing likely drug effects. The close temporal association and peripheral anticholinergic symptoms direct attention to the medicines."
     },
     {
       "label": "B",
-      "text": "Stop oxybutynin alone and leave the other two drugs unchanged",
+      "text": "Stop oxybutynin alone and reassess before reviewing the other new medicines",
       "isCorrect": false,
-      "explanation": "Stopping one drug leaves two anticholinergic medicines in place. The effect is cumulative, so the whole load needs review."
+      "explanation": "Oxybutynin contributes, but amitriptyline and the sedating antihistamine also add anticholinergic effects. A review limited to one medicine misses the cumulative burden."
     },
     {
       "label": "C",
-      "text": "Reduce the combined anticholinergic load from the three new medicines",
+      "text": "Review all medicines and reduce the total anticholinergic burden",
       "isCorrect": true,
-      "explanation": "New slowing with dry mouth, constipation and falls after three anticholinergic medicines points to cumulative burden. Reducing it is a reversible step that should precede any dementia work-up."
+      "explanation": "A supervised review can prioritise withdrawal or substitution of the contributing medicines while considering their indications and tapering needs. The aim is to reduce combined burden and reassess cognition and falls."
     },
     {
       "label": "D",
-      "text": "Switch amitriptyline to nortriptyline and continue the others",
+      "text": "Switch amitriptyline to nortriptyline and retain the bladder and sleep medicines",
       "isCorrect": false,
-      "explanation": "Nortriptyline is less anticholinergic than amitriptyline but still contributes, and the other two drugs remain. The combined burden is the problem."
+      "explanation": "Nortriptyline still has anticholinergic effects, and the other two medicines would continue contributing. This substitution alone does not adequately address the cumulative problem."
     },
     {
       "label": "E",
-      "text": "Defer any medicine changes until a memory clinic has confirmed dementia",
+      "text": "Stop all regular medicines immediately and reassess cognition after washout",
       "isCorrect": false,
-      "explanation": "Deferring leaves a likely reversible cause in place. Medicines should be reviewed before labelling dementia."
+      "explanation": "Stopping every medicine without considering its indication or withdrawal risk is excessive. Target the likely contributors and individualise deprescribing."
     }
   ],
-  "context": "Consider cumulative medicine effects before adding treatment for a new cognitive complaint.",
+  "context": "New cognitive symptoms, falls and peripheral anticholinergic effects after several medicine changes warrant assessment of cumulative burden and targeted deprescribing.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "78a1b45411d0b57c3579453582e982cebfe0a073821b3ca4993375abab0797fc"
+      "contentHash": "35142b6bf7a4f3bd16a03db2560b0598535ebfcc5776768a8c74091f5d6b9057"
     }
   }
 }

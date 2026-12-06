@@ -110,6 +110,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-f21391880126:v1",
+      "origin": "mdx:6f872fd61c07df3cbc5a66c1f5d18239",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A 5-year-old has a soft ejection systolic murmur at the upper left sternal edge and an S2 that stays widely split in both inspiration and expiration. The lesion is an [___].",
+      "back": "atrial septal defect",
+      "context": "An atrial septal defect makes no murmur of its own because atrial pressures are low. The extra right-sided volume produces a flow murmur across the pulmonary valve.\n\nDelayed pulmonary valve closure gives the fixed, wide split of S2 that does not vary with breathing. Fixed splitting is the specific sign; the murmur alone could be innocent.",
+      "complexity": 3,
+      "importance": 3,
+      "variantGroup": "cohort:paeds:g-7bc2ad8f75a9",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-f2661d525699:v1",
       "origin": "mdx:14d577a6761246796308098807de12c9",
       "discipline": "paeds",
@@ -527,6 +542,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-f8ff3ad4800d:v1",
+      "origin": "mdx:9d1235189a7d95b756252b64eadebb81",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Constitutional delay is distinguished from familial short stature because its [___] is delayed.",
+      "back": "bone age",
+      "context": "Constitutional delay and familial short stature look alike on a single measurement and separate on two other data points.\n\nIn CONSTITUTIONAL delay the bone age is DELAYED relative to chronological age, and the predicted adult height is normal — the child is late, not short.\n\nIn FAMILIAL short stature the bone age matches chronological age and the predicted height is genuinely low, matching the parents.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-940c9698df59",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-f96a516b2761:v1",
       "origin": "mdx:caa94cb0a0b2888e4a98c276ce270a8e",
       "discipline": "paeds",
@@ -760,6 +790,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-fb6372dcbaa6:v1",
+      "origin": "mdx:fc2e334806845a00e822585ef9d53666",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Treat a paediatric seizure as status epilepticus once it has lasted [___] (or recurrent without recovery) — do not wait for a longer traditional cut-off.",
+      "back": "5 minutes",
+      "context": "Most seizures stop on their own within 5 minutes, and beyond that they are unlikely to, so RCH starts medication once total seizure time reaches 5 minutes or is unknown.\n\nGive a benzodiazepine (buccal or intranasal midazolam if there is no IV access), at most two doses counting pre-hospital ones, then a second-line agent such as levetiracetam.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-fb99f15e056c:v1",
       "origin": "mdx:fb056543e3e19537cec22b167373c96b",
       "discipline": "paeds",
@@ -955,6 +1000,36 @@
       "complexity": 1,
       "importance": 3,
       "variantGroup": "cohort:paeds:g-6e2b164f6c04",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-fe0a00e8a579:v1",
+      "origin": "mdx:816441c6fce3f10007fb9f62bcb3c4f7:blank-2",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Universal newborn hearing screen target ages: screen by 1 month, diagnose by 3 months, intervene by [___] — closes the critical window for language development.",
+      "back": "6 months",
+      "context": "The 1-3-6 rule for newborn hearing screening: screen by 1 month (OAE first-line, ABR for NICU), confirm any failed screen with audiology by 3 months. Start intervention (hearing aids, early-intervention) by 6 months.\n\nThe targets aren't arbitrary — the first 6 months are the critical language-scaffolding window, and delays past it measurably impair lifelong speech outcomes.\n\nIn Australia ~98% are screened by 1 month; compliance falls off at diagnosis and intervention, which is where infants slip through.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-64ba9d19b54e",
+      "variantIndex": 2,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-fe57c9db3109:v1",
+      "origin": "mdx:8313ce4b6da1c79e81c69eba8fc4c047",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A bruise on an infant who is not yet [___] needs assessment for abuse, even when a toddler sibling is blamed.",
+      "back": "cruising",
+      "context": "Accidental bruising needs independent mobility: those who don't cruise rarely bruise. RCH flags any bruise at 0 to 5 months and any unexplained bruise in a child not yet cruising.\n\nRCH lists a history of another child causing significant injury among circumstances in which to consider abuse. Ear bruising is highly specific for abuse.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
       "variantIndex": null,
       "reference": null
     },

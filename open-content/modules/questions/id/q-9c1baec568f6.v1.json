@@ -9,37 +9,43 @@
   ],
   "questionType": "investigation",
   "difficulty": "hard",
-  "stem": "A 7-year-old boy was admitted yesterday with fever and red, swollen left eyelids after a week-long cold. On admission his eye movements were full and painless, and IV antibiotics were started. Twenty-four hours later his temperature has fallen from 39.2 °C to 38.1 °C and the lid swelling looks no worse, but he now says it hurts to look to the left and he sees double at the extremes of gaze. The left eye looks slightly more prominent than the right. Visual acuity is 6/9 on the left and 6/6 on the right.\n\nWhat is the most appropriate next step?",
+  "stem": "A 7-year-old boy was admitted with fever and swollen left eyelids after a week-long cold, with full painless eye movements at that time. After 24 hours of IV antibiotics, his temperature has fallen from 39.2 °C to 38.1 °C and his lid swelling is unchanged. He now has pain looking left, diplopia at the extremes of gaze and slight prominence of the left eye. Visual acuity is 6/9 on the left and 6/6 on the right.\n\nWhat is the most appropriate next step?",
   "options": [
     {
       "label": "A",
-      "text": "Contrast CT of the orbits and sinuses now",
-      "isCorrect": true,
-      "explanation": "Correct. New pain on eye movement, diplopia, proptosis and reduced acuity mean the infection has spread behind the orbital septum. Contrast-enhanced CT of the orbits and sinuses looks for a subperiosteal or orbital abscess that may need drainage, and ophthalmology and ENT should review him today."
-    },
-    {
-      "label": "B",
-      "text": "Continue IV antibiotics, as the fever is settling",
+      "text": "Continue IV antibiotics as fever settles",
       "isCorrect": false,
       "explanation": "A falling temperature does not outweigh new orbital signs. Painful or restricted eye movement, proptosis and reduced acuity indicate orbital involvement whatever the fever is doing, and an abscess cannot be found without imaging."
     },
     {
-      "label": "C",
+      "label": "B",
       "text": "Change to oral antibiotics, as the lids are no worse",
       "isCorrect": false,
       "explanation": "Stepping down to oral treatment is for preseptal cellulitis that is clearly improving. New orbital signs call for imaging and continued IV treatment, not de-escalation."
     },
     {
-      "label": "D",
+      "label": "C",
       "text": "Ultrasound of the orbit to look for an abscess",
       "isCorrect": false,
       "explanation": "Orbital ultrasound does not show the posterior orbit or the sinuses well and is not the standard test. Contrast CT is needed to define an abscess and its relation to the sinuses."
     },
     {
-      "label": "E",
+      "label": "D",
       "text": "CT only if not improving after 48 hours of IV antibiotics",
       "isCorrect": false,
       "explanation": "Waiting 24–48 hours suits preseptal cellulitis without orbital signs. Painful or restricted eye movement, proptosis or reduced acuity are indications for imaging now."
+    },
+    {
+      "label": "E",
+      "text": "Contrast CT of the orbits and sinuses now",
+      "isCorrect": true,
+      "explanation": "New pain on eye movement, diplopia, proptosis and reduced acuity mean the infection has spread behind the orbital septum. Contrast-enhanced CT of the orbits and sinuses looks for a subperiosteal or orbital abscess that may need drainage, and ophthalmology and ENT should review him today."
+    },
+    {
+      "label": "F",
+      "text": "MRI of the brain and orbits under general anaesthesia",
+      "isCorrect": false,
+      "explanation": "MRI is useful for selected intracranial complications but is slower and often requires anaesthesia in children. Contrast CT of the orbits and sinuses is the usual first imaging study for new orbital signs in this scenario."
     }
   ],
   "context": "In periorbital cellulitis, new pain on eye movement, restricted movement or diplopia, proptosis or reduced acuity means orbital involvement: arrange contrast CT of the orbits and sinuses now, with ophthalmology and ENT review, even if the fever is settling.",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "5c09e1a0fd18ad13816a5ac77d739ff3b5b98613d760aaaa55ab01be1c982c59"
+      "contentHash": "69f4add2272f35d8625ad90d05f6ebf1715fb5c83665db44252582c982b27eb1"
     }
   }
 }

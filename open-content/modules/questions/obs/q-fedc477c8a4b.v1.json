@@ -9,40 +9,46 @@
   ],
   "questionType": "knowledge",
   "difficulty": "medium",
-  "stem": "A senior obstetrician assesses a tired woman for assisted vaginal birth after 50 minutes of active pushing. Abdominally the head is 0/5 palpable. On vaginal examination the cervix is fully dilated and the vertex is at +2 station behind bulging membranes, and ultrasound confirms direct occiput anterior position. A pudendal block is effective, her bladder was emptied 20 minutes ago and she has consented. She has no epidural, is in a birth room and has not had an episiotomy.\n\nWhich step must be completed before an instrument is applied?",
+  "stem": "A senior obstetrician is assessing a tired woman for an assisted vaginal birth after 50 minutes of active pushing. The head is 0/5 palpable abdominally, the cervix is fully dilated and the vertex is direct occipito-anterior at station +2. A pudendal block is working, the bladder was emptied 20 minutes ago and she has consented. The membranes are still bulging, she is in a birth room and she has not had an episiotomy.\n\nWhat must be done before an instrument is applied?",
   "options": [
     {
       "label": "A",
-      "text": "Rupture the membranes first",
-      "isCorrect": true,
-      "explanation": "Bulging membranes mean the forewaters are intact, and membranes must be ruptured before an instrument is applied. The other findings meet the conditions for a low, direct occiput anterior birth."
+      "text": "Site an epidural, because a pudendal block is not enough analgesia",
+      "isCorrect": false,
+      "explanation": "She already has working analgesia. An epidural is not the missing condition."
     },
     {
       "label": "B",
-      "text": "Site an epidural block",
+      "text": "Wait until she has been pushing for two hours",
       "isCorrect": false,
-      "explanation": "An effective pudendal block can provide adequate analgesia for a low occiput anterior birth. An epidural is one analgesic option, not a prerequisite."
+      "explanation": "Fifty minutes of pushing with a low, occipito-anterior head is not a reason to delay an assisted birth that is otherwise ready."
     },
     {
       "label": "C",
-      "text": "Wait for two hours of pushing",
-      "isCorrect": false,
-      "explanation": "Maternal exhaustion is a recognised indication for assisted birth. There is no minimum duration of pushing that must be reached first."
+      "text": "Rupture the membranes, then apply the instrument",
+      "isCorrect": true,
+      "explanation": "The cervix must be fully dilated and the membranes ruptured before the instrument is applied. The membranes are the condition that is still unmet."
     },
     {
       "label": "D",
-      "text": "Transfer to theatre for a trial",
+      "text": "Move her to theatre, then apply the instrument there",
       "isCorrect": false,
-      "explanation": "A trial in theatre is reserved for births with a higher chance of failure, such as mid-cavity or rotational procedures. A low, direct occiput anterior head can be delivered in the birth room."
+      "explanation": "A low direct occipito-anterior head with no fifth palpable does not need a trial in theatre. Theatre is for a birth whose success is uncertain."
     },
     {
       "label": "E",
-      "text": "Perform an episiotomy",
+      "text": "Cut an episiotomy, then apply the instrument with the membranes intact",
       "isCorrect": false,
-      "explanation": "Episiotomy is used selectively, particularly with forceps. It is not a condition that must be met before the instrument is applied."
+      "explanation": "An episiotomy is not required before every instrument, and the membranes would still be intact."
+    },
+    {
+      "label": "F",
+      "text": "Apply the instrument now and rupture the membranes as the head descends",
+      "isCorrect": false,
+      "explanation": "The membranes are ruptured first. Applying the instrument through intact membranes is not the sequence."
     }
   ],
-  "context": "Assisted vaginal birth requires ruptured membranes as well as full dilation and a suitably positioned, engaged head.",
+  "context": "An assisted vaginal birth needs ruptured membranes as well as full dilatation and a low, known position. Rupture the membranes before the instrument is applied.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "b52034b074b73c8b6f56df62e296d1a6bb70ec26bcc771250e0e3428622667df"
+      "contentHash": "ab67c43a997ad9eb3f20eeab9e193af1d350655285c4fcbcd088261c53bb9b50"
     }
   }
 }

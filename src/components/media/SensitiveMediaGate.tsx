@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import {
+  hasOpenReviewOverlay,
   isEditableShortcutTarget,
   isInteractiveActivationTarget,
 } from '@/components/review/hooks/keyboardTarget';
@@ -89,6 +90,7 @@ function SensitiveMediaOccurrence({
       if (event.key !== ' ') return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.defaultPrevented) return;
+      if (hasOpenReviewOverlay(event.target)) return;
       if (isEditableShortcutTarget(event.target)) return;
       if (isInteractiveActivationTarget(event.target)) return;
 

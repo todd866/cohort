@@ -12,40 +12,40 @@
   ],
   "questionType": "knowledge",
   "difficulty": "medium",
-  "stem": "A 7-year-old presents with recurrent episodes of wheeze and nocturnal cough.\n\nHow should asthma be diagnosed at this age?",
+  "stem": "A 7-year-old boy presents to his general practitioner with recurrent episodes of exercise-induced wheeze and dry nocturnal cough over the past year. Today he is comfortable with clear breath sounds on auscultation, and he has mild flexural eczema. His parents ask how asthma should be diagnosed objectively at his age.\n\nWhich diagnostic approach is most appropriate for a 7-year-old child?",
   "options": [
     {
       "label": "A",
-      "text": "Spirometry showing FEV1 improvement ≥12% OR FeNO ≥25 ppb",
+      "text": "Spirometry showing FEV1 rise >=12% or FeNO >=25 ppb",
       "isCorrect": true,
-      "explanation": "Correct. In a 7-year-old, asthma diagnosis is supported by objective testing such as spirometric reversibility or an elevated FeNO.\n\nChildren use the same ≥12% FEV1 reversibility threshold as adults — the paediatric difference is no absolute ≥200mL volume requirement, not a lower percentage."
+      "explanation": "From age 6 upward, confirm asthma objectively using spirometry (>=12% post-bronchodilator FEV1 reversibility) or elevated FeNO (>=25 ppb)."
     },
     {
       "label": "B",
-      "text": "Clinical diagnosis only — no testing possible at age ≤5 years",
+      "text": "Clinical diagnosis alone because testing fails under age five",
       "isCorrect": false,
-      "explanation": "That approach applies to younger preschool children, not a 7-year-old. School-age children should usually have objective testing rather than a diagnosis based on symptoms alone."
+      "explanation": "Clinical-only diagnosis applies to preschool children aged 1-5 years; a 7-year-old can perform objective spirometry."
     },
     {
       "label": "C",
-      "text": "Trial of salbutamol and clinical response ≥3 days",
+      "text": "Three-day empiric salbutamol trial without lung function tests",
       "isCorrect": false,
-      "explanation": "A bronchodilator trial is more useful in 1-5 year olds, where formal lung function testing is limited. At age 7, spirometry and FeNO are the more appropriate diagnostic tools."
+      "explanation": "An empiric bronchodilator trial is used in preschoolers aged 1-5 years rather than replacing spirometry at age 7."
     },
     {
       "label": "D",
-      "text": "Peak expiratory flow diary for ≥4 weeks",
+      "text": "Four-week home peak expiratory flow diary alone",
       "isCorrect": false,
-      "explanation": "Peak flow diaries can support monitoring, but they are not the main recommended diagnostic test here. Objective confirmation in this age group usually relies on spirometry and/or FeNO."
+      "explanation": "Peak flow diaries are effort-dependent and less reliable than formal pre- and post-bronchodilator spirometry."
     },
     {
       "label": "E",
-      "text": "Skin prick testing for allergens",
+      "text": "Skin prick allergy testing to common aeroallergens",
       "isCorrect": false,
-      "explanation": "Skin prick testing can identify atopy, but it does not diagnose asthma itself. A child can be allergic without having objective evidence of asthma."
+      "explanation": "Skin prick testing identifies atopy but cannot establish variable expiratory airflow limitation."
     }
   ],
-  "context": "Asthma diagnosis depends on age: under 12 months it is not diagnosed (bronchiolitis); 1 to 5 years it is clinical, with response to a salbutamol trial; from about 6, when a child can perform spirometry, it is objective.\n\nObjective evidence is reversible obstruction: FEV1 rising by 12% or more after salbutamol. FeNO (fractional exhaled nitric oxide) is a breath test for eosinophilic airway inflammation; 25 ppb or more in a child supports the diagnosis.\n\nA normal FeNO does not exclude asthma (non-eosinophilic phenotypes), which is why spirometry stays the anchor.",
+  "context": "Asthma diagnosis depends on age: <12 months avoid diagnosing asthma (consider bronchiolitis); ages 1-5 diagnose clinically with treatment trial; >=6 years obtain objective testing.\n\nConfirm objectively via spirometry (>=12% FEV1 reversibility, no 200 mL adult floor) or FeNO >=25 ppb.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -61,7 +61,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "0922f9d3cd13e4c0166117dfceba1626429f9b702070b01dfa83ab4431cf6dad"
+      "contentHash": "121fe892a2375a714c019bb8a9b9ee5979861840d96666f8cd8afbd29cc0d295"
     }
   }
 }

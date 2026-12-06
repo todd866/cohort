@@ -7,42 +7,48 @@
   "topics": [
     "surgery"
   ],
-  "questionType": "investigation",
-  "difficulty": "medium",
-  "stem": "An emergency registrar sees an 8-month-old with repeated episodes of crying, pallor and drawing up his legs, followed by periods when he seems comfortable. He has vomited twice and passed a loose stool without blood. He is stable after assessment and analgesia, with IV access established and the surgical team alerted.\n\nWhich initial imaging investigation is most appropriate?",
+  "questionType": "knowledge",
+  "difficulty": "hard",
+  "stem": "An 8-month-old boy has had repeated episodes of crying, pallor and drawing up his legs since yesterday afternoon. Ultrasound confirms an ileocolic intussusception, and he has IV access, analgesia and a fluid bolus, with the paediatric surgical team aware. The radiologist asks whether anything on review rules out an air enema reduction.\n\nWhich finding would contraindicate air enema reduction?",
   "options": [
     {
       "label": "A",
-      "text": "Abdominal ultrasound",
-      "isCorrect": true,
-      "explanation": "Correct. Ultrasound is the initial diagnostic study for suspected intussusception; intermittent distress warrants it before bloody stool develops."
+      "text": "Symptoms for more than 24 hours",
+      "isCorrect": false,
+      "explanation": "Longer symptoms lower the chance of success, but duration alone does not contraindicate an attempt in a stable child."
     },
     {
       "label": "B",
-      "text": "Upper gastrointestinal contrast study",
+      "text": "A redcurrant-jelly stool",
       "isCorrect": false,
-      "explanation": "An upper GI study addresses malrotation and is not the first test for this symptom pattern."
+      "explanation": "Blood in the stool reflects mucosal congestion and is part of the classic picture; it does not prevent enema reduction."
     },
     {
       "label": "C",
-      "text": "Contrast-enhanced abdominal CT",
-      "isCorrect": false,
-      "explanation": "CT adds radiation when ultrasound can rapidly answer the diagnostic question."
+      "text": "Abdominal guarding and rebound tenderness",
+      "isCorrect": true,
+      "explanation": "Peritonitis suggests ischaemic or perforated bowel. Enema reduction is contraindicated in peritonitis, shock, radiological perforation or an unstable child; he needs surgery."
     },
     {
       "label": "D",
-      "text": "Abdominal MRI",
+      "text": "Dilated small-bowel loops on a plain abdominal X-ray",
       "isCorrect": false,
-      "explanation": "MRI is not the initial emergency investigation when ultrasound is available."
+      "explanation": "Small-bowel obstruction on X-ray calls for a nasogastric tube and careful resuscitation, and success is lower, but it is not itself a contraindication."
     },
     {
       "label": "E",
-      "text": "Plain abdominal X-ray",
+      "text": "Age under 1 year",
       "isCorrect": false,
-      "explanation": "An X-ray is useful if obstruction or perforation is suspected, but a normal film does not exclude intussusception."
+      "explanation": "Intussusception peaks between 3 months and 3 years; this is the typical age, not a reason to avoid the enema."
+    },
+    {
+      "label": "F",
+      "text": "A successful air enema reduction 2 weeks ago",
+      "isCorrect": false,
+      "explanation": "Recurrence is common in the days after reduction, and a recurrent ileocolic intussusception is usually treated with another enema."
     }
   ],
-  "context": "Intussusception may cause episodic pallor and pain before bloody stool develops. Stabilise first, then investigate with ultrasound.",
+  "context": "Air enema reduction is contraindicated in peritonitis, shock, radiological perforation or an unstable child. Long duration, blood in the stool, small-bowel obstruction and recurrence lower success or need care but do not by themselves rule it out.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "83c61820b26af6ccfc07f74f417d8094b31d1a3709834ef530976fd3637b2be0"
+      "contentHash": "252daf3fc8253906a7fe158333a4de23e843af2bf68042902eca421c812faad5"
     }
   }
 }

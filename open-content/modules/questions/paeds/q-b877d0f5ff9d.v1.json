@@ -1,0 +1,78 @@
+{
+  "id": "bank:cohort:paeds:q-b877d0f5ff9d:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/paeds"
+  ],
+  "topics": [
+    "Adolescent health",
+    "Psychosocial assessment",
+    "School attendance"
+  ],
+  "questionType": "next-step",
+  "difficulty": "medium",
+  "stem": "A fifteen-year-old’s school attendance has fallen. After an initial medical assessment, you meet privately and explain confidentiality. They say school has become “awful” but volunteer little.\n\nWhich opening question best explores this change?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Can you take me through a recent school day, including the difficult parts?",
+      "isCorrect": true,
+      "explanation": "An open invitation elicits the young person’s account before you narrow the questions to specific risks."
+    },
+    {
+      "label": "B",
+      "text": "Have you been staying home because other students have been bullying you?",
+      "isCorrect": false,
+      "explanation": "Bullying is relevant, but this question assumes a cause before the young person has described their experience."
+    },
+    {
+      "label": "C",
+      "text": "Are your marks falling because you have stopped putting effort into class?",
+      "isCorrect": false,
+      "explanation": "This assigns blame and assumes poor effort, which can discourage disclosure of learning or social difficulties."
+    },
+    {
+      "label": "D",
+      "text": "Would you prefer to discuss your attendance with your parent back in?",
+      "isCorrect": false,
+      "explanation": "Parent involvement can help, but a private opportunity to hear the adolescent’s account has just been established."
+    },
+    {
+      "label": "E",
+      "text": "Which subjects will you need to pass for your preferred future career?",
+      "isCorrect": false,
+      "explanation": "Future plans belong in the assessment, but they do not explore what has recently made school difficult."
+    },
+    {
+      "label": "F",
+      "text": "Has the school advised you to improve attendance before you seek help?",
+      "isCorrect": false,
+      "explanation": "This asks about advice from the school before exploring the young person’s own experience of the recent change."
+    },
+    {
+      "label": "G",
+      "text": "Could we ask your teacher to explain why you have been absent?",
+      "isCorrect": false,
+      "explanation": "Collateral history may help later, with permission; it should supplement rather than replace the young person’s account."
+    }
+  ],
+  "context": "Start broadly, then explore attendance, peer relationships, bullying, learning and available supports. Avoid treating school absence as a diagnosis.\n\nKeep time for the adolescent alone and explain confidentiality and safety limits. Seek permission before approaching the school for collateral history.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "paeds",
+    "mirroredFrom": "md3:b877d0f5ff9d96f1",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "rch-engaging-with-and-assessing-the-adolescent-patient"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "52495d7d73fdcc675372558890310606324e8ec295c66ba618543406f2104890"
+    }
+  }
+}

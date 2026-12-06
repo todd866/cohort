@@ -27,7 +27,7 @@ export function ContentBrowserDialog({ open, onClose, userId, rotation, initialC
     }
   }, [open, returnFocusRef]);
   useEffect(() => { if (open && mounted) close.current?.focus(); }, [open, mounted]);
-  return <dialog ref={dialog} aria-label="Browse content" onCancel={event => { event.preventDefault(); onClose(); }}
+  return <dialog ref={dialog} aria-label="Browse content" data-review-overlay={open ? 'open' : undefined} onCancel={event => { event.preventDefault(); onClose(); }}
     onKeyDown={event => event.stopPropagation()}
     className="m-auto h-[min(52rem,calc(100dvh-2rem))] max-h-[calc(100dvh-2rem)] w-[min(48rem,calc(100vw-1rem))] max-w-none overflow-y-auto rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-4 text-[var(--md-on-surface)] shadow-xl backdrop:bg-[var(--md-scrim)]/60">
     {mounted && <ContentBrowser active={open} userId={userId} initialRotation={rotation} initialClusterId={initialClusterId} topicLabel={topicLabel} topicSummary={topicSummary} refreshKey={activation.version}

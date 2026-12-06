@@ -13,9 +13,9 @@
   "options": [
     {
       "label": "A",
-      "text": "Low-dose vaginal oestrogen cream",
+      "text": "Low-dose vaginal estrogen cream",
       "isCorrect": false,
-      "explanation": "Low-dose vaginal oestrogen treats local genitourinary symptoms. It does not adequately treat the systemic vasomotor symptoms described."
+      "explanation": "Low-dose vaginal estrogen treats local genitourinary symptoms. It does not adequately treat the systemic vasomotor symptoms described."
     },
     {
       "label": "B",
@@ -25,13 +25,13 @@
     },
     {
       "label": "C",
-      "text": "Systemic oestrogen without a progestogen",
+      "text": "Systemic estrogen without a progestogen",
       "isCorrect": true,
-      "explanation": "Systemic oestrogen treats vasomotor symptoms. After total hysterectomy, with no residual endometriosis concern, progestogen is not needed for endometrial protection."
+      "explanation": "Systemic estrogen treats vasomotor symptoms. After total hysterectomy, with no residual endometriosis concern, progestogen is not needed for endometrial protection."
     },
     {
       "label": "D",
-      "text": "Systemic oestrogen with a cyclic progestogen",
+      "text": "Systemic estrogen with a cyclic progestogen",
       "isCorrect": false,
       "explanation": "The main reason to add a progestogen is to protect an existing endometrium. It is unnecessary in this patient after total hysterectomy for fibroids."
     },
@@ -42,7 +42,7 @@
       "explanation": "Testosterone is considered in selected patients with persistent hypoactive sexual desire after assessment. It is not the primary treatment for hot flushes and night sweats."
     }
   ],
-  "context": "After total hysterectomy, systemic oestrogen alone is usually the appropriate MHT formulation for vasomotor symptoms.",
+  "context": "After total hysterectomy, systemic estrogen alone is usually the appropriate MHT formulation for vasomotor symptoms.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "515887ff1f3493572d467092a4fe068f3d6c6148745b6be678e55ab8d0f8f143"
+      "contentHash": "c8ce72a673ee4c7bd9be0b7a302b1684c62ab68c8a33278de6b504f524b36c58"
     }
   }
 }

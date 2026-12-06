@@ -9,7 +9,7 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "medium",
-  "stem": "A 3-year-old boy with poorly controlled atopic eczema has had a fever of 38.9 °C for 2 days and a painful rash spreading across his face and neck. Within the eczematous skin there are clusters of small, uniform, punched-out erosions, some with haemorrhagic crusts, and a few intact tiny vesicles. He is miserable and resists being touched. What is the most likely diagnosis?",
+  "stem": "A 3-year-old boy with poorly controlled atopic eczema has had fever of 38.9 °C for 2 days and a painful rash spreading across his face and neck. Within the eczematous skin are clusters of small, uniform, punched-out erosions, some with haemorrhagic crusts, and a few intact tiny vesicles. He is miserable and resists being touched.\n\nWhat is the most likely diagnosis?",
   "options": [
     {
       "label": "A",
@@ -21,7 +21,7 @@
       "label": "B",
       "text": "Eczema herpeticum",
       "isCorrect": true,
-      "explanation": "Correct. Painful clustered vesicles and monomorphic punched-out erosions on eczematous skin, with fever, indicate HSV infection. Start aciclovir promptly and check the eyes."
+      "explanation": "Painful clustered vesicles and monomorphic punched-out erosions on eczematous skin, with fever, indicate HSV infection. Start aciclovir promptly and check the eyes."
     },
     {
       "label": "C",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "bd019147e11c4e79b66116f0c5194f19b6f37179326a8350d61e6d55299cdab4"
+      "contentHash": "832029569707667c5d7a994f50835c630fade856af16be2f16c58709d0c8f4c9"
     }
   }
 }

@@ -25,9 +25,9 @@
     },
     {
       "label": "C",
-      "text": "Contact precautions and test for measles, rubella and parvovirus",
+      "text": "Negative-pressure room and normal human immunoglobulin for her now",
       "isCorrect": false,
-      "explanation": "Testing is right, but contact precautions do not stop airborne spread, and infection control must not wait for results."
+      "explanation": "Airborne isolation is right, but immunoglobulin is post-exposure prophylaxis for susceptible contacts, not treatment for a probable case. This also leaves out the immediate notification that lets public health reach her contacts in time."
     },
     {
       "label": "D",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "078b9625775ed93d4a2d4ba32eac92e7af9d55c49926a2939c368663a2f8f130"
+      "contentHash": "9e4e80461f561b869d1665c17c98cdb6c01779fb15cecd92910b0cdf005c09ec"
     }
   }
 }

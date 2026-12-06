@@ -1,0 +1,65 @@
+{
+  "id": "bank:cohort:paeds:q-8acc2f4756f3:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/paeds"
+  ],
+  "topics": [
+    "dentistry",
+    "odontogenic infection"
+  ],
+  "questionType": "management",
+  "difficulty": "medium",
+  "stem": "A 9-year-old girl presents with a tender right facial swelling overlying the jaw. She has already completed two separate courses of oral antibiotics from her GP, with only partial improvement and recurrence each time. Examination reveals a grossly carious lower molar on the affected side.\n\nWhich is the most appropriate definitive management?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Eliminate the dental source by treating the carious tooth",
+      "isCorrect": true,
+      "explanation": "Odontogenic infection is driven by a necrotic dental focus; source control (extraction or root canal therapy of the affected tooth, plus drainage of any abscess) is the definitive step and explains why antibiotics alone keep failing."
+    },
+    {
+      "label": "B",
+      "text": "Switch to a longer course of a broader-spectrum oral antibiotic",
+      "isCorrect": false,
+      "explanation": "Antibiotics are only an adjunct — escalating the antibiotic without removing the dental source predicts the same relapse she has already had twice."
+    },
+    {
+      "label": "C",
+      "text": "Reassure and review in two weeks with no change in treatment",
+      "isCorrect": false,
+      "explanation": "A recurrent, antibiotic-resistant facial swelling with an obvious carious tooth needs active source control, not watchful waiting."
+    },
+    {
+      "label": "D",
+      "text": "Admit for intravenous antibiotics alone for five days",
+      "isCorrect": false,
+      "explanation": "Intravenous antibiotics treat spreading infection, but without removing the dead tooth the swelling will settle and relapse a third time."
+    },
+    {
+      "label": "E",
+      "text": "Incise and drain the swelling and leave the tooth",
+      "isCorrect": false,
+      "explanation": "Drainage releases the pus and eases the pain, but the necrotic pulp remains and reinfects the space. The tooth has to be treated as well."
+    }
+  ],
+  "context": "Odontogenic infections are managed by source control: extraction (or root canal therapy) of the offending tooth and drainage of any abscess. Antibiotics are an adjunct, not the cure.\n\nThe trap is a swelling that partly settles, then relapses after each antibiotic course. That pattern means an untreated dental focus, not the wrong antibiotic.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "paeds",
+    "mirroredFrom": "md3:8acc2f4756f3aad7",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "rch-dental-conditions-non-traumatic"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "aa67b8ecd4b163b139e3a5d79e2d98a49371ee3331100ca332ca97044cca1343"
+    }
+  }
+}

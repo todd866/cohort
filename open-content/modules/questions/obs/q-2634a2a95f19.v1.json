@@ -7,42 +7,42 @@
   "topics": [
     "obs"
   ],
-  "questionType": "management",
+  "questionType": "diagnosis",
   "difficulty": "hard",
-  "stem": "Seven months after birth, a woman sees her GP for fatigue, constipation and cold intolerance. At two months postpartum she had a brief episode of palpitations with low TSH, negative TSH-receptor antibodies and no eye signs; it resolved without antithyroid treatment. She now plans another pregnancy within three months.\n\n| Investigation | Result | Laboratory reference range |\n|---|---:|---:|\n| TSH | 18 mIU/L | 0.4–4.0 |\n| Free T4 | 8 pmol/L | 10–20 |\n\nWhich treatment plan is most appropriate?",
+  "stem": "Seven months after the birth of her second baby, a 33-year-old sees her GP with tiredness, constipation, cold intolerance and weight gain; the birth was complicated by a 1,300-mL postpartum haemorrhage treated with an oxytocin infusion and two units of red cells, and she breastfed until five months. At ten weeks postpartum she had palpitations, anxiety and weight loss, with a suppressed TSH, a raised free T4 and negative TSH-receptor antibodies; it settled within two months without treatment. Her thyroid function at her first antenatal visit was normal. She has a small, painless goitre and no eye signs.\n\n| Investigation | Result | Reference range |\n| --- | --- | --- |\n| TSH | 18 mIU/L | 0.4–4.0 mIU/L |\n| Free T4 | 8 pmol/L | 10–20 pmol/L |\n| Thyroid peroxidase antibodies | Positive | Negative |\n\nWhich diagnosis best explains her current findings?",
   "options": [
     {
       "label": "A",
-      "text": "Observe and repeat thyroid tests in six weeks, as recovery is expected",
+      "text": "Sheehan syndrome after her postpartum haemorrhage",
       "isCorrect": false,
-      "explanation": "Many women recover, but she is symptomatic with a TSH of 18 and low free T4 and plans pregnancy within three months; untreated hypothyroidism at conception carries fetal and obstetric risk."
+      "explanation": "Pituitary infarction after a severe haemorrhage leaves TSH low or inappropriately normal and usually stops lactation; her TSH is high, so the failure is in the thyroid, and she breastfed for five months."
     },
     {
       "label": "B",
-      "text": "Start levothyroxine only if thyroid peroxidase antibodies are positive",
+      "text": "Hypothyroidism after treatment of Graves disease",
       "isCorrect": false,
-      "explanation": "Antibody status predicts later permanent hypothyroidism but does not decide treatment of symptomatic overt hypothyroidism."
+      "explanation": "This would need Graves disease and its treatment; her earlier episode had negative TSH-receptor antibodies and no eye signs, and it settled without treatment."
     },
     {
       "label": "C",
-      "text": "Give levothyroxine now and continue the same dose lifelong",
+      "text": "Painful subacute thyroiditis after a viral illness",
       "isCorrect": false,
-      "explanation": "Levothyroxine needs dose titration against thyroid function, and a trial of withdrawal may be appropriate later; fixing a lifelong unchanged dose ignores both."
+      "explanation": "Subacute thyroiditis follows a viral illness with a painful, tender gland; her goitre is painless, and the timing after birth with TPO antibodies fits postpartum disease."
     },
     {
       "label": "D",
-      "text": "Defer treatment until she is pregnant, then begin levothyroxine",
+      "text": "Autoimmune hypothyroidism present before pregnancy",
       "isCorrect": false,
-      "explanation": "Starting after conception leaves the early first trimester, when the fetus depends on maternal thyroxine, uncovered."
+      "explanation": "Her thyroid function was normal at booking, and pre-existing hypothyroidism would not explain the transient thyrotoxic phase at ten weeks."
     },
     {
       "label": "E",
-      "text": "Start levothyroxine now and recheck TSH and free T4 in six weeks",
+      "text": "The hypothyroid phase of postpartum thyroiditis",
       "isCorrect": true,
-      "explanation": "Symptomatic overt hypothyroidism with pregnancy planned soon warrants levothyroxine now, with thyroid function rechecked in about six weeks to titrate the dose."
+      "explanation": "Correct. A painless thyrotoxic phase one to four months after birth, from release of stored hormone, followed by hypothyroidism at four to eight months in a TPO-antibody-positive woman, is postpartum thyroiditis. Treatment depends on symptoms, the TSH and plans for pregnancy, and some women develop permanent hypothyroidism."
     }
   ],
-  "context": "In the hypothyroid phase of postpartum thyroiditis, treat symptomatic or overt hypothyroidism, especially when pregnancy is planned soon, and titrate levothyroxine against repeat thyroid tests.",
+  "context": "Postpartum thyroiditis is a destructive autoimmune thyroiditis within a year of birth, associated with TPO antibodies. It is often biphasic: transient thyrotoxicosis at one to four months from release of stored hormone, with negative TSH-receptor antibodies, then hypothyroidism at four to eight months. A raised TSH places the problem in the thyroid, not the pituitary.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8ac2c4e46e246c0ff00f81b5b4b33993c454933a3afd4f835a20866365fbacd7"
+      "contentHash": "fe10083cd4ad803e3bcdd2b8771e8a2a90e0092734365baedffefa2ca7992d1b"
     }
   }
 }

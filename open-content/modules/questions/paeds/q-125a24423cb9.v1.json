@@ -10,34 +10,34 @@
   ],
   "questionType": "next-step",
   "difficulty": "medium",
-  "stem": "An infant with SCID is identified on newborn screening.\n\nWhat was tested?",
+  "stem": "A 3-week-old term boy born to consanguineous parents is urgently referred to paediatric immunology after his newborn dried bloodspot screen flags possible severe combined immunodeficiency. He is placed in protective isolation with live vaccines withheld while confirmatory lymphocyte subsets are arranged to expedite curative stem cell transplantation before infection occurs.\n\nWhich molecular marker is measured on the newborn dried bloodspot to screen for SCID?",
   "options": [
     {
       "label": "A",
-      "text": "Immunoglobulin levels (serum Ig)",
+      "text": "Serum immunoglobulin G concentration",
       "isCorrect": false,
-      "explanation": "It are not measured on newborn screening — they also reflect maternal IgG transfer and are unreliable in neonates."
+      "explanation": "Serum immunoglobulins are not used for newborn bloodspot SCID screening because transplacental maternal IgG masks infant deficiency."
     },
     {
       "label": "B",
-      "text": "T-cell receptor excision circles (TRECs)",
+      "text": "T-cell receptor excision circles",
       "isCorrect": true,
-      "explanation": "Correct — TRECs are byproducts of T-cell receptor gene rearrangement in the thymus. Low/absent TRECs on dried blood spot screening indicates T-cell lymphopaenia, detecting SCID before clinical presentation. Early diagnosis enables curative HSCT before infections."
+      "explanation": "Absent T-cell receptor excision circles (TRECs) on dried bloodspot PCR indicate failed thymic T-cell output, detecting SCID pre-symptomatically."
     },
     {
       "label": "C",
-      "text": "Complement levels (CH50 assay)",
+      "text": "Total haemolytic complement (CH50 assay)",
       "isCorrect": false,
-      "explanation": "CH50 measures total complement pathway activity — not part of newborn screening panels."
+      "explanation": "CH50 evaluates classical complement pathway activity and is not part of newborn SCID bloodspot screening."
     },
     {
       "label": "D",
-      "text": "Neutrophil oxidative burst (DHR test)",
+      "text": "Neutrophil oxidative burst (DHR assay)",
       "isCorrect": false,
-      "explanation": "DHR test (dihydrorhodamine) tests neutrophil function for CGD — not used in newborn screening."
+      "explanation": "The dihydrorhodamine oxidative burst test diagnoses chronic granulomatous disease rather than SCID."
     }
   ],
-  "context": "TRECs (T-cell receptor excision circles) are tiny loops of DNA cut out of the genome each time a thymocyte successfully rearranges its T-cell receptor.\n\nDetecting SCID at birth, before opportunistic infection, is what makes treatment curative — early stem-cell transplant has near-100% survival, while delayed diagnosis after PJP or disseminated BCG drops survival sharply.",
+  "context": "T-cell receptor excision circles (TRECs) are excised DNA loops formed during thymic T-cell development; absent TRECs on newborn bloodspot PCR flag SCID before opportunistic infection.\n\nEarly pre-infectious detection enables near-100% survival with haematopoietic stem cell transplantation; strictly avoid live vaccines (rotavirus, BCG).",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -53,7 +53,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "f6a31a913af402efebdfe393c8dffd3b6aa61a9d8d49531c66c2510d8fb1a579"
+      "contentHash": "82c77dc64bcb50789942e23758edce2567571ef06f57965bff43074d6c63ae53"
     }
   }
 }

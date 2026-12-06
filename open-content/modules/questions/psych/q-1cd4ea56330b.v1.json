@@ -9,40 +9,46 @@
   ],
   "questionType": "mechanism",
   "difficulty": "hard",
-  "stem": "A 30-year-old woman is brought in after taking extra amitriptyline tablets. She is agitated and picking at the air, with hot, dry, flushed skin, dilated pupils, a heart rate of 128/min, absent bowel sounds and a palpable bladder. Reflexes are normal and there is no clonus.\n\nWhich receptor effect best explains this pattern of findings?",
+  "stem": "A 24-year-old man is brought to the emergency department agitated and confused after taking an unknown number of tablets at a party. His friends think the tablets were either amphetamine or his grandmother's hyoscine travel-sickness tablets. Both would explain his agitation, and the registrar starts the examination looking for a finding that separates them.\n\nWhich finding would point to muscarinic receptor blockade rather than sympathomimetic excess?",
   "options": [
     {
       "label": "A",
-      "text": "Excess serotonin receptor stimulation",
+      "text": "Pupils dilated to 7 mm",
       "isCorrect": false,
-      "explanation": "Serotonin toxicity causes sweating, diarrhoea, hyperreflexia and clonus; her skin is dry, bowel sounds are absent and her reflexes are normal."
+      "explanation": "Both dilate the pupils, through loss of parasympathetic tone or through sympathetic stimulation, so pupil size cannot separate them."
     },
     {
       "label": "B",
-      "text": "Alpha- and beta-adrenergic stimulation",
+      "text": "A heart rate of 130/min",
       "isCorrect": false,
-      "explanation": "Sympathomimetic toxicity also causes agitation, tachycardia and dilated pupils, but the skin is sweaty and bowel and bladder function are preserved."
+      "explanation": "Tachycardia occurs in both, from vagal blockade or from catecholamine excess."
     },
     {
       "label": "C",
-      "text": "Histamine H1 receptor blockade",
+      "text": "A temperature of 38.5 °C",
       "isCorrect": false,
-      "explanation": "H1 blockade contributes sedation, not dry skin, urinary retention and absent bowel sounds."
+      "explanation": "Both can raise the temperature, so fever does not separate them."
     },
     {
       "label": "D",
-      "text": "Mu-opioid receptor stimulation",
+      "text": "A blood pressure of 170/100 mmHg",
       "isCorrect": false,
-      "explanation": "Opioid toxicity causes pinpoint pupils, slow breathing and sedation, the opposite of this picture."
+      "explanation": "Hypertension can occur in both sympathomimetic and antimuscarinic poisoning, so it does not distinguish them. Sweating versus dry skin is more useful here."
     },
     {
       "label": "E",
-      "text": "Muscarinic receptor blockade",
+      "text": "Dry skin, including the axillae",
       "isCorrect": true,
-      "explanation": "Delirium with hot, dry, flushed skin, dilated pupils, tachycardia, absent bowel sounds and urinary retention is the anticholinergic toxidrome, from muscarinic blockade by amitriptyline."
+      "explanation": "Sweat glands are supplied by sympathetic cholinergic nerves acting on muscarinic receptors, so muscarinic blockade makes the skin dry, while sympathomimetic excess makes it sweaty."
+    },
+    {
+      "label": "F",
+      "text": "Brisk reflexes with a fine tremor",
+      "isCorrect": false,
+      "explanation": "Tremor and brisk reflexes suggest sympathomimetic or serotonergic excess, not muscarinic blockade."
     }
   ],
-  "context": "Hot, dry, flushed skin with dilated pupils, tachycardia, urinary retention, reduced bowel sounds and delirium is muscarinic blockade; sweating points instead to sympathomimetic or serotonergic toxicity. In tricyclic overdose, also check the ECG for QRS widening.",
+  "context": "Anticholinergic and sympathomimetic toxidromes share dilated pupils, tachycardia, fever and agitation. Dry skin from muscarinic blockade of sweat glands separates the anticholinergic picture, as do reduced bowel sounds and urinary retention.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "207867b8a67a20ae43ca699d2eebc87cd0e60d1a316956f7946eed7cb8e113b7"
+      "contentHash": "9634339a769041a6d19fc9427ebcde5175fda214e1faca241ba1892b567f46e4"
     }
   }
 }

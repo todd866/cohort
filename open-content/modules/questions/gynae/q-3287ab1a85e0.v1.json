@@ -7,42 +7,42 @@
   "topics": [
     "gynae"
   ],
-  "questionType": "management",
+  "questionType": "mechanism",
   "difficulty": "hard",
-  "stem": "A 29-year-old patient with migraine preceded by visual aura wants reliable contraception for several years and would prefer lighter periods. She has heavy regular bleeding, with a normal examination and no identified uterine cavity abnormality. Pregnancy and infection are excluded, and there is no contraindication to intrauterine contraception.\n\nWhich option best meets her goals?",
+  "stem": "A 29-year-old with migraine with aura had a 52 mg levonorgestrel intrauterine device inserted 18 months ago for contraception and heavy periods. Her bleeding is now light. Each month she has one-sided pelvic pain mid-cycle and cyclical breast tenderness, and an ultrasound arranged for the pain shows a correctly sited device and a 3 cm simple cyst in the right ovary. She asks whether the device has stopped working, because she still seems to be ovulating.\n\nWhich mechanism mainly provides her contraception?",
   "options": [
     {
       "label": "A",
-      "text": "A combined oral contraceptive pill taken continuously to reduce bleeding",
+      "text": "Suppression of ovulation through its effect on the pituitary",
       "isCorrect": false,
-      "explanation": "Migraine with aura contraindicates any combined oestrogen method because of ischaemic stroke risk, however it is taken."
+      "explanation": "Suppressing ovulation is the main action of the etonogestrel implant and the progestogen injection. With a 52 mg levonorgestrel device ovulation usually continues, as her mid-cycle pain and simple cyst suggest, and the device still works."
     },
     {
       "label": "B",
-      "text": "A copper intrauterine device, which contains no hormone",
+      "text": "Copper released into the uterus that impairs sperm",
       "isCorrect": false,
-      "explanation": "A copper IUD suits aura but typically makes periods heavier, working against her second goal."
+      "explanation": "Releasing copper that impairs sperm is how the copper IUD works; this device releases levonorgestrel and contains no copper."
     },
     {
       "label": "C",
-      "text": "An etonogestrel implant, which avoids oestrogen and lasts three years",
+      "text": "A foreign-body reaction that blocks the fallopian tubes",
       "isCorrect": false,
-      "explanation": "The implant is safe with aura and long-acting, but its bleeding pattern is unpredictable and it does not treat heavy menstrual bleeding."
+      "explanation": "Intrauterine devices act in the uterus and cervix and do not block the tubes; tubal occlusion is how sterilisation prevents pregnancy."
     },
     {
       "label": "D",
-      "text": "A 52 mg levonorgestrel intrauterine device for several years",
+      "text": "Local progestogen action on cervical mucus and endometrium",
       "isCorrect": true,
-      "explanation": "A 52 mg LNG-IUD is safe with aura, provides long-acting contraception and markedly reduces heavy menstrual bleeding."
+      "explanation": "Correct. The device releases levonorgestrel into the uterus, thickening cervical mucus against sperm, impairing sperm function and suppressing the endometrium, which also lightens bleeding. Ovulation usually continues, and simple functional ovarian cysts are common with this device; they do not mean it has failed."
     },
     {
       "label": "E",
-      "text": "A combined vaginal ring, as it gives lower systemic oestrogen exposure",
+      "text": "Estrogen suppressing FSH so that no follicle matures",
       "isCorrect": false,
-      "explanation": "The ring is still a combined oestrogen method and is contraindicated with migraine with aura."
+      "explanation": "The device contains no estrogen, which she must avoid because of migraine with aura; suppressing FSH with estrogen is how combined methods stop ovulation."
     }
   ],
-  "context": "An LNG-IUD can meet contraception and heavy-bleeding goals in a patient with migraine with aura.",
+  "context": "The 52 mg levonorgestrel IUD works mainly locally: it thickens cervical mucus, impairs sperm function and suppresses the endometrium, which also reduces heavy bleeding. Ovulation usually continues (it is suppressed in some women, mainly in the first year), so mid-cycle pain and simple functional ovarian cysts are common and do not mean the device has failed. The implant and injection, by contrast, work mainly by suppressing ovulation.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +54,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "ranzcog-wp-content-uploads-contraception-clinical-guideline-ef8448"
+      "sourceId": "acsqhc-medicine-finder-mirena-91f9a0"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8fa82421395716e42c664a910aa0cb5f8c1d74dad9c6a8b4c4fc150e9aeffca1"
+      "contentHash": "7834fd791e6273491f160ac3e5f1d7c65a59a4f0c7163cf6525aa5eafd986c9f"
     }
   }
 }

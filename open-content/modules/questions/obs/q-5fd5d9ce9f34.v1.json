@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:obs:q-5fd5d9ce9f34:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "neonatal sepsis",
+    "hypothermia",
+    "emergency department"
+  ],
+  "questionType": "management",
+  "difficulty": "medium",
+  "stem": "A 10-day-old boy is brought to a regional emergency department because he has fed poorly all day. He is floppy and mottled, with a temperature of 35.6°C, heart rate 190/min and capillary refill of 4 seconds. There has been no fever at home or in the department.\n\nWhat should the emergency registrar do, alongside resuscitation?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Rewarm him, admit for observation and treat if a fever develops",
+      "isCorrect": false,
+      "explanation": "Hypothermia is itself a sign of sepsis in young infants. Waiting for fever wastes the time in which antibiotics change outcome."
+    },
+    {
+      "label": "B",
+      "text": "Send a blood culture and CRP, starting antibiotics if either is abnormal",
+      "isCorrect": false,
+      "explanation": "A normal early CRP or a pending culture does not exclude sepsis. This baby is shocked and needs treatment now, not after results."
+    },
+    {
+      "label": "C",
+      "text": "Take a blood culture and start intravenous antibiotics without delay",
+      "isCorrect": true,
+      "explanation": "A floppy, mottled, hypothermic neonate has presumed sepsis. A blood culture is taken if it causes no delay, and intravenous antibiotics are given at once with fluid resuscitation."
+    },
+    {
+      "label": "D",
+      "text": "Complete a lumbar puncture and await the cell count before dosing",
+      "isCorrect": false,
+      "explanation": "A lumbar puncture must not delay antibiotics in a shocked baby. It is deferred until he is stable, and antibiotics are given now to cover meningitis until it is excluded."
+    },
+    {
+      "label": "E",
+      "text": "Collect a catheter urine and treat once an infection is confirmed",
+      "isCorrect": false,
+      "explanation": "Urine belongs in the septic work-up, but antibiotics must not wait for it or for a confirmed source."
+    }
+  ],
+  "context": "Hypothermia, mottling and slow capillary refill in a 10-day-old are sepsis without fever, so cultures and intravenous antibiotics proceed without waiting for results.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:5fd5d9ce9f34bf51",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "rch-febrile-child"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "f207e7cf57791b5f71343fa03bbe98399a1e1641aebcbd0a8700a731f3900aa9"
+    }
+  }
+}

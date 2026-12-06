@@ -13,6 +13,10 @@ export function safeInternalCallback(
   try {
     const parsed = new URL(raw, CALLBACK_BASE);
     if (parsed.origin !== CALLBACK_BASE) return fallback;
+    // Judge the NORMALISED path: dot segments and backslashes can collapse
+    // '/.//host' or '/a/..//host' into '//host', which a browser or redirect()
+    // treats as another origin.
+    if (/^\/[\\/]/.test(parsed.pathname)) return fallback;
     return `${parsed.pathname}${parsed.search}${parsed.hash}`;
   } catch {
     return fallback;

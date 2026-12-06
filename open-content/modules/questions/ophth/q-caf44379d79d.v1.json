@@ -9,7 +9,7 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "Mia is 20 months old and well. Over the past month her parents have noticed a white glow in her right pupil in several flash photographs. Her red reflex was recorded as normal at her 6-week check. Today the GP cannot obtain a red reflex from the right eye; the left reflex is normal. Her eyes look straight, and there is no redness, fever or trauma.\n\nWhat is the most appropriate next step for the GP?",
+  "stem": "Mia is 20 months old and well. Over the past month her parents have noticed a white glow in her right pupil in several flash photographs. Her red reflex was recorded as normal at her 6-week check; today the GP cannot obtain a red reflex from the right eye, while the left reflex is normal. Her eyes look straight, and there is no redness, fever or trauma.\n\nWhat is the most appropriate next step for the GP?",
   "options": [
     {
       "label": "A",
@@ -37,9 +37,9 @@
     },
     {
       "label": "E",
-      "text": "Refer to a local optometrist within two weeks",
+      "text": "Send her to the emergency department today for an urgent orbital CT",
       "isCorrect": false,
-      "explanation": "A community optometry appointment delays specialist assessment of a potentially sight- or life-threatening lesion."
+      "explanation": "Speed is right but the test is wrong. CT is avoided when retinoblastoma is possible, because radiation raises the risk of second cancers in heritable disease. The ophthalmologist examines her, usually under anaesthesia, and chooses ultrasound or MRI."
     }
   ],
   "context": "A white pupil or absent red reflex needs immediate ophthalmology assessment for causes including retinoblastoma and cataract.",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "51a80cf3c2de96fe63ee73df45938926de7bb2034e2cc792b3ec78f515e01e39"
+      "contentHash": "ea66ab9b1ea853d23375cfc5c77c66d667b98774af90cad58ca9db856240de74"
     }
   }
 }

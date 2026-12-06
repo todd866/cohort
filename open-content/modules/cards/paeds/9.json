@@ -5,25 +5,6 @@
   "attribution": "MD3 contributors",
   "cards": [
     {
-      "id": "cohort:paeds:c-90272d250136:v1",
-      "origin": "mdx:9f486933b7c561b85b761780f54e3c52",
-      "discipline": "paeds",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "In hypernatraemic dehydration, replace the fluid deficit over [___] on top of full maintenance, letting sodium fall no faster than 0.5 mmol/L per hour.",
-      "back": "48 hours",
-      "context": "A rapid fall in sodium draws water into brain cells and can cause cerebral oedema and seizures.\n\nRecheck the UEC often, aiming for a fall of no more than 10-12 mmol/L a day.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
-      "reference": {
-        "title": "Hypernatraemia",
-        "publisher": "The Royal Children's Hospital Melbourne",
-        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Hypernatraemia/"
-      }
-    },
-    {
       "id": "cohort:paeds:c-9098d477e60d:v1",
       "origin": "mdx:7eb6b22d6964abfb091d8b09439c365f",
       "discipline": "paeds",
@@ -51,6 +32,21 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-88b7cf2823d1",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-90f0cdbf2f0a:v1",
+      "origin": "mdx:e932b4e7ec3db4c231abfaf7bf807d90",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Queensland screens newborn oxygen saturation between [___] of age.",
+      "back": "24 and 36 hours",
+      "context": "Earlier gives more false positives. After 48 hours delays treatment. A baby going home before 24 hours is screened just before discharge.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {
@@ -490,6 +486,21 @@
       }
     },
     {
+      "id": "cohort:paeds:c-97be047c9416:v1",
+      "origin": "mdx:6512fc825021b8719c690f7b91fa2c7a",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Mid-parental height tells you whether a child is short for their [___], not just for the population.",
+      "back": "family",
+      "context": "Mid-parental (target) height estimates the height a child would be expected to reach given parental stature — it answers whether the child is short FOR THEIR FAMILY, not just for the population.\n\nIf measured height tracks well below mid-parental height, familial short stature is less likely and you widen the differential.\n\nIt is a screening frame, not a diagnosis: constitutional delay can still sit below mid-parental height for a time.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-984a92f5e9ae:v1",
       "origin": "mdx:67039bbc427a9898d26b3bae3668a31b",
       "discipline": "paeds",
@@ -531,6 +542,21 @@
       "complexity": 2,
       "importance": 2,
       "variantGroup": "cohort:paeds:g-41b29b903f39",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-993c5edc3c62:v1",
+      "origin": "mdx:944b9a206875f4cfcd13b2dbfdd8d53f:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Alongside antenatal, developmental and immunisation histories, the remaining ADING domains, in order, are nutrition and [___].",
+      "back": "growth",
+      "context": "Nutrition and growth are deliberately separate letters, because they answer different questions. Nutrition is what goes in — breast or formula, volumes, solids, appetite, food refusal.\n\n Growth is the plotted result over time.\n\nA growth chart cannot tell you about intake, and a feeding history cannot tell you whether the child is thriving, so a history that collapses the two loses the link between them.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-94b8d857dbdc",
       "variantIndex": 1,
       "reference": null
     },

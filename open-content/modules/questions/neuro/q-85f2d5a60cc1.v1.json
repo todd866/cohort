@@ -13,9 +13,9 @@
   "options": [
     {
       "label": "A",
-      "text": "Third dose of IV midazolam",
+      "text": "Repeat dose of IV midazolam",
       "isCorrect": false,
-      "explanation": "RCH allows at most two benzodiazepine doses, counting pre-hospital doses. The buccal and IV doses already make two, and a third adds respiratory depression."
+      "explanation": "A repeat dose is the step after a single benzodiazepine, but RCH allows at most two, counting pre-hospital doses. The paramedics' buccal midazolam and the IV dose already make two, so another raises the risk of respiratory depression and delays the second-line drug."
     },
     {
       "label": "B",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8f9355e69ff3002219a40da3772793d0b578522b1fad18b274b3ad14da6c800c"
+      "contentHash": "44fb95648818a729a80705245a9b794841910f85ce2300f65493054920bb3f79"
     }
   }
 }

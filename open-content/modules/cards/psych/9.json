@@ -20,6 +20,36 @@
       "reference": null
     },
     {
+      "id": "cohort:psych:c-9659a331818c:v1",
+      "origin": "mdx:db525c6c1c2bea3bcbddc68659a363de:blank-0",
+      "discipline": "psych",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Benzodiazepines increase the [___] of GABA-A chloride channel opening; barbiturates increase the duration.",
+      "back": "frequency",
+      "context": "This pharmacology distinction explains why benzodiazepines have a much higher safety profile.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:psych:g-82a928d01b16",
+      "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:psych:c-96a840b50510:v1",
+      "origin": "mdx:b4a3c411f64f4040a223fd7f336f8d5d:blank-0",
+      "discipline": "psych",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "ADHD diagnosis requires symptoms to be present before age [___] and cause impairment in two or more settings.",
+      "back": "12",
+      "context": "The age-12 onset requirement ensures ADHD is a neurodevelopmental condition, not a response to recent stressors.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:psych:g-48ed69144493",
+      "variantIndex": 0,
+      "reference": null
+    },
+    {
       "id": "cohort:psych:c-98c7b4004ad0:v1",
       "origin": "mdx:06f0407c5aaf76107165d2834d15a425",
       "discipline": "psych",

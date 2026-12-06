@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "Seven days after the birth of her first baby, a 28-year-old with no psychiatric history is brought to her GP by her partner. She has hardly slept for two nights, at times does not seem to know where she is, and says the hospital swapped her baby's name bands. Today she is calm and cooperative and denies any thoughts of harm. Her partner offers to take her home and watch her, and the perinatal mental health team can see her in three days.\n\nWhat should the GP arrange?",
+  "stem": "Eight days after birth, a woman attends her GP after sleeping little for three nights, although her partner has taken the night feeds. Yesterday she said that patterns in the baby's breathing were instructions addressed specifically to her and rearranged household objects in response; today she says she may have misunderstood them. She is calm, denies thoughts of harm and has a low Edinburgh Postnatal Depression Scale score, but her partner reports that her behaviour has fluctuated markedly. She agrees to further assessment and her partner can accompany her.\n\nWhich plan best fits the current risk?",
   "options": [
     {
       "label": "A",
-      "text": "The perinatal team review in three days, with her partner supervising",
+      "text": "Start sertraline with a next-day GP review and partner supervision overnight",
       "isCorrect": false,
-      "explanation": "Postpartum psychosis is a medical emergency, and symptoms fluctuate, so a calm interview today does not make a three-day wait safe."
+      "explanation": "Antidepressant treatment and next-day review do not address suspected acute postpartum psychosis and may be inappropriate if an affective psychosis is present."
     },
     {
       "label": "B",
-      "text": "Same-day emergency psychiatric assessment, not left alone with the baby",
+      "text": "Arrange supervised emergency psychiatric assessment today",
       "isCorrect": true,
-      "explanation": "Sleeplessness, fluctuating confusion and a fixed false belief about the baby in the first week are postpartum psychosis until proven otherwise: arrange same-day emergency assessment, usually leading to admission, and make sure she is not left alone with the baby."
+      "explanation": "A fluctuating delusional interpretation with altered behaviour after birth warrants emergency assessment even during a lucid interval. Supervision includes ensuring she is not left alone with the baby while assessment is arranged."
     },
     {
       "label": "C",
-      "text": "Blood tests for infection and thyroid first, referring if they are normal",
+      "text": "Arrange a routine perinatal appointment after repeating the depression screen",
       "isCorrect": false,
-      "explanation": "Confusion warrants a medical work-up, but it runs alongside the emergency assessment rather than delaying it."
+      "explanation": "The EPDS screens depressive symptoms and a low score does not exclude psychosis or establish safety for delayed review."
     },
     {
       "label": "D",
-      "text": "An Edinburgh Postnatal Depression Scale today and review tomorrow",
+      "text": "Prescribe a hypnotic and reassess after sleep",
       "isCorrect": false,
-      "explanation": "The EPDS screens for depression and anxiety; it does not detect psychosis, and waiting would delay care."
+      "explanation": "Sleep loss may accompany or exacerbate psychosis, but a trial of sleep treatment must not substitute for assessment of the altered beliefs and behaviour."
     },
     {
       "label": "E",
-      "text": "Sertraline now, with daily telephone contact from the practice",
+      "text": "Arrange police restraint and involuntary transport despite her cooperation",
       "isCorrect": false,
-      "explanation": "An antidepressant does not treat acute psychosis and may worsen a bipolar-spectrum episode."
+      "explanation": "She is cooperative and accepts assessment, so coercive transport is not automatically justified; use supported voluntary transfer unless immediate risk or local legal criteria require otherwise."
     }
   ],
-  "context": "Suspected postpartum psychosis (sleeplessness, confusion, false beliefs) needs same-day emergency assessment and supervision, even when she seems calm.",
+  "context": "Postpartum psychosis can fluctuate and coexist with a low depression-screen score; current calmness does not justify delayed assessment.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "fe739551ae0a438e312a6c63ca7d8a4f8e730b4e933629d04142bc8da11269c5"
+      "contentHash": "e3349cb696704419e4e586e77c89e4bf440eb8df418b5d350cb6bf02a4e58ac3"
     }
   }
 }

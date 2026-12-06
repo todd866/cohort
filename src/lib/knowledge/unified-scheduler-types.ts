@@ -168,6 +168,12 @@ export interface UnifiedSessionItem {
   examTargetMasteryStage?: ExamTargetMasteryStage;
   /** Server-only stable fact/application identity; never source text. */
   examTargetMasteryUnitId?: string;
+  /**
+   * Server-only admission mark set when Year 4 embedding relevance selected
+   * this item. Tells hydration (`current-session-content.ts`) that an entitled
+   * companion item does not need a matching `moduleNodes` tag under `year4`.
+   */
+  year4RelevanceAdmitted?: boolean;
 }
 
 export function conceptThreadPolicyReceipt(): Pick<

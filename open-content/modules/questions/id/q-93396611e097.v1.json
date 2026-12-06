@@ -9,7 +9,7 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "hard",
-  "stem": "Oscar, aged 5, comes into hospital with 2 weeks of fever and cough. A chest CT shows several nodules, and a lung biopsy grows Aspergillus fumigatus. At 2 years he had a neck lymph node abscess that needed drainage twice and grew Staphylococcus aureus, and at 4 years a pneumonia caused by Burkholderia cepacia complex. Between infections he is well and thriving, with height and weight on the 25th centile and normal development. His full blood count, including the neutrophil count, is normal.\n\nWhich diagnosis best accounts for his infections?",
+  "stem": "Oscar, aged 5, comes into hospital with 2 weeks of fever and cough. A chest CT shows several nodules, and a lung biopsy grows Aspergillus fumigatus. At 2 years he had a neck lymph node abscess that needed drainage twice and grew Staphylococcus aureus, and at 4 years a pneumonia caused by Burkholderia cepacia complex. Between infections he is well and thriving, with height and weight on the 25th centile and normal development; his full blood count, including the neutrophil count, is normal.\n\nWhich diagnosis best accounts for his infections?",
   "options": [
     {
       "label": "A",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8a315729698698ae894406fd643f395757af63bff5ec962cd7c2a518b03ee12d"
+      "contentHash": "dd3b194760d83922044cd104fb72402e5d23cc7985f00cff91024c97312a9cff"
     }
   }
 }

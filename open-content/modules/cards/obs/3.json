@@ -35,21 +35,6 @@
       "reference": null
     },
     {
-      "id": "cohort:obs:c-312eda5d55a6:v1",
-      "origin": "mdx:78fc8aa2b37a2c66c9824e1f86aac5e2",
-      "discipline": "obs",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "At 28 weeks, a woman undergoes a 75 g oral glucose tolerance test: fasting glucose is 5.3 mmol/L, while both post-load results are below diagnostic thresholds. Under ADIPS 2025, the diagnosis is [___].",
-      "back": "gestational diabetes",
-      "context": "One qualifying result establishes GDM; normal post-load results do not cancel a fasting value at the threshold. Calling the test normal is the trap.",
-      "complexity": 3,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
-      "reference": null
-    },
-    {
       "id": "cohort:obs:c-31509f4090fb:v1",
       "origin": "mdx:ac35f24fcf44f7fc3f417e0ed60cc102",
       "discipline": "obs",
@@ -170,6 +155,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-35f17b600e85:v1",
+      "origin": "mdx:e0218c230381b416158d472e780ec386",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Conjugated hyperbilirubinaemia in a neonate is never normal; the key surgical cause to exclude is [___].",
+      "back": "biliary atresia",
+      "context": "The reason any newborn jaundice with a raised CONJUGATED fraction is a red flag: it's never physiological.\n\nThe key surgical cause to exclude early is biliary atresia, where the Kasai procedure works only if done in the first weeks.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-3698ca759f35:v1",
       "origin": "mdx:f7046f0fa2e5b41b35a3c3fdfb8323dd:blank-0",
       "discipline": "obs",
@@ -279,6 +279,21 @@
       }
     },
     {
+      "id": "cohort:obs:c-3afda66e7538:v1",
+      "origin": "mdx:7bf9915e3754956892f53098064f7f89",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A woman receiving magnesium develops reduced urine output. Her reflexes disappear and breathing deteriorates. Alongside urgent escalation, [___] the infusion.",
+      "back": "stop",
+      "context": "NSW ACI 2026: renal dysfunction can increase magnesium accumulation. Absent reflexes and respiratory deterioration are safety signals.\n\nStop the infusion, call expert help and support ABC assessment; the supervising team assesses antidote treatment. Do not simply lower the rate and wait.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-3b0ee226bc40:v1",
       "origin": "mdx:a225a5ef662e48281f8089b57b185537",
       "discipline": "obs",
@@ -328,6 +343,21 @@
       }
     },
     {
+      "id": "cohort:obs:c-3c2284e08203:v1",
+      "origin": "mdx:ee9a064d66470fe808d0b4479bd2df18",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Return of spontaneous circulation is abbreviated [___].",
+      "back": "ROSC",
+      "context": "ANZCOR 11.2: ROSC changes the care phase. Monitoring and post-resuscitation management still continue.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-3c6d99bb65d8:v1",
       "origin": "mdx:1c8f0d7d83e5cb303087e7052f64dbf5:blank-0",
       "discipline": "obs",
@@ -340,6 +370,21 @@
       "importance": 2,
       "variantGroup": "cohort:obs:g-a8abed774c6b",
       "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-3ce0f4b90293:v1",
+      "origin": "mdx:951351d8b17e7087971e2aea97e18c4e",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "After instrumental birth, bleeding continues despite a firm uterus. The genital tract has not been assessed. Request assessment for [___].",
+      "back": "trauma",
+      "context": "NSW PPH and CEC guidance: a firm uterus with ongoing bleeding points away from atony. Examine the genital tract for lacerations and haematoma; more uterotonics cannot repair a traumatic source.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {
@@ -373,21 +418,6 @@
       "reference": null
     },
     {
-      "id": "cohort:obs:c-3d5d9575a6e5:v1",
-      "origin": "mdx:49d1e2b8e586b4a6d5d9222c6b008522:blank-0",
-      "discipline": "obs",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Empirical antibiotics for early-onset neonatal sepsis: [___] (covers GBS) + gentamicin (covers Gram-negatives like E. coli); stop at 36-48 hours if cultures negative + well.",
-      "back": "benzylpenicillin",
-      "context": "EONS (<72 h) is dominated by vertically transmitted maternal flora — GBS and E. coli account for ~70%.\n\nEmpirical antibiotics target both: benzylpenicillin (GBS, Listeria, syphilis) + gentamicin (E. coli and other Gram-negatives, synergistic with penicillin against GBS); doses benzylpen 60 mg/kg IV 12-hourly.\n\nLONS (>72 h) more often nosocomial — flucloxacillin (Staph) + gent. Add aciclovir 20 mg/kg IV 8-hourly if HSV suspected (vesicles, focal neurology, maternal active genital herpes).",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:obs:g-55d8235ba86a",
-      "variantIndex": 0,
-      "reference": null
-    },
-    {
       "id": "cohort:obs:c-3db8c7d963f2:v1",
       "origin": "mdx:aa1c035e379720c74c2acfc449e030f7",
       "discipline": "obs",
@@ -418,18 +448,18 @@
       "reference": null
     },
     {
-      "id": "cohort:obs:c-3efa37bedb70:v1",
-      "origin": "mdx:659aa8fc2fa9664a55f2486cc2710ebf:blank-1",
+      "id": "cohort:obs:c-3deb12c05e0c:v1",
+      "origin": "mdx:9f13763f8a40923c1fc980bccfa16d9b",
       "discipline": "obs",
       "cardType": "cloze",
       "sourceComponent": "KeyPoint",
-      "front": "In suspected ovarian torsion, normal colour Doppler flow does not exclude the diagnosis because torsion can be intermittent; proceed to [___] if clinical suspicion is high.",
-      "back": "laparoscopy",
-      "context": "The Doppler trap in ovarian torsion is intermittent flow.\n\nTime to detorsion matters, but a dark, congested ovary often recovers. Detorse and conserve the ovary even after delayed presentation; oophorectomy is rarely needed.\n\nSo when the clinical picture is right (sudden severe unilateral lower abdominal pain, peritonism, vomiting, adnexal mass on imaging) — go straight to laparoscopy.",
-      "complexity": 2,
+      "front": "Sustained late-follicular elevation of [___] triggers the mid-cycle LH surge that leads to ovulation.",
+      "back": "estradiol",
+      "context": "Early FSH recruits antral follicles whose granulosa cells secrete increasing follicular hormone.\n\nOnce sustained above threshold in the late follicular phase, hypothalamic-pituitary feedback flips from negative to positive.",
+      "complexity": 3,
       "importance": 2,
-      "variantGroup": "cohort:obs:g-b2ad8d3cdbbd",
-      "variantIndex": 1,
+      "variantGroup": "cohort:obs:g-762dc5926868",
+      "variantIndex": null,
       "reference": null
     },
     {

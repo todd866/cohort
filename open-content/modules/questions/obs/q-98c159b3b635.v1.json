@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:obs:q-98c159b3b635:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "syphilis in pregnancy",
+    "congenital syphilis",
+    "antenatal screening"
+  ],
+  "questionType": "management",
+  "difficulty": "hard",
+  "stem": "A 22-year-old woman at 28 weeks lives in a remote community in western NSW. Her booking serology was negative; today, at her routine 26–28 week screen, her treponemal and non-treponemal tests are both reactive.\n\nShe has no rash, ulcer, headache, or change in vision or hearing, and no penicillin allergy. She asks the remote-area midwife whether tablets could be used, because she dislikes injections.\n\nWhich regimen should the obstetric and sexual health team arrange?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Oral doxycycline, to avoid the injection she dislikes",
+      "isCorrect": false,
+      "explanation": "Doxycycline is avoided in pregnancy and does not reliably prevent congenital syphilis. Her dislike of injections is met with explanation and support, not an inferior regimen."
+    },
+    {
+      "label": "B",
+      "text": "Oral azithromycin, as it is safe in pregnancy",
+      "isCorrect": false,
+      "explanation": "Macrolide resistance is common in Treponema pallidum and azithromycin does not reliably treat the fetus, so it is not used for syphilis in pregnancy."
+    },
+    {
+      "label": "C",
+      "text": "Intravenous benzylpenicillin in the regional hospital",
+      "isCorrect": false,
+      "explanation": "IV benzylpenicillin is used for neurological, ocular or otic syphilis. This presentation supports IM benzathine benzylpenicillin, but the team must still decide the safest treatment setting and monitoring."
+    },
+    {
+      "label": "D",
+      "text": "Intramuscular benzathine benzylpenicillin 2.4 MU, one dose",
+      "isCorrect": true,
+      "explanation": "The negative booking test dates the infection to the last few months, so this is early latent syphilis: one 2.4 MU dose, given as two 1.2 MU injections. Arrange it urgently with obstetric and sexual health input, partner treatment and a repeat RPR to check the response."
+    },
+    {
+      "label": "E",
+      "text": "Intramuscular benzathine benzylpenicillin 2.4 MU weekly for three weeks",
+      "isCorrect": false,
+      "explanation": "Three weekly doses are for late latent syphilis or infection of unknown duration. Her negative booking test shows she was infected within the last 2 years, so one dose is enough."
+    }
+  ],
+  "context": "A negative booking test, then reactive treponemal and non-treponemal tests, means she was infected within 2 years: early latent syphilis, treated with one 2.4 MU dose of benzathine benzylpenicillin.\n\nIf the date of infection is unknown, treat as late latent, with three weekly doses.\n\nOnly penicillin reliably treats the fetus. Seek urgent specialist advice; after 20 weeks, fetal monitoring may be advised after treatment, which affects where she is treated.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:98c159b3b635ac7a",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-sip"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "1dde4dbb31629463469f08124fceaec8a6731453fc3809c65d2dc383160912b3"
+    }
+  }
+}

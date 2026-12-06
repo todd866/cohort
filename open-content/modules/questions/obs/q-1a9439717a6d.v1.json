@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:obs:q-1a9439717a6d:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "labour-and-delivery",
+    "second-stage-labour",
+    "intrapartum-care"
+  ],
+  "questionType": "management",
+  "difficulty": "hard",
+  "stem": "A 26-year-old nulliparous woman at 40 weeks and 1 day has an effective epidural in place. Vaginal examination shows the cervix has just reached full dilatation (10 cm) with vertex at station 0 in occiput anterior position, clear liquor, and a normal CTG. She feels comfortable and reports no urge to push.\n\nWhat is the most appropriate immediate management of her second stage?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Allow passive fetal descent for up to 1–2 hours before pushing",
+      "isCorrect": true,
+      "explanation": "With full dilatation, normal CTG, and an epidural without urge to push, a passive phase up to 1–2 hours lets the head descend before active pushing starts."
+    },
+    {
+      "label": "B",
+      "text": "Call urgent category 1 caesarean for high presenting head at 10 cm",
+      "isCorrect": false,
+      "explanation": "Vertex at the ischial spines at onset of second stage with a normal CTG is compatible with normal passive descent, not an emergency indication for caesarean."
+    },
+    {
+      "label": "C",
+      "text": "Switch off the epidural infusion now to restore bearing-down urge",
+      "isCorrect": false,
+      "explanation": "Abruptly stopping epidural analgesia causes avoidable maternal pain and is not required when maternal and fetal observations remain normal."
+    },
+    {
+      "label": "D",
+      "text": "Initiate coached Valsalva pushing immediately for two hours max",
+      "isCorrect": false,
+      "explanation": "Forcing active pushing immediately with an epidural before descent increases maternal exhaustion without shortening overall second-stage complications."
+    },
+    {
+      "label": "E",
+      "text": "Prepare immediately for vacuum birth before two hours have passed",
+      "isCorrect": false,
+      "explanation": "Instrumental birth requires clinical indication such as delay or fetal compromise; newly reaching full dilatation with a normal trace is not an indication."
+    }
+  ],
+  "context": "Full cervical dilatation marks the onset of the second stage of labour, divided into a passive descent phase and an active pushing phase.\n\nSecond-stage delay escalation thresholds (2 hours active pushing in nulliparous women, 1 hour in parous women) are timed from active pushing, not from initial 10 cm dilatation.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:1a9439717a6d612c",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-normalbirth"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "4db50327b426706c07efab4768bf135699792ab43771010d3c025f9c5288c23b"
+    }
+  }
+}

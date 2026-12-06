@@ -9,40 +9,40 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "medium",
-  "stem": "Twenty days after her first baby was born, a woman sees her GP. She has been tearful since day 4, and it has not lifted: she feels low most of the day, cannot sleep even when the baby sleeps, no longer enjoys anything and feels she is failing as a mother. She is managing the baby's care only with her mother's help. She has no unusual beliefs, racing thoughts or reduced need for sleep. TSH and haemoglobin are normal.\n\nWhich diagnosis best fits?",
+  "stem": "Nineteen days after her first baby's birth, a 29-year-old sees her GP with her partner. She became tearful on day 3 and, instead of settling, it has worsened: she feels low most of the day, has lost interest in things she enjoyed, wakes at 4 am unable to sleep even when the baby is asleep, has difficulty concentrating, and says she is failing as a mother. She cares for the baby only with her partner doing most of the night feeds, and she has no thoughts of harming herself or the baby. She is oriented, her speech is of normal rate, and she describes no unusual experiences or beliefs.\n\nWhich diagnosis best fits?",
   "options": [
     {
       "label": "A",
-      "text": "Postpartum blues, which began on the fourth day as expected",
+      "text": "Postpartum blues",
       "isCorrect": false,
-      "explanation": "The blues start in the first week but resolve within about two weeks and do not stop her caring for the baby. Hers have lasted 20 days with loss of function."
+      "explanation": "The blues begin around days 3 to 5 and generally settle within about a week. Low mood that persists and worsens beyond two weeks needs assessment for depression."
     },
     {
       "label": "B",
-      "text": "Adjustment to a first baby, with sleep loss explaining the mood",
+      "text": "Adjustment disorder after a first baby",
       "isCorrect": false,
-      "explanation": "Ordinary adjustment does not cause pervasive low mood, loss of enjoyment and an inability to sleep when the baby sleeps."
+      "explanation": "Adjustment and broken sleep do not explain low mood, loss of interest and guilt that worsen over nearly three weeks and impair her functioning."
     },
     {
       "label": "C",
-      "text": "Postpartum thyroiditis, in its early hyperthyroid phase",
-      "isCorrect": false,
-      "explanation": "Her TSH is normal, and early thyroiditis causes anxiety, palpitations and weight loss more than pervasive low mood."
+      "text": "Postnatal depression",
+      "isCorrect": true,
+      "explanation": "Persistent low mood, loss of interest, early waking, impaired concentration and worthlessness, with reduced functioning for more than two weeks, fit postnatal depression. The onset resembles the blues, but the duration and impairment do not."
     },
     {
       "label": "D",
-      "text": "Early postpartum psychosis, before delusions have developed",
+      "text": "Early postpartum psychosis",
       "isCorrect": false,
-      "explanation": "Postpartum psychosis usually begins in the first two weeks with confusion, agitation, rapidly changing mood and a reduced need for sleep. She has none of these."
+      "explanation": "Postpartum psychosis usually begins within four weeks of birth, with disordered thinking or perception. She is oriented, her speech is normal and she has no unusual experiences or beliefs."
     },
     {
       "label": "E",
-      "text": "Postnatal depression, as the low mood has outlasted two weeks",
-      "isCorrect": true,
-      "explanation": "Persistent low mood, loss of enjoyment, insomnia and guilt beyond two weeks, enough to impair her care of the baby, is postnatal depression even though it began like the blues."
+      "text": "Postpartum thyroiditis",
+      "isCorrect": false,
+      "explanation": "Postpartum thyroiditis may present months after delivery. Persistent low mood with loss of interest and guilt at this stage fits depression."
     }
   ],
-  "context": "Symptoms that begin like the blues but persist beyond two weeks with impaired functioning are postnatal depression.",
+  "context": "The blues start around days 3–5 and settle within about a week or two. Symptoms that persist beyond two weeks with impaired functioning are postnatal depression, which needs assessment and treatment.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "cdaf036df3e8af929e2f76e45d8cde356d182dcdc6991f1e11c723472d1126cf"
+      "contentHash": "1e8a6ec25593db9d1a540d69928ab0b01f9606053ecbb9f5a0ab4d0c9ba9d993"
     }
   }
 }

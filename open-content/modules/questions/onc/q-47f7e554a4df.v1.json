@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:onc:q-47f7e554a4df:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/onc"
+  ],
+  "topics": [
+    "oncology",
+    "febrile neutropenia",
+    "emergency"
+  ],
+  "questionType": "management",
+  "difficulty": "medium",
+  "stem": "A 5-year-old girl receiving maintenance chemotherapy for ALL presents with a temperature of 38.7 C. She looks well, has no localising symptoms, and her bloods show a neutrophil count of 0.3 x10⁹/L (normal 1.5-8.0). Her observations are otherwise within normal limits.\n\nAfter the initial assessment and blood cultures, what is the most appropriate next step?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Administer broad-spectrum intravenous antibiotics within 60 minutes",
+      "isCorrect": true,
+      "explanation": "Correct. Febrile neutropenia is treated as sepsis until proven otherwise; empirical broad-spectrum antibiotics are given without waiting for culture results, with a door-to-needle target of under an hour."
+    },
+    {
+      "label": "B",
+      "text": "Await blood culture results before starting antibiotics",
+      "isCorrect": false,
+      "explanation": "Waiting for cultures delays life-saving therapy. In a neutropenic child fever may be the only sign of overwhelming sepsis, so antibiotics are started empirically and immediately."
+    },
+    {
+      "label": "C",
+      "text": "Give oral paracetamol and review in the morning",
+      "isCorrect": false,
+      "explanation": "Treating only the fever and deferring review is dangerous; a neutropenic child can deteriorate rapidly, and the well appearance does not exclude severe infection."
+    },
+    {
+      "label": "D",
+      "text": "Start granulocyte colony-stimulating factor (G-CSF) as first-line treatment",
+      "isCorrect": false,
+      "explanation": "G-CSF may have a role in selected cases but does not replace urgent empirical antibiotics, which are the immediate priority in febrile neutropenia."
+    },
+    {
+      "label": "E",
+      "text": "Arrange a CT chest to find a source before treating",
+      "isCorrect": false,
+      "explanation": "Imaging to localise a source must not delay antibiotics; the empirical broad-spectrum agent is given within 60 minutes regardless of whether a source has been found."
+    }
+  ],
+  "context": "Cancer treatment suppresses the marrow, so a febrile child on chemotherapy may have overwhelming sepsis with few localising signs.\n\nFever can be the only clue, and speed of antibiotics drives survival.\n\nThe pathway is: immediate ABCs, blood cultures, then empirical broad-spectrum antibiotics within 60 minutes of presentation. The antibiotic is given before culture or count results return.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "onc",
+    "mirroredFrom": "md3:47f7e554a4dfb2f5",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "rch-fever-and-suspected-or-confirmed-neutropenia"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "da306e449bdbb7dc7e9750f06f7944ac172c4c0309135b9a735ae70272ab1b7c"
+    }
+  }
+}

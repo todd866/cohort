@@ -65,6 +65,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-a1dde3142c49:v1",
+      "origin": "mdx:a19ea5d60a8bac0bdcd96c1b2903e3a8:blank-0",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A displaced supracondylar humerus fracture with no cortical contact is Gartland type [___]; it requires urgent reduction and percutaneous pin fixation.",
+      "back": "III",
+      "context": "Gartland grades displacement of extension-type supracondylar fractures on the lateral radiograph. Type I is undisplaced; type II is angulated but keeps an intact posterior cortex.\n\nType III is displaced posteriorly with no cortical contact. That is the memory hinge: contact still present means type II, no contact means type III.\n\nType III carries the highest neurovascular-injury risk and needs urgent orthopaedic reduction with percutaneous pin fixation.",
+      "complexity": 3,
+      "importance": 3,
+      "variantGroup": "cohort:paeds:g-b3b5a3a87dc5",
+      "variantIndex": 0,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-a1e31e465b5d:v1",
       "origin": "mdx:353ef17211aaaab89d541d670816796b",
       "discipline": "paeds",
@@ -332,6 +347,21 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-55f30ab05947",
       "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-a653c86d71ea:v1",
+      "origin": "mdx:6b48d27143b5988c653293113f3fd3d6",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "With the first breaths after birth, pulmonary vascular resistance [___].",
+      "back": "falls",
+      "context": "Lung aeration and rising oxygen tension dilate the pulmonary vessels; PVR falls and left-sided pressures rise, closing the foramen ovale flap.\n\nThis transition is why duct-dependent lesions can look well at birth and collapse days later as the duct closes.",
+      "complexity": 1,
+      "importance": 3,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {

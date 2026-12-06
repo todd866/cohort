@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A 3-year-old boy sees his GP on day 17 of an illness that began with 6 days of high fever, red eyes without discharge, cracked red lips, a blotchy rash and swollen hands and feet. It was thought to be viral at the time. He has now been afebrile for 11 days and is playing normally, but the skin is peeling from around his fingernails. Today his CRP and ESR are normal, and an echocardiogram shows normal coronary arteries. Which is the most appropriate management?",
+  "stem": "A paediatrician reviews a 3-year-old boy on day 17 after an illness with 6 days of fever, bilateral non-purulent conjunctivitis, cracked red lips, rash and swollen hands and feet. After reviewing the documented acute features and new periungual peeling, the paediatrician confirms previously unrecognised Kawasaki disease. He received no IVIG, but has been afebrile for 11 days and is now playing normally. His CRP and ESR are normal, and echocardiography shows normal coronary arteries.\n\nWhich management plan is most appropriate now?",
   "options": [
     {
       "label": "A",
-      "text": "IVIG 2 g/kg as a single infusion",
+      "text": "IVIG as a single infusion",
       "isCorrect": false,
-      "explanation": "After day 10, IVIG is still given if inflammation is active: fever, raised CRP or ESR, or coronary changes. He has none of these, so a late infusion adds no benefit."
+      "explanation": "IVIG benefits active Kawasaki disease, including late presentations with ongoing fever, inflammation or coronary abnormalities. This child is already convalescent without those features."
     },
     {
       "label": "B",
-      "text": "Low-dose aspirin and follow-up echo",
+      "text": "Low-dose aspirin and repeat echocardiography",
       "isCorrect": true,
-      "explanation": "Correct. This is Kawasaki disease recognised late, with no active inflammation. Aspirin 5 mg/kg daily continues to about 6 weeks from onset, with a repeat echo at 4 to 6 weeks."
+      "explanation": "Low-dose aspirin and scheduled repeat echocardiography address thrombosis prevention and delayed coronary changes after a missed acute illness. Arrange the follow-up with the paediatric or cardiology team."
     },
     {
       "label": "C",
-      "text": "IVIG with an oral prednisolone taper",
+      "text": "IVIG plus an oral corticosteroid course",
       "isCorrect": false,
-      "explanation": "Corticosteroids are added to IVIG for high-risk children, such as young infants or those with coronary dilatation at diagnosis. They have no role once inflammation has settled."
+      "explanation": "Adding a corticosteroid to IVIG further intensifies treatment for active or higher-risk disease. Neither is indicated simply because the diagnosis was made late after inflammation has resolved."
     },
     {
       "label": "D",
-      "text": "Reassurance and discharge from care",
+      "text": "Reassurance and discharge from follow-up",
       "isCorrect": false,
-      "explanation": "Periungual peeling supports a diagnosis of Kawasaki disease. He still needs antiplatelet therapy and cardiology follow-up, because coronary changes can evolve over the first 6 weeks."
+      "explanation": "Recovery from fever does not remove the need for coronary follow-up after Kawasaki disease. Discharging him from care would miss delayed abnormalities."
     },
     {
       "label": "E",
-      "text": "Oral amoxicillin for ten days",
+      "text": "Repeat echocardiography without antiplatelet therapy",
       "isCorrect": false,
-      "explanation": "Peeling after a febrile rash can follow scarlet fever, but conjunctival injection, lip changes and hand swelling fit Kawasaki disease, and antibiotics have no role."
+      "explanation": "Repeat imaging is needed, but withholding aspirin omits the recommended convalescent antiplatelet component. The normal initial echo does not end surveillance."
     }
   ],
-  "context": "Kawasaki disease found after day 10: give IVIG only if inflammation is still active (fever, raised CRP/ESR, coronary changes); otherwise low-dose aspirin and echo at 4-6 weeks.",
+  "context": "Late recognition of Kawasaki disease after fever and inflammation have resolved requires aspirin and coronary follow-up; late IVIG is reserved for ongoing inflammatory or coronary features.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "d678a69d46eb25534c3ff995ce3ff5b08740014152ed103507850c73ae473231"
+      "contentHash": "9dae76c5b1092476abec9e2f68d70372977703991917ec99b5d870629f8451aa"
     }
   }
 }

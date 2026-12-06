@@ -11,7 +11,7 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "Calculate the daily maintenance fluid requirement for a 15kg child using the Holliday-Segar formula.",
+  "stem": "A child weighs 15kg.\n\nWhat is the daily maintenance fluid requirement using the Holliday-Segar formula?",
   "options": [
     {
       "label": "A",
@@ -60,7 +60,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "5a80a8472a0ce0d34529ea0573472b45a1eab6693e72feb023bd28396f436b2c"
+      "contentHash": "49f9d41cb268d250d09682be9580be5053141775054cd95611b40cad27243e85"
     }
   }
 }

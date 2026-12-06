@@ -1,0 +1,65 @@
+{
+  "id": "bank:cohort:paeds:q-280afcd439af:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/paeds"
+  ],
+  "topics": [
+    "genetics",
+    "trisomy-21"
+  ],
+  "questionType": "diagnosis",
+  "difficulty": "medium",
+  "stem": "The neonatal registrar on the postnatal ward reviews a girl on day 1 of life, born at 38 weeks to a 29-year-old woman who declined prenatal chromosome screening. The mother says breastfeeds are hard because the baby is floppy.\n\nExamination shows marked hypotonia, brachycephaly, up-slanting palpebral fissures, epicanthic folds, Brushfield spots on the iris, a protruding tongue, small ears, broad hands, fifth-finger clinodactyly and a single transverse palmar crease on each hand. There is no orofacial cleft and no extra digits.\n\n| Measurement | Result | Reference / notes |\n|---|---|---|\n| Heart rate | 142 beats/min | 120-170 |\n| respiratory rate | 44 breaths/min | 25-60 |\n\nWhich condition most likely underlies the intellectual disability expected in this infant?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Trisomy 21 (Down syndrome)",
+      "isCorrect": true,
+      "explanation": "Hypotonia, up-slanting fissures, Brushfield spots and single palmar creases are the trisomy 21 pattern. It is the most commonly occurring chromosomal condition, and intellectual disability is part of the phenotype."
+    },
+    {
+      "label": "B",
+      "text": "Trisomy 18 (Edwards syndrome)",
+      "isCorrect": false,
+      "explanation": "Trisomy 18 (Edwards syndrome) brings multiple cardiovascular, nervous and musculoskeletal anomalies and is life-limiting. It does not produce this hypotonia, Brushfield spots and single palmar creases."
+    },
+    {
+      "label": "C",
+      "text": "Trisomy 13 (Patau syndrome)",
+      "isCorrect": false,
+      "explanation": "Trisomy 13 (Patau syndrome) is described with orofacial clefts, microphthalmia or anophthalmia, and postaxial polydactyly, and it is life-limiting. Those malformations are absent here."
+    },
+    {
+      "label": "D",
+      "text": "Fragile X (FMR1 full mutation)",
+      "isCorrect": false,
+      "explanation": "Fragile X (FMR1 full mutation) is the most common inherited cause of intellectual disability. It shows a long face and large ears with later delay, not this newborn pattern."
+    },
+    {
+      "label": "E",
+      "text": "Monosomy X (Turner syndrome)",
+      "isCorrect": false,
+      "explanation": "Monosomy X (Turner syndrome) is usually a single X chromosome. That karyotype does not produce hypotonia, up-slanting fissures, Brushfield spots and single palmar creases."
+    }
+  ],
+  "context": "Trisomy 21 is the most commonly occurring chromosomal condition in Australian births, about 1 in 1,158. Intellectual disability is part of its phenotype.\n\nHypotonia is the single most consistent feature. Clefting, polydactyly and several major anomalies point toward trisomy 13 or 18 instead.\n\nFragile X is the most common inherited cause of intellectual disability, with a long face and large ears, and it is not this newborn pattern. Turner syndrome is one X chromosome.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "paeds",
+    "mirroredFrom": "md3:280afcd439af1c36",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-prenatal-screen"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "5e84a336d2d56ed989b21906f3f0632245006164d265f777cca8aa9764018045"
+    }
+  }
+}

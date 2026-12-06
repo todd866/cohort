@@ -1,4 +1,13 @@
-import { mediaCandidateWhere, matchesResolvedMedia, mediaCandidateLimit } from './media-review';
+import { Prisma } from '@prisma/client';
+import {
+  buildCandidateMediaSql,
+  matchesResolvedMedia,
+  mediaAttachmentWhere,
+  mediaCandidateLimit,
+  mediaRequiresImageFilter,
+  resolveFallbackMediaCandidateWhere,
+} from './media-review';
+import { runWithIndexedMediaFallback } from '@/lib/figures/indexed-media-readiness.server';
 import { itemExcludedByMediaPreferences } from './review-media-preferences';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -16,11 +25,15 @@ import { resolveImageAlternatives } from '@/lib/figures/resolve-alternatives';
 import { logger } from '@/lib/logger';
 import { writeLiveServeDecisions } from './serve-decision-write';
 import { learnerItemPredictionFor } from './learner-item-prediction-load';
-import { sessionCandidateItemWhere } from '@/lib/knowledge/session-candidate-scope';
+import {
+  sessionCandidateItemJoinSql,
+  sessionCandidateItemWhere,
+} from '@/lib/knowledge/session-candidate-scope';
 import { capCrossSourceSessionItems } from '@/lib/knowledge/cross-source-cap';
 import {
   ownerPrivateOrSharedCardScope,
   scopedCardProgressWhere,
+  scopedCardSqlPredicate,
 } from '@/lib/cards/read-repository.server';
 import { normalizeAbbreviations } from './current-session-content';
 
@@ -74,10 +87,17 @@ export async function tryRereviewSession(ctx: SessionContext): Promise<NextRespo
     ...recentlyServed.map((event) => event.sourceId),
   ]);
 
-  // Find cards the user got wrong today in this rotation
-  const wrongToday = await prisma.cardProgress.findMany({
+  const trustOverride = ctx.imageTier === 'copyright'
+    ? 'copyright-required' as const
+    : ctx.isGuest ? 'public' as const : 'auth-required' as const;
+  const candidateLimit = mediaCandidateLimit(ctx.batchSize, ctx.media);
+  const cardScope = ownerPrivateOrSharedCardScope(ctx.userId);
+  const fetchWrongToday = async (
+    eligibleMediaCardIds: string[] | null,
+    mediaGate: Record<string, unknown> | null,
+  ) => prisma.cardProgress.findMany({
     where: scopedCardProgressWhere(
-      ownerPrivateOrSharedCardScope(ctx.userId),
+      cardScope,
       {
         userId: ctx.userId,
         lastReview: { gte: startOfDay, lte: cooldownCutoff },
@@ -89,16 +109,18 @@ export async function tryRereviewSession(ctx: SessionContext): Promise<NextRespo
         ],
         // Exclude cards already in the current session AND any served in the last
         // 45 min (serve-recency), so a wrong-today card is not re-served as churn.
-        ...(excludeCardIds.size > 0
-          ? { cardId: { notIn: [...excludeCardIds] } }
-          : {}),
+        ...(eligibleMediaCardIds !== null
+          ? { cardId: { in: eligibleMediaCardIds } }
+          : excludeCardIds.size > 0
+            ? { cardId: { notIn: [...excludeCardIds] } }
+            : {}),
       },
       {
         // Cross-source failures already re-enter through the normal relearn
         // lane. Keep this separate 3-item UI slot native-only so two parallel
         // requests cannot each consume the per-batch external-content budget.
         ...sessionCandidateItemWhere(ctx.rotation),
-        ...(ctx.media ? { AND: [mediaCandidateWhere(ctx.media, ctx.imageTier === 'copyright')] } : {}),
+        ...(mediaGate ? { AND: [mediaGate] } : {}),
         deletedAt: null,
         shelvedAt: null,
       },
@@ -127,8 +149,58 @@ export async function tryRereviewSession(ctx: SessionContext): Promise<NextRespo
         },
       },
     },
-    take: mediaCandidateLimit(ctx.batchSize, ctx.media),
+    take: candidateLimit,
   });
+
+  // Find cards the user got wrong today in this rotation
+  const wrongToday = await runWithIndexedMediaFallback(
+    prisma,
+    mediaRequiresImageFilter(ctx.media),
+    async () => {
+      const excludeList = excludeCardIds.size > 0 ? [...excludeCardIds] : null;
+      const scopeSql = scopedCardSqlPredicate(cardScope, 'c');
+      const mediaSql = buildCandidateMediaSql('c', ctx.media, ctx.imageTier === 'copyright', trustOverride);
+      const idRows = await prisma.$queryRaw<Array<{ id: string }>>(Prisma.sql`
+        SELECT c.id AS id
+        FROM "CardProgress" cp
+        JOIN "Card" c ON c.id = cp."cardId"
+        WHERE cp."userId" = ${ctx.userId}
+          AND cp."lastReview" >= ${startOfDay}
+          AND cp."lastReview" <= ${cooldownCutoff}
+          AND cp."lastQuality" <= 2
+          AND (
+            cp."viewsTodayDate" IS NULL
+            OR cp."viewsTodayDate" < ${startOfDay}
+            OR cp."viewsToday" < ${REREVIEW_DAILY_VIEW_CAP}
+          )
+          ${excludeList ? Prisma.sql`AND cp."cardId" <> ALL(${excludeList}::text[])` : Prisma.empty}
+          AND ${scopeSql}
+          AND (${sessionCandidateItemJoinSql('c', ctx.rotation)})
+          AND ${mediaSql}
+          AND c."deletedAt" IS NULL
+          AND c."shelvedAt" IS NULL
+        LIMIT ${candidateLimit}
+      `);
+      const eligibleMediaCardIds = (idRows ?? []).map((row) => row.id);
+      if (eligibleMediaCardIds.length === 0) return [];
+      return fetchWrongToday(
+        eligibleMediaCardIds,
+        ctx.media ? mediaAttachmentWhere(ctx.media, ctx.imageTier === 'copyright') : null,
+      );
+    },
+    async () => {
+      const fallbackMediaGate = ctx.media
+        ? await resolveFallbackMediaCandidateWhere(
+            prisma,
+            ctx.media,
+            ctx.imageTier === 'copyright',
+            trustOverride,
+            'card',
+          )
+        : null;
+      return fetchWrongToday(null, fallbackMediaGate);
+    },
+  );
 
   if (wrongToday.length === 0) {
     return NextResponse.json({ items: [], sessionId: ctx.sessionId, batchId: ctx.batchId });
@@ -142,13 +214,6 @@ export async function tryRereviewSession(ctx: SessionContext): Promise<NextRespo
     column: 'card_id' as const,
   }));
   const similarityToPriorMap = await scoreOrderedPairwiseDistances(orderedForPairwise);
-
-  // Resolve signed image URLs at egress — card.imageUrl from DB is the stable
-  // /figures/... key, not a signed URL; pass it through resolveImage to mint
-  // a fresh signed R2 URL with correct trust-gating per this user's session.
-  const trustOverride = ctx.imageTier === 'copyright'
-    ? 'copyright-required' as const
-    : ctx.isGuest ? 'public' as const : 'auth-required' as const;
 
   // Clips resolve in one query for the batch, under the hydration contract: a
   // prompt clip that cannot be served drops its card, and a post-answer clip
@@ -173,7 +238,7 @@ export async function tryRereviewSession(ctx: SessionContext): Promise<NextRespo
     }
     // An image-as-prompt card's front IS the question; without its figure it is
     // unanswerable. Drop it rather than serve a broken card.
-    if (questionImageIsPrompt(card.imageRole, card.imageUrl) && !resolved) return null;
+    if (questionImageIsPrompt(card.imageRole, card.imageUrl, card.front) && !resolved) return null;
     const clip = card.clipId ? clipMap.get(card.clipId) ?? null : null;
     if (card.clipRole === 'prompt' && !clip) return null;
     if (!matchesResolvedMedia({ imageUrl: resolved?.imageUrl, clip }, ctx.media)) return null;

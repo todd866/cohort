@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CohortSearchTopicV1 } from '@/lib/cohort/search-topic-contract';
 import { chipClass } from '@/components/shared/Chip';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 interface CohortSearchOverlayProps {
   topics: readonly CohortSearchTopicV1[];
@@ -56,14 +57,11 @@ export function CohortSearchOverlay({
     setQuery('');
   };
 
+  useDismissLayer(open, close);
+
   useEffect(() => {
     if (!open) return;
     searchRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
   return (
@@ -102,6 +100,13 @@ export function CohortSearchOverlay({
             role="dialog"
             aria-modal="true"
             aria-labelledby="cohort-search-title"
+            data-review-overlay="open"
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape' || event.altKey || event.ctrlKey || event.metaKey || event.nativeEvent.isComposing) return;
+              event.preventDefault();
+              event.stopPropagation();
+              close();
+            }}
             className="flex max-h-[min(78vh,42rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-[var(--md-outline-soft)] bg-[var(--md-surface)] shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 border-b border-[var(--md-outline-soft)] px-5 py-4">

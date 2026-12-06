@@ -35,6 +35,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-21d5bf5f2285:v1",
+      "origin": "mdx:a4595a95b4a4343b38ad507bd9705f74",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "For primary postpartum haemorrhage due to uterine atony, IV oxytocin and massage are paired with 1 g IV [___] given within 3 hours of birth.",
+      "back": "tranexamic acid",
+      "context": "Uterine atony causes roughly 70% of primary PPH, though trauma, retained tissue, and coagulopathy can coexist.\n\nAfter massage and IV oxytocin, early IV tranexamic acid given within 3 hours further reduces bleeding mortality.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-2c2519c5821c",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-2264c96abea4:v1",
       "origin": "mdx:fb54585a0ba4deb413eecf6476820eb9:blank-1",
       "discipline": "obs",
@@ -399,6 +414,36 @@
       "complexity": 2,
       "importance": 2,
       "variantGroup": "cohort:obs:g-a47b300de5a7",
+      "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-2d1b2c3e198b:v1",
+      "origin": "mdx:cbcb399c0b2e5652765eefd7b2a2af17:blank-1",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The PALM lesions of PALM-COEIN are polyp, adenomyosis, leiomyoma and malignancy/hyperplasia; for heavy menstrual bleeding with no structural cause, the most effective medical treatment, if suitable and acceptable, is the [___].",
+      "back": "LNG-IUS",
+      "context": "PALM-COEIN (FIGO) splits AUB causes by anatomy: PALM = anatomic lesions (polyp, adenomyosis, leiomyoma, malignancy); COEIN = non-anatomic (coagulopathy, ovulatory, endometrial, iatrogenic, not-yet-classified).\n\nInvestigate suspected structural causes with pelvic ultrasound; further imaging or endometrial sampling depends on findings, age, bleeding pattern and endometrial cancer risk.\n\nFor heavy menstrual bleeding without a structural cause, a 52 mg levonorgestrel IUS is the most effective medical option when clinically suitable and acceptable to the woman.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-e16b0b3c7690",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-2d211853351d:v1",
+      "origin": "mdx:9f8ec397bbf85cba9218b499a598e734:blank-0",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In placental abruption, visible bleeding may [___] reflect severity; tissue factor released from a concealed retroplacental clot can trigger DIC.",
+      "back": "not",
+      "context": "In abruption, blood may dissect between the placenta and uterine wall WITHOUT escaping through the cervix — concealed haemorrhage.\n\nThe concealed component drives DIC: thromboplastin from the disrupted placenta enters maternal circulation, triggering consumption coagulopathy, and the trapped retroplacental clot extends the disruption further.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-a3b1799bea3a",
       "variantIndex": 0,
       "reference": null
     },

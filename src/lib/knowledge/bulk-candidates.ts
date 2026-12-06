@@ -60,7 +60,12 @@ import {
   normalizeReviewChallengeLevel,
   type ReviewChallengeLevel,
 } from '@/lib/study/review-challenge';
-import { mediaCandidateWhere, matchesCandidateImage } from '@/lib/study/media-review';
+import {
+  matchesCandidateImage,
+  mediaAttachmentWhere,
+  mediaCandidateWhere,
+  mediaRequiresImageFilter,
+} from '@/lib/study/media-review';
 import type { ReviewMedia } from '@/lib/review/review-intent';
 import { passSetForPool } from './pass-set-inputs';
 import {
@@ -554,7 +559,12 @@ export async function bulkFetchCandidates(
   const clusterId = scope.clusterId ?? null;
   const media = scope.media;
   const imageTrust = scope.imageTrust ?? (isCopyrightTier ? 'copyright-required' : 'auth-required');
-  const mediaWhere = mediaCandidateWhere(media, isCopyrightTier, imageTrust);
+  // Never bind thousands of visible figure keys or scan `SELECT DISTINCT imageUrl`
+  // per request: keep the Prisma filter to attachment presence / deliverable clips
+  // (0 image-key binds) and apply exact `matchesCandidateImage` in-process.
+  const mediaWhere = mediaRequiresImageFilter(media)
+    ? mediaAttachmentWhere(media, isCopyrightTier)
+    : mediaCandidateWhere(media, isCopyrightTier, imageTrust);
   const cardsOnly = clusterId !== null;
   const hasFrozenNow = Number.isFinite(frozenNowMs);
   const leechEligibilityNow = hasFrozenNow ? new Date(frozenNowMs!) : new Date();
@@ -606,7 +616,7 @@ export async function bulkFetchCandidates(
     crossSourceMappingMode,
     practiceLocale,
   ].join('|');
-  const clearedClipIds = sharedPoolTag && (!isCopyrightTier || media === 'video' || media === 'any')
+  const clearedClipIds = (media === 'video' || media === 'any' || (sharedPoolTag && !isCopyrightTier))
     ? new Set((await prisma.videoClip.findMany({
       where: isCopyrightTier ? { deletedAt: null, source: { rightsStatus: 'cleared' } } : publicClipWhere(),
       select: { id: true },
@@ -673,7 +683,7 @@ export async function bulkFetchCandidates(
   ] = await Promise.all([
     (async () => {
       if (!sharedPoolTag) {
-        return findManyCards(cardScope, {
+        const rows = await findManyCards(cardScope, {
           where: {
             // Both predicates contain an `OR`; compose them under `AND` so the
             // nullable image gate cannot overwrite the objective/source gate.
@@ -687,6 +697,7 @@ export async function bulkFetchCandidates(
           },
           select: CANDIDATE_CARD_SELECT,
         });
+        return mediaRequiresImageFilter(media) ? mediaPoolFilter(rows) : rows;
       }
       // The same query without the learner's two filters, cached; then
       // "no progress row" and "not excluded" applied here.
@@ -773,7 +784,11 @@ export async function bulkFetchCandidates(
         leechSuppressedUntil: true,
         card: { select: { id: true, stableId: true, rotation: true, clusterId: true, similarCards: true, topics: true, sourceFile: true, imageUrl: true, clipId: true, importance: true, complexity: true, facilityIndex: true, sampleSize: true, variantGroupId: true, variantIndex: true, variantType: true, examRelevance: true, examRelevancePct: true } },
       },
-    }),
+    }).then((rows) => (
+      mediaRequiresImageFilter(media)
+        ? rows.filter((row) => mediaPoolFilter([row.card]).length > 0)
+        : rows
+    )),
     // The concept-link pools have no trigger and stay cached for the TTL. That
     // is safe because a link never grants eligibility: below, every question
     // link is intersected with the freshly filtered question ids and every
@@ -800,7 +815,7 @@ export async function bulkFetchCandidates(
     (async () => {
       if (cardsOnly) return [];
       if (!sharedPoolTag) {
-        return prisma.question.findMany({
+        const rows = await prisma.question.findMany({
           where: withDefaultQuestionServingPolicy(
             withoutRawPublicUsmleQuestions({
               AND: [rotationScope, localeWhere, mediaWhere],
@@ -812,6 +827,7 @@ export async function bulkFetchCandidates(
           ),
           select: CANDIDATE_QUESTION_SELECT,
         });
+        return mediaRequiresImageFilter(media) ? mediaPoolFilter(rows) : rows;
       }
       const pool = await cachedCandidatePool(
         `questions:${allowPrivateSources ? 'private-sources' : 'default-sources'}`,

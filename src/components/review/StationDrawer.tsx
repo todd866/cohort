@@ -116,6 +116,7 @@ export function StationDrawer({ stationId, title, onClose, returnFocusTo }: Stat
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
+      data-review-overlay="open"
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       // Follow a close the browser made itself, e.g. a close request it would
       // not let the page cancel. The event is fired as a task after close(),

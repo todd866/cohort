@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import { ChipSelect } from '@/components/shared/Chip';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 export interface ReviewModulePickerProps {
   disabled?: boolean;
   options: readonly {id: string; label: string}[];
@@ -23,24 +24,24 @@ export interface ReviewModulePickerProps {
 export function ReviewModulePicker({disabled = false, options, value, onChange, defaultLabel = 'All', triggerDefaultLabel = defaultLabel, defaultId = null, preferredId = null, ariaPrefix = 'Review module', onChangeEnrollment, enrollmentLabel = 'Change modules…'}: ReviewModulePickerProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const canShowMenu = options.length > 0;
+  if (open && !canShowMenu) setOpen(false);
+  const menuOpen = open && canShowMenu;
+
+  useDismissLayer(menuOpen, () => setOpen(false));
 
   useEffect(() => {
-    if (!open) return;
+    if (!menuOpen) return;
     const onDoc = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
     document.addEventListener('mousedown', onDoc);
-    document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('mousedown', onDoc);
-      document.removeEventListener('keydown', onKey);
     };
-  }, [open]);
+  }, [menuOpen]);
 
-  if (options.length === 0) return null;
+  if (!canShowMenu) return null;
 
   const label = (id: string) => options.find(option => option.id === id)?.label ?? id;
   const ordered = options.map(option => option.id);
@@ -66,15 +67,16 @@ export function ReviewModulePicker({disabled = false, options, value, onChange, 
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
-        aria-expanded={open}
+        aria-expanded={menuOpen}
         aria-label={`${ariaPrefix}: ${triggerLabel}`}
         className="max-w-full @max-[26rem]/review-toolbar:px-[8px]"
         value={triggerLabel}
       />
 
-      {open && (
+      {menuOpen && (
         <div
           role="menu"
+          data-review-overlay="open"
           className="absolute left-0 top-full z-20 mt-1 min-w-[8rem] max-h-[min(70dvh,28rem)] overflow-y-auto rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] py-1 text-xs shadow-lg"
         >
           {examFirst && (

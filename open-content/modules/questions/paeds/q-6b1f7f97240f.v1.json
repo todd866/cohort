@@ -9,13 +9,13 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A 15-year-old girl sees her GP about acne. The GP plans a psychosocial screen as well. Confidentiality and its limits have been explained, and her mother has gone to the waiting room. She answers in single words and avoids eye contact. You want to cover drug use, sexual activity, mood and self-harm.\n\nHow should you sequence the interview?",
+  "stem": "A 15-year-old girl sees her GP for a routine adolescent health visit, and the GP plans a psychosocial screen. Confidentiality and its limits have been explained, and her mother has gone to the waiting room. She answers in single words and avoids eye contact, but there is no current disclosure or sign of an immediate safety threat. You want to cover drug use, sexual activity, mood and self-harm.\n\nHow should you sequence the interview?",
   "options": [
     {
       "label": "A",
       "text": "Ask about self-harm first, since it carries the greatest risk",
       "isCorrect": false,
-      "explanation": "Opening with self-harm in a guarded teenager who has not raised it tends to close the conversation. Risk is reached through the sequence, and it is still asked about directly, without skipping it."
+      "explanation": "Self-harm should be asked about during the assessment, but the stem gives no immediate safety concern requiring it to come first. Begin with less threatening topics to build engagement, then ask directly about risk."
     },
     {
       "label": "B",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "eb77f9c9500b86e1c0046740c09f7e847a1b5b63842c29df6a6467ce333486c0"
+      "contentHash": "ef2dc883498f0098b6d72cf79749fa6d8925c0eb456460471f2a403246913406"
     }
   }
 }

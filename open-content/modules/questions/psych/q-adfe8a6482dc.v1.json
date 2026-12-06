@@ -9,40 +9,40 @@
   ],
   "questionType": "mechanism",
   "difficulty": "medium",
-  "stem": "A man with schizophrenia developed stiffness, tremor and slowed movement on haloperidol. After a supervised switch to aripiprazole at a dose that occupies most striatal D2 receptors, his psychosis remains controlled and the parkinsonism resolves.\n\nWhich property of aripiprazole at the D2 receptor best explains this combination?",
+  "stem": "A man with schizophrenia has less rigidity after switching from haloperidol to aripiprazole, while his psychosis remains controlled. Aripiprazole occupies a high proportion of striatal D2 receptors at the prescribed dose. In a laboratory demonstration, it produces a smaller receptor response than dopamine when given alone, but reduces the response when added in the presence of dopamine.\n\nWhich receptor property best explains this pattern?",
   "options": [
     {
       "label": "A",
-      "text": "Rapid dissociation that leaves most receptors unoccupied",
+      "text": "Competitive antagonism with no intrinsic receptor activity",
       "isCorrect": false,
-      "explanation": "Fast dissociation is proposed for quetiapine and clozapine. Aripiprazole binds tightly and occupies most striatal D2 receptors, yet causes little parkinsonism."
+      "explanation": "A pure competitive antagonist has no agonist effect alone, whereas the drug produces a receptor response in the demonstration."
     },
     {
       "label": "B",
-      "text": "Blockade restricted to mesolimbic rather than striatal receptors",
+      "text": "Reduced affinity with rapid dissociation from striatal receptors",
       "isCorrect": false,
-      "explanation": "Aripiprazole is not selective for mesolimbic receptors; it occupies striatal receptors heavily. The low motor burden comes from what it does at the receptors it occupies."
+      "explanation": "Changing affinity or dissociation does not explain a drug producing a submaximal response alone at occupied receptors."
     },
     {
       "label": "C",
-      "text": "Partial agonism that preserves low-level receptor stimulation",
-      "isCorrect": true,
-      "explanation": "As a partial agonist, aripiprazole blocks excess dopamine signalling yet gives low-level stimulation of the receptors it occupies. That residual striatal activity limits parkinsonism despite high occupancy."
+      "text": "Full agonism with enhanced presynaptic dopamine removal",
+      "isCorrect": false,
+      "explanation": "A full agonist has maximal intrinsic efficacy; the demonstrated lower response is inconsistent with that mechanism."
     },
     {
       "label": "D",
-      "text": "Full agonism matching the intrinsic activity of dopamine",
+      "text": "Inverse D2 agonism",
       "isCorrect": false,
-      "explanation": "A full agonist would relieve parkinsonism but worsen psychosis. His psychosis stays controlled because aripiprazole’s intrinsic activity is lower than dopamine’s."
+      "explanation": "An inverse agonist reduces constitutive receptor activity rather than producing the positive submaximal response described."
     },
     {
       "label": "E",
-      "text": "Irreversible blockade with compensatory dopamine synthesis",
-      "isCorrect": false,
-      "explanation": "Irreversible blockade would worsen parkinsonism, not relieve it. Aripiprazole binds reversibly."
+      "text": "Partial agonism with lower efficacy than dopamine",
+      "isCorrect": true,
+      "explanation": "A partial agonist activates receptors less strongly than dopamine and can reduce dopamine’s effect by competing for occupancy."
     }
   ],
-  "context": "Aripiprazole is a D2 partial agonist: its lower intrinsic activity than dopamine lets it act as an antipsychotic while leaving enough receptor stimulation to limit parkinsonism.",
+  "context": "Aripiprazole’s D2 partial agonism combines antagonism of excessive signalling with residual receptor stimulation.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "0ecbe54e18878047f8334f295122e2ea3e209436feee72ce91b36d54a104336e"
+      "contentHash": "88a2b5221b4ce7b0862f1ae296faa16b2ec7d60a5addd3566d25dd372b4724c8"
     }
   }
 }

@@ -13,6 +13,7 @@
  */
 import { createHash } from 'node:crypto';
 
+import { parseCiteReferenceList } from '../cite-utils';
 import type { ProvenanceResult } from './rights-provenance';
 import { classifySourceTier } from './source-tier';
 
@@ -103,11 +104,97 @@ export function assignDiscipline(input: { modulesAttr?: string | null; rotation?
   for (const raw of (input.modulesAttr ?? '').split(',')) {
     const token = raw.trim().toLowerCase();
     if (!token || ROTATION_CODES.has(token)) continue;
-    const discipline = DISCIPLINE_SET.has(token) ? (token as CohortDiscipline) : MODULE_TOKEN_DISCIPLINE[token];
+    const discipline = disciplineToken(token);
     if (discipline) return { discipline, via: 'modules' };
   }
-  const fallback = ROTATION_DEFAULT_DISCIPLINE[(input.rotation ?? '').toLowerCase()];
+  const rotation = (input.rotation ?? '').toLowerCase();
+  const fallback = Object.hasOwn(ROTATION_DEFAULT_DISCIPLINE, rotation) ? ROTATION_DEFAULT_DISCIPLINE[rotation] : undefined;
   return fallback ? { discipline: fallback, via: 'rotation' } : { discipline: null, via: 'none' };
+}
+
+function disciplineToken(token: string): CohortDiscipline | undefined {
+  const key = token.trim().toLowerCase();
+  if (DISCIPLINE_SET.has(key)) return key as CohortDiscipline;
+  if (Object.hasOwn(MODULE_TOKEN_DISCIPLINE, key)) return MODULE_TOKEN_DISCIPLINE[key];
+}
+
+export interface MirrorDisciplineRule {
+  signal: 'topic' | 'path';
+  key: string;
+  discipline: CohortDiscipline;
+  /** Prefer this reviewed path to inferred topics and rotation defaults. */
+  overrideFallback?: true;
+}
+
+// MD3's practice-exams and practice-exam-history directories are separate source families.
+const USYD_ASSESSMENT = /(?:^|[^a-z0-9])(kat\d*|ahct\d*|(?:practice|exam)[-_ ]papers?|practice[-_ ]exam(?![-_ ]history(?:$|[^a-z0-9])))(?=$|[^a-z0-9])/i;
+
+export function assessmentSourceMarker(path: string, cite?: unknown): string | undefined {
+  const pathMarker = USYD_ASSESSMENT.exec(path)?.[1];
+  if (pathMarker) return pathMarker;
+  if (typeof cite !== 'string') return;
+  for (const { sourceSlug } of parseCiteReferenceList(cite)) {
+    if (!/^usyd-/i.test(sourceSlug)) continue;
+    const marker = USYD_ASSESSMENT.exec(sourceSlug)?.[1];
+    if (marker) return marker;
+  }
+}
+
+/** Add placements without moving already assigned public IDs between disciplines. */
+export function assignMirrorDiscipline(input: {
+  kind: 'card' | 'question';
+  path: string;
+  rotation?: string | null;
+  moduleNodes?: readonly string[] | null;
+  module?: string | null;
+  topics?: readonly string[] | null;
+  frontmatter?: Readonly<Record<string, unknown>>;
+  rules?: readonly MirrorDisciplineRule[];
+}): { discipline: CohortDiscipline | null; via: string; rule?: MirrorDisciplineRule } {
+  const { kind, path, rotation, moduleNodes = [], topics = [], frontmatter = {}, rules } = input;
+  if (assessmentSourceMarker(path, frontmatter.cite)) return { discipline: null, via: 'none' };
+
+  const pathRule = rules?.find((entry) => entry.signal === 'path' &&
+    (entry.key.endsWith('/') ? path.startsWith(entry.key) : path === entry.key));
+  const nodes = (moduleNodes ?? []).map((node) => node.split('/').at(-1) ?? '');
+  const folder = path.startsWith('content/modules/') ? path.split('/')[2] : undefined;
+  if (folder && DISCIPLINE_SET.has(folder)) return { discipline: folder as CohortDiscipline, via: 'existing' };
+  const existing = assignDiscipline({
+    modulesAttr: [...nodes, ...(kind === 'question' ? topics ?? [] : [])].join(','),
+    rotation,
+  });
+  if (existing.discipline && (existing.via === 'modules' || !pathRule?.overrideFallback)) {
+    return { discipline: existing.discipline, via: 'existing' };
+  }
+
+  // Only private generators opt into fallback rules. Children's content stays out.
+  if (!rules || /^(?:content|question-bank)\/lp1\//.test(path)) {
+    return { discipline: null, via: 'none' };
+  }
+  const tokens = (value: unknown): string[] => typeof value === 'string'
+    ? value.split(',') : Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
+  const match = (values: readonly string[]) => {
+    const matches = values.map((value) => {
+      const key = value.trim().toLowerCase();
+      const rule = rules.find((entry) => entry.signal === 'topic' && entry.key === key);
+      return { discipline: rule?.discipline ?? disciplineToken(key), rule };
+    }).filter((entry) => entry.discipline != null);
+    if (new Set(matches.map((entry) => entry.discipline)).size !== 1) return null;
+    return matches[0];
+  };
+  for (const [via, values] of [
+    ['frontmatter', tokens(frontmatter.discipline)],
+    ['frontmatter', tokens(frontmatter.topic)],
+    ['modules', [...tokens(frontmatter.module), ...tokens(frontmatter.modules), ...tokens(frontmatter.moduleNodes), ...tokens(input.module)].map((node) => node.split('/').at(-1) ?? '')],
+  ] as const) {
+    const hit = match(values);
+    if (hit?.discipline) return { discipline: hit.discipline, via, rule: hit.rule };
+  }
+  if (!pathRule?.overrideFallback) {
+    const hit = match(topics ?? []);
+    if (hit?.discipline) return { discipline: hit.discipline, via: 'topic', rule: hit.rule };
+  }
+  return pathRule ? { discipline: pathRule.discipline, via: 'path', rule: pathRule } : { discipline: null, via: 'none' };
 }
 
 /** Question banks that are imports or USyd assessment material in their entirety. */
@@ -116,10 +203,10 @@ const IMPORT_QUESTION_DIRS: ReadonlySet<string> = new Set([
 ]);
 
 /** File-name families that mark an extraction, an import, or an assessment paper. */
-const IMPORT_QUESTION_FILE = /textbook|extracted|kat-import|practice-exam|practice-kat|anki|stuanki|malleus|medbank|zanki|queso|pedi-boards/i;
+const IMPORT_QUESTION_FILE = /textbook|extracted|kat-import|practice-exam|practice-kat|anki|stuanki|malleus|medbank|zanki|queso|pedi-boards|netter|kubie/i;
 
 /** An item `source` naming a commercial bank or USyd course material. */
-const IMPORT_QUESTION_SOURCE = /medbank|\bKAT\d?\b|\blecture|\bBlock \d/i;
+const IMPORT_QUESTION_SOURCE = /medbank|stuanki|netter|kubie|\banki(?:ng)?\b|\bKAT\d?\b|\blecture|\bBlock \d/i;
 
 /**
  * Rights provenance for a bank question, from FILE-level evidence. Most bank
@@ -137,9 +224,9 @@ export function classifyQuestionFileProvenance(input: {
     return { provenance: 'import', reason: `question bank "${bankDir}" is imported or assessment material` };
   }
   const basename = parts[parts.length - 1] ?? '';
-  const fileMarker = IMPORT_QUESTION_FILE.exec(basename);
+  const fileMarker = assessmentSourceMarker(input.path) ?? IMPORT_QUESTION_FILE.exec(basename)?.[0];
   if (fileMarker) {
-    return { provenance: 'import', reason: `question file family "${fileMarker[0].toLowerCase()}"` };
+    return { provenance: 'import', reason: `question file family "${fileMarker.toLowerCase()}"` };
   }
   const sourceMarker = IMPORT_QUESTION_SOURCE.exec(input.source ?? '');
   if (sourceMarker) {
@@ -200,6 +287,7 @@ export interface MirrorQuestionInput {
   context?: string | null;
   topics?: string[] | null;
   moduleNodes?: string[] | null;
+  module?: string | null;
   difficulty?: string | null;
   questionType?: string | null;
   source?: string | null;
@@ -228,6 +316,7 @@ export function decideMirrorQuestion(input: {
   citation: MirrorCitation | null;
   /** When given, a question also needs its source resolved to a verified reference. */
   references?: ReferenceIndex;
+  disciplineRules?: readonly MirrorDisciplineRule[];
 }): { publish: boolean; discipline: CohortDiscipline | null; reasons: string[] } {
   const { question, path, citation, references } = input;
   const reasons: string[] = [];
@@ -243,8 +332,10 @@ export function decideMirrorQuestion(input: {
     reasons.push(`no verified reference for ${citation?.sourceSlug ?? 'unknown source'}`);
   }
 
-  const nodes = (question.moduleNodes ?? []).map((n) => n.split('/').pop() ?? '').join(',');
-  const { discipline } = assignDiscipline({ modulesAttr: `${nodes},${(question.topics ?? []).join(',')}`, rotation });
+  const { discipline } = assignMirrorDiscipline({
+    kind: 'question', path, rotation, moduleNodes: question.moduleNodes, module: question.module, topics: question.topics,
+    rules: input.disciplineRules,
+  });
   if (!discipline) reasons.push('no discipline');
 
   if (question.imageUrl) reasons.push('carries an image');
@@ -257,6 +348,10 @@ export function decideMirrorQuestion(input: {
   }
 
   return { publish: reasons.length === 0, discipline, reasons };
+}
+
+export function mirrorQuestionOrigin(id: string): string {
+  return `md3:${createHash('sha256').update(id).digest('hex').slice(0, 16)}`;
 }
 
 export interface PublicMirrorQuestion {
@@ -289,15 +384,20 @@ export function toPublicQuestion(
   const verified = references?.[citation.sourceSlug ?? ''];
   // Opaque on purpose: bank ids carry course structure (`w2resp-`, `legacy-`,
   // `mdx-haem-neuro-onc-`), and stripping known prefixes fails open on the next one.
-  const digest = createHash('sha256').update(question.id).digest('hex');
+  const origin = mirrorQuestionOrigin(question.id);
+  const topics = (question.topics ?? []).filter((topic) => {
+    const key = topic.trim().toLowerCase();
+    return !ROTATION_CODES.has(key) &&
+      !/^(?:usyd|md[1-4]|mmca\d*|ahct\s*\d*|(?:year|block|week)[ -]?\d+|kat[ -]?\d*|(?:cah|paam|pwh)[ /-].*)$/.test(key);
+  });
   return {
-    id: `open:${discipline}:q-${digest.slice(0, 12)}:v1`,
-    origin: `md3:${digest.slice(0, 16)}`,
+    id: `open:${discipline}:q-${origin.slice(4, 16)}:v1`,
+    origin,
     discipline,
     stem: question.stem,
     options: question.options.map((o) => ({ label: o.label, text: o.text, isCorrect: !!o.isCorrect, explanation: o.explanation ?? '' })),
     context: question.context ?? null,
-    topics: (question.topics ?? []).filter((t) => !ROTATION_CODES.has(t.toLowerCase())),
+    topics: topics.length ? topics : [discipline],
     difficulty: question.difficulty ?? null,
     questionType: question.questionType ?? null,
     reference: verified

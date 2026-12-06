@@ -1,0 +1,65 @@
+{
+  "id": "bank:cohort:obs:q-787842f1909e:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "obstetrics",
+    "labour-dystocia"
+  ],
+  "questionType": "next-step",
+  "difficulty": "hard",
+  "stem": "The birth-suite registrar is called to a 34-year-old woman in her first labour at 40 weeks and 1 day.\n\nFour hours ago, in active labour, the cervix was 6 cm, fully effaced, station -1, with ruptured membranes and clear liquor.\n\nIt is unchanged at 6 cm and station -1, with caput and mild moulding, and contractions remain 4 in 10 minutes, last 45 to 50 seconds and relax between.\n\n| Measurement | Result | Reference / notes |\n|---|---|---|\n| Maternal blood pressure | 128/80 mmHg | normal below 140/90 |\n| Maternal pulse | 94 beats/min | 60-100 |\n| Maternal temperature | 37.1 C | 36.5-37.5 |\n| Fetal heart rate | 136 beats/min | 110-160 |\n\nThe cardiotocograph is reassuring, there is no vaginal bleeding, the vulva is not oedematous and abdominal pain settles between contractions.\n\nWhat should the registrar do next?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Escalate to the obstetrician to review the risks and benefits of intervention",
+      "isCorrect": true,
+      "explanation": "The cervix has not changed over four hours in active labour. Obstetric review should assess the cause and discuss management with the woman."
+    },
+    {
+      "label": "B",
+      "text": "Arrange an immediate category-1 caesarean without further obstetric review",
+      "isCorrect": false,
+      "explanation": "No absolute time or progress rule has been set for caesarean birth. The same findings call for a review of risks and benefits, not an immediate operation."
+    },
+    {
+      "label": "C",
+      "text": "Attempt instrumental vaginal birth at 6 cm dilatation and station -1",
+      "isCorrect": false,
+      "explanation": "Instrumental vaginal birth requires full cervical dilatation and an appropriately assessed head position and station. At 6 cm, the cervix is not fully dilated."
+    },
+    {
+      "label": "D",
+      "text": "Start oxytocin now and recheck the cervix in four hours without obstetric review",
+      "isCorrect": false,
+      "explanation": "This progress is the trigger to escalate and review intervention. Starting oxytocin before that review skips the step attached to this partogram."
+    },
+    {
+      "label": "E",
+      "text": "Continue routine midwifery care and repeat the vaginal examination in four hours",
+      "isCorrect": false,
+      "explanation": "Persistent lack of cervical progress needs review now. A reassuring fetal trace does not justify postponing assessment for another four hours."
+    }
+  ],
+  "context": "At 6 cm she is in the active first stage. Four hours without further dilatation needs obstetric assessment, even when the fetal heart trace is reassuring.\n\nReview fetal position and descent, contraction strength, hydration and bladder status. Caput and mild moulding do not prove a mechanical obstruction.\n\nDiscuss the cause of delay and treatment options with the woman. Assess for obstruction and fetal compromise before augmentation; a time interval alone does not choose caesarean birth.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:787842f1909ef553",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-normalbirth"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "8db47ee638370aafbe716c02848b9463d753f616c342aeaa3b4f837676fee5da"
+    }
+  }
+}

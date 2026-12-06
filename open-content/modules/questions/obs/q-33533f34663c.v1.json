@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A woman at 32 weeks asks her obstetrician about vaginal birth after her only previous caesarean, at 27 weeks. She has a low transverse skin scar. The operative report states that the lower segment was poorly formed, so the uterine incision was vertical and extended into the upper segment. Her current singleton is cephalic, the placenta is clear of the cervix and she has had no other uterine surgery. She strongly prefers to avoid another operation if labour is reasonable.\n\nWhich recommendation is most appropriate?",
+  "stem": "A woman at 32 weeks is planning the birth of her second baby. Her only previous birth was a caesarean at 28 weeks for transverse lie, through a transverse skin incision. The operation note describes a vertical uterine incision that extended into the upper segment. She has had no labour pains, the fetus is well grown and she asks whether a vaginal birth can be planned.\n\nWhich plan best fits that uterine incision?",
   "options": [
     {
       "label": "A",
-      "text": "Recommend a planned repeat caesarean before labour",
-      "isCorrect": true,
-      "explanation": "A vertical uterine incision extending into the upper segment behaves as a classical scar and carries a much higher risk of rupture in labour, so planned repeat caesarean before labour is recommended. Timing and a plan for early labour are agreed in advance."
+      "text": "Support a planned vaginal birth, because the skin incision was transverse",
+      "isCorrect": false,
+      "explanation": "The skin incision does not describe the uterine scar. A vertical incision into the upper segment is the scar that matters."
     },
     {
       "label": "B",
-      "text": "Offer labour, as her skin scar is low and transverse",
+      "text": "Support labour if it starts, and avoid induction",
       "isCorrect": false,
-      "explanation": "The skin incision says nothing about the uterine incision. Preterm caesareans often need a vertical uterine incision beneath a transverse skin scar, which is why the operative report must be read."
+      "explanation": "Labour, including labour that starts on its own, is the exposure this scar is meant to avoid."
     },
     {
       "label": "C",
-      "text": "Offer spontaneous labour, avoiding induction entirely",
+      "text": "Caesarean birth this week, at 32 weeks, before any further antenatal time",
       "isCorrect": false,
-      "explanation": "Avoiding induction does not remove the rupture risk of an upper-segment scar; spontaneous labour is not the recommended plan."
+      "explanation": "Birth this week at 32 weeks is earlier than the plan requires. The recommendation is a planned caesarean before labour, not an immediate preterm birth."
     },
     {
       "label": "D",
-      "text": "Offer labour if lower-segment thickness is reassuring",
-      "isCorrect": false,
-      "explanation": "A reassuring lower-segment measurement cannot establish the safety of a scar that extends into the upper segment."
+      "text": "A planned repeat caesarean before labour, with the timing agreed in advance",
+      "isCorrect": true,
+      "explanation": "A previous upper-segment incision is a reason for a planned repeat caesarean before labour, because rupture is more likely than after a lower-segment scar."
     },
     {
       "label": "E",
-      "text": "Offer labour with an early epidural and continuous CTG",
+      "text": "Support labour if a lower-segment thickness measurement is reassuring",
       "isCorrect": false,
-      "explanation": "Monitoring and analgesia do not prevent the increased rupture risk of labour with a classical-type scar."
+      "explanation": "Lower-segment thickness does not make a trial of labour advisable after an incision that entered the upper segment."
+    },
+    {
+      "label": "F",
+      "text": "Support labour with continuous fetal monitoring and early epidural analgesia",
+      "isCorrect": false,
+      "explanation": "Monitoring and an epidural do not make labour an acceptable plan after this incision."
     }
   ],
-  "context": "The uterine incision, rather than the abdominal skin scar or current fetal presentation, determines whether a previous caesarean permits planned VBAC.",
+  "context": "A vertical uterine incision that entered the upper segment is managed as a classical scar: plan repeat caesarean birth before labour, not a vaginal birth.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +60,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "qld-health-data-assets-pdf-file-0026-140795-s-vbac-62dfdf"
+      "sourceId": "ranzcog-wp-content-uploads-birth-after-caesarean-2fe8b6"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "2e972b235ff6b2005a108794b569b1a0fe8f8a44cb610fbabf1b1bc9d6a61dfe"
+      "contentHash": "e556c8bc90b154431f52f19a3182f3f2f8162d1adcd8694be3cf5f9e0f1deef2"
     }
   }
 }

@@ -9,13 +9,13 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A four-year-old had bilateral middle-ear effusions documented four months ago, after an episode of acute otitis media. He has had no ear pain or fever since. Repeat otoscopy still shows dull, retracted membranes with fluid and no bulging, and tympanograms are flat on both sides. Audiology shows a bilateral conductive hearing loss averaging 35 dB HL. His parents say he is coping at preschool and his speech is clear, although he turns the television up.\n\nWhat should the GP arrange next?",
+  "stem": "A four-year-old had bilateral middle-ear effusions documented four months ago, after an episode of acute otitis media; he has had no ear pain or fever since. Repeat otoscopy still shows dull, retracted membranes with fluid and no bulging, and tympanograms are flat on both sides. Audiology shows a bilateral conductive hearing loss averaging 35 dB HL. His parents say he is coping at preschool and his speech is clear, although he turns the television up.\n\nWhat should the GP arrange next?",
   "options": [
     {
       "label": "A",
-      "text": "Intranasal corticosteroid spray for 3 months, then review",
+      "text": "Emergency department referral today for same-day ENT review",
       "isCorrect": false,
-      "explanation": "Intranasal steroids do not clear middle-ear effusions and should not delay referral."
+      "explanation": "He needs ENT referral, but not as an emergency. There is no pain, fever or sign of a complication, so this is a timely outpatient referral. Sending him to the emergency department adds nothing and uses an acute service for a chronic problem."
     },
     {
       "label": "B",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "3e36d2247845d23476ce754f7b32fa483de84a7b8b9dc7051d4c4aecfa38dfb4"
+      "contentHash": "8c84c105e28e8a0131028c474dc86316f3d20a42f6dff7bfbb8cec59a574cd4c"
     }
   }
 }

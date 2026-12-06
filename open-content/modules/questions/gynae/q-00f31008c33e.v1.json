@@ -8,41 +8,41 @@
     "gynae"
   ],
   "questionType": "management",
-  "difficulty": "medium",
-  "stem": "A 34-year-old, six months after her second vaginal birth, reports urine leakage when she coughs, laughs or runs. She has no urgency, frequency, dysuria or difficulty emptying, and urinalysis is normal. Her BMI is 31 kg/m². Pelvic examination shows no significant prolapse, and a cough stress test shows leakage. She has not tried any treatment and asks about the operation her mother had.\n\nWhich first-line treatment should her GP offer?",
+  "difficulty": "hard",
+  "stem": "A 34-year-old, six months after her second vaginal birth, leaks urine when she coughs, laughs or runs. She has no urgency, frequency or dysuria, urinalysis is normal, and a cough stress test shows leakage with no significant prolapse. For the past month she has done pelvic floor squeezes from an online video without improvement. She wants a treatment that will let her return to competitive running.\n\nWhat should her GP recommend next?",
   "options": [
     {
       "label": "A",
-      "text": "Supervised pelvic floor training for at least three months",
-      "isCorrect": true,
-      "explanation": "Stress incontinence is failure of urethral closure under effort. Supervised pelvic floor muscle training for at least three months is first-line, with weight-loss advice; surgery is considered only if it fails."
+      "text": "Referral for urodynamic studies, as a month of exercises has failed",
+      "isCorrect": false,
+      "explanation": "Urodynamic studies are for when first-line treatment has failed and surgery is being considered. A month of unsupervised exercises is not a failed trial."
     },
     {
       "label": "B",
-      "text": "Bladder training with timed voiding over six weeks",
+      "text": "Referral for a mid-urethral sling, as exercises have not worked",
       "isCorrect": false,
-      "explanation": "Bladder training treats urgency from detrusor overactivity. She has no urgency or frequency."
+      "explanation": "Surgery follows an adequate supervised trial of pelvic floor training, usually at least three months, and she has not had one."
     },
     {
       "label": "C",
-      "text": "Referral for a mid-urethral sling, given six months of leakage",
+      "text": "Timed voiding every two hours instead of pelvic floor training",
       "isCorrect": false,
-      "explanation": "Surgery is offered after an adequate trial of supervised pelvic floor training, and future births are a further reason to wait."
+      "explanation": "Timed voiding targets urgency; on its own it does not treat leakage with coughing and running, which needs pelvic floor training."
     },
     {
       "label": "D",
-      "text": "An antimuscarinic, as leakage with effort is from the detrusor",
+      "text": "An antimuscarinic to calm the bladder during exercise",
       "isCorrect": false,
-      "explanation": "Leakage with coughing and running is stress incontinence from urethral closure failure, not detrusor overactivity, so an antimuscarinic is not first-line."
+      "explanation": "Antimuscarinics relax an overactive detrusor. She has no urgency, and her leakage is stress incontinence."
     },
     {
       "label": "E",
-      "text": "Vaginal oestrogen, to restore tissue support after the birth",
-      "isCorrect": false,
-      "explanation": "Vaginal oestrogen helps postmenopausal urogenital atrophy. She is premenopausal and six months after a birth."
+      "text": "Supervised pelvic floor training for at least three months",
+      "isCorrect": true,
+      "explanation": "Supervised pelvic floor muscle training is first-line for stress incontinence: most women do the exercises incorrectly without instruction, and a trial of at least three months comes before referral for surgery."
     }
   ],
-  "context": "Supervised pelvic-floor muscle training is first-line treatment for stress urinary incontinence.",
+  "context": "Stress urinary incontinence is treated first with pelvic floor muscle training supervised by a physiotherapist for at least three months. Unsupervised exercises are not an adequate trial, and urodynamics or surgery come only after it fails.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "ac296de88565fc7e8e1c0779a0322345fb313fe6c23cb79125c38948f3b7f0cc"
+      "contentHash": "7e590393614da24fd3faa7d4d0cca7eae6f1b1c3f248e576eaf287000b67c218"
     }
   }
 }

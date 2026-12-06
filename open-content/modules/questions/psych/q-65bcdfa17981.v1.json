@@ -7,42 +7,42 @@
   "topics": [
     "psych"
   ],
-  "questionType": "management",
+  "questionType": "investigation",
   "difficulty": "hard",
-  "stem": "A paediatrician reviews a 10-year-old whose ADHD functioning has improved markedly on a stable methylphenidate dose. Blinking and throat-clearing tics predated treatment and have waxed and waned for two years. A recent increase occurred during school stress without a dose change; the child is not distressed by the tics. His parent asks whether methylphenidate must now be stopped.\n\nWhich response best uses this history?",
+  "stem": "A paediatrician has confirmed ADHD in an 8-year-old boy whose impairment persists despite parent training and classroom adjustments. His parents agree to methylphenidate, and the paediatrician has taken a cardiovascular history and examined his heart without finding symptoms or abnormal signs. His grandfather died of a heart attack at 61, but there is no first-degree relative with sudden early death and he takes no other medicine.\n\nWhich baseline assessment should be completed before the first dose?",
   "options": [
     {
       "label": "A",
-      "text": "Continue treatment while reviewing tic severity and ADHD benefit",
-      "isCorrect": true,
-      "explanation": "Tics naturally fluctuate and do not automatically preclude effective ADHD treatment. Review their course and functional impact with the family, changing treatment if harms become significant or a drug relationship emerges."
+      "text": "ECG because his grandfather had a heart attack",
+      "isCorrect": false,
+      "explanation": "The grandfather’s event at 61 is not the guideline’s first-degree relative under 40 red flag. Without another cardiac indication, routine ECG screening is not required."
     },
     {
       "label": "B",
-      "text": "Stop methylphenidate and manage ADHD without medication",
-      "isCorrect": false,
-      "explanation": "Coexisting tics are not an absolute contraindication to methylphenidate. The chronology and relative impairment matter."
+      "text": "Height, weight, heart rate and blood pressure for age",
+      "isCorrect": true,
+      "explanation": "Growth measures and cardiovascular observations provide the baseline for monitoring treatment effects. History and examination guide any additional cardiac investigation."
     },
     {
       "label": "C",
-      "text": "Add haloperidol to suppress the tics while retaining the stimulant",
+      "text": "An echocardiogram to detect clinically silent structural disease",
       "isCorrect": false,
-      "explanation": "Medication to suppress mild, non-impairing tics would add adverse effects without a clear present benefit. The tic burden should be assessed before escalating treatment."
+      "explanation": "Echocardiography is selected for a clinical cardiac concern, not routinely for every child starting a stimulant. None is described here."
     },
     {
       "label": "D",
-      "text": "Increase methylphenidate specifically to suppress the new tics",
+      "text": "Thyroid function and full blood count to exclude stimulant sensitivity",
       "isCorrect": false,
-      "explanation": "The ADHD dose should follow ADHD benefit and tolerability, not be increased reflexively for tics. A stable effective regimen does not need that change here."
+      "explanation": "These blood tests do not replace baseline growth and cardiovascular observations. Order laboratory tests for a specific clinical indication."
     },
     {
       "label": "E",
-      "text": "Change to atomoxetine and follow both ADHD symptoms and tics",
+      "text": "An EEG to identify a seizure predisposition before treatment",
       "isCorrect": false,
-      "explanation": "A nonstimulant can be considered if tics become impairing or appear related to stimulant treatment. Neither is established here, so a fluctuating mild tic does not require replacing an effective, tolerated ADHD treatment."
+      "explanation": "Routine EEG screening is not part of stimulant baseline assessment in a child without seizure features. It would not address the required growth and cardiovascular monitoring."
     }
   ],
-  "context": "Assess tic causation and impairment before abandoning an effective stimulant.",
+  "context": "Before ADHD medication, document growth and cardiovascular baselines; reserve ECG and cardiology review for relevant symptoms, signs, family history or interacting treatment.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "930d28bb5b733e2a0776a23909a1cb4b7ffa4a1efc8e12dd5be04ab7ec781d35"
+      "contentHash": "1b4e44d94ee1c0e97db29becc55813caab0905edb8ec0ab14403831bd9693c37"
     }
   }
 }

@@ -9,40 +9,46 @@
   ],
   "questionType": "investigation",
   "difficulty": "medium",
-  "stem": "A 49-year-old presents with frequent small voids and intermittent urinary leakage. Over the past month she has also noticed hesitancy, a weak stream and a persistent feeling that she has not emptied her bladder. A completed three-day bladder diary confirms frequent low-volume voids. She is able to pass urine and has no pain, fever or visible haematuria. Urinalysis is normal; pelvic and focused neurological examinations reveal no abnormality.\n\nWhich investigation is most appropriate next?",
+  "stem": "A 49-year-old describes urgency and leakage of small volumes several times a day. A three-day diary shows frequent small voids, and she often returns to pass a little more urine a few minutes after she thought she had finished. Urinalysis is normal, and pelvic and neurological examinations show no cause. She has not yet been offered a bladder medicine.\n\nWhat should be done next?",
   "options": [
     {
       "label": "A",
-      "text": "Repeat the three-day bladder diary over a further week",
+      "text": "A one-hour pad test to quantify the leakage",
       "isCorrect": false,
-      "explanation": "The diary has already quantified her voiding pattern. Repeating it would not measure urine left behind; her additional emptying symptoms require assessment of residual volume."
+      "explanation": "A pad test measures how much urine is lost. It does not show whether she is emptying her bladder."
     },
     {
       "label": "B",
-      "text": "Flexible cystoscopy to inspect the bladder and urethra",
+      "text": "Multichannel urodynamics before any other bladder test",
       "isCorrect": false,
-      "explanation": "Cystoscopy may be indicated for specific suspected pathology, but is not the routine first assessment of incontinence with these symptoms. There is no haematuria or other stated indication for immediate cystoscopy."
+      "explanation": "Urodynamics is not the first test. Incomplete emptying should be looked for with a simpler measurement."
     },
     {
       "label": "C",
-      "text": "A standardised one-hour pad-weight test of leakage",
+      "text": "Flexible cystoscopy to look for a structural cause",
       "isCorrect": false,
-      "explanation": "A pad test quantifies leakage. It does not establish whether incomplete emptying is contributing to the leakage and frequent small voids."
+      "explanation": "Cystoscopy looks for a lesion inside the bladder. Nothing here points to one, and it does not measure residual urine."
     },
     {
       "label": "D",
-      "text": "Multichannel pressure-flow urodynamic studies",
-      "isCorrect": false,
-      "explanation": "Pressure-flow studies can later distinguish detrusor weakness from outlet obstruction when needed. First assess residual urine with the simpler non-invasive test."
+      "text": "A post-void bladder scan for the urine left behind",
+      "isCorrect": true,
+      "explanation": "Double voiding raises incomplete emptying. A post-void bladder scan measures the residual before an overactive-bladder medicine is started."
     },
     {
       "label": "E",
-      "text": "A bladder scan immediately after voiding",
-      "isCorrect": true,
-      "explanation": "Hesitancy, weak stream and incomplete-emptying sensation suggest voiding dysfunction. Postvoid bladder ultrasound is an appropriate initial way to assess retained urine and is preferred to diagnostic catheterisation when available."
+      "text": "Solifenacin for six weeks, before any bladder scan",
+      "isCorrect": false,
+      "explanation": "A post-void residual is part of the initial assessment. An antimuscarinic started before that measurement can be given to a woman who is not emptying."
+    },
+    {
+      "label": "F",
+      "text": "A renal tract ultrasound before she leaves the clinic",
+      "isCorrect": false,
+      "explanation": "A renal ultrasound looks at the kidneys. The question at this visit is the volume left in the bladder after she voids."
     }
   ],
-  "context": "Urinary leakage accompanied by voiding difficulty warrants measurement of postvoid residual urine, usually with a bladder scan.",
+  "context": "When the history suggests incomplete emptying, measure the post-void residual before treating presumed overactive bladder.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "04411b6b3adb23f47ca39aaec675965efd7cccfb68d5080090de448d94a476e6"
+      "contentHash": "d3ffdd3f73e8df4522780f04ae6091bc641d6ee80bf397cab3399d77465a6c8c"
     }
   }
 }

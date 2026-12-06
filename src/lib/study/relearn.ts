@@ -1,5 +1,11 @@
+import { Prisma } from '@prisma/client';
 import type { AccessTier } from '@/lib/images/types';
-import { mediaCandidateWhere } from './media-review';
+import {
+  buildCandidateMediaSql,
+  mediaRequiresImageFilter,
+  resolveFallbackMediaCandidateWhere,
+} from './media-review';
+import { runWithIndexedMediaFallback } from '@/lib/figures/indexed-media-readiness.server';
 import type { ReviewMedia } from '@/lib/review/review-intent';
 /**
  * In-session relearn lane.
@@ -18,7 +24,10 @@ import type { ReviewMedia } from '@/lib/review/review-intent';
  */
 
 import type { UnifiedSessionItem } from '@/lib/knowledge/unified-scheduler';
-import { sessionCandidateItemWhere } from '@/lib/knowledge/session-candidate-scope';
+import {
+  sessionCandidateItemJoinSql,
+  sessionCandidateItemWhere,
+} from '@/lib/knowledge/session-candidate-scope';
 import { MAX_CROSS_SOURCE_ITEMS_PER_SESSION } from '@/lib/knowledge/cross-source-cap';
 import type { prisma } from '@/lib/prisma';
 import { getCourseDayStart } from '@/lib/study-day';
@@ -26,6 +35,7 @@ import { DAILY_FEED_RELEARN, type RelearnProfile } from './relearn-profile';
 import {
   ownerPrivateOrSharedCardScope,
   scopedCardProgressWhere,
+  scopedCardSqlPredicate,
 } from '@/lib/cards/read-repository.server';
 
 /** A failed card may not resurface until this long after the failure. */
@@ -101,7 +111,7 @@ export function capRelearnCardsByDelivery(
 /** Fraction of a batch reserved for relearn cards when any are eligible. */
 export const RELEARN_RESERVE_RATIO = 0.25;
 
-export type RelearnPrisma = Pick<typeof prisma, 'cardProgress'>;
+export type RelearnPrisma = Pick<typeof prisma, 'cardProgress'> & Partial<Pick<typeof prisma, '$queryRaw'>>;
 
 export interface FetchRelearnOptions {
   media?: ReviewMedia;
@@ -152,72 +162,137 @@ export async function fetchRelearnCards(
     ),
   )];
 
-  const loadPartition = async (
-    cardScope: ReturnType<typeof sessionCandidateItemWhere> & {
-      rotation?: { in: string[] };
-    },
-    take: number,
-  ) => prisma.cardProgress.findMany({
-    where: scopedCardProgressWhere(
-      ownerPrivateOrSharedCardScope(userId),
-      {
-        userId,
-        lastReview: { gte: startOfDay, lte: cooldownCutoff },
-        lastQuality: { lte: 2 },
-        suppressed: false,
-        flagged: false,
-        status: { notIn: ['retired'] },
-        AND: [
-          { OR: [{ leechSuppressedUntil: null }, { leechSuppressedUntil: { lt: now } }] },
-          {
-            OR: [
-              { viewsTodayDate: null },
-              { viewsTodayDate: { lt: startOfDay } },
-              { viewsToday: { lt: profile.viewCap } },
-            ],
-          },
-        ],
-      },
-      {
-        ...cardScope,
-        ...(options.media ? { AND: [mediaCandidateWhere(options.media, options.isCopyrightTier, options.imageTrust)] } : {}),
-        deletedAt: null,
-        shelvedAt: null,
-        ...(weekFilter !== null ? { week: weekFilter } : {}),
-        ...(options.exactComplexity != null ? { complexity: options.exactComplexity } : {}),
-      },
-    ),
-    orderBy: { lastReview: 'asc' },
-    take,
-    select: { card: { select: { id: true } } },
-  });
+  const isCopyrightTier = options.isCopyrightTier === true;
+  const effectiveImageTrust: AccessTier = options.imageTrust
+    ?? (isCopyrightTier ? 'copyright-required' : 'auth-required');
 
-  // Native lapses get first claim on the lane. Source rows are a bounded fill,
-  // not a shared pre-limit prefix: otherwise a source-heavy imported history
-  // can consume the reserve and then be dropped by the aggregate egress cap.
-  const nativeRows = await loadPartition(
-    sessionCandidateItemWhere(rotation),
-    limit,
-  );
-  const boundedNativeRows = nativeRows.slice(0, limit);
-  const sourceLimit = Math.min(
-    MAX_CROSS_SOURCE_ITEMS_PER_SESSION,
-    Math.max(0, limit - boundedNativeRows.length),
-  );
-  const sourceRows = sourceRotations.length > 0 && sourceLimit > 0
-    ? await loadPartition(
-      {
-        ...sessionCandidateItemWhere(rotation, sourceRotations),
-        rotation: { in: sourceRotations },
-      },
-      sourceLimit,
-    )
-    : [];
+  const runIndexed = async (): Promise<string[]> => {
+    const scopeSql = scopedCardSqlPredicate(ownerPrivateOrSharedCardScope(userId), 'c');
+    const mediaSql = buildCandidateMediaSql('c', options.media, isCopyrightTier, effectiveImageTrust);
+    const loadPartitionSql = async (rotationScopeSql: Prisma.Sql, take: number): Promise<string[]> => {
+      const rows = await prisma.$queryRaw!<Array<{ id: string }>>(Prisma.sql`
+        SELECT c.id AS id
+        FROM "CardProgress" cp
+        JOIN "Card" c ON c.id = cp."cardId"
+        WHERE cp."userId" = ${userId}
+          AND cp."lastReview" >= ${startOfDay}
+          AND cp."lastReview" <= ${cooldownCutoff}
+          AND cp."lastQuality" <= 2
+          AND cp."suppressed" = false
+          AND cp."flagged" = false
+          AND cp."status" <> 'retired'
+          AND (cp."leechSuppressedUntil" IS NULL OR cp."leechSuppressedUntil" < ${now})
+          AND (
+            cp."viewsTodayDate" IS NULL
+            OR cp."viewsTodayDate" < ${startOfDay}
+            OR cp."viewsToday" < ${profile.viewCap}
+          )
+          AND ${scopeSql}
+          AND (${rotationScopeSql})
+          AND ${mediaSql}
+          AND c."deletedAt" IS NULL
+          AND c."shelvedAt" IS NULL
+          ${weekFilter !== null ? Prisma.sql`AND c."week" = ${weekFilter}` : Prisma.empty}
+          ${options.exactComplexity != null ? Prisma.sql`AND c."complexity" = ${options.exactComplexity}` : Prisma.empty}
+        ORDER BY cp."lastReview" ASC
+        LIMIT ${Math.floor(take)}
+      `);
+      return (rows ?? []).map((row) => row.id);
+    };
 
-  return [
-    ...boundedNativeRows,
-    ...sourceRows.slice(0, sourceLimit),
-  ].map((row) => row.card.id);
+    const nativeIds = await loadPartitionSql(sessionCandidateItemJoinSql('c', rotation), limit);
+    const boundedNativeIds = nativeIds.slice(0, limit);
+    const sourceLimit = Math.min(
+      MAX_CROSS_SOURCE_ITEMS_PER_SESSION,
+      Math.max(0, limit - boundedNativeIds.length),
+    );
+    const sourceIds = sourceRotations.length > 0 && sourceLimit > 0
+      ? await loadPartitionSql(
+        Prisma.sql`c.rotation = ANY(${sourceRotations}::text[]) AND (${sessionCandidateItemJoinSql('c', rotation, sourceRotations)})`,
+        sourceLimit,
+      )
+      : [];
+    return [...boundedNativeIds, ...sourceIds.slice(0, sourceLimit)];
+  };
+
+  const runFallback = async (): Promise<string[]> => {
+    const mediaFilter = options.media
+      ? await resolveFallbackMediaCandidateWhere(prisma, options.media, isCopyrightTier, effectiveImageTrust, 'card')
+      : null;
+    const loadPartition = async (
+      cardScope: ReturnType<typeof sessionCandidateItemWhere> & {
+        rotation?: { in: string[] };
+      },
+      take: number,
+    ) => prisma.cardProgress.findMany({
+      where: scopedCardProgressWhere(
+        ownerPrivateOrSharedCardScope(userId),
+        {
+          userId,
+          lastReview: { gte: startOfDay, lte: cooldownCutoff },
+          lastQuality: { lte: 2 },
+          suppressed: false,
+          flagged: false,
+          status: { notIn: ['retired'] },
+          AND: [
+            { OR: [{ leechSuppressedUntil: null }, { leechSuppressedUntil: { lt: now } }] },
+            {
+              OR: [
+                { viewsTodayDate: null },
+                { viewsTodayDate: { lt: startOfDay } },
+                { viewsToday: { lt: profile.viewCap } },
+              ],
+            },
+          ],
+        },
+        {
+          ...cardScope,
+          ...(mediaFilter ? { AND: [mediaFilter] } : {}),
+          deletedAt: null,
+          shelvedAt: null,
+          ...(weekFilter !== null ? { week: weekFilter } : {}),
+          ...(options.exactComplexity != null ? { complexity: options.exactComplexity } : {}),
+        },
+      ),
+      orderBy: { lastReview: 'asc' },
+      take,
+      select: { card: { select: { id: true } } },
+    });
+
+    // Native lapses get first claim on the lane. Source rows are a bounded fill,
+    // not a shared pre-limit prefix: otherwise a source-heavy imported history
+    // can consume the reserve and then be dropped by the aggregate egress cap.
+    const nativeRows = await loadPartition(
+      sessionCandidateItemWhere(rotation),
+      limit,
+    );
+    const boundedNativeRows = nativeRows.slice(0, limit);
+    const sourceLimit = Math.min(
+      MAX_CROSS_SOURCE_ITEMS_PER_SESSION,
+      Math.max(0, limit - boundedNativeRows.length),
+    );
+    const sourceRows = sourceRotations.length > 0 && sourceLimit > 0
+      ? await loadPartition(
+        {
+          ...sessionCandidateItemWhere(rotation, sourceRotations),
+          rotation: { in: sourceRotations },
+        },
+        sourceLimit,
+      )
+      : [];
+
+    return [
+      ...boundedNativeRows,
+      ...sourceRows.slice(0, sourceLimit),
+    ].map((row) => row.card.id);
+  };
+
+  return runWithIndexedMediaFallback(
+    prisma,
+    mediaRequiresImageFilter(options.media),
+    runIndexed,
+    runFallback,
+  );
 }
 
 export interface SelectRelearnReserveOptions {

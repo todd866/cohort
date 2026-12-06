@@ -7,42 +7,48 @@
   "topics": [
     "id"
   ],
-  "questionType": "management",
+  "questionType": "diagnosis",
   "difficulty": "medium",
-  "stem": "A 13-year-old girl receives her HPV vaccine in the school immunisation program. Within 30 seconds of the injection she says she feels light-headed, then slumps in her chair. She is pale and sweaty, with a slow, strong carotid pulse of 50/min. Her breathing is quiet and unlaboured with no wheeze, and there is no rash, itch or facial swelling. When laid flat she begins to respond within a minute. Which immediate management is most appropriate?",
+  "stem": "A 13-year-old girl receives her HPV vaccine in the school immunisation program and, within 30 seconds, feels light-headed and slumps in her chair. She is pale and sweaty, with a slow, strong carotid pulse of 50/min. Her breathing is quiet and unlaboured, with no wheeze, rash, itch or facial swelling. When laid flat she begins to respond within a minute.\n\nWhat is the most likely diagnosis?",
   "options": [
     {
       "label": "A",
-      "text": "Intramuscular adrenaline into the thigh",
+      "text": "Anaphylaxis",
       "isCorrect": false,
-      "explanation": "Adrenaline treats anaphylaxis, which brings urticaria, wheeze or stridor, tachycardia and a weak central pulse. Give it if in doubt, but these features are vasovagal."
+      "explanation": "Anaphylaxis can occur without skin signs and occasionally with bradycardia, so absent rash or wheeze alone does not exclude it; give IM adrenaline if in doubt. Here collapse within seconds, a strong pulse, quiet breathing and rapid recovery lying flat favour a faint."
     },
     {
       "label": "B",
-      "text": "Oral cetirizine, then observe",
-      "isCorrect": false,
-      "explanation": "An antihistamine eases itch and urticaria in mild allergic reactions. She has no allergic features, and antihistamine does not treat anaphylaxis."
+      "text": "Vasovagal syncope",
+      "isCorrect": true,
+      "explanation": "Immediate faintness, pallor, sweating and bradycardia with a strong carotid pulse, normal breathing and quick recovery lying flat are a vasovagal episode: lie her flat with legs raised and observe."
     },
     {
       "label": "C",
-      "text": "Lie flat, legs raised, and observe",
-      "isCorrect": true,
-      "explanation": "Correct. Immediate faintness, pallor, sweating and bradycardia with a strong carotid pulse, normal breathing and quick recovery lying down are a vasovagal episode."
+      "text": "Generalised tonic-clonic seizure",
+      "isCorrect": false,
+      "explanation": "A faint can include a few jerks, but a seizure would bring sustained tonic-clonic movements and a slower recovery with post-ictal drowsiness."
     },
     {
       "label": "D",
-      "text": "Salbutamol 6 puffs via spacer",
+      "text": "Hypoglycaemia",
       "isCorrect": false,
-      "explanation": "Salbutamol treats bronchospasm. Her breathing is normal and there is no wheeze."
+      "explanation": "Hypoglycaemia develops over minutes to hours with hunger, tremor or confusion, not in the 30 seconds after an injection, and does not resolve by lying flat."
     },
     {
       "label": "E",
-      "text": "Intramuscular hydrocortisone",
+      "text": "Panic attack with hyperventilation",
       "isCorrect": false,
-      "explanation": "Corticosteroids have no role in a faint and are not first-line treatment for anaphylaxis either."
+      "explanation": "Hyperventilation brings rapid breathing, tingling around the mouth and fingers and a fast pulse. Her breathing is quiet and her pulse slow."
+    },
+    {
+      "label": "F",
+      "text": "Complete heart block",
+      "isCorrect": false,
+      "explanation": "Heart block also causes bradycardia and collapse, but it has no trigger and does not resolve within a minute of lying flat. The timing with the injection points to a vasovagal reflex."
     }
   ],
-  "context": "After vaccination a faint comes at once, with pallor, bradycardia and a strong central pulse, and resolves lying flat. Anaphylaxis brings wheeze, urticaria, a weak pulse and needs IM adrenaline.",
+  "context": "After vaccination a faint comes within seconds, with pallor, bradycardia and a strong central pulse, and resolves lying flat. Anaphylaxis usually brings respiratory, circulatory or skin features within minutes, but can occur without skin signs; if in doubt, give IM adrenaline.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "21cf8a4041437f15d3edc45af236aac825ba5ae0107fd5bd309135a8a1d0e685"
+      "contentHash": "c6087e658207b9bb342c8627a28fc43b943b17f8fc665bb8cd3ad2471ee32899"
     }
   }
 }

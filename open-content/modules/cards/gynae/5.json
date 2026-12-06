@@ -5,6 +5,36 @@
   "attribution": "MD3 contributors",
   "cards": [
     {
+      "id": "cohort:gynae:c-50437ff76a6b:v1",
+      "origin": "mdx:05bea9244a838401eab2b96501c2eeb8",
+      "discipline": "gynae",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A woman with known endometriosis asks her GP about additional ovarian cancer screening and has no other risk factors or concerning symptoms. It is not offered, because no ovarian cancer screening test has been shown to reduce [___].",
+      "back": "mortality",
+      "context": "Endometriosis carries a small absolute increase in ovarian cancer risk compared with the general population.\n\nAdditional screening for ovarian cancer is not recommended; persistent new symptoms are investigated instead.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:gynae:c-516ed0da34c5:v1",
+      "origin": "mdx:b1acef2b3e481b9916d15412dad0bfec",
+      "discipline": "gynae",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In Australian heavy menstrual bleeding guidance, age over [___] increases suspicion of endometrial cancer; sampling depends on the full risk assessment.",
+      "back": "45",
+      "context": "Consider endometrial sampling for increased malignancy risk, persistent intermenstrual bleeding or failed treatment. Age, obesity, chronic anovulation and tamoxifen contribute to risk; age alone is not a universal rule.\n\nPostmenopausal bleeding always needs assessment; sample if the endometrium is over 4 mm or bleeding persists.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:gynae:c-5463aa3c9a6b:v1",
       "origin": "mdx:17899c6c520e2f552e1f26f21d5551e0",
       "discipline": "gynae",

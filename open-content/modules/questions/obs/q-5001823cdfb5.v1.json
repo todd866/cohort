@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "Eight days after single-dose methotrexate for a 25-mm tubal ectopic pregnancy, a woman presents with increasing lower abdominal pain and new shoulder-tip pain. Her hCG fell from 1,400 IU/L on day 4 to 800 IU/L on day 7. She was told that abdominal pain is common after methotrexate. In the emergency department she is pale, with a pulse of 118/min, blood pressure of 94/60 mmHg and lower abdominal guarding.\n\nWhat should the ED doctor prioritise?",
+  "stem": "Eight days after a single dose of methotrexate for a 25 mm tubal ectopic pregnancy, a woman comes in with worsening lower abdominal pain and new shoulder-tip pain. Her hCG fell from 1400 IU/L on day 4 to 800 IU/L on day 7, and she was told that abdominal pain is common after methotrexate. She is pale, with a pulse of 112 beats/min. Blood pressure is 112/74 mmHg lying and 90/58 mmHg sitting, and the lower abdomen is guarded.\n\nWhat should the emergency doctor prioritise?",
   "options": [
     {
       "label": "A",
-      "text": "Analgesia and observation, as pain is common after methotrexate",
+      "text": "Analgesia and observation, because pain is expected after methotrexate",
       "isCorrect": false,
-      "explanation": "Pain after methotrexate is common but should not be attributed to it when there is tachycardia, hypotension, guarding and shoulder-tip pain."
+      "explanation": "Expected pain after methotrexate is not guarded abdomen, shoulder-tip pain and a postural drop. Those are rupture."
     },
     {
       "label": "B",
-      "text": "Formal pelvic ultrasound to confirm free fluid before referral",
+      "text": "A formal ultrasound to confirm free fluid before calling gynaecology",
       "isCorrect": false,
-      "explanation": "Ultrasound can show free fluid, but imaging must not delay gynaecology review and surgery in a shocked patient."
+      "explanation": "She is unstable. Imaging before surgical review delays the operation she needs."
     },
     {
       "label": "C",
-      "text": "Resuscitation and urgent gynaecology review for emergency surgery",
+      "text": "Resuscitation and gynaecology review for operative management",
       "isCorrect": true,
-      "explanation": "Tachycardia, hypotension, guarding and shoulder-tip pain indicate rupture with haemoperitoneum; resuscitate and arrange emergency surgery."
+      "explanation": "A falling hCG does not exclude rupture. Shoulder-tip pain, guarding and a postural blood-pressure drop need resuscitation and surgery."
     },
     {
       "label": "D",
-      "text": "Repeat hCG today, as a falling level makes rupture unlikely",
+      "text": "A repeat hCG today, because a falling level makes rupture unlikely",
       "isCorrect": false,
-      "explanation": "Rupture can occur while hCG is falling after methotrexate; the trend does not outweigh haemodynamic instability."
+      "explanation": "The trend in hCG does not make rupture unlikely once she has peritoneal signs and shock."
     },
     {
       "label": "E",
-      "text": "IV fluids and a CT abdomen to look for another surgical cause",
+      "text": "Intravenous fluid and a CT abdomen to look for another surgical cause",
       "isCorrect": false,
-      "explanation": "CT delays definitive care, and the history already points to ectopic rupture as the cause."
+      "explanation": "CT looks for a different diagnosis and delays gynaecology. The source is the known ectopic."
+    },
+    {
+      "label": "F",
+      "text": "Immediate laparotomy and hysterectomy, before blood is available",
+      "isCorrect": false,
+      "explanation": "The operation for a ruptured tubal ectopic is not a hysterectomy, and it does not start before resuscitation and blood."
     }
   ],
-  "context": "Ectopic rupture remains possible during a falling hCG trajectory after methotrexate.",
+  "context": "Rupture can still occur while hCG is falling after methotrexate. Instability or signs of rupture are managed with resuscitation and surgery.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8b281eb5dc96d1703e2af52a73dc03a9411a82fff2e45592e52e7470867da6a6"
+      "contentHash": "ddf1642f5d02f57aff898e7469795d3f3da0319a2e28409f755bd37ae8c17ebc"
     }
   }
 }

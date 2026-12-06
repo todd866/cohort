@@ -4,6 +4,7 @@ import { CHAT_SHORTCUT, TALK_SHORTCUT } from '@/lib/review/ai-shortcuts';
 import { useEffect, useRef, type KeyboardEvent, type RefObject } from 'react';
 import { PadGlyph, PadGlyphRow } from '@/components/shared/PadGlyph';
 import { padGlyphsForShortcutKeys } from '@/components/shared/review-gamepad';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 export type ReviewShortcutContext =
   | 'card-reveal'
@@ -104,6 +105,8 @@ export function ReviewKeyboardHelp({
     ...(ai?.chat ? [{ keys: CHAT_SHORTCUT, label: 'AI chat' }] : []),
   ];
 
+  useDismissLayer(open, onClose);
+
   useEffect(() => {
     if (open) {
       previousFocusRef.current = returnFocusRef?.current ?? document.activeElement as HTMLElement | null;
@@ -119,8 +122,9 @@ export function ReviewKeyboardHelp({
   const trap = (event: KeyboardEvent<HTMLDivElement>) => {
     const isToggleShortcut = (!event.metaKey && !event.ctrlKey && !event.altKey && event.key === '?')
       || ((event.metaKey || event.ctrlKey) && !event.altKey && event.key === '/');
-    if (event.key === 'Escape' || isToggleShortcut) {
+    if (isToggleShortcut) {
       event.preventDefault();
+      event.stopPropagation();
       onClose();
       return;
     }
@@ -135,7 +139,7 @@ export function ReviewKeyboardHelp({
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[var(--md-scrim)]/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Review shortcuts" tabIndex={-1} onKeyDown={trap} className="max-h-[calc(100dvh-2rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-4 text-[var(--md-on-surface)] shadow-xl">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Review shortcuts" data-review-overlay="open" tabIndex={-1} onKeyDown={trap} className="max-h-[calc(100dvh-2rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-4 text-[var(--md-on-surface)] shadow-xl">
         <div className="mb-2 flex items-center justify-between gap-4">
           <h2 className="text-base font-semibold">Review shortcuts</h2>
           <button ref={closeRef} type="button" onClick={onClose} className="min-h-11 min-w-11 rounded-md px-2 text-sm underline underline-offset-2">Close</button>

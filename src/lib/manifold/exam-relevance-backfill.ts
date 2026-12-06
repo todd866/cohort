@@ -37,6 +37,8 @@ export interface ExamRelevanceKindSummary {
 
 export interface ExamRelevanceBackfillSummary {
   ok: boolean;
+  /** Why nothing could be scored. Set only when the run could not do its job. */
+  reason?: 'no-calibration-sources' | 'no-routed-rotations';
   dryRun: boolean;
   sourceCount: number;
   sourceKeys: string[];
@@ -354,6 +356,10 @@ export async function backfillExamRelevanceBatch(
   };
 
   if (sources.length === 0 || (rotations?.length === 0)) {
+    // Scoring nothing is a failure, not a quiet success: a deployment without
+    // CALIBRATION_PATH answered 200 nightly while new items never got a score.
+    summary.ok = false;
+    summary.reason = sources.length === 0 ? 'no-calibration-sources' : 'no-routed-rotations';
     summary.durationMs = Date.now() - startedAt;
     return summary;
   }

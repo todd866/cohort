@@ -9,7 +9,7 @@
   ],
   "questionType": "investigation",
   "difficulty": "hard",
-  "stem": "A 45-year-old sees her GP about regular but very heavy periods over the past year, flooding on the first two days. She feels tired and has occasional hot flushes. A full blood count three months ago, taken when she first mentioned tiredness, was normal. Pregnancy has been excluded, there is no intermenstrual or postcoital bleeding, no history of easy bruising or bleeding and no thyroid symptoms, and pelvic examination is normal. She asks whether blood tests are needed again so soon.\n\nWhich blood tests should the GP arrange?",
+  "stem": "A 45-year-old sees her GP about regular but very heavy periods over the past year, flooding on the first two days, and reports tiredness and occasional hot flushes. A full blood count three months ago, taken when she first mentioned tiredness, was normal. Pregnancy has been excluded, there is no intermenstrual or postcoital bleeding, no history of easy bruising or bleeding and no thyroid symptoms, and pelvic examination is normal. She asks whether blood tests are needed again so soon.\n\nWhich blood tests should the GP arrange?",
   "options": [
     {
       "label": "A",
@@ -19,7 +19,7 @@
     },
     {
       "label": "B",
-      "text": "FSH and oestradiol, to show the bleeding is from perimenopause",
+      "text": "FSH and estradiol, to show the bleeding is from perimenopause",
       "isCorrect": false,
       "explanation": "Hormone levels fluctuate in the perimenopause and neither measure the consequence of heavy bleeding nor change the initial plan."
     },
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "bc56baba66668380bd26128bff649a3acbc96b4f4db366fcdde4d2e3377f4df8"
+      "contentHash": "75f5258db7c1bb9df9f2c66186c19ab6f8280e2c26974c8f0c3bd80b4c991d68"
     }
   }
 }

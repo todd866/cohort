@@ -757,7 +757,9 @@ describe('UnifiedReview Cohort onboarding', () => {
 
     expect(screen.queryByRole('link', { name: /Plan a study session/ })).toBeNull();
     expect(screen.queryByRole('link', { name: /How it[’']s built/ })).toBeNull();
-    await screen.findByRole('switch', { name: 'Blur images' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Review options' }));
+    expect(screen.getByRole('switch', { name: 'Blur images' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Review options' }));
     for (const stem of ['Hook one', 'Hook two']) {
       await screen.findByText(stem);
       await userEvent.click(screen.getByRole('button', { name: new RegExp(`${stem} option A`) }));
@@ -1212,6 +1214,7 @@ describe('UnifiedReview Cohort onboarding', () => {
     );
 
     await screen.findByText('Discovery turn');
+    await userEvent.click(screen.getByRole('button', { name: 'Review options' }));
     await userEvent.click(screen.getByRole('button', { name: /search the deck/i }));
     await userEvent.type(screen.getByRole('searchbox'), 'electrocardiogram');
     await userEvent.click(screen.getByRole('button', { name: /learn ecg basics/i }));

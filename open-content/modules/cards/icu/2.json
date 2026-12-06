@@ -20,6 +20,21 @@
       "reference": null
     },
     {
+      "id": "cohort:icu:c-2135d57de444:v1",
+      "origin": "mdx:d88af0feec82561aedc15295a6bc5384",
+      "discipline": "icu",
+      "cardType": "cloze",
+      "sourceComponent": "Danger",
+      "front": "In sepsis with infection-related organ dysfunction, appropriate IV antibiotics should begin within the first [___] of recognition, and sooner if shock is present.",
+      "back": "hour",
+      "context": "Start appropriate antimicrobials within 60 minutes of recognising infection-related organ dysfunction, and as soon as possible when shock is present. Obtain cultures first only if this does not delay treatment.\n\nGive IV crystalloid for shock or hypoperfusion, with frequent reassessment of perfusion and fluid tolerance. A sepsis label alone does not mean every patient needs a fluid bolus.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:icu:c-2189fd1aa126:v1",
       "origin": "mdx:c5bb8231755fbda1538c4794b94bf26c:blank-1",
       "discipline": "icu",
@@ -104,21 +119,6 @@
       "back": "blood-brain barrier",
       "context": "This neuroinflammatory cascade causes delirium and explains why confusion often precedes fever in sepsis.",
       "complexity": 1,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
-      "reference": null
-    },
-    {
-      "id": "cohort:icu:c-26185d23719e:v1",
-      "origin": "mdx:6a7e739beeb8412708d83a0741bdd6e7",
-      "discipline": "icu",
-      "cardType": "cloze",
-      "sourceComponent": "Danger",
-      "front": "Na channel blockade: treat with sodium bicarbonate to target pH [___].",
-      "back": "7.5-7.55",
-      "context": "Wide QRS indicates severe sodium channel blockade with arrhythmia risk. Alkalinisation with bicarb increases protein binding and reduces free drug, reversing cardiac toxicity.\n\nDon't wait for arrhythmia to start treatment.",
-      "complexity": 2,
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
@@ -347,21 +347,6 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
-      "reference": null
-    },
-    {
-      "id": "cohort:icu:c-2d63e3f3b8ab:v1",
-      "origin": "mdx:0f755afe30d98648559eb513d7baa6be:blank-1",
-      "discipline": "icu",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "The default maintenance fluid is 4% glucose with [___]% NaCl — provides ~31 mmol/L Na, matching ~3 mmol per 100 mL water.",
-      "back": "0.18",
-      "context": "4% glucose + 0.18% NaCl ('1/5 normal saline') is the historic adult maintenance fluid because it delivers ~31 mmol/L Na (matching Holliday-Segar requirements) plus glucose to spare protein catabolism.\n\nIts use has narrowed: in paediatrics and post-surgical adults (high ADH), hypotonic fluids cause hyponatraemic encephalopathy.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:icu:g-49e0935ef24f",
-      "variantIndex": 1,
       "reference": null
     },
     {

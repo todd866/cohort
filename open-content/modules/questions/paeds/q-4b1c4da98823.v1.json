@@ -9,40 +9,46 @@
   ],
   "questionType": "investigation",
   "difficulty": "hard",
-  "stem": "On the postnatal ward, a term baby is noticed to be jaundiced at 16 hours of age. He is feeding well and is alert. The mother is group O, RhD positive, with a negative antibody screen. A transcutaneous bilirubin meter is available on the ward, and the resident suggests using it and repeating the visual check at 24 hours.\n\nWhat should the paediatric registrar arrange?",
+  "stem": "On the postnatal ward, a term baby is noticed to be jaundiced at 16 hours of age. He is feeding well and is alert, and his observations are normal. His mother is group O and RhD positive, and her antibody screen in pregnancy was negative. A transcutaneous bilirubin meter is available on the ward.\n\nWhat should the paediatric registrar arrange?",
   "options": [
     {
       "label": "A",
-      "text": "A transcutaneous reading now, sending a serum level if it reads high",
+      "text": "Transcutaneous bilirubin now, and a serum level only if that reading is high",
       "isCorrect": false,
-      "explanation": "Transcutaneous meters are used as a screen from 24 hours of age; jaundice before 24 hours needs a serum bilirubin."
+      "explanation": "Under 24 hours, transcutaneous bilirubin is not the measurement to use. A serum bilirubin is required."
     },
     {
       "label": "B",
-      "text": "Serum bilirubin with a blood count, blood group and antiglobulin test",
+      "text": "Serum bilirubin, blood count, blood group and direct antiglobulin test",
       "isCorrect": true,
-      "explanation": "Jaundice in the first 24 hours is pathological until proven otherwise. Measure serum bilirubin and look for haemolysis with a blood count, the baby's blood group and a direct antiglobulin test; ABO incompatibility is possible with a group O mother."
+      "explanation": "Jaundice before 24 hours needs a serum bilirubin and a haemolysis check: blood count, blood group and direct antiglobulin test."
     },
     {
       "label": "C",
-      "text": "A repeat visual check at 24 hours, as he is feeding and alert",
+      "text": "A repeat visual check when he is 24 hours old",
       "isCorrect": false,
-      "explanation": "Visual assessment cannot quantify bilirubin, and waiting risks missing a rapidly rising level from haemolysis."
+      "explanation": "Waiting for a later visual check misses early pathological jaundice. The level is needed now."
     },
     {
       "label": "D",
-      "text": "Phototherapy now without a level, as early jaundice needs treatment",
+      "text": "Phototherapy now, and a serum bilirubin in the morning",
       "isCorrect": false,
-      "explanation": "Treatment depends on the measured level plotted on a chart for age and gestation, so phototherapy is not started blind."
+      "explanation": "Treatment is not started from the clock time alone. Measure the serum bilirubin first."
     },
     {
       "label": "E",
-      "text": "A conjugated bilirubin, as early jaundice suggests liver disease",
+      "text": "A conjugated bilirubin on its own",
       "isCorrect": false,
-      "explanation": "Early jaundice is usually unconjugated, often from haemolysis; the conjugated fraction is the question in prolonged jaundice."
+      "explanation": "A conjugated fraction is part of the work-up when jaundice is prolonged or the baby is unwell. It does not replace the early haemolysis tests."
+    },
+    {
+      "label": "F",
+      "text": "Serum bilirubin alone, with haemolysis tests only if it crosses the treatment line",
+      "isCorrect": false,
+      "explanation": "The haemolysis tests are part of the first sample under 24 hours, not a second round after the bilirubin is plotted."
     }
   ],
-  "context": "Jaundice before 24 hours needs a serum bilirubin and tests for haemolysis (blood count, blood group, direct antiglobulin test), not a transcutaneous reading or a later visual check.",
+  "context": "Jaundice before 24 hours needs a serum bilirubin and tests for haemolysis, not a transcutaneous reading or a later visual check.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "4ad80ab12f5b0081afb17ebc8797a9bf562f879d9759925f7dee06b76595c693"
+      "contentHash": "247a3a8dc1a5a03351da8140b2c43eb3520d456587cf93a1f1bd5f532d39d049"
     }
   }
 }

@@ -9,7 +9,7 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "medium",
-  "stem": "A 4-month-old boy, born at term, has had a runny nose for 2 days and since yesterday a cough and fast breathing. His older sister has a cold. He is taking about two-thirds of his usual feeds.\n\n| Measurement | Value |\n| --- | --- |\n| Temperature | 37.8 °C |\n| Respiratory rate | 56/min with mild subcostal recession |\n| Oxygen saturation | 95% in room air |\n\nThere are widespread fine inspiratory crackles and scattered expiratory wheeze over both lungs.\n\nWhich is the most likely diagnosis?",
+  "stem": "A 4-month-old term boy has had a runny nose for 2 days and, since yesterday, a cough and fast breathing. His older sister has a cold, and he is taking about two-thirds of his usual feeds. There are widespread fine inspiratory crackles and scattered expiratory wheeze over both lungs.\n\n| Measurement | Value |\n|---|---|\n| Temperature | 37.8 °C |\n| Respiratory rate | 56/min with mild subcostal recession |\n| Oxygen saturation | 95% in room air |\n\nWhich is the most likely diagnosis?",
   "options": [
     {
       "label": "A",
@@ -33,7 +33,7 @@
       "label": "D",
       "text": "Acute viral bronchiolitis",
       "isCorrect": true,
-      "explanation": "Correct. Coryza, then cough, tachypnoea, recession and widespread crackles or wheeze in a young infant is bronchiolitis. It is a clinical diagnosis: no swab, X-ray or blood test is needed."
+      "explanation": "Coryza, then cough, tachypnoea, recession and widespread crackles or wheeze in a young infant is bronchiolitis. It is a clinical diagnosis: no swab, X-ray or blood test is needed."
     },
     {
       "label": "E",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "1e8054a7c7d3c36b4488846093bf55aa8ca9085071193c56fe7e9fe7f46a478b"
+      "contentHash": "336ae07a5c856dec5637baacfd08de5a514a0eae19fcb252121f458dbf7f67ef"
     }
   }
 }

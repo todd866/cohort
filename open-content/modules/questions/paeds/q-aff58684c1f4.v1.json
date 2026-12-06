@@ -10,34 +10,34 @@
   ],
   "questionType": "next-step",
   "difficulty": "easy",
-  "stem": "Which investigation is routinely indicated in an 8-month-old with typical bronchiolitis and SpO₂ of 95%?",
+  "stem": "An 8-month-old previously healthy term girl presents to the emergency department with three days of coryza, cough, bilateral expiratory wheeze, and fine bibasal crackles. She has mild subcostal recession, is feeding at 75% of normal volume, and maintains SpO₂ 95% on room air, fitting typical mild-to-moderate viral bronchiolitis. A medical student asks which baseline diagnostic tests to order.\n\nWhich investigation is routinely indicated in typical mild-to-moderate bronchiolitis?",
   "options": [
     {
       "label": "A",
-      "text": "Blood gas analysis",
+      "text": "Capillary or venous blood gas analysis",
       "isCorrect": false,
-      "explanation": "Blood gas is unnecessary in mild-moderate bronchiolitis with adequate saturations."
+      "explanation": "Blood gas sampling is painful and reserved for severe respiratory fatigue or impending respiratory failure."
     },
     {
       "label": "B",
-      "text": "Nasopharyngeal swab for RSV",
+      "text": "Nasopharyngeal swab PCR for respiratory viruses",
       "isCorrect": false,
-      "explanation": "NPA for RSV may be useful for cohorting in hospital but does not change management of typical bronchiolitis. Not routinely indicated."
+      "explanation": "Viral PCR does not alter outpatient or routine supportive bronchiolitis care and is not routinely indicated."
     },
     {
       "label": "C",
-      "text": "None - clinical diagnosis",
+      "text": "No routine investigations required",
       "isCorrect": true,
-      "explanation": "Correct — bronchiolitis is a clinical diagnosis. Typical bronchiolitis needs no routine investigations. Investigations add cost, discomfort, and risk of false positives leading to unnecessary treatment."
+      "explanation": "Typical bronchiolitis is a clinical diagnosis requiring no routine blood tests, viral swabs or chest radiographs."
     },
     {
       "label": "D",
-      "text": "Chest X-ray",
+      "text": "Frontal chest radiograph",
       "isCorrect": false,
-      "explanation": "CXR is not indicated in typical bronchiolitis — it does not change management and may lead to unnecessary antibiotics if atelectasis is misinterpreted as pneumonia."
+      "explanation": "Routine chest X-rays show non-specific hyperinflation or atelectasis that frequently trigger unnecessary antibiotic prescriptions."
     }
   ],
-  "context": "Bronchiolitis is a clinical diagnosis based on the prodrome (coryza, low-grade fever) followed by cough, wheeze, and fine crackles in an infant, generally under 12 months, in winter.\n\nCXR is reserved for atypical features (focal findings, persistent fever, asymmetric examination); routine CXR shows non-specific hyperinflation and patchy atelectasis that prompt unnecessary antibiotics.",
+  "context": "Typical bronchiolitis is a clinical diagnosis in infants under 12 months with coryza followed by cough, wheeze and fine crackles, so no routine swabs, bloods or X-rays are indicated.\n\nReserve chest radiographs for atypical focal signs, severe deterioration or diagnostic uncertainty.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -53,7 +53,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "fc86e0f0c65db6b8b83381aa9f620fb4fd9ab7fd2a7217cd7207f1e683f8716f"
+      "contentHash": "9dac27a6d696911631b60d450515d22bad906bc17cbd90f026fa115d03508e23"
     }
   }
 }

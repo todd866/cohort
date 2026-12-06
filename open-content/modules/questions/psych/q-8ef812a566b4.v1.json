@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A psychiatrist sees a patient who is well on an oral antipsychotic and reliably takes it. She finds storing daily tablets in shared accommodation intrusive and asks whether there is an alternative. She is willing to attend a clinic regularly if needed.\n\nHow should the psychiatrist respond?",
+  "stem": "A psychiatrist reviews a woman whose schizophrenia is stable on an oral antipsychotic that she tolerates well. She has not missed doses but dislikes storing tablets in shared accommodation and asks about injections. A suitable long-acting formulation is available, and she can attend the injection clinic. She is concerned that choosing an injection would mean she could not later reconsider treatment.\n\nWhat is the most appropriate response?",
   "options": [
     {
       "label": "A",
-      "text": "Recommend a tablet organiser before discussing injectable treatment",
+      "text": "Continue tablets with private storage, reserving injections for missed doses",
       "isCorrect": false,
-      "explanation": "A tablet organiser supports adherence, but her adherence is already reliable. It still leaves daily tablets to store in shared accommodation, which is the problem she wants solved."
+      "explanation": "Storage arrangements can be discussed, but reliable adherence does not exclude an injectable when an informed patient prefers it."
     },
     {
       "label": "B",
-      "text": "Keep oral treatment, as she has missed no doses",
-      "isCorrect": false,
-      "explanation": "Long-acting treatment is not reserved for people who miss tablets. Her difficulty storing tablets in shared accommodation is a legitimate reason to discuss it."
+      "text": "Offer an injectable after discussing benefits, duration of action and her preferences",
+      "isCorrect": true,
+      "explanation": "Preference can justify discussing a suitable injectable; include the practical commitment and slower reversibility in shared decision-making."
     },
     {
       "label": "C",
-      "text": "Discuss long-acting injectable options and their trade-offs",
-      "isCorrect": true,
-      "explanation": "Compare benefits, adverse effects, clinic arrangements and the product-specific initiation plan through shared decision-making. Reliable oral adherence does not remove this option."
+      "text": "Recommend an injectable because it can be stopped as quickly as the oral treatment",
+      "isCorrect": false,
+      "explanation": "Long-acting preparations persist after administration; claiming that they can be reversed as rapidly as tablets misinforms consent."
     },
     {
       "label": "D",
-      "text": "Reserve injectable treatment for patients who have missed doses",
+      "text": "Reduce the oral dosing frequency so she needs to store fewer tablets each week",
       "isCorrect": false,
-      "explanation": "Non-adherence is one indication, not a prerequisite. Her problem storing tablets, and her willingness to attend a clinic, are enough to discuss a long-acting formulation now."
+      "explanation": "Arbitrarily reducing prescribed dosing frequency risks inadequate exposure and does not solve the preference question safely."
     },
     {
       "label": "E",
-      "text": "Defer injectable treatment until a relapse shows that it is needed",
+      "text": "Arrange a further oral antipsychotic trial before considering an injectable formulation",
       "isCorrect": false,
-      "explanation": "Relapse is not a prerequisite for long-acting treatment. Her problem storing tablets justifies discussing a long-acting formulation while she is well."
+      "explanation": "There is no requirement to fail another oral medicine before choosing a suitable long-acting formulation of a tolerated treatment."
     }
   ],
-  "context": "An informed preference can justify discussing a long-acting antipsychotic even when oral adherence is good.",
+  "context": "A long-acting antipsychotic can be chosen by preference, with informed discussion of duration and practical trade-offs.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "88145a3464df9de583975361593c657e4cb5dfd3b2740d789d31c034ac03ebd6"
+      "contentHash": "faad5fbd973b31a6c222d6ffd33c2c3133d90e2af647e1d4595153ab838f41a5"
     }
   }
 }

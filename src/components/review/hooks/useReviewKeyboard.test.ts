@@ -4,6 +4,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { useReviewKeyboard } from './useReviewKeyboard';
+import { pushDismissLayer } from '@/components/shared/reviewDismissStack';
 import type { ReviewItem } from './types';
 
 // ---------------------------------------------------------------------------
@@ -870,6 +871,400 @@ describe('useReviewKeyboard', () => {
       renderKeyboard({ handleOpenShortcuts, disabled: true });
       window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', metaKey: true, bubbles: true }));
       expect(handleOpenShortcuts).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  // ---- Shift+Enter never acts as Enter ----
+
+  describe('Shift+Enter guard', () => {
+    it('does not reveal an unrevealed card on Shift+Enter', () => {
+      const { handleReveal } = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: false });
+      pressKey('Enter', null, true);
+      expect(handleReveal).not.toHaveBeenCalled();
+    });
+
+    it('does not grade or continue a revealed card on Shift+Enter', () => {
+      const { handleCardGrade, handleCardContinue } = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: true });
+      pressKey('Enter', null, true);
+      expect(handleCardGrade).not.toHaveBeenCalled();
+      expect(handleCardContinue).not.toHaveBeenCalled();
+    });
+
+    it('does not skip an unanswered MCQ on Shift+Enter', () => {
+      const { handleMcqSkip } = renderKeyboard({ currentItem: makeQuestion(4), mcqResult: null });
+      pressKey('Enter', null, true);
+      expect(handleMcqSkip).not.toHaveBeenCalled();
+    });
+
+    it('does not advance an answered MCQ on Shift+Enter', () => {
+      const { handleNext } = renderKeyboard({
+        currentItem: makeQuestion(4),
+        mcqResult: { isCorrect: true, correctOption: 'A' },
+      });
+      pressKey('Enter', null, true);
+      expect(handleNext).not.toHaveBeenCalled();
+    });
+
+    it('does not continue a video on Shift+Enter', () => {
+      const { handleVideoContinue } = renderKeyboard({
+        currentItem: { type: 'video', id: 'v1', rotation: 'critical-care', videoTitle: 'Video title' },
+      });
+      pressKey('Enter', null, true);
+      expect(handleVideoContinue).not.toHaveBeenCalled();
+    });
+  });
+
+  // ---- Overlay isolation: every review overlay x key family ----
+
+  describe('overlay isolation', () => {
+    interface MountedOverlay {
+      target: HTMLElement | null;
+      cleanup: () => void;
+    }
+
+    const OVERLAYS: readonly { name: string; mount: () => MountedOverlay }[] = [
+      {
+        name: 'more options menu',
+        mount: () => {
+          const panel = document.createElement('div');
+          panel.id = 'review-mobile-options';
+          panel.setAttribute('role', 'dialog');
+          panel.setAttribute('aria-label', 'Review options');
+          panel.setAttribute('data-review-overlay', 'open');
+          panel.tabIndex = -1;
+          document.body.appendChild(panel);
+          panel.focus();
+          return { target: panel, cleanup: () => panel.remove() };
+        },
+      },
+      {
+        name: 'progress drawer/sheet',
+        mount: () => {
+          const sheet = document.createElement('div');
+          sheet.id = 'review-progress-sheet';
+          sheet.setAttribute('role', 'dialog');
+          sheet.setAttribute('aria-label', 'Study progress');
+          sheet.setAttribute('data-review-overlay', 'open');
+          sheet.tabIndex = -1;
+          document.body.appendChild(sheet);
+          sheet.focus();
+          return { target: sheet, cleanup: () => sheet.remove() };
+        },
+      },
+      {
+        name: 'TLA decode tooltip',
+        mount: () => {
+          const tip = document.createElement('span');
+          tip.setAttribute('role', 'tooltip');
+          tip.setAttribute('data-review-overlay', 'open');
+          tip.className = 'term-tooltip-bubble';
+          tip.textContent = 'diabetic ketoacidosis';
+          document.body.appendChild(tip);
+          return { target: document.body, cleanup: () => tip.remove() };
+        },
+      },
+      {
+        name: 'connection popover',
+        mount: () => {
+          const pop = document.createElement('span');
+          pop.setAttribute('role', 'dialog');
+          pop.setAttribute('aria-label', 'Connection');
+          pop.setAttribute('data-review-overlay', 'open');
+          document.body.appendChild(pop);
+          return { target: document.body, cleanup: () => pop.remove() };
+        },
+      },
+      {
+        name: 'chat drawer when focused',
+        mount: () => {
+          const wrapper = document.createElement('div');
+          wrapper.setAttribute('data-ai-chat', '');
+          wrapper.setAttribute('data-ai-chat-docked', '');
+          const section = document.createElement('section');
+          section.setAttribute('role', 'dialog');
+          section.setAttribute('aria-label', 'AI');
+          const msg = document.createElement('p');
+          msg.tabIndex = -1;
+          msg.textContent = 'AI reply';
+          section.appendChild(msg);
+          wrapper.appendChild(section);
+          document.body.appendChild(wrapper);
+          msg.focus();
+          return { target: msg, cleanup: () => wrapper.remove() };
+        },
+      },
+      {
+        name: 'keycap cheatsheet',
+        mount: () => {
+          const dialog = document.createElement('div');
+          dialog.setAttribute('role', 'dialog');
+          dialog.setAttribute('aria-modal', 'true');
+          dialog.setAttribute('aria-label', 'Review shortcuts');
+          dialog.tabIndex = -1;
+          document.body.appendChild(dialog);
+          dialog.focus();
+          return { target: dialog, cleanup: () => dialog.remove() };
+        },
+      },
+    ];
+
+    describe.each(OVERLAYS)('while $name is open', ({ mount }) => {
+      it('blocks reveal and skip keys (Space, Enter, a, s)', () => {
+        const overlay = mount();
+        try {
+          const unrevealed = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: false });
+          for (const key of [' ', 'Enter', 'a', 'A']) pressKey(key, overlay.target);
+          expect(unrevealed.handleReveal).not.toHaveBeenCalled();
+          expect(unrevealed.handleRevealAll).not.toHaveBeenCalled();
+          unrevealed.result.unmount();
+
+          const revealed = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: true });
+          for (const key of [' ', 'Enter', 's', 'S']) pressKey(key, overlay.target);
+          expect(revealed.handleCardGrade).not.toHaveBeenCalled();
+          expect(revealed.handleCardContinue).not.toHaveBeenCalled();
+          revealed.result.unmount();
+
+          const mcq = renderKeyboard({ currentItem: makeQuestion(4), mcqResult: null });
+          for (const key of [' ', 'Enter']) pressKey(key, overlay.target);
+          expect(mcq.handleMcqSkip).not.toHaveBeenCalled();
+          mcq.result.unmount();
+        } finally {
+          overlay.cleanup();
+        }
+      });
+
+      it('blocks Shift+Enter across card, MCQ, and video states', () => {
+        const overlay = mount();
+        try {
+          const card = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: false });
+          pressKey('Enter', overlay.target, true);
+          expect(card.handleReveal).not.toHaveBeenCalled();
+          card.result.unmount();
+
+          const revealed = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: true });
+          pressKey('Enter', overlay.target, true);
+          expect(revealed.handleCardGrade).not.toHaveBeenCalled();
+          expect(revealed.handleCardContinue).not.toHaveBeenCalled();
+          revealed.result.unmount();
+
+          const mcq = renderKeyboard({ currentItem: makeQuestion(4), mcqResult: null });
+          pressKey('Enter', overlay.target, true);
+          expect(mcq.handleMcqSkip).not.toHaveBeenCalled();
+          mcq.result.unmount();
+        } finally {
+          overlay.cleanup();
+        }
+      });
+
+      it('blocks grade keys 1-4 and home-row twins without arming shortcutPressed', () => {
+        const overlay = mount();
+        try {
+          delete document.documentElement.dataset.shortcutPressed;
+          const card = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: true });
+          for (const key of ['1', '2', '3', '4', 'j', 'k', 'l', ';']) {
+            keyEvent('keydown', key, overlay.target);
+            expect(document.documentElement.dataset.shortcutPressed).toBeUndefined();
+            keyEvent('keyup', key, overlay.target);
+          }
+          expect(card.handleCardGrade).not.toHaveBeenCalled();
+          expect(card.handleCardContinue).not.toHaveBeenCalled();
+          card.result.unmount();
+
+          const mcq = renderKeyboard({
+            currentItem: makeQuestion(4),
+            mcqResult: { isCorrect: true, correctOption: 'A' },
+          });
+          for (const key of ['1', '2', '3', '4', 'j', 'k', 'l', ';']) pressKey(key, overlay.target);
+          expect(mcq.handleMcqGrade).not.toHaveBeenCalled();
+          mcq.result.unmount();
+        } finally {
+          overlay.cleanup();
+        }
+      });
+
+      it('blocks MCQ option keys 1-5 and home-row twins without arming shortcutPressed', () => {
+        const overlay = mount();
+        try {
+          delete document.documentElement.dataset.shortcutPressed;
+          const mcq = renderKeyboard({ currentItem: makeQuestion(5), mcqResult: null });
+          for (const key of ['1', '2', '3', '4', '5', 'j', 'k', 'l', ';', "'"]) {
+            keyEvent('keydown', key, overlay.target);
+            expect(document.documentElement.dataset.shortcutPressed).toBeUndefined();
+            keyEvent('keyup', key, overlay.target);
+          }
+          expect(mcq.handleSelectOption).not.toHaveBeenCalled();
+          mcq.result.unmount();
+        } finally {
+          overlay.cleanup();
+        }
+      });
+
+      it('blocks review meta, rewind, and shortcut-help keys (f, g, b, z, Shift+Z, arrows, ?, Cmd+/, Esc rewind)', () => {
+        const overlay = mount();
+        try {
+          const handleGoForward = vi.fn();
+          const handleRewindEscape = vi.fn();
+          const handleOpenShortcuts = vi.fn();
+          const h = renderKeyboard({
+            currentItem: makeCard(),
+            cardFullyRevealed: false,
+            canGoBack: true,
+            canGoForward: true,
+            handleGoForward,
+            handleRewindEscape,
+            handleOpenShortcuts,
+          });
+          for (const key of ['f', 'g', 'b', 'z', 'ArrowLeft', 'ArrowRight', '?', 'Escape']) {
+            pressKey(key, overlay.target);
+          }
+          pressKey('Z', overlay.target, true);
+          const metaSlash = new KeyboardEvent('keydown', { key: '/', metaKey: true, bubbles: true });
+          if (overlay.target) Object.defineProperty(metaSlash, 'target', { value: overlay.target });
+          window.dispatchEvent(metaSlash);
+
+          expect(h.setFlagMode).not.toHaveBeenCalled();
+          expect(h.handleContentRating).not.toHaveBeenCalled();
+          expect(h.handleOpenBrowser).not.toHaveBeenCalled();
+          expect(h.handleGoBack).not.toHaveBeenCalled();
+          expect(handleGoForward).not.toHaveBeenCalled();
+          expect(handleRewindEscape).not.toHaveBeenCalled();
+          expect(handleOpenShortcuts).not.toHaveBeenCalled();
+          h.result.unmount();
+        } finally {
+          overlay.cleanup();
+        }
+      });
+    });
+
+    it('still allows review keys when the AI chat drawer is hidden or docked and unfocused', () => {
+      const wrapper = document.createElement('div');
+      wrapper.setAttribute('data-ai-chat', '');
+      wrapper.setAttribute('data-ai-chat-docked', '');
+      const section = document.createElement('section');
+      section.setAttribute('role', 'dialog');
+      section.setAttribute('aria-label', 'AI');
+      wrapper.appendChild(section);
+      document.body.appendChild(wrapper);
+
+      const h = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: false });
+      pressKey(' ', document.body);
+      expect(h.handleReveal).toHaveBeenCalledTimes(1);
+
+      wrapper.hidden = true;
+      pressKey('a', document.body);
+      expect(h.handleRevealAll).toHaveBeenCalledTimes(1);
+
+      h.result.unmount();
+      wrapper.remove();
+    });
+
+    it('never blocks review keys for passive hover tooltips or non-rendered / hidden overlays', () => {
+      const h = renderKeyboard({ currentItem: makeCard(), cardFullyRevealed: true });
+
+      // 1. Passive hover tooltip (role="tooltip" without explicit data-review-overlay="open").
+      const hoverTip = document.createElement('span');
+      hoverTip.setAttribute('role', 'tooltip');
+      hoverTip.className = 'term-tooltip-bubble';
+      hoverTip.textContent = 'diabetic ketoacidosis';
+      document.body.appendChild(hoverTip);
+      pressKey('3', document.body);
+      expect(h.handleCardGrade).toHaveBeenCalledTimes(1);
+      hoverTip.remove();
+
+      // 2. Overlay nested inside a CSS `hidden` ancestor.
+      const cssHidden = document.createElement('div');
+      cssHidden.className = 'hidden';
+      const nestedDialog = document.createElement('div');
+      nestedDialog.setAttribute('role', 'dialog');
+      nestedDialog.setAttribute('data-review-overlay', 'open');
+      cssHidden.appendChild(nestedDialog);
+      document.body.appendChild(cssHidden);
+      pressKey('3', document.body);
+      expect(h.handleCardGrade).toHaveBeenCalledTimes(2);
+      cssHidden.remove();
+
+      // 3. Overlay inside a `display: none` ancestor.
+      const displayNone = document.createElement('div');
+      displayNone.style.display = 'none';
+      const innerModal = document.createElement('div');
+      innerModal.setAttribute('aria-modal', 'true');
+      displayNone.appendChild(innerModal);
+      document.body.appendChild(displayNone);
+      pressKey('3', document.body);
+      expect(h.handleCardGrade).toHaveBeenCalledTimes(3);
+      displayNone.remove();
+
+      // 4. Overlay inside a closed `<dialog>` ancestor.
+      const closedDialog = document.createElement('dialog');
+      const dialogChild = document.createElement('div');
+      dialogChild.setAttribute('data-review-overlay', 'open');
+      closedDialog.appendChild(dialogChild);
+      document.body.appendChild(closedDialog);
+      pressKey('3', document.body);
+      expect(h.handleCardGrade).toHaveBeenCalledTimes(4);
+      closedDialog.remove();
+
+      // 5. Overlay with no layout box when layout rects are present (real browser behavior).
+      const boxless = document.createElement('div');
+      boxless.setAttribute('data-review-overlay', 'open');
+      document.body.appendChild(boxless);
+      const docRects = vi.spyOn(document.documentElement, 'getClientRects').mockReturnValue(
+        [{ width: 1280, height: 800 }] as unknown as DOMRectList,
+      );
+      const boxRects = vi.spyOn(boxless, 'getClientRects').mockReturnValue([] as unknown as DOMRectList);
+      pressKey('3', document.body);
+      expect(h.handleCardGrade).toHaveBeenCalledTimes(5);
+      docRects.mockRestore();
+      boxRects.mockRestore();
+      boxless.remove();
+
+      h.result.unmount();
+    });
+
+    it('lets focused editable fields (input, textarea, open select, contenteditable) and [data-ai-chat] keep Escape, while a collapsed select dismisses', () => {
+      const dismiss = vi.fn();
+      const unregister = pushDismissLayer(dismiss);
+
+      const input = document.createElement('input');
+      const textarea = document.createElement('textarea');
+      const openSelect = document.createElement('select');
+      const origMatches = openSelect.matches.bind(openSelect);
+      openSelect.matches = (selector: string) => (selector === ':open' ? true : origMatches(selector));
+      const collapsedSelect = document.createElement('select');
+      const editable = document.createElement('div');
+      editable.setAttribute('contenteditable', '');
+      editable.tabIndex = 0;
+      const chat = document.createElement('div');
+      chat.setAttribute('data-ai-chat', '');
+      const chatBtn = document.createElement('button');
+      chat.appendChild(chatBtn);
+
+      const elements = [input, textarea, openSelect, collapsedSelect, editable, chat];
+      for (const el of elements) document.body.appendChild(el);
+
+      try {
+        for (const target of [input, textarea, openSelect, editable, chatBtn]) {
+          target.focus();
+          const received = vi.fn();
+          target.addEventListener('keydown', received);
+          const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+          target.dispatchEvent(event);
+          target.removeEventListener('keydown', received);
+
+          expect(received).toHaveBeenCalledTimes(1);
+          expect(event.defaultPrevented).toBe(false);
+          expect(dismiss).not.toHaveBeenCalled();
+        }
+
+        collapsedSelect.focus();
+        const collapsedEvent = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+        collapsedSelect.dispatchEvent(collapsedEvent);
+        expect(collapsedEvent.defaultPrevented).toBe(true);
+        expect(dismiss).toHaveBeenCalledTimes(1);
+      } finally {
+        unregister();
+        for (const el of elements) el.remove();
+      }
     });
   });
 });

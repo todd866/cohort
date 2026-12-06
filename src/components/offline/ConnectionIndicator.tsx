@@ -15,6 +15,7 @@ import {
   type IndicatorHostTier,
   type IndicatorKind,
 } from './connection-indicator-model';
+import { useDismissLayer } from '@/components/shared/reviewDismissStack';
 
 /** A radio dip shorter than this never shows anything (owner, 12 Oct 2026). */
 export const OFFLINE_SHOW_AFTER_MS = 8_000;
@@ -174,22 +175,22 @@ export function ConnectionIndicator({
     offlineMessage,
   });
   const visible = isTop && view !== null;
+  const canShowPopover = Boolean(visible && view && !(view.kind === 'live' && view.href));
+  if (open && !canShowPopover) setOpen(false);
+  const popoverOpen = open && canShowPopover;
+
+  useDismissLayer(popoverOpen, () => setOpen(false));
 
   useEffect(() => {
-    if (!open) return;
+    if (!popoverOpen) return;
     const onPointer = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
     document.addEventListener('pointerdown', onPointer);
-    document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('pointerdown', onPointer);
-      document.removeEventListener('keydown', onKey);
     };
-  }, [open]);
+  }, [popoverOpen]);
 
   if (!visible || !view) return null;
 
@@ -222,7 +223,7 @@ export function ConnectionIndicator({
         type="button"
         aria-label={view.label}
         title={view.label}
-        aria-expanded={open}
+        aria-expanded={popoverOpen}
         aria-haspopup="dialog"
         onClick={() => setOpen((value) => !value)}
         className={pill}
@@ -230,10 +231,11 @@ export function ConnectionIndicator({
         <Glyph kind={view.kind} />
         {view.count > 0 ? <span aria-hidden="true">{view.count}</span> : null}
       </button>
-      {open ? (
+      {popoverOpen ? (
         <span
           role="dialog"
           aria-label="Connection"
+          data-review-overlay="open"
           className={`absolute z-[60] w-[min(16rem,calc(100vw-1.5rem))] rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-3 text-left text-xs font-normal text-[var(--md-on-surface-variant)] shadow-xl ${POPOVER_PLACEMENT[placement]}`}
         >
           <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--md-on-surface)]">

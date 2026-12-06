@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A 64-year-old woman on a medical ward has a prolonged QT interval since starting a new antibiotic. She suddenly becomes unresponsive with no normal breathing and no palpable pulse. High-quality CPR is underway and pads are on. The monitor shows a broad-complex tachycardia at about 250/min whose QRS complexes twist in amplitude around the baseline. One team member suggests synchronised cardioversion because 'it is VT'; another suggests magnesium first.\n\nWhat should the ALS leader prioritise next?",
+  "stem": "A 64-year-old woman on a general medical ward has developed a prolonged QT interval after starting an antibiotic. She becomes unresponsive, has no normal breathing and has no palpable pulse. CPR is underway and the attached monitor shows a rapid broad-complex rhythm with QRS amplitude twisting around the baseline. This is her first arrest and a manual defibrillator is ready.\n\nWhich action should be prioritised?",
   "options": [
     {
       "label": "A",
-      "text": "IV magnesium before any shock is delivered",
+      "text": "Give IV magnesium, then reassess the rhythm before shocking",
       "isCorrect": false,
-      "explanation": "Magnesium is appropriate for torsades de pointes, but in a pulseless patient it is given after defibrillation, not instead of it or before it."
+      "explanation": "Magnesium treats torsades, but it must not delay defibrillation in a pulseless patient. Address the precipitant alongside the arrest algorithm."
     },
     {
       "label": "B",
-      "text": "Synchronised cardioversion to the R wave",
+      "text": "Synchronised cardioversion",
       "isCorrect": false,
-      "explanation": "Synchronisation is for tachycardias with a pulse. In pulseless polymorphic VT the defibrillator often cannot sense a consistent R wave, so the shock may be delayed or not delivered."
+      "explanation": "Polymorphic VT does not offer a reliable QRS complex for synchronisation. Pulseless polymorphic VT requires defibrillation."
     },
     {
       "label": "C",
-      "text": "Unsynchronised shock with a minimal pause",
+      "text": "Deliver an unsynchronised shock and resume CPR",
       "isCorrect": true,
-      "explanation": "Pulseless polymorphic VT is a shockable rhythm and is treated like VF: an unsynchronised shock with the shortest possible pause in compressions, then immediate resumption of CPR."
+      "explanation": "Pulseless polymorphic VT is a shockable arrest rhythm. Give an unsynchronised shock with a brief pause and then resume compressions."
     },
     {
       "label": "D",
-      "text": "IV amiodarone 300 mg before the first shock",
+      "text": "Deliver three stacked shocks before restarting compressions",
       "isCorrect": false,
-      "explanation": "Amiodarone is given after the third shock in refractory VF or pulseless VT, and it prolongs the QT interval further, which is undesirable here."
+      "explanation": "Routine ward arrests use a single-shock strategy followed by CPR. Stacked shocks are reserved for specific monitored circumstances, such as selected catheter-laboratory or early cardiac-surgery arrests."
     },
     {
       "label": "E",
-      "text": "IV adrenaline 1 mg before the first shock",
+      "text": "Give IV amiodarone before the first attempted shock",
       "isCorrect": false,
-      "explanation": "In shockable rhythms, adrenaline is given after the second shock, not before the first."
+      "explanation": "Antiarrhythmic therapy must not delay the first shock. Long-QT torsades also requires attention to magnesium and the QT-prolonging trigger."
     }
   ],
-  "context": "Pulseless VT, including polymorphic VT, is treated like VF with prompt unsynchronised defibrillation and minimal interruption to CPR; magnesium is an adjunct after the shock.",
+  "context": "Pulseless polymorphic VT requires defibrillation; torsades-specific drug treatment does not replace the first shock.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +54,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "erc-media-vedoa2ga-gl2025-05-als-e-052cd1"
+      "sourceId": "anzcor-life-support-guideline-11-2-protocols-for-adult-advanced-life-support-654039"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "341f5dad8835482ee817c8ee88ef404e6946b70dfedabde4dc2fd8a895b9278f"
+      "contentHash": "5b177edeb9db1ecbf74586fd1b102c1f4f9bf7d022f284a26f5cfc2675f4f72f"
     }
   }
 }

@@ -37,9 +37,9 @@
     },
     {
       "label": "E",
-      "text": "The rise excludes a failing pregnancy, leaving only location unknown",
+      "text": "The rise proves the pregnancy is viable, although location is still unknown",
       "isCorrect": false,
-      "explanation": "A rising level does not rule out a pregnancy that will fail, and it does not settle location."
+      "explanation": "A rise like this is reassuring but proves nothing: some ectopic pregnancies, and some pregnancies that later miscarry, rise this way too. hCG cannot show viability or location; only ultrasound can."
     }
   ],
   "context": "A rising hCG cannot show where a pregnancy is; location of a pregnancy of unknown location is established by ultrasound.",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "7a47ea3372c5a5510cb2521134eccef6892b71d1ad383a8c99acc19c950d8922"
+      "contentHash": "6df1d697229818181b642dcdd3548038f8e57ec0a45d446506602a47d032a8f7"
     }
   }
 }

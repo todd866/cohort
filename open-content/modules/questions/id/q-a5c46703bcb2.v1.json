@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A 13-year-old girl steps on a garden fork in a vegetable patch, sustaining a deep puncture wound to her heel contaminated with soil and manure. Her records show DTPa at 2, 4 and 6 months, 18 months and 4 years, but she was absent on the Year 7 school vaccination day. She has no immune problems. What tetanus prophylaxis is recommended?",
+  "stem": "A 14-year-old girl steps on a garden fork, sustaining a deep puncture wound to her heel contaminated with soil and manure. Her records show DTPa at 2, 4 and 6 months, 18 months and 4 years, and dTpa in the Year 7 school program 18 months ago. She has no immune problems, and the wound has been cleaned and dressed.\n\nWhat tetanus prophylaxis is recommended?",
   "options": [
     {
       "label": "A",
-      "text": "Tetanus immunoglobulin alone",
+      "text": "dTpa booster now; no immunoglobulin",
       "isCorrect": false,
-      "explanation": "Immunoglobulin gives passive cover when active immunity is doubtful. She has had 5 doses, so TIG is not needed, and TIG alone would miss the booster she is due."
+      "explanation": "A booster for a tetanus-prone wound is needed only if more than 5 years have passed since the last dose. Her last dose was 18 months ago."
     },
     {
       "label": "B",
       "text": "dTpa booster plus tetanus immunoglobulin",
       "isCorrect": false,
-      "explanation": "TIG is reserved for tetanus-prone wounds in people with fewer than 3 doses, an uncertain history or significant immunodeficiency. None of these applies to her."
+      "explanation": "Immunoglobulin is for tetanus-prone wounds in people with fewer than three doses, an uncertain history or significant immune deficiency. She is fully immunised."
     },
     {
       "label": "C",
       "text": "No tetanus vaccine or immunoglobulin",
-      "isCorrect": false,
-      "explanation": "This would be right if her last dose were under 5 years ago. Her last dose was at 4 years, about 9 years ago, so a tetanus-prone wound needs a booster."
+      "isCorrect": true,
+      "explanation": "With three or more doses and the last within 5 years, a tetanus-prone wound needs no vaccine and no immunoglobulin: only good wound care."
     },
     {
       "label": "D",
-      "text": "Three-dose primary vaccine course",
+      "text": "Tetanus immunoglobulin alone",
       "isCorrect": false,
-      "explanation": "She completed a primary course and boosters, so immunological memory is intact. One booster is enough; the course does not need restarting."
+      "explanation": "Immunoglobulin gives passive protection to people who are not immune; she is fully immunised and recently boosted."
     },
     {
       "label": "E",
-      "text": "Single dTpa booster, no immunoglobulin",
-      "isCorrect": true,
-      "explanation": "Correct. With 3 or more doses and the last over 5 years ago, a tetanus-prone wound needs a booster. From age 10, dTpa (or dT) is used; TIG is not required."
+      "text": "Three-dose primary vaccine course",
+      "isCorrect": false,
+      "explanation": "A primary course is for people who are unimmunised or incompletely immunised. She has six documented doses."
+    },
+    {
+      "label": "F",
+      "text": "dTpa booster only if the wound becomes infected",
+      "isCorrect": false,
+      "explanation": "Tetanus prophylaxis depends on the wound type and immunisation history, not on later infection."
     }
   ],
-  "context": "Tetanus-prone wound: with 3 or more prior doses, boost if the last dose was over 5 years ago; add TIG only for fewer than 3 doses, an uncertain history or immunodeficiency.",
+  "context": "For a tetanus-prone wound: three or more doses with the last within 5 years needs nothing; more than 5 years needs a booster; fewer than three or an uncertain history needs vaccine plus tetanus immunoglobulin.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +60,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "aih-ooster-dose-of-dt-or-dtpa-if-their-last-dose-was-more-than-5-years-ago-cb90c5"
+      "sourceId": "aih-contents-vaccine-preventable-diseases-tetanus-8bf281"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "8da09f925508c2984f53bf2005c9b6288f28c4168f1b083bdb01e586c1bec4be"
+      "contentHash": "adb202ff5c1d24435d5f9808e6cd4299bc0c2534db56da5537d24a03a9de3ddd"
     }
   }
 }

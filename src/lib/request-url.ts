@@ -38,7 +38,12 @@ function firstValue(value: string | null): string {
 export function publicRequestUrl(request: Pick<Request, 'url' | 'headers'>, env: HostEnv = process.env): URL {
   const resolved = headerRequestUrl(request);
   const pinned = pinnedHosts(env);
-  if (!pinned || pinned.has(resolved.hostname.toLowerCase())) return resolved;
+  if (!pinned) return resolved;
+  // A listed public host is only ever served over TLS, so its links are https
+  // whatever the proxy says (constraint pattern public_origin_auth).
+  if (pinned.has(resolved.hostname.toLowerCase())) {
+    return new URL(`https://${resolved.hostname.toLowerCase()}${resolved.pathname}${resolved.search}`);
+  }
   return new URL(`https://unlisted-host.invalid${resolved.pathname}${resolved.search}`);
 }
 

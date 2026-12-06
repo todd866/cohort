@@ -9,40 +9,40 @@
   ],
   "questionType": "knowledge",
   "difficulty": "hard",
-  "stem": "A man with schizophrenia is an involuntary patient under the NSW Mental Health Act. He holds a fixed belief that his neighbours are spying on him. He declines an elective knee replacement. With information presented clearly, he describes the operation, its benefits and risks and what may happen without it, and says he would rather live with the pain than face months of rehabilitation. His reasons do not involve his neighbours, and his choice is consistent across visits. His sister urges the team to proceed.\n\nWhich conclusion is most appropriate?",
+  "stem": "A man with schizophrenia is an involuntary mental health inpatient and declines an elective knee replacement. He still believes his neighbours watch his house, but can explain the operation, alternatives, likely benefits and serious risks in his own words. He accepts that declining may leave him with pain and limited walking, and weighs this against the rehabilitation he wants to avoid. His preference is consistent after supported discussion, although his sister says the decision is unwise.\n\nWhich interpretation best fits his capacity for this decision?",
   "options": [
     {
       "label": "A",
-      "text": "His involuntary status means the team decides about surgery",
+      "text": "Capacity remains uncertain because he disagrees with clinical advice",
       "isCorrect": false,
-      "explanation": "Involuntary status under the Mental Health Act authorises mental health treatment, not elective surgery. Consent to other treatment depends on his capacity for that decision."
+      "explanation": "A decision clinicians consider unwise does not itself show inability to understand, retain, use or weigh relevant information and communicate a choice."
     },
     {
       "label": "B",
-      "text": "His fixed delusion means he lacks capacity for medical decisions",
+      "text": "He lacks capacity because involuntary admission overrides consent to medical treatment",
       "isCorrect": false,
-      "explanation": "Capacity is decision-specific. A delusion that does not influence this decision does not remove his ability to refuse surgery."
+      "explanation": "Involuntary mental health status does not establish incapacity for a separate elective physical-health decision."
     },
     {
       "label": "C",
-      "text": "He has capacity for this decision, so his refusal should stand",
-      "isCorrect": true,
-      "explanation": "He understands, retains and weighs the relevant information and communicates a consistent choice uninfluenced by his delusion. He has capacity for this decision, so his refusal is valid."
+      "text": "His capacity depends on agreement between his treating psychiatrist and his sister",
+      "isCorrect": false,
+      "explanation": "Capacity concerns the patient’s decision-making abilities, not whether relatives or clinicians endorse the outcome."
     },
     {
       "label": "D",
-      "text": "His sister, as person responsible, can consent on his behalf",
+      "text": "Capacity can be established once the neighbour-related belief has fully resolved",
       "isCorrect": false,
-      "explanation": "A person responsible can consent only when the patient lacks capacity. He has capacity, so his sister’s view does not override his refusal."
+      "explanation": "Psychotic symptoms may coexist with capacity for decisions they do not impair; requiring complete remission is too broad."
     },
     {
       "label": "E",
-      "text": "Capacity is uncertain until the delusion has been treated",
-      "isCorrect": false,
-      "explanation": "Capacity is assessed now, for the decision at hand. Waiting for unrelated symptoms to resolve would ignore his demonstrated abilities."
+      "text": "His reasoning supports capacity to refuse this operation despite continuing psychosis",
+      "isCorrect": true,
+      "explanation": "He demonstrates the relevant abilities and the delusion is not stated to distort this decision; diagnosis or detention alone does not invalidate refusal."
     }
   ],
-  "context": "Assess capacity from the person’s abilities for the particular decision, not from diagnosis or agreement with advice.",
+  "context": "Capacity is decision-specific and depends on the decision-making process, not agreement with the clinician.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "3e3492be0321833d790efce5a1c55b880b42f1f8dedf820ad0bd8ace069647b6"
+      "contentHash": "c37f30f155aa0243237cfb35fb3de3f406b3ab482b1981d9d3a0c49aaf704965"
     }
   }
 }

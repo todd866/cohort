@@ -69,6 +69,21 @@
       }
     },
     {
+      "id": "cohort:psych:c-5a5fd375843c:v1",
+      "origin": "mdx:eb9640b85dae45d2cc8fd71ab7174ec9",
+      "discipline": "psych",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Patients with anxiety disorders usually retain [___] that their fear is excessive; its absence should prompt consideration of psychosis.",
+      "back": "insight",
+      "context": "Retained insight is the rule in anxiety disorders; if a patient genuinely believes their fear is reasonable and grounded in reality, consider psychosis or delusional disorder instead.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:psych:c-5c8f716e929a:v1",
       "origin": "mdx:d182e3cc137f3d623f0ffb6051206b83",
       "discipline": "psych",
@@ -92,6 +107,21 @@
       "front": "Key family systems concepts in child psychiatry include enmeshment vs disengagement, [___] (a child drawn into parental conflict to stabilise the dyad), and parentification (child forced into adult caretaking role).",
       "back": "triangulation",
       "context": "These concepts help explain why a child's symptoms may be maintained by family dynamics rather than individual pathology.\n\nTriangulation occurs when a dyadic conflict pulls in a third person (often a child) to stabilise the relationship. Parentification forces a child into an adult caretaking role, disrupting normal development.\n\nRecognising these patterns changes the treatment target from the child alone to the family system.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:psych:c-5f8d5514324b:v1",
+      "origin": "mdx:c07ccefd6f7355c0aff3430e31bb9625",
+      "discipline": "psych",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Serotonin syndrome presents with the triad of [___] excitability, autonomic instability, and altered mental status.",
+      "back": "neuromuscular",
+      "context": "Unlike NMS, which is characterized by lead-pipe rigidity, serotonin syndrome presents with hyper-reflexic, 'twitchy' muscles.",
       "complexity": 2,
       "importance": 2,
       "variantGroup": null,

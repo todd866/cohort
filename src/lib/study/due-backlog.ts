@@ -1,5 +1,11 @@
+import { Prisma } from '@prisma/client';
 import type { AccessTier } from '@/lib/images/types';
-import { mediaCandidateWhere } from './media-review';
+import {
+  buildCandidateMediaSql,
+  mediaRequiresImageFilter,
+  resolveFallbackMediaCandidateWhere,
+} from './media-review';
+import { runWithIndexedMediaFallback } from '@/lib/figures/indexed-media-readiness.server';
 import type { ReviewMedia } from '@/lib/review/review-intent';
 /**
  * Due-backlog lane.
@@ -18,11 +24,15 @@ import type { ReviewMedia } from '@/lib/review/review-intent';
 
 import type { prisma } from '@/lib/prisma';
 import type { UnifiedSessionItem } from '@/lib/knowledge/unified-scheduler';
-import { sessionCandidateItemWhere } from '@/lib/knowledge/session-candidate-scope';
+import {
+  sessionCandidateItemJoinSql,
+  sessionCandidateItemWhere,
+} from '@/lib/knowledge/session-candidate-scope';
 import { MAX_CROSS_SOURCE_ITEMS_PER_SESSION } from '@/lib/knowledge/cross-source-cap';
 import {
   ownerPrivateOrSharedCardScope,
   scopedCardProgressWhere,
+  scopedCardSqlPredicate,
 } from '@/lib/cards/read-repository.server';
 import {
   repetitionSlotShadow,
@@ -44,7 +54,7 @@ export interface DueBacklogCard {
 }
 
 /** The slice of the app Prisma client this module needs — injected for testability. */
-export type DueBacklogPrisma = Pick<typeof prisma, 'cardProgress'>;
+export type DueBacklogPrisma = Pick<typeof prisma, 'cardProgress'> & Partial<Pick<typeof prisma, '$queryRaw'>>;
 
 export interface FetchDueBacklogOptions {
   media?: ReviewMedia;
@@ -92,67 +102,131 @@ export async function fetchDueBacklogCards(
       (sourceRotation) => sourceRotation !== rotation,
     ),
   )];
-  const loadPartition = async (
-    cardScope: ReturnType<typeof sessionCandidateItemWhere> & {
-      rotation?: { in: string[] };
-    },
-    take: number,
-  ) => prisma.cardProgress.findMany({
-    where: scopedCardProgressWhere(
-      ownerPrivateOrSharedCardScope(userId),
-      {
-        userId,
-        nextDueAt: { lte: now },
-        lastReview: { not: null },
-        suppressed: false,
-        flagged: false,
-        status: { notIn: ['retired'] },
-        OR: [
-          { leechSuppressedUntil: null },
-          { leechSuppressedUntil: { lt: now } },
-        ],
-      },
-      {
-        ...cardScope,
-        ...(options.media ? { AND: [mediaCandidateWhere(options.media, options.isCopyrightTier, options.imageTrust)] } : {}),
-        deletedAt: null,
-        shelvedAt: null,
-        ...(weekFilter !== null ? { week: weekFilter } : {}),
-        ...(options.exactComplexity != null ? { complexity: options.exactComplexity } : {}),
-        ...(excludeIds.size > 0 ? { id: { notIn: [...excludeIds] } } : {}),
-      },
-    ),
-    orderBy: { nextDueAt: 'asc' },
-    take,
-    select: { nextDueAt: true, card: { select: { id: true } } },
-  });
+  const isCopyrightTier = options.isCopyrightTier === true;
+  const effectiveImageTrust: AccessTier = options.imageTrust
+    ?? (isCopyrightTier ? 'copyright-required' : 'auth-required');
 
-  // Fill the available backlog capacity from native rows first. Only a bounded
-  // remainder may come from an authorized, target-matched source partition;
-  // source rows can therefore never occupy the native query's database LIMIT.
-  const nativeRows = await loadPartition(
-    sessionCandidateItemWhere(rotation),
-    limit,
-  );
-  const boundedNativeRows = nativeRows.slice(0, limit);
-  const sourceLimit = Math.min(
-    MAX_CROSS_SOURCE_ITEMS_PER_SESSION,
-    Math.max(0, limit - boundedNativeRows.length),
-  );
-  const sourceRows = sourceRotations.length > 0 && sourceLimit > 0
-    ? await loadPartition(
-      {
-        ...sessionCandidateItemWhere(rotation, sourceRotations),
-        rotation: { in: sourceRotations },
-      },
-      sourceLimit,
-    )
-    : [];
+  const runIndexed = async (): Promise<DueBacklogCard[]> => {
+    const scopeSql = scopedCardSqlPredicate(ownerPrivateOrSharedCardScope(userId), 'c');
+    const mediaSql = buildCandidateMediaSql('c', options.media, isCopyrightTier, effectiveImageTrust);
+    const excludeList = excludeIds.size > 0 ? [...excludeIds] : null;
+    const loadPartitionSql = async (rotationScopeSql: Prisma.Sql, take: number): Promise<DueBacklogCard[]> => {
+      const rows = await prisma.$queryRaw!<Array<{ id: string; nextDueAt: Date | string }>>(Prisma.sql`
+        SELECT c.id AS id, cp."nextDueAt" AS "nextDueAt"
+        FROM "CardProgress" cp
+        JOIN "Card" c ON c.id = cp."cardId"
+        WHERE cp."userId" = ${userId}
+          AND cp."nextDueAt" <= ${now}
+          AND cp."lastReview" IS NOT NULL
+          AND cp."suppressed" = false
+          AND cp."flagged" = false
+          AND cp."status" <> 'retired'
+          AND (cp."leechSuppressedUntil" IS NULL OR cp."leechSuppressedUntil" < ${now})
+          AND ${scopeSql}
+          AND (${rotationScopeSql})
+          AND ${mediaSql}
+          AND c."deletedAt" IS NULL
+          AND c."shelvedAt" IS NULL
+          ${weekFilter !== null ? Prisma.sql`AND c."week" = ${weekFilter}` : Prisma.empty}
+          ${options.exactComplexity != null ? Prisma.sql`AND c."complexity" = ${options.exactComplexity}` : Prisma.empty}
+          ${excludeList ? Prisma.sql`AND c.id <> ALL(${excludeList}::text[])` : Prisma.empty}
+        ORDER BY cp."nextDueAt" ASC
+        LIMIT ${Math.floor(take)}
+      `);
+      return (rows ?? []).map((row) => ({
+        id: row.id,
+        nextDueAt: row.nextDueAt instanceof Date ? row.nextDueAt : new Date(row.nextDueAt),
+      }));
+    };
 
-  return [
-    ...boundedNativeRows,
-    ...sourceRows.slice(0, sourceLimit),
-  ].map((row) => ({ id: row.card.id, nextDueAt: row.nextDueAt }));
+    const nativeRows = await loadPartitionSql(sessionCandidateItemJoinSql('c', rotation), limit);
+    const boundedNativeRows = nativeRows.slice(0, limit);
+    const sourceLimit = Math.min(
+      MAX_CROSS_SOURCE_ITEMS_PER_SESSION,
+      Math.max(0, limit - boundedNativeRows.length),
+    );
+    const sourceRows = sourceRotations.length > 0 && sourceLimit > 0
+      ? await loadPartitionSql(
+        Prisma.sql`c.rotation = ANY(${sourceRotations}::text[]) AND (${sessionCandidateItemJoinSql('c', rotation, sourceRotations)})`,
+        sourceLimit,
+      )
+      : [];
+    return [...boundedNativeRows, ...sourceRows.slice(0, sourceLimit)];
+  };
+
+  const runFallback = async (): Promise<DueBacklogCard[]> => {
+    const mediaFilter = options.media
+      ? await resolveFallbackMediaCandidateWhere(prisma, options.media, isCopyrightTier, effectiveImageTrust, 'card')
+      : null;
+    const loadPartition = async (
+      cardScope: ReturnType<typeof sessionCandidateItemWhere> & {
+        rotation?: { in: string[] };
+      },
+      take: number,
+    ) => prisma.cardProgress.findMany({
+      where: scopedCardProgressWhere(
+        ownerPrivateOrSharedCardScope(userId),
+        {
+          userId,
+          nextDueAt: { lte: now },
+          lastReview: { not: null },
+          suppressed: false,
+          flagged: false,
+          status: { notIn: ['retired'] },
+          OR: [
+            { leechSuppressedUntil: null },
+            { leechSuppressedUntil: { lt: now } },
+          ],
+        },
+        {
+          ...cardScope,
+          ...(mediaFilter ? { AND: [mediaFilter] } : {}),
+          deletedAt: null,
+          shelvedAt: null,
+          ...(weekFilter !== null ? { week: weekFilter } : {}),
+          ...(options.exactComplexity != null ? { complexity: options.exactComplexity } : {}),
+          ...(excludeIds.size > 0 ? { id: { notIn: [...excludeIds] } } : {}),
+        },
+      ),
+      orderBy: { nextDueAt: 'asc' },
+      take,
+      select: { nextDueAt: true, card: { select: { id: true } } },
+    });
+
+    // Fill the available backlog capacity from native rows first. Only a bounded
+    // remainder may come from an authorized, target-matched source partition;
+    // source rows can therefore never occupy the native query's database LIMIT.
+    const nativeRows = await loadPartition(
+      sessionCandidateItemWhere(rotation),
+      limit,
+    );
+    const boundedNativeRows = nativeRows.slice(0, limit);
+    const sourceLimit = Math.min(
+      MAX_CROSS_SOURCE_ITEMS_PER_SESSION,
+      Math.max(0, limit - boundedNativeRows.length),
+    );
+    const sourceRows = sourceRotations.length > 0 && sourceLimit > 0
+      ? await loadPartition(
+        {
+          ...sessionCandidateItemWhere(rotation, sourceRotations),
+          rotation: { in: sourceRotations },
+        },
+        sourceLimit,
+      )
+      : [];
+
+    return [
+      ...boundedNativeRows,
+      ...sourceRows.slice(0, sourceLimit),
+    ].map((row) => ({ id: row.card.id, nextDueAt: row.nextDueAt }));
+  };
+
+  return runWithIndexedMediaFallback(
+    prisma,
+    mediaRequiresImageFilter(options.media),
+    runIndexed,
+    runFallback,
+  );
 }
 
 export interface AppendDueBacklogOptions {

@@ -595,6 +595,55 @@ function extractStringArrayAttr(attrs: string, name: string): string[] {
   return dedupeTopics(values);
 }
 
+/** Double- or single-quoted data with JSON escapes and escaped apostrophes. */
+function decodeAbbreviationString(token: string): string {
+  const source = token.slice(1, -1).replace(/\\[\s\S]|"/g, (part) => {
+    if (part === "\\'") return "'";
+    if (part === '"') return '\\"';
+    return part;
+  });
+  return JSON.parse(`"${source}"`) as string;
+}
+
+/** Read the author's flat JSX string map as data, including an explicit empty map. */
+function extractAbbreviations(attrs: string): Record<string, string> | undefined {
+  if (!attrs.includes('abbreviations')) return undefined;
+  // Skip quoted attribute values, which may themselves describe JSX.
+  const tokens = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|(?:^|\s)(abbreviations)\s*=\s*/g;
+  const attr = Array.from(attrs.matchAll(tokens)).find((match) => match[1]);
+  if (!attr) return undefined;
+
+  const invalid = () => new Error('Expected abbreviations={{key: "plain text"}} on the MDX card');
+  const lexer = /\s*(?:"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'|[a-zA-Z_$][\w$]*|[{},:])/y;
+  lexer.lastIndex = attr.index + attr[0].length;
+  const next = () => {
+    const token = lexer.exec(attrs);
+    if (!token) throw invalid();
+    return token[0].trimStart();
+  };
+  const isQuoted = (token: string) => token.startsWith('"') || token.startsWith("'");
+  if (next() !== '{' || next() !== '{') throw invalid();
+  const entries = new Map<string, string>();
+  let token = next();
+  while (token !== '}') {
+    const key = isQuoted(token) ? decodeAbbreviationString(token) : token;
+    if (!isQuoted(token) && !/^[a-zA-Z_$]/.test(key)) throw invalid();
+    if (!key.trim() || entries.has(key) || Object.hasOwn(Object.prototype, key) || key === 'prototype') throw invalid();
+    if (next() !== ':') throw invalid();
+    const literal = next();
+    if (!isQuoted(literal)) throw invalid();
+    const value = decodeAbbreviationString(literal);
+    if (!value.trim()) throw invalid();
+    entries.set(key, value);
+    token = next();
+    if (token === '}') break;
+    if (token !== ',') throw invalid();
+    token = next();
+  }
+  if (next() !== '}') throw invalid();
+  return Object.fromEntries(entries);
+}
+
 /** Extract a JSX numeric attribute like importance={3} */
 function extractNumberAttr(attrs: string, name: string): number | undefined {
   const pattern = new RegExp(`${name}\\s*=\\s*\\{\\s*(\\d+)\\s*\\}`);
@@ -765,7 +814,7 @@ function extractComponentCards(
   const cards: GeneratedCard[] = [];
 
   const tagRegex = new RegExp(
-    `<${config.tagName}((?:[^>"]|"[^"]*")*)>([\\s\\S]*?)<\\/${config.tagName}>`, 'g'
+    `<${config.tagName}((?:[^>"']|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')*)>([\\s\\S]*?)<\\/${config.tagName}>`, 'g'
   );
 
   let match;
@@ -846,6 +895,7 @@ function extractComponentCards(
     // Parse all Q&A pairs (handles multiple per component, trims trailing notes)
     const qaPairs = parseQAPairs(innerContent);
     if (qaPairs.length > 0) {
+      const abbreviations = extractAbbreviations(attrs);
       for (const { question, answer } of qaPairs) {
         const questionPart = stripCardPrefixes(question);
         const answerPart = answer;
@@ -863,6 +913,7 @@ function extractComponentCards(
             rotation,
             week,
             sourceComponent: config.sourceComponent,
+            abbreviations,
             imageUrl,
             imageCaption,
             imageRole,
@@ -892,6 +943,7 @@ function extractComponentCards(
             rotation,
             week,
             sourceComponent: config.sourceComponent,
+            abbreviations,
             imageUrl,
             imageCaption,
             imageRole,
@@ -937,6 +989,7 @@ function extractComponentCards(
         rotation,
         week,
         sourceComponent: config.sourceComponent,
+        abbreviations: extractAbbreviations(attrs),
         imageUrl,
         imageCaption,
         front: stripMdxComponents(front),

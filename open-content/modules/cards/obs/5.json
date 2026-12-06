@@ -306,6 +306,21 @@
       }
     },
     {
+      "id": "cohort:obs:c-56b48a313b8c:v1",
+      "origin": "mdx:345f19c78819ea0f12718af1d97721fb",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A woman has a perineal tear in which the anal sphincter complex is involved and the rectal mucosa is not. It is a [___] tear.",
+      "back": "third-degree",
+      "context": "3rd is the anal sphincter involved, but not the rectal mucosa. 4th is through to rectal mucosa, and 3rd/4th (OASIS) need theatre repair and carry incontinence risk.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-093b34e1ae7c",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-572ce12413f5:v1",
       "origin": "mdx:e448cd0556b686c256be47db0ffa9f7a:blank-1",
       "discipline": "obs",
@@ -317,6 +332,21 @@
       "complexity": 1,
       "importance": 2,
       "variantGroup": "cohort:obs:g-84decc171f8c",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-575d631b3813:v1",
+      "origin": "mdx:8d2bd0ec9fce8b2cb56e8aac85c6f5e7:blank-1",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Prior spontaneous preterm birth <34 weeks PLUS current cervical length ≤25 mm: offer vaginal [___] and/or cervical cerclage.",
+      "back": "progesterone",
+      "context": "Prior spontaneous preterm birth + current short cervix is the highest-risk group; both interventions can be offered. Vaginal progesterone (200 mg pessary nightly, 16-24 wk until 34-36 wk) cuts preterm birth ~40%.\n\nHistory-indicated cerclage (3 or more prior preterm births or losses) goes in at 12-14 weeks. Ultrasound-indicated cerclage follows a short cervix, before 24 weeks.\n\nThe Arabin pessary is a non-surgical alternative — evidence mixed.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-4706ebd915da",
       "variantIndex": 1,
       "reference": null
     },
@@ -363,6 +393,21 @@
       "importance": 2,
       "variantGroup": "cohort:obs:g-144d18cfbedd",
       "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-5a950f185dcf:v1",
+      "origin": "mdx:7b916a96e47345adddef60a12bcda7e3",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In HELLP syndrome, EL stands for elevated [___] enzymes.",
+      "back": "liver",
+      "context": "HELLP is haemolysis, elevated liver enzymes and low platelets.\n\nLiver cell injury releases transaminases into the blood.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {
@@ -426,6 +471,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-5d777bb531bb:v1",
+      "origin": "mdx:3bb8c04c6d0c6a4e8bac3e401c1475b1",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Fetal risk from a diagnostic exposure is estimated to be negligible below [___].",
+      "back": "100 millisieverts",
+      "context": "Below this fetal effective dose, the guideline cites no increase in intellectual disability, congenital defects, growth restriction, miscarriage or stillbirth.\n\nA very small rise in lifetime cancer risk remains. That is not a reason to withhold an indicated trauma study.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-5de2cc34d25d:v1",
       "origin": "mdx:d0027507b40cc1baa6585b59e09aa2e7",
       "discipline": "obs",
@@ -468,6 +528,21 @@
       "importance": 2,
       "variantGroup": "cohort:obs:g-aef61947acb5",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-5ebcbe1face4:v1",
+      "origin": "mdx:3aa61dbaf247241c225e18b121414fdd",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "First-line treatment of uncomplicated chlamydia is 7 days of [___]; a repeat test at 3 months looks for reinfection, not treatment failure.",
+      "back": "doxycycline",
+      "context": "Doxycycline inhibits protein synthesis at the 30S ribosome. Uncomplicated chlamydia: doxycycline 100 mg twice daily for 7 days; use single-dose azithromycin in pregnancy. Retest at 3 months for reinfection.\n\nTrace and test partners from the past 6 months. Consider presumptive treatment for contact within 2 weeks or likely loss to follow-up. Avoid sex for 7 days after starting treatment and until partners are treated.\n\nTest of cure is recommended in pregnancy and for anorectal infection treated with azithromycin; perform nucleic acid amplification testing at least 4 weeks after treatment completion.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {

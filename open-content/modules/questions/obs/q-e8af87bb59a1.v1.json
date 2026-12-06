@@ -13,36 +13,36 @@
   "options": [
     {
       "label": "A",
-      "text": "Third-degree, grade 3b, as over half the external sphincter is torn",
+      "text": "Third-degree, grade 3b",
       "isCorrect": false,
       "explanation": "More than half the external sphincter alone would be 3b, but injury to the internal sphincter moves the grade to 3c."
     },
     {
       "label": "B",
-      "text": "Third-degree, grade 3c, as the internal sphincter is also torn",
+      "text": "Third-degree, grade 3c",
       "isCorrect": true,
-      "explanation": "The pale circular smooth-muscle layer between the external sphincter and the mucosa is the internal anal sphincter. Internal sphincter injury with intact mucosa is grade 3c, whatever the extent of the external sphincter tear."
+      "explanation": "The pale circular smooth-muscle layer between the external sphincter and the mucosa is the internal anal sphincter. With the external sphincter also torn, internal sphincter injury with intact mucosa makes this grade 3c."
     },
     {
       "label": "C",
-      "text": "Fourth-degree, as the layer on the anorectal wall is torn",
+      "text": "Fourth-degree",
       "isCorrect": false,
       "explanation": "Fourth-degree means the anorectal mucosa is torn. Here the internal sphincter is divided but the mucosa is intact."
     },
     {
       "label": "D",
-      "text": "Third-degree, grade 3a, as the external sphincter is not fully torn",
+      "text": "Third-degree, grade 3a",
       "isCorrect": false,
       "explanation": "3a is a tear of less than half the external sphincter thickness. Here more than half is torn, and the internal sphincter is injured too."
     },
     {
       "label": "E",
-      "text": "Second-degree, as the anorectal mucosa remains intact",
+      "text": "Second-degree",
       "isCorrect": false,
       "explanation": "Any injury to the anal sphincter complex makes a tear at least third-degree; intact mucosa only excludes fourth-degree."
     }
   ],
-  "context": "Internal anal sphincter injury with intact mucosa is a 3c tear; grades 3a and 3b describe the external sphincter alone.",
+  "context": "A tear through both the external and internal anal sphincters, with intact anorectal mucosa, is a 3c tear; grades 3a and 3b describe the external sphincter alone.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "bc321b590fc44278da3296f7f519f9e4d07db48debf162430fcf5570bd391f76"
+      "contentHash": "fafc3dfbe3fcdcb80f1dfc1be9256bb9fea44675e5b5dfdf30c4dcd746652b19"
     }
   }
 }

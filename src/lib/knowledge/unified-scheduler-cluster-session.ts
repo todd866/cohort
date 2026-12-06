@@ -11,9 +11,18 @@ import type { AccessTier } from '@/lib/images/types';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
 import { getClusterMastery } from '@/lib/manifold/clustering';
-import { mediaCandidateWhere } from '@/lib/study/media-review';
+import { Prisma } from '@prisma/client';
+import {
+  buildCandidateMediaSql,
+  mediaRequiresImageFilter,
+  resolveFallbackMediaCandidateWhere,
+} from '@/lib/study/media-review';
+import { runWithIndexedMediaFallback } from '@/lib/figures/indexed-media-readiness.server';
 import type { ReviewMedia } from '@/lib/review/review-intent';
-import { sessionCandidateItemWhere } from '@/lib/knowledge/session-candidate-scope';
+import {
+  sessionCandidateItemJoinSql,
+  sessionCandidateItemWhere,
+} from '@/lib/knowledge/session-candidate-scope';
 import { batchLoadItemEmbeddings } from '@/lib/manifold';
 import { loadQuestionFamiliarity } from './bulk-candidates';
 import { questionSuppressionKey } from './variant-suppression';
@@ -37,14 +46,23 @@ import {
   type StrandIdentity,
 } from '@/lib/study/deck-strand-mix';
 import { targetModuleNodesForRotation } from '@/lib/cross-source-rotations';
-import type { Year4MixWeights } from '@/lib/md4-program';
+import { MD4_DECK, type Year4MixWeights } from '@/lib/md4-program';
 import {
   getCardsForCluster,
   getCardsForComposedDeckStrands,
   getQuestionsForRotation,
   getUnseenScaffoldsForClusters,
+  getYear4RelevanceCards,
   type ComposedDeckStrandCard,
 } from './unified-scheduler-queries';
+import { loadYear4DomainWeights, loadYear4Relevance, year4RelevanceAvailable } from '@/lib/study/year4-relevance.server';
+import {
+  YEAR4_EXCLUDED_SOURCE_ROTATIONS,
+  YEAR4_MAX_DUE_SHARE,
+  YEAR4_RELEVANCE_MIN_PERCENTILE,
+  orderYear4Candidates,
+  year4Tagged,
+} from '@/lib/study/year4-relevance-selection';
 import { orderSessionPrepCandidates, prepModalityBudgets } from '@/lib/study/session-prep-allocation';
 import type { ReviewChallengeLevel } from '@/lib/study/review-challenge';
 import { reviewLearningPolicy } from '@/lib/study/review-learning-policy';
@@ -74,7 +92,7 @@ export function clusterQuestionCandidateCount(
  * grouped query answers "which clusters are worth visiting" up front, which
  * keeps the fallback's query count proportional to what it can actually use.
  */
-async function restrictToClustersWithEligibleCards<T extends { clusterId: string }>(
+export async function restrictToClustersWithEligibleCards<T extends { clusterId: string }>(
   clusters: readonly T[],
   scope: {
     rotation: string;
@@ -96,31 +114,77 @@ async function restrictToClustersWithEligibleCards<T extends { clusterId: string
 ): Promise<T[]> {
   if (clusters.length === 0) return [];
 
-  const groups = await prisma.card.groupBy({
-    by: ['clusterId'],
-    where: {
-      ...sessionCandidateItemWhere(
+  const clusterIds = clusters.map((cluster) => cluster.clusterId);
+  const isCopyrightTier = scope.isCopyrightTier === true;
+  const effectiveTrust: AccessTier = scope.imageTrust
+    ?? (isCopyrightTier ? 'copyright-required' : 'auth-required');
+
+  const eligible = await runWithIndexedMediaFallback(
+    prisma,
+    mediaRequiresImageFilter(scope.media),
+    async () => {
+      const scopeSql = sessionCandidateItemJoinSql(
+        'c',
         scope.rotation,
         scope.crossSourceRotations,
         scope.crossSourceMappingMode,
-      ),
-      clusterId: { in: clusters.map((cluster) => cluster.clusterId) },
-      ...(scope.week !== undefined ? { week: scope.week } : {}),
-      deletedAt: null,
-      shelvedAt: null,
-      ...(scope.exactComplexity != null
-        ? { complexity: scope.exactComplexity }
-        : scope.minComplexity != null
-          ? { complexity: { gte: scope.minComplexity } }
-          : {}),
-      AND: [mediaCandidateWhere(scope.media, scope.isCopyrightTier === true, scope.imageTrust)],
+      );
+      const mediaSql = buildCandidateMediaSql('c', scope.media, isCopyrightTier, effectiveTrust);
+      const rows = await prisma.$queryRaw<Array<{ clusterId: string | null }>>(Prisma.sql`
+        SELECT DISTINCT c."clusterId" AS "clusterId"
+        FROM "Card" c
+        WHERE c."clusterId" = ANY(${clusterIds}::text[])
+          AND (${scopeSql})
+          AND c."deletedAt" IS NULL
+          AND c."shelvedAt" IS NULL
+          ${scope.week !== undefined ? Prisma.sql`AND c."week" = ${scope.week}` : Prisma.empty}
+          ${scope.exactComplexity != null
+            ? Prisma.sql`AND c."complexity" = ${scope.exactComplexity}`
+            : scope.minComplexity != null
+              ? Prisma.sql`AND c."complexity" >= ${scope.minComplexity}`
+              : Prisma.empty}
+          AND ${mediaSql}
+      `);
+      return new Set(
+        (rows ?? [])
+          .map((row) => row.clusterId)
+          .filter((clusterId): clusterId is string => typeof clusterId === 'string'),
+      );
     },
-  });
-
-  const eligible = new Set(
-    groups
-      .map((group) => group.clusterId)
-      .filter((clusterId): clusterId is string => typeof clusterId === 'string'),
+    async () => {
+      const mediaGate = await resolveFallbackMediaCandidateWhere(
+        prisma,
+        scope.media,
+        isCopyrightTier,
+        effectiveTrust,
+        'card',
+      );
+      const groups = await prisma.card.groupBy({
+        by: ['clusterId'],
+        where: {
+          ...sessionCandidateItemWhere(
+            scope.rotation,
+            scope.crossSourceRotations,
+            scope.crossSourceMappingMode,
+          ),
+          clusterId: { in: clusterIds },
+          ...(scope.week !== undefined ? { week: scope.week } : {}),
+          deletedAt: null,
+          shelvedAt: null,
+          ...(scope.exactComplexity != null
+            ? { complexity: scope.exactComplexity }
+            : scope.minComplexity != null
+              ? { complexity: { gte: scope.minComplexity } }
+              : {}),
+          AND: [mediaGate],
+        },
+      });
+      return new Set(
+        groups
+          .map((group) => group.clusterId)
+          .filter((clusterId): clusterId is string => typeof clusterId === 'string'),
+      );
+    },
   );
   return clusters.filter((cluster) => eligible.has(cluster.clusterId));
 }
@@ -212,7 +276,9 @@ async function constructMultiTargetComposedCandidates(
       return (entry?.share ?? 0) <= 0;
     }),
   );
-  const clinicalCross = crossSourceRotations.filter((r) => !zeroShareRotations.has(r));
+  const clinicalCross = crossSourceRotations.filter(
+    (r) => !zeroShareRotations.has(r) && !(rotation === MD4_DECK && YEAR4_EXCLUDED_SOURCE_ROTATIONS.has(r)),
+  );
   const questionCross = clinicalCross.length > 0 ? clinicalCross : crossSourceRotations;
   const allowNewCards = options.maxNewCards !== 0 || requiredFirstSight > 0;
   const newCardBudget = allowNewCards
@@ -227,7 +293,13 @@ async function constructMultiTargetComposedCandidates(
         requiredFirstSight,
       );
 
-  const [{ dueCards, newCards }, questionLane] = await Promise.all([
+  // Year 4 Mix by embedding relevance once the corpus is scored; every other
+  // composed deck, and Year 4 before scoring, keeps the strand-seat path.
+  const year4Mode = rotation === MD4_DECK && targetCardCount > 0 && await year4RelevanceAvailable();
+  const year4DomainWeights = year4Mode ? await loadYear4DomainWeights() : new Map<number, number>();
+  const selectionNow = options.selectionDeterminism ? new Date(options.selectionDeterminism.nowMs) : new Date();
+
+  const [{ dueCards, newCards }, questionLane, year4Cards] = await Promise.all([
     targetCardCount > 0
       ? getCardsForComposedDeckStrands(userId, rotation, positiveStrands, targetCardCount, {
           selectedCardIds,
@@ -237,6 +309,7 @@ async function constructMultiTargetComposedCandidates(
           crossSourceMappingMode,
           excludeSourceRotations: zeroShareRotations,
           maxNewCards: newCardBudget,
+          ...(year4Mode ? { dueOrderBy: 'nextDueAt' as const } : {}),
           media: options.media,
           imageTrust: options.imageTrust,
           isCopyrightTier: options.isCopyrightTier,
@@ -273,6 +346,27 @@ async function constructMultiTargetComposedCandidates(
           questionFamiliarity: new Map<string, Awaited<ReturnType<typeof loadQuestionFamiliarity>> extends Map<string, infer V> ? V : never>(),
           questions: [] as Awaited<ReturnType<typeof getQuestionsForRotation>>,
         }),
+    year4Mode
+      ? getYear4RelevanceCards(userId, targetCardCount, {
+          rotations: [MD4_DECK, ...clinicalCross],
+          minPercentile: YEAR4_RELEVANCE_MIN_PERCENTILE,
+          domainWeights: year4DomainWeights,
+          selectedCardIds,
+          ...(options.week !== undefined ? { week: options.week } : {}),
+          ...options.cardComplexityScope,
+          maxNewCards: newCardBudget,
+          media: options.media,
+          imageTrust: options.imageTrust,
+          isCopyrightTier: options.isCopyrightTier,
+          practiceLocale: options.practiceLocale,
+          now: selectionNow,
+        }).catch((error: unknown) => {
+          logger.warn('scheduler: Year 4 relevance read failed; using strand seats', {
+            error: error instanceof Error ? error.message : String(error),
+          });
+          return null;
+        })
+      : Promise.resolve(null),
   ]);
 
   const bucketedByStrand = new Map<string, ComposedDeckStrandCard[]>();
@@ -313,7 +407,108 @@ async function constructMultiTargetComposedCandidates(
     return true;
   };
 
-  for (let pass = 0; selectedCardCount < targetCardCount; pass++) {
+  const takeCard = (picked: ComposedDeckStrandCard, strandId: string, year4RelevanceAdmitted = false) => {
+    selectedCardIds.add(picked.id);
+    if (picked.variantGroupId) selectedCardVariantGroups.add(picked.variantGroupId);
+    if (picked.firstSightAtSelection) newCardsSelected += 1;
+    if (picked.clusterId) {
+      cardsPerCluster.set(picked.clusterId, (cardsPerCluster.get(picked.clusterId) ?? 0) + 1);
+      selectedClusterIds.add(picked.clusterId);
+    }
+    cardStrandCounts.set(strandId, (cardStrandCounts.get(strandId) ?? 0) + 1);
+    strandIdentityByKey.set(`card:${picked.id}`, {
+      rotation: picked.rotation,
+      sourceFile: picked.sourceFile,
+      moduleNodes: picked.moduleNodes,
+    });
+    selectedItems.push({
+      type: 'card',
+      id: picked.id,
+      conceptId: picked.clusterId ?? `strand:${strandId}`,
+      conceptName: strandId,
+      priority: picked.firstSightAtSelection ? 0.7 : 0.9,
+      interventionReason: picked.firstSightAtSelection ? 'reinforcement' : 'weak_recall',
+      rotation,
+      topics: picked.topics,
+      complexity: picked.complexity,
+      clusterId: picked.clusterId,
+      variantGroupId: picked.variantGroupId,
+      variantIndex: picked.variantIndex,
+      variantType: picked.variantType,
+      firstSightAtSelection: picked.firstSightAtSelection,
+      ...(year4RelevanceAdmitted ? { year4RelevanceAdmitted: true } : {}),
+    });
+    selectedCardCount += 1;
+  };
+
+  // Year 4 by relevance: due first, then unseen by relevance under the domain
+  // cap and area floors (year4-relevance-selection.ts). Tag-scoped candidates
+  // stay in the pool as a prior. Null when not in Year 4 relevance mode or
+  // when the relevance read fails, so the strand-seat path below runs.
+  let year4Order: Array<{ item: ComposedDeckStrandCard; area: string }> | null = null;
+  if (year4Cards) {
+    try {
+      const dedupe = (cards: readonly ComposedDeckStrandCard[]) => {
+        const byId = new Map<string, ComposedDeckStrandCard>();
+        for (const card of cards) {
+          const existing = byId.get(card.id);
+          if (!existing || (!existing.nextDueAt && card.nextDueAt)) {
+            byId.set(card.id, card);
+          }
+        }
+        return [...byId.values()];
+      };
+      // Merge scored and tag-only due cards by due date (most overdue first) so
+      // an older overdue tagged review is never starved by a newer scored one.
+      const due = dedupe([...year4Cards.dueCards, ...dueCards]).sort((a, b) => {
+        const aMs = a.nextDueAt ? a.nextDueAt.getTime() : Number.POSITIVE_INFINITY;
+        const bMs = b.nextDueAt ? b.nextDueAt.getTime() : Number.POSITIVE_INFINITY;
+        if (aMs === bMs) return 0;
+        return aMs - bMs;
+      });
+      const dueIds = new Set(due.map((c) => c.id));
+      const fresh = allowNewCards
+        ? dedupe([...year4Cards.newCards, ...newCards]).filter((c) => !dueIds.has(c.id))
+        : [];
+      const relevance = await loadYear4Relevance('card', [...due, ...fresh].map((c) => c.id));
+      year4Order = orderYear4Candidates([...due, ...fresh].map((card) => ({
+        item: card,
+        key: `card:${card.id}`,
+        due: !card.firstSightAtSelection,
+        relevance: relevance.get(card.id) ?? null,
+        tagged: year4Tagged(card.rotation, card.moduleNodes),
+        native: card.rotation === MD4_DECK,
+        area: deckStrandOf(strandMix, card),
+        groupKey: card.variantGroupId ? `vg:${card.variantGroupId}` : null,
+      })), {
+        limit: targetCardCount * 3,
+        areaShares: new Map(strandMix.strands.filter((s) => s.share > 0).map((s) => [s.id, s.share])),
+        domainWeights: year4DomainWeights,
+        maxDueShare: YEAR4_MAX_DUE_SHARE,
+      });
+    } catch (error) {
+      logger.warn('scheduler: Year 4 relevance ordering failed; using strand seats', {
+        error: error instanceof Error ? error.message : String(error),
+      });
+      year4Order = null;
+    }
+  }
+
+  if (year4Order) {
+    for (let pass = 0; selectedCardCount < targetCardCount; pass++) {
+      const maxPerCluster = 2 + pass;
+      let addedThisPass = 0;
+      for (const candidate of year4Order) {
+        if (selectedCardCount >= targetCardCount) break;
+        if (!canPickCandidate(candidate.item, maxPerCluster)) continue;
+        takeCard(candidate.item, candidate.area, true);
+        addedThisPass += 1;
+      }
+      if (addedThisPass === 0 && !year4Order.some((c) => canPickCandidate(c.item, Number.POSITIVE_INFINITY))) break;
+    }
+  }
+
+  for (let pass = 0; !year4Order && selectedCardCount < targetCardCount; pass++) {
     const maxPerCluster = 2 + pass;
     let addedThisPass = 0;
 
@@ -329,37 +524,7 @@ async function constructMultiTargetComposedCandidates(
       ) {
         const picked = pool.find((candidate) => canPickCandidate(candidate, maxPerCluster));
         if (!picked) break;
-
-        selectedCardIds.add(picked.id);
-        if (picked.variantGroupId) selectedCardVariantGroups.add(picked.variantGroupId);
-        if (picked.firstSightAtSelection) newCardsSelected += 1;
-        if (picked.clusterId) {
-          cardsPerCluster.set(picked.clusterId, (cardsPerCluster.get(picked.clusterId) ?? 0) + 1);
-          selectedClusterIds.add(picked.clusterId);
-        }
-        cardStrandCounts.set(strand.id, (cardStrandCounts.get(strand.id) ?? 0) + 1);
-        strandIdentityByKey.set(`card:${picked.id}`, {
-          rotation: picked.rotation,
-          sourceFile: picked.sourceFile,
-          moduleNodes: picked.moduleNodes,
-        });
-        selectedItems.push({
-          type: 'card',
-          id: picked.id,
-          conceptId: picked.clusterId ?? `strand:${strand.id}`,
-          conceptName: strand.id,
-          priority: picked.firstSightAtSelection ? 0.7 : 0.9,
-          interventionReason: picked.firstSightAtSelection ? 'reinforcement' : 'weak_recall',
-          rotation,
-          topics: picked.topics,
-          complexity: picked.complexity,
-          clusterId: picked.clusterId,
-          variantGroupId: picked.variantGroupId,
-          variantIndex: picked.variantIndex,
-          variantType: picked.variantType,
-          firstSightAtSelection: picked.firstSightAtSelection,
-        });
-        selectedCardCount += 1;
+        takeCard(picked, strand.id);
         addedThisPass += 1;
       }
     }
@@ -409,6 +574,7 @@ async function constructMultiTargetComposedCandidates(
       variantGroupId: q.variantGroupId,
       variantType: q.variantType,
       firstSightAtSelection: firstSightQuestionIds.has(q.id),
+      ...(q.year4RelevanceAdmitted ? { year4RelevanceAdmitted: true } : {}),
     });
     const suppressKey = questionSuppressionKey(q);
     if (suppressKey) selectedQuestionVariantGroups.add(suppressKey);
@@ -885,6 +1051,7 @@ export async function constructClusterSession(
         variantGroupId: q.variantGroupId,
         variantType: q.variantType,
         firstSightAtSelection: firstSightQuestionIds.has(q.id),
+        ...(q.year4RelevanceAdmitted ? { year4RelevanceAdmitted: true } : {}),
       });
       const suppressKey = questionSuppressionKey(q);
       if (suppressKey) selectedQuestionVariantGroups.add(suppressKey);

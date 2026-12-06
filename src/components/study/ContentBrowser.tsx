@@ -109,6 +109,7 @@ function BrowserResults({filters}:{filters:ContentBrowserFilters}) {
   const [detailAttempt,setDetailAttempt]=useState(0);
   const detailCache=useRef(new Map<string,BrowserDetail>());
   const lastFocus=useRef<HTMLButtonElement|null>(null);
+  const restoreFocus=useRef(false);
   const resumeCursor=useRef<string|null>(null);
   const deliveredIds=useRef(new Set<string>());
   const query=browserParams(filters).toString();
@@ -156,14 +157,21 @@ function BrowserResults({filters}:{filters:ContentBrowserFilters}) {
       .catch(()=>{if(current)setDetailError(true);}).finally(()=>clearTimeout(timeout));
     return()=>{current=false;clearTimeout(timeout);controller.abort();};
   },[selected,query,detailAttempt]);
+  useEffect(()=>{
+    if(selected!==null||!restoreFocus.current)return;
+    const target=lastFocus.current;
+    if(!target?.isConnected){restoreFocus.current=false;return;}
+    target.focus();
+    if(document.activeElement===target)restoreFocus.current=false;
+  },[selected]);
   function load(){setBusy(true);setError(false);setRequest(old=>({cursor:error?resumeCursor.current:page?.nextCursor??null,attempt:old.attempt+1}));}
-  function back(){setSelected(null);setDetail(null);setDetailError(false);requestAnimationFrame(()=>lastFocus.current?.focus());}
+  function back(){restoreFocus.current=true;setSelected(null);setDetail(null);setDetailError(false);}
   if(denied)return <p role="alert" className="py-4">Your access has ended. Sign in again to browse your content.</p>;
   return <div>
     <div hidden={selected!==null}>
       <ul className="divide-y divide-[var(--md-outline-variant)]">
         {page?.items.map(item=><li key={item.id}>
-          <button type="button" className="block w-full rounded-lg py-3 text-left focus-visible:outline-2 focus-visible:outline-[var(--md-primary)]" onClick={event=>{lastFocus.current=event.currentTarget;setSelected(item.id);setDetailError(false);}}>
+          <button type="button" className="block w-full rounded-lg py-3 text-left focus-visible:outline-2 focus-visible:outline-[var(--md-primary)]" onClick={event=>{restoreFocus.current=false;lastFocus.current=event.currentTarget;setSelected(item.id);setDetailError(false);}}>
             <span className="line-clamp-2 break-words text-sm leading-relaxed">{item.text}</span>
             <span className="mt-1 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-[var(--md-on-surface-variant)]">
               <span className="min-w-0 truncate">{item.topics[0] ?? item.rotation ?? item.source ?? item.type}</span>

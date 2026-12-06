@@ -20,6 +20,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-701e0a22bc45:v1",
+      "origin": "mdx:55d07b4d3798df23f6408c4d9ae9ec6b",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Neurological complications of hand, foot and mouth are associated with enterovirus [___], and are recognised from the child's signs rather than the rash.",
+      "back": "71",
+      "context": "Most hand, foot and mouth is coxsackievirus A16 and benign. ENTEROVIRUS 71 gives an indistinguishable rash, so the discrimination is made on the CHILD rather than the skin.\n\nEV71 is associated with brainstem encephalitis, aseptic meningitis, acute flaccid paralysis and cardiopulmonary collapse.\n\nMyoclonic jerks, ataxia, lethargy, persistent high fever or autonomic instability take it out of the reassurance pathway. The rash never earns admission; neurological signs always do.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-7038bdc3e37b:v1",
       "origin": "mdx:deafc9a3453eb89e56628f66c6f30848",
       "discipline": "paeds",
@@ -137,6 +152,21 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-72a93492e78b:v1",
+      "origin": "mdx:835d9ef47e8c4deeb46b132de619e251:blank-0",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In a term infant the physiological haemoglobin nadir is reached at [___] weeks of age, driven mainly by postnatal suppression of erythropoietin.",
+      "back": "8-12",
+      "context": "Haemoglobin falls to about 110 g/L; shorter fetal red-cell survival and growth-related haemodilution add to the fall. Preterm infants fall earlier and lower, to about 70-100 g/L by 6 weeks.\n\nSelf-resolves; no investigation needed unless Hb drops below age-specific thresholds or there are other features.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-96d70a22c83e",
+      "variantIndex": 0,
       "reference": null
     },
     {
@@ -463,6 +493,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-768bf9f61079:v1",
+      "origin": "mdx:52e8032035f694bcc200950fcbe3b4e0",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The prophylactic 40% glucose gel dose Queensland states is [___].",
+      "back": "0.5 mL/kg",
+      "context": "Give 200 mg/kg at one hour of age, then a feed, and do not count it in the treatment cap. Queensland cites 17 babies treated to prevent one case.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-76c761518661:v1",
       "origin": "mdx:d78f84ccad979e5b44b981e625cd479c:blank-0",
       "discipline": "paeds",
@@ -489,6 +534,21 @@
       "complexity": 3,
       "importance": 2,
       "variantGroup": "cohort:paeds:g-50006cab29fe",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-76ded13e22bf:v1",
+      "origin": "mdx:6e3cfa78d21a494b5df82eff2b8e9aab:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "~30% of children with UTI have [___], which risks ascending pyelonephritis and renal scarring.",
+      "back": "vesicoureteric reflux",
+      "context": "VUR (retrograde flow of urine from bladder into ureters/kidneys) affects ~30% of children presenting with UTI. The implication: each febrile UTI risks ascending pyelonephritis and renal scarring.\n\nWorkup after first febrile UTI: renal USS to assess anatomy; MCUG (gold standard for VUR) and DMSA scan if recurrent or atypical (e.g., Pseudomonas, poor response).",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-d97093263a1c",
       "variantIndex": 1,
       "reference": null
     },
@@ -748,6 +808,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-7baab006ef92:v1",
+      "origin": "mdx:5d48050952d69ea6134ca16771c36e27",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In clinic, a typical absence seizure can be provoked for direct observation by asking the child to [___] for about three minutes.",
+      "back": "hyperventilate",
+      "context": "The provocation test is the diagnosis in the room: ask the child to blow on a pinwheel, or count breaths, for about three minutes.\n\nThe hypocapnia of hyperventilation reliably provokes a typical absence in untreated childhood absence epilepsy — the vacant stare, the eyelid flutter, the abrupt resumption.\n\nA daydreaming child stops when you clap; a child in an absence does not respond to anything.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-ea4e46fd4a6c",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-7bb017ed8227:v1",
       "origin": "mdx:41ab1886fb5f118d36b0bd879bd22c77",
       "discipline": "paeds",
@@ -956,25 +1031,6 @@
       "variantGroup": "cohort:paeds:g-afa994982837",
       "variantIndex": 0,
       "reference": null
-    },
-    {
-      "id": "cohort:paeds:c-7eff6ebfac41:v1",
-      "origin": "mdx:1072b6ab1f74d731a034e308b7ac30be",
-      "discipline": "paeds",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Shock from gastroenteritis is treated with a 10-20 mL/kg bolus of [___], then reassessment.",
-      "back": "0.9% sodium chloride",
-      "context": "Oral or nasogastric rehydration is for mild to moderate dehydration without shock.\n\nNever use a hypotonic fluid for a bolus.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
-      "reference": {
-        "title": "Intravenous fluids",
-        "publisher": "The Royal Children's Hospital Melbourne",
-        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Intravenous_fluids/"
-      }
     },
     {
       "id": "cohort:paeds:c-7f2e540d4077:v1",

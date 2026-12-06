@@ -5,6 +5,21 @@
   "attribution": "MD3 contributors",
   "cards": [
     {
+      "id": "cohort:obs:c-d0316cd24e5d:v1",
+      "origin": "mdx:3a7eb271a5734446342bc60c9abbe74d",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "When infusing IV fluids in severe hyperemesis gravidarum (PUQE-24 >=13), give IV [___] before dextrose to prevent Wernicke encephalopathy.",
+      "back": "thiamine",
+      "context": "A PUQE-24 score of 13 or more defines severe vomiting in pregnancy and guides IV rehydration alongside electrolytes and oral-intake tracking.\n\nProlonged starvation depletes water-soluble B vitamins before dextrose is given.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-25f10caa9cca",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-d031766dcbe9:v1",
       "origin": "mdx:0db56e0d72fdaa1438983bc193a7613f",
       "discipline": "obs",
@@ -65,6 +80,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-d3086357ed9a:v1",
+      "origin": "mdx:e4aae84cd262c5260bf8f43e886ed56d:blank-0",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Postnatal mood spectrum: baby blues peak at days [___] and self-resolve; postnatal depression can develop in the first year after birth. Screen with EPDS.",
+      "back": "3-5",
+      "context": "Postnatal mood disorders vary by timing, severity and loss of reality testing.\n\nBaby blues affect 70-80%, peak around days 3-5 and usually resolve with support.\n\nPostnatal depression can develop during the first year; onset varies. Screen with EPDS ([COPE guideline](https://www.cope.org.au/health-professionals/perinatal-mental-health-disorders/perinatal-depression)).",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-ccf581dae1fa",
+      "variantIndex": 0,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-d3d03cac74cb:v1",
       "origin": "mdx:18a3087396357722b1efd184530754f7",
       "discipline": "obs",
@@ -106,6 +136,21 @@
       "complexity": 2,
       "importance": 2,
       "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-d40e24b57330:v1",
+      "origin": "mdx:bfde93bad6236ffc231a54024a878a26",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The morula is the compact ball of cells that precedes the [___].",
+      "back": "blastocyst",
+      "context": "The morula is a compact cellular stage before the blastocyst. The later blastocyst has a cavity and an inner cell mass.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-5f5b2d95e0be",
       "variantIndex": null,
       "reference": null
     },
@@ -230,6 +275,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-d996f27d591c:v1",
+      "origin": "mdx:8d567f121037b34054e35c593d12fec7",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The primary lung abnormality in respiratory distress syndrome is [___].",
+      "back": "surfactant deficiency",
+      "context": "Without surfactant, alveoli collapse and breath sounds fall uniformly. Distress from that cause worsens over 48–72 hours, while retained lung fluid is usually clearing across the same window.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-d9990e180f8d:v1",
       "origin": "mdx:2f97aa9d9449ea5719ffea2086e8832c",
       "discipline": "obs",
@@ -331,6 +391,21 @@
       "complexity": 2,
       "importance": 2,
       "variantGroup": "cohort:obs:g-7c57d287b178",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-dd56b83fc6e2:v1",
+      "origin": "mdx:f1bc6875d9763bd0c712bca16a554f52",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Tranexamic acid is an adjunct to haemorrhage care; it is not a [___].",
+      "back": "uterotonic",
+      "context": "NSW PPH and WHO 2025: TXA and uterotonic treatment have different roles. Neither replaces resuscitation or definitive cause control.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
       "variantIndex": null,
       "reference": null
     },

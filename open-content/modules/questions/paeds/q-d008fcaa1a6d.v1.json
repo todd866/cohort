@@ -9,40 +9,40 @@
   ],
   "questionType": "knowledge",
   "difficulty": "medium",
-  "stem": "At 50 hours, a well term baby is due for newborn bloodspot screening. The parents ask to skip it: the newborn examination was normal, nobody in either family has an inherited condition, and the baby is feeding well.\n\nWhat best explains why the test still matters?",
+  "stem": "At 50 hours, a well term baby is due for newborn bloodspot screening. The parents ask to skip it: the newborn examination was normal and the baby is feeding well. Before the pregnancy they both had normal carrier screening for cystic fibrosis, spinal muscular atrophy and fragile X syndrome, and nobody in either family has had an inherited condition.\n\nWhich explanation best addresses their concern?",
   "options": [
     {
       "label": "A",
-      "text": "Screened conditions are silent at birth and treatable before harm",
-      "isCorrect": true,
-      "explanation": "Conditions such as congenital hypothyroidism, phenylketonuria and cystic fibrosis usually look normal at birth, and early treatment prevents harm. That is why every well baby is screened."
+      "text": "A normal bloodspot result rules the screened conditions out, so later tests can be avoided",
+      "isCorrect": false,
+      "explanation": "Newborn screening identifies babies who need diagnostic testing; a positive screen is confirmed with tests such as a sweat test, and false results occur, so it is not a diagnosis either way."
     },
     {
       "label": "B",
-      "text": "It completes the check for chromosome conditions missed antenatally",
-      "isCorrect": false,
-      "explanation": "Bloodspot screening targets selected metabolic, endocrine and other conditions, not chromosome conditions in general."
+      "text": "Screened conditions usually look normal at birth and can be treated before harm",
+      "isCorrect": true,
+      "explanation": "Conditions such as phenylketonuria cause no signs in the newborn period yet lead to irreversible harm if untreated, and early diagnosis allows early intervention; a normal examination cannot reveal them."
     },
     {
       "label": "C",
-      "text": "It excludes the inherited conditions the family history did not cover",
+      "text": "The bloodspot mainly re-checks cystic fibrosis, as carrier screening misses some variants",
       "isCorrect": false,
-      "explanation": "Most babies with a screened condition have no family history, and screening identifies higher risk rather than excluding every inherited condition."
+      "explanation": "The panel covers a defined list of rare but serious conditions, most of which their carrier screening for three conditions does not address."
     },
     {
       "label": "D",
-      "text": "It records a baseline in case the baby becomes unwell in the first year",
+      "text": "Screening is compulsory for every baby born in Australia",
       "isCorrect": false,
-      "explanation": "The card is stored, but the test exists to screen for specific treatable conditions, not to provide a baseline for later illness."
+      "explanation": "Informed consent is a prerequisite for collecting the sample, so parents may decline after discussion."
     },
     {
       "label": "E",
-      "text": "It detects conditions that the newborn examination should have found",
+      "text": "It detects the hearing loss and heart disease that the examination can miss",
       "isCorrect": false,
-      "explanation": "The screened conditions usually cannot be found on examination at birth; a normal examination is exactly why the test is needed."
+      "explanation": "Hearing loss and critical heart disease have their own newborn screens. The bloodspot looks for a defined list of rare but serious conditions."
     }
   ],
-  "context": "Newborn bloodspot screening finds selected serious conditions that look normal at birth and are treatable before harm, so a normal examination or family history is no reason to skip it.",
+  "context": "Newborn bloodspot screening looks for rare but serious conditions that look normal at birth and are treatable before harm, so a normal examination, a negative family history or limited carrier screening is no reason to skip it. Positive screens need diagnostic confirmation, and consent is required.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "46dd4e015fbd4b88ecba8e9eb6a401934fd9fed4bdbe32b6873aaad5731a1ec5"
+      "contentHash": "b01da34335ef11e4b827df6f86be805163a6d765ee78f6e41954e40d73d9b55b"
     }
   }
 }

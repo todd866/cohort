@@ -9,40 +9,40 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A nurse reviews a smoking-cessation diary with a patient using a correctly applied nicotine patch. Background withdrawal is controlled, but she has strong short cravings while waiting for the bus and during work breaks. She has no nicotine adverse effects and wants to continue NRT.\n\nWhich adjustment best matches this pattern?",
+  "stem": "A GP reviews a patient using a daily nicotine patch correctly after stopping smoking. She is comfortable for most of the day but had brief strong urges after meals and smoked two cigarettes during these episodes. She has no nausea, dizziness or palpitations, wants to continue nicotine replacement and thought smoking meant she should remove the patch. Her diary does not show sustained morning or overnight withdrawal.\n\nWhich adjustment best addresses the current pattern?",
   "options": [
     {
       "label": "A",
-      "text": "A second patch applied briefly whenever a craving begins",
+      "text": "Replace the daily patch with short-acting nicotine at the two usual craving times",
       "isCorrect": false,
-      "explanation": "A patch acts slowly and is not an appropriate rescue treatment for an individual short craving. An oral short-acting preparation better matches the episodic pattern."
+      "explanation": "Replacing effective background therapy with intermittent treatment may reintroduce baseline withdrawal; an adjunct better matches this diary."
     },
     {
       "label": "B",
-      "text": "Short-acting nicotine lozenges alongside the daily patch",
+      "text": "Continue the patch and add short-acting nicotine for the episodes of craving",
       "isCorrect": true,
-      "explanation": "Combining the patch with a short-acting oral product addresses breakthrough cravings while maintaining background nicotine replacement. Review technique, response and the overall cessation plan."
+      "explanation": "Combination NRT retains steady background replacement and adds a faster response to episodic cravings."
     },
     {
       "label": "C",
-      "text": "A lower-strength patch for the next week of treatment",
+      "text": "Increase patch strength to control breakthrough craving episodes",
       "isCorrect": false,
-      "explanation": "There is no adverse effect or other reason to reduce effective background replacement. Lowering it may worsen withdrawal without addressing the brief cravings."
+      "explanation": "Higher background replacement may suit persistent withdrawal, but brief cue-related urges call for a faster-acting formulation."
     },
     {
       "label": "D",
-      "text": "Nicotine patches used during work breaks instead of daily",
+      "text": "Withhold nicotine replacement after a lapse and restart with the next quit attempt",
       "isCorrect": false,
-      "explanation": "Patches are designed for sustained delivery, not intermittent use during individual breaks. This would remove the background control she currently has."
+      "explanation": "A lapse calls for support and treatment review rather than automatic abandonment of NRT in an asymptomatic patient."
     },
     {
       "label": "E",
-      "text": "Short-acting nicotine lozenges instead of the daily patch",
+      "text": "Use a second patch around meals and remove it once the craving has subsided",
       "isCorrect": false,
-      "explanation": "Removing the patch would also remove the background control that is working. Adding short-acting NRT better addresses the brief cravings while preserving that benefit."
+      "explanation": "Patch delivery is too slow for brief craving episodes; short-acting NRT provides the appropriate adjunct."
     }
   ],
-  "context": "Use short-acting NRT alongside a patch when brief cravings break through otherwise adequate background replacement.",
+  "context": "Use a short-acting NRT adjunct for breakthrough cravings when the patch controls background withdrawal.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +54,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "nsw-health-tobacco-publications-managing-nicotine-dependence-300a60"
+      "sourceId": "racgp-41b0-9dc1-41bd-b25b-764389a675c9-pharmacotherapy-for-smoking-cessation-c4af6b"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "1d72b02bebe4d5110f9f83b72ae1be6d4f3cabcb5e3b1e5d3b83cc3681282e1a"
+      "contentHash": "48bed04b9b09e128a488da825dddc1f5be1319192fa64a3df47b494cb5bc59b9"
     }
   }
 }

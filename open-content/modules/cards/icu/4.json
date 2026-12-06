@@ -215,21 +215,6 @@
       "reference": null
     },
     {
-      "id": "cohort:icu:c-48fd0f1dd3a0:v1",
-      "origin": "mdx:90423e1442c5a1d4592e4ac5a1cea192:blank-2",
-      "discipline": "icu",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Digoxin Fab indications: life-threatening arrhythmias or hyperkalaemia (K⁺ >[___] mmol/L).",
-      "back": "5.5",
-      "context": "Digoxin blocks Na/K-ATPase pumps → intracellular sodium rises → cardiac arrhythmias. Extracellular potassium also rises (pump failure) → hyperkalaemia.\n\nBoth are indications for urgent Fab.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:icu:g-67625349c45d",
-      "variantIndex": 2,
-      "reference": null
-    },
-    {
       "id": "cohort:icu:c-49f04da738d1:v1",
       "origin": "mdx:589ee6e5918875bf9eacbaeb4bf303be:blank-0",
       "discipline": "icu",
@@ -347,6 +332,21 @@
       "importance": 2,
       "variantGroup": "cohort:icu:g-4ed4ef0a03f0",
       "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:icu:c-4d374f4b4f37:v1",
+      "origin": "mdx:de6f643b8e899a85a5c79c5ce68577da",
+      "discipline": "icu",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In global hypoxia (e.g., high altitude), widespread hypoxic pulmonary vasoconstriction (HPV) causes pulmonary [___].",
+      "back": "hypertension",
+      "context": "When hypoxia is localised (e.g., lobar pneumonia), HPV helpfully redirects blood to ventilated lung.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {

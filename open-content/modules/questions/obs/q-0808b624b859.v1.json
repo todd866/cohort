@@ -40,6 +40,18 @@
       "text": "Amniotomy now, followed by oxytocin if labour does not start",
       "isCorrect": false,
       "explanation": "A Bishop score of 3 is unfavourable, and amniotomy is not attempted until the cervix has ripened."
+    },
+    {
+      "label": "F",
+      "text": "A transcervical balloon, adding dinoprostone if the cervix is still unripe at removal",
+      "isCorrect": false,
+      "explanation": "The balloon is right, but adding a prostaglandin brings back the scar-rupture risk that mechanical ripening avoids."
+    },
+    {
+      "label": "G",
+      "text": "Planned repeat caesarean, as induction after a caesarean is contraindicated",
+      "isCorrect": false,
+      "explanation": "Induction is not contraindicated after one lower-segment caesarean. She has chosen to labour, and balloon ripening is the method that suits a scar."
     }
   ],
   "context": "Induction after caesarean uses mechanical ripening with a balloon; prostaglandins are contraindicated with a uterine scar, even after a previous vaginal birth.",
@@ -58,7 +70,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "63ee4a7aee9d8565d3c47945726bc47081ad09a8175169d2306e2a611a9634b7"
+      "contentHash": "0298241a57dc7af303f2319094947b4896c260eca5c0450edfebfa3e8e0ce625"
     }
   }
 }

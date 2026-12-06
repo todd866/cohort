@@ -118,6 +118,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-c1eaa4cb0b74:v1",
+      "origin": "mdx:9cf1c051ec765e428c89f1f4cfecb4e3",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A boy with recurrent haemarthroses has aPTT 68 s (normal 25–35 s), normal PT, normal von Willebrand antigen and a normal factor VIII level. The deficient factor is factor [___].",
+      "back": "IX",
+      "context": "Prolonged aPTT with normal PT places the defect in the intrinsic pathway. Normal von Willebrand antigen and a normal factor VIII level rule out haemophilia A and von Willebrand disease, leaving factor IX.\n\nHaemophilia B is clinically identical to A and is also X-linked recessive. Distinguishing them matters because the replacement product differs.",
+      "complexity": 3,
+      "importance": 3,
+      "variantGroup": "cohort:paeds:g-64b1e3601842",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-c1fbe77bbd21:v1",
       "origin": "mdx:55ac62aa07adb4d4b859aecb0288364f",
       "discipline": "paeds",
@@ -150,6 +165,21 @@
         "publisher": "Queensland Clinical Guidelines",
         "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0017/144026/g-stabil.pdf"
       }
+    },
+    {
+      "id": "cohort:paeds:c-c2bdfe015022:v1",
+      "origin": "mdx:2e45754dcc6f6f7028e6145cd207f8d9",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A neonatal registrar is discharging a 30-hour-old after one low glucose. She needs pre-feed levels above target for [___].",
+      "back": "three cycles",
+      "context": "A known disorder at 48 hours or older uses a floor above 4 mmol/L for the same three cycles. The six-hour fast is added only when it is indicated.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
     },
     {
       "id": "cohort:paeds:c-c341883b6eb2:v1",
@@ -610,6 +640,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-c9b177ef506c:v1",
+      "origin": "mdx:d48a6dc9baa5f5fda05e44545a61268b",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A 3-year-old, 6 days after bloody diarrhoea, is pale with petechiae. Antibiotics and [___] agents are both avoided in the diarrhoeal phase because they increase toxin release.\n\n| Test | Result |\n| --- | --- |\n| Hb | 68 g/L (normal 105-140) |\n| Platelets | 41 × 10⁹/L (normal 150-400) |\n| Creatinine | 190 µmol/L (normal <45) |\n| Film | Schistocytes |",
+      "back": "antimotility",
+      "context": "Haemolytic uraemic syndrome follows Shiga-toxin E. coli gastroenteritis by about a week: microangiopathic haemolytic anaemia, thrombocytopenia and acute kidney injury.\n\nAntibiotics and antimotility agents in the diarrhoeal phase increase toxin release and are avoided.\n\nManagement is supportive: fluids judged against urine output, transfusion for symptomatic anaemia, dialysis for the kidney.",
+      "complexity": 4,
+      "importance": 3,
+      "variantGroup": "cohort:paeds:g-6e6d418a7ec0",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-c9c1b20c18d4:v1",
       "origin": "mdx:44bb2d69156cd7d49e16c0f4300370a7",
       "discipline": "paeds",
@@ -727,6 +772,21 @@
       "front": "In a child with chronic haemolysis, parvovirus B19 causes an [___] by halting red cell production.",
       "back": "aplastic crisis",
       "context": "The rash itself is harmless; this is when parvovirus IS a problem. B19 infects red cell precursors and briefly shuts down red cell production. A healthy child does not notice, as red cells outlive the pause.\n\nIn CHRONIC HAEMOLYTIC ANAEMIA (sickle cell disease, hereditary spherocytosis, thalassaemia), red cells are short-lived with no reserve.\n\nThe same pause makes haemoglobin fall abruptly: an aplastic crisis, with pallor, lethargy and a LOW reticulocyte count despite severe anaemia.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-cb66d3e4b046:v1",
+      "origin": "mdx:321c930dc1bc705206c203a590a23619",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A well 3-year-old has a bulging tympanic membrane, an effusion and no discharge. The appropriate first step is analgesia plus [___] for 48 hours.",
+      "back": "watchful waiting",
+      "context": "Most uncomplicated acute otitis media is analgesia and 48 hours of watchful waiting. The examinable skill is who should NOT wait.\n\nAge under 6 months, systemic illness, discharge, craniofacial anomaly, immunocompromise, a cochlear implant, and high-risk Aboriginal or Torres Strait Islander children all lower the threshold.\n\nBilateral disease under 2 is not by itself an automatic RCH indication — follow the local antimicrobial guideline.",
       "complexity": 3,
       "importance": 2,
       "variantGroup": null,
@@ -937,23 +997,19 @@
       "reference": null
     },
     {
-      "id": "cohort:paeds:c-cf973a046d04:v1",
-      "origin": "mdx:3d5f02a12473f601f973296cbd8ce0f6:blank-0",
+      "id": "cohort:paeds:c-cfe681a52999:v1",
+      "origin": "mdx:f9dde2137ff0f6b5cc0ad243a854a557",
       "discipline": "paeds",
       "cardType": "cloze",
       "sourceComponent": "KeyPoint",
-      "front": "IgA vasculitis (HSP): most common childhood vasculitis; triad of palpable [___] (buttocks/lower limbs), arthritis, abdominal pain; monitor for nephritis.",
-      "back": "purpura",
-      "context": "IgA vasculitis (HSP) is the commonest childhood vasculitis.\n\nMostly self-limiting; supportive care. Monitor renal function 6-12 months — long-term renal sequelae in 1-2%.",
+      "front": "In paediatric burns >10% BSA, fluid resuscitation uses the modified [___] formula (3 mL × kg × %TBSA in children) with Hartmann's, PLUS maintenance fluids on a separate line. First half given over 8 hours from time of burn.",
+      "back": "Parkland",
+      "context": "THE CONSTANT IS NOT THE ADULT ONE. Adults use 4 mL/kg/%TBSA; children use the modified Parkland constant of 3, because a child over-resuscitated on the adult figure is the classic harm.\n\nChildren also cannot run on resuscitation fluid alone: a higher metabolic rate and smaller glycogen stores mean maintenance fluid runs alongside, on a separate line.\n\nThe 8-hour clock starts at the time of INJURY, not presentation, so a child arriving 3 hours post-burn has 5 hours left to receive the first half.",
       "complexity": 2,
       "importance": 2,
-      "variantGroup": "cohort:paeds:g-01a95031714b",
-      "variantIndex": 0,
-      "reference": {
-        "title": "IgA vasculitis (Henoch-Schönlein purpura)",
-        "publisher": "The Royal Children's Hospital Melbourne",
-        "url": "https://www.rch.org.au/clinicalguide/guideline_index/HenochSchonlein_Purpura/"
-      }
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
     }
   ]
 }

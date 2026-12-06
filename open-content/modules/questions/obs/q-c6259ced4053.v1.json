@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A woman at 30 weeks collapses in cardiac arrest in the maternity unit. The resuscitation team has started high-quality chest compressions with her supine on a firm surface, and the defibrillator is being attached. The uterus is palpable above the umbilicus. One minute has passed since the arrest.\n\nWhich additional manoeuvre should an available team member perform now?",
+  "stem": "A woman at 30 weeks collapses in cardiac arrest on the maternity ward. Chest compressions have started with her supine on a firm surface, and the defibrillator is being attached. The uterus is palpable well above the umbilicus. One minute has passed since the arrest.\n\nWhich additional manoeuvre should an available team member perform now?",
   "options": [
     {
       "label": "A",
-      "text": "Tilt her 30 degrees to the left on a wedge while compressions continue",
+      "text": "Tilt her 30 degrees onto a wedge while compressions continue",
       "isCorrect": false,
-      "explanation": "Tilting reduces the effectiveness of chest compressions; manual displacement relieves aortocaval compression while she stays supine."
+      "explanation": "A steep tilt stops effective chest compressions. Manual displacement is the manoeuvre that leaves her flat enough to compress."
     },
     {
       "label": "B",
-      "text": "Displace the uterus manually to the right while compressions continue",
+      "text": "Displace the uterus by hand to her right while compressions continue",
       "isCorrect": false,
-      "explanation": "Displacing to the right pushes the uterus onto the inferior vena cava; displacement is to the left."
+      "explanation": "Displacement is to the left, not the right. The right side does not take the uterus off the cava in the same way."
     },
     {
       "label": "C",
-      "text": "Begin resuscitative hysterotomy immediately at the arrest site",
+      "text": "Start a resuscitative caesarean now, and pause compressions for it",
       "isCorrect": false,
-      "explanation": "Hysterotomy is planned for about four minutes without return of circulation; at one minute the priority is effective CPR with uterine displacement."
+      "explanation": "Operative birth is considered early in the second half of pregnancy. It does not replace left displacement, and compressions are not paused for the first minute to start it."
     },
     {
       "label": "D",
-      "text": "Displace the uterus manually to the left while compressions continue",
+      "text": "Displace the uterus by hand to her left while compressions continue",
       "isCorrect": true,
-      "explanation": "Manual left uterine displacement relieves aortocaval compression while keeping her supine for effective compressions."
+      "explanation": "If the uterus is above the umbilicus, an available person manually displaces it to the left while compressions continue."
     },
     {
       "label": "E",
-      "text": "Elevate her legs to increase venous return during compressions",
+      "text": "Raise her legs to increase venous return during the compressions",
       "isCorrect": false,
-      "explanation": "Leg elevation does not relieve compression of the inferior vena cava by the gravid uterus."
+      "explanation": "Leg elevation does not relieve caval compression by the uterus."
+    },
+    {
+      "label": "F",
+      "text": "Stop compressions and turn her fully onto her side for a minute",
+      "isCorrect": false,
+      "explanation": "Stopping compressions to roll her fully over loses the output those compressions were producing. Displacement is done without that pause."
     }
   ],
-  "context": "Manual left uterine displacement accompanies CPR when the uterus is at or above the umbilicus.",
+  "context": "In maternal cardiac arrest with the uterus above the umbilicus, manually displace the uterus to the left during chest compressions. A steep tilt interferes with those compressions.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "68a5f650d8843ba24a14b85ce5a6286de3548884ce0419465be7abb258898796"
+      "contentHash": "ec22dd9d2da0383a75af23da075e20327d8ad449df0d4f771fc0a541cad90bf8"
     }
   }
 }

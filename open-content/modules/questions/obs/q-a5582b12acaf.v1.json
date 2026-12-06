@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:obs:q-a5582b12acaf:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "ectopic pregnancy",
+    "methotrexate",
+    "haemorrhagic shock"
+  ],
+  "questionType": "management",
+  "difficulty": "hard",
+  "stem": "A 31-year-old woman attends for a blood test 14 days after methotrexate for a left tubal ectopic pregnancy. Her hCG has fallen from 2300 to 420 IU/L, and yesterday's ultrasound showed a smaller adnexal mass.\n\nSince this morning she has had worsening left iliac fossa pain and shoulder-tip pain, and she fainted in the waiting room. Her pulse is 118 beats per minute and her blood pressure is 88/54 mmHg.\n\nWhat should the gynaecology registrar do?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Analgesia and a repeat set of observations in four hours",
+      "isCorrect": false,
+      "explanation": "A falling hCG and a smaller mass do not explain a faint, a pulse of 118 and a blood pressure of 88/54 mmHg. Watching her leaves intraperitoneal bleeding uncontrolled."
+    },
+    {
+      "label": "B",
+      "text": "A second dose of methotrexate and another hCG",
+      "isCorrect": false,
+      "explanation": "A second dose is for an inadequate fall in a stable woman. It does not stop bleeding from a ruptured tube."
+    },
+    {
+      "label": "C",
+      "text": "Resuscitation and operative control of bleeding",
+      "isCorrect": true,
+      "explanation": "Shoulder-tip pain, syncope, tachycardia and hypotension mean rupture until proved otherwise. Resuscitation and surgery proceed together despite the falling hCG."
+    },
+    {
+      "label": "D",
+      "text": "A formal ultrasound, then a clinic visit in two days",
+      "isCorrect": false,
+      "explanation": "Yesterday's smaller mass is falsely reassuring. A formal scan must not be the step that delays theatre in a woman who is hypotensive."
+    },
+    {
+      "label": "E",
+      "text": "Intravenous antibiotics for presumed pelvic infection",
+      "isCorrect": false,
+      "explanation": "Infection can cause pain, but not this degree of shock with shoulder-tip pain two weeks after a known tubal ectopic. Antibiotics do not control intraperitoneal bleeding."
+    }
+  ],
+  "context": "Tachycardia, hypotension and shoulder-tip pain after methotrexate are rupture until proved otherwise. A falling hCG does not exclude it. Resuscitation and surgery go ahead together.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:a5582b12acaf6eb0",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "ranzcog-miscarriage-ectopic-pregnancy"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "d5392bcdcbace6158fd3d2dfe48c98be6d43478d824a3b2480c5e98e07504ce2"
+    }
+  }
+}

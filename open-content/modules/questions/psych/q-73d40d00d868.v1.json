@@ -8,41 +8,47 @@
     "psych"
   ],
   "questionType": "management",
-  "difficulty": "medium",
-  "stem": "A 19-year-old has recently recovered from a first psychotic episode and lives with parents who frequently argue about his relapse warning signs. He agrees that his family should be involved.\n\nWhich intervention should his treating team prioritise as part of relapse prevention?",
+  "difficulty": "hard",
+  "stem": "A 19-year-old man was discharged two months ago after his first episode of psychosis and is taking aripiprazole as prescribed. He lives with his parents: his mother often criticises him for sleeping late and 'wasting his life', and his father checks his phone each night and tells relatives he is dangerous. The parents argue about how to handle him, and he has started spending nights at a friend's house to avoid them. He agrees that his family should be involved in his care.\n\nWhich intervention best reduces his risk of relapse?",
   "options": [
     {
       "label": "A",
-      "text": "Couples counselling for his parents",
+      "text": "A single information session for his parents about psychosis and its medicines",
       "isCorrect": false,
-      "explanation": "Counselling the parents about their own relationship does not give the family a shared understanding of psychosis and his relapse signs, and it does not include him."
+      "explanation": "Information given once, to his parents alone, does not change the criticism and conflict at home; family intervention works with him and his parents on communication and problem solving."
     },
     {
       "label": "B",
-      "text": "Individual supportive counselling",
+      "text": "Couples counselling for his parents to settle their disagreements",
       "isCorrect": false,
-      "explanation": "Individual support can help recovery, but it does not directly address the family's uncertainty and conflict about relapse signs."
+      "explanation": "Their conflict matters, but couples work does not change how the family responds to his illness, which is what lowers relapse risk."
     },
     {
       "label": "C",
-      "text": "Group social-skills training",
+      "text": "Asking his parents to supervise his tablets and report missed doses",
       "isCorrect": false,
-      "explanation": "Social-skills training targets interpersonal performance. The identified problem is shared family understanding and communication about relapse."
+      "explanation": "He is already adherent, and making his parents monitor him adds to the criticism and control that raise relapse risk."
     },
     {
       "label": "D",
-      "text": "Individual cognitive remediation",
+      "text": "Supported accommodation away from home, to end the conflict",
       "isCorrect": false,
-      "explanation": "Cognitive remediation targets cognitive performance, such as attention and memory, rather than family conflict about relapse planning."
+      "explanation": "He wants his family involved, and the evidence is for working with the family rather than separating him from it."
     },
     {
       "label": "E",
-      "text": "Structured family psychoeducation",
+      "text": "A higher aripiprazole dose, as a critical home raises relapse risk",
+      "isCorrect": false,
+      "explanation": "Criticism and hostility at home are a psychosocial risk that family work targets; a higher dose does not change them and adds adverse effects."
+    },
+    {
+      "label": "F",
+      "text": "Family sessions with him on communication and problem solving",
       "isCorrect": true,
-      "explanation": "Family intervention combines education about the illness, communication and collaborative problem-solving with the patient's agreement, and reduces relapse risk."
+      "explanation": "Family intervention with him and his parents, combining psychoeducation, communication and problem solving, lowers criticism at home and reduces relapse."
     }
   ],
-  "context": "Family intervention combines psychoeducation, communication and problem-solving to support recovery and reduce relapse risk.",
+  "context": "Family intervention reduces relapse in psychosis by lowering criticism and hostility at home and building a shared plan. It includes the patient where possible and works on communication and problem solving, not only on information.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "78b472e46f27de5475d97e6e2451efdf6b755139be0d582df83caacbdce32e92"
+      "contentHash": "11d53c64921bc822ff94a9fac23ed39e61005291c126c5e6e6fdbd8418696d7c"
     }
   }
 }

@@ -20,6 +20,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-d056a3b9c54c:v1",
+      "origin": "mdx:5d2606ad9750139adb16d29d54822dc1:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Most paediatric arrests are respiratory in origin or follow circulatory failure; primary cardiac causes are rare unlike adults — so prioritise [___] over defibrillation.",
+      "back": "ventilation",
+      "context": "Paediatric arrests are usually secondary to respiratory failure or circulatory collapse, not primary cardiac arrhythmia.\n\nSo the highest-yield intervention is effective ventilation, not defibrillation — the opposite priority to adult VF arrest.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-618fff929fef",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-d0fe058a68f8:v1",
       "origin": "mdx:7ee8791fdd84329c042102ebeb40de20",
       "discipline": "paeds",
@@ -318,21 +333,6 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-fb7c270744cc",
       "variantIndex": 1,
-      "reference": null
-    },
-    {
-      "id": "cohort:paeds:c-d59f8bceba6a:v1",
-      "origin": "mdx:ec7a863c675f2a2d95e5d6639a9ab8fa",
-      "discipline": "paeds",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "After anaphylaxis, observe the child for at least [___] after the last adrenaline dose before discharge.",
-      "back": "4 hours",
-      "context": "Discharge with adrenaline autoinjectors, an ASCIA Action Plan and allergy referral.\n\nObserve for longer, often overnight, after a severe reaction or when more than one adrenaline dose was needed.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
       "reference": null
     },
     {

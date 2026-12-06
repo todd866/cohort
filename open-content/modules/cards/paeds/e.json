@@ -20,6 +20,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-e0507642fd8f:v1",
+      "origin": "mdx:6e3cfa78d21a494b5df82eff2b8e9aab:blank-0",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "~[___]% of children with UTI have vesicoureteric reflux, which risks ascending pyelonephritis and renal scarring.",
+      "back": "30",
+      "context": "VUR (retrograde flow of urine from bladder into ureters/kidneys) affects ~30% of children presenting with UTI. The implication: each febrile UTI risks ascending pyelonephritis and renal scarring.\n\nWorkup after first febrile UTI: renal USS to assess anatomy; MCUG (gold standard for VUR) and DMSA scan if recurrent or atypical (e.g., Pseudomonas, poor response).",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-d97093263a1c",
+      "variantIndex": 0,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-e052918296e1:v1",
       "origin": "mdx:7314c945e5ea632bdd10a53f0df15830:blank-1",
       "discipline": "paeds",
@@ -189,25 +204,6 @@
       "reference": null
     },
     {
-      "id": "cohort:paeds:c-e3a0096d771c:v1",
-      "origin": "mdx:3d5f02a12473f601f973296cbd8ce0f6:blank-2",
-      "discipline": "paeds",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "IgA vasculitis (HSP): most common childhood vasculitis; triad of palpable purpura (buttocks/lower limbs), arthritis, abdominal pain; monitor for [___].",
-      "back": "nephritis",
-      "context": "IgA vasculitis (HSP) is the commonest childhood vasculitis.\n\nMostly self-limiting; supportive care. Monitor renal function 6-12 months — long-term renal sequelae in 1-2%.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:paeds:g-01a95031714b",
-      "variantIndex": 2,
-      "reference": {
-        "title": "IgA vasculitis (Henoch-Schönlein purpura)",
-        "publisher": "The Royal Children's Hospital Melbourne",
-        "url": "https://www.rch.org.au/clinicalguide/guideline_index/HenochSchonlein_Purpura/"
-      }
-    },
-    {
       "id": "cohort:paeds:c-e3d4cb2a7708:v1",
       "origin": "mdx:bb639d31f3e1f311b31b06982e0c1f1b",
       "discipline": "paeds",
@@ -221,6 +217,25 @@
       "variantGroup": null,
       "variantIndex": null,
       "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-e3d5b07f6707:v1",
+      "origin": "mdx:1cce1f206882f6aa3202c4cc2d08072a:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "An avulsed permanent tooth should be replanted within 60 minutes; if that cannot happen at once, carry it to the dentist in [___] to keep the periodontal ligament alive.",
+      "back": "milk",
+      "context": "Replantation rule splits by tooth type. PERMANENT: replant within 60 min (ideally <15 min); handle by crown only, rinse gently (preserves periodontal ligament), store in milk or saline if can't replant immediately.\n\nPRIMARY (baby): do NOT replant — risks damaging the developing permanent tooth bud (ankylosis, infection, developmental disturbance).\n\nPractical: adult/older child permanent tooth → milk, dentist within 30-60 min; toddler baby tooth → don't replant, dentist to assess remaining teeth and soft tissue (permanent teeth erupt age 6+).",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-91b7bfd003ec",
+      "variantIndex": 1,
+      "reference": {
+        "title": "Dental trauma",
+        "publisher": "The Royal Children's Hospital Melbourne",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Dental_trauma/"
+      }
     },
     {
       "id": "cohort:paeds:c-e437e804bede:v1",
@@ -467,6 +482,36 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-e7eed5f36439:v1",
+      "origin": "mdx:9e5b283fa5b88cf5dbb82e66d546cbad",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A soap-bubble appearance in the right lower quadrant with no fluid levels indicates [___].",
+      "back": "meconium ileus",
+      "context": "All three neonates present with obstruction. The X-ray separates them.\n\nMeconium ileus: a 'soap-bubble' or ground-glass appearance in the RIGHT LOWER QUADRANT, and characteristically NO fluid levels — the meconium is too thick to layer out.\n\nHirschsprung: dilated proximal colon with an empty, gasless rectum. Malrotation with volvulus: bilious vomiting dominates and the film may be near-normal, which is exactly why a normal X-ray never excludes it.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-e7f21277e802:v1",
+      "origin": "mdx:18b4165a1ab53a068547def7840bf0b6",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A rapidly growing, firm, dome-shaped pink nodule in a child is characteristically a [___] naevus.",
+      "back": "Spitz",
+      "context": "The commonest reason a child's mole causes alarm is a SPITZ NAEVUS: it appears in childhood, grows rapidly over months, and is typically a firm, dome-shaped pink or red-brown nodule.\n\nNew, fast-growing, raised and changing, it triggers the melanoma rules, and it also shares histological features with melanoma, which has caused diagnostic difficulty for decades.\n\nIt is benign, but a rapidly growing nodule in a child is not watched casually. These are referred to a dermatologist, and many are excised because certainty matters more than the low prior probability.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-e834a58f4b8c:v1",
       "origin": "mdx:c3715e0deab6c1349ce3d0bc2bae85c1:blank-0",
       "discipline": "paeds",
@@ -625,6 +670,21 @@
       "front": "Six hours after a bicycle crash, a child is hypoxic with increased work of breathing but has no rib fracture and a nearly clear first chest film. The trauma team should suspect pulmonary [___].",
       "back": "contusion",
       "context": "The trauma team is reassessing breathing after blunt chest trauma. A compliant paediatric chest wall can transmit force to lung tissue without a rib fracture or striking external bruise.\n\nHypoxia, respiratory distress or reduced air entry support pulmonary contusion. The first chest film may be normal; radiographic and clinical changes can evolve over the next 24–72 hours, so observation matters.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-e9ac020ee2b8:v1",
+      "origin": "mdx:7a823994b8544f2d5733338407346cdc",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In an unwell child, induction agent doses come down because any of them can precipitate acute hypotension, while the [___] dose goes up for speed of onset.",
+      "back": "rocuronium",
+      "context": "RCH states plainly that ALL induction agents can precipitate acute hypotension at 'normal' doses in an unwell child, so significant dose reduction is required.\n\nThe unwell child is running on catecholamines; the induction agent removes that drive and the blood pressure goes with it.\n\nNote the pair moving in opposite directions: ketamine 0.5-2 mg/kg comes DOWN, while rocuronium 1.2-1.6 mg/kg goes UP for speed of onset.",
       "complexity": 3,
       "importance": 2,
       "variantGroup": null,
@@ -937,6 +997,21 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-9a84a78fad26",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-ee461b9718ef:v1",
+      "origin": "mdx:5ae7a4f30184ae57dc06371f4e1fa0d0",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A child with suspected septic arthritis needs urgent [___] assessment even if few Kocher predictors are present.",
+      "back": "orthopaedic",
+      "context": "Knowing a test is definitive is not the same as being entitled to do it, and septic arthritis is where that distinction bites.\n\nKocher criteria estimate risk in an irritable hip; zero predictors do not exclude infection. In a well child without a localising joint abnormality, assess the whole picture before considering aspiration.\n\nSuspected septic arthritis needs urgent orthopaedic assessment. Aspiration helps establish the diagnosis, but negative cultures do not always exclude infection.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-e314c4944f39",
+      "variantIndex": null,
       "reference": null
     },
     {

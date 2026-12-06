@@ -1139,7 +1139,7 @@ export async function tryInstantSession(
     } catch (error) {
       logger.warn('instant: current image resolution failed', { itemId: item.id, error: String(error) });
     }
-    if (questionImageIsPrompt(source.imageRole, source.imageUrl) && !resolved) return null;
+    if (questionImageIsPrompt(source.imageRole, source.imageUrl, source.type === 'question' ? source.stem : source.front) && !resolved) return null;
     const clip = source.clipId ? clipMap.get(source.clipId) ?? null : null;
     if (source.clipRole === 'prompt' && !clip) return null;
     if (!matchesResolvedMedia({ imageUrl: resolved?.imageUrl, clip }, ctx.media)) return null;

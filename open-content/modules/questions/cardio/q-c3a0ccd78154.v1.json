@@ -1,0 +1,61 @@
+{
+  "id": "bank:cohort:cardio:q-c3a0ccd78154:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/cardio"
+  ],
+  "topics": [
+    "chest x-ray",
+    "paediatric chest radiology",
+    "radiology-chest",
+    "cardiology"
+  ],
+  "questionType": "interpretation",
+  "difficulty": "medium",
+  "stem": "A one-month-old infant presents with cyanosis, dyspnoea and difficulty feeding. A frontal chest radiograph shows a normal-sized heart with an upturned apex, a concave pulmonary bay and reduced pulmonary vascular markings.\n\nWhich diagnosis best accounts for the cardiac silhouette and pulmonary vascular pattern?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Truncus arteriosus",
+      "isCorrect": false,
+      "explanation": "Truncus typically causes increased pulmonary blood flow with cardiomegaly, not reduced vascularity with a normal-sized heart."
+    },
+    {
+      "label": "B",
+      "text": "Tetralogy of Fallot",
+      "isCorrect": true,
+      "explanation": "Right ventricular hypertrophy elevates the apex and a small pulmonary trunk leaves a concave pulmonary bay — the boot-shaped heart — while right outflow obstruction reduces pulmonary vascularity."
+    },
+    {
+      "label": "C",
+      "text": "Isolated pulmonary stenosis",
+      "isCorrect": false,
+      "explanation": "Pulmonary stenosis alone usually shows post-stenotic dilatation of the pulmonary artery rather than a concave bay, and it does not typically cause cyanosis at this age."
+    },
+    {
+      "label": "D",
+      "text": "Congestive cardiac failure",
+      "isCorrect": false,
+      "explanation": "Failure gives cardiomegaly with increased pulmonary vascularity and often pulmonary oedema, the opposite of the oligaemic film described."
+    }
+  ],
+  "context": "The shape is the diagnosis. Right ventricular hypertrophy lifts the apex and a small pulmonary trunk leaves the pulmonary bay concave, together producing the boot outline.\n\nHeart size is usually normal, which surprises people expecting cardiomegaly, and pulmonary vascularity is reduced because right outflow is obstructed.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "cardio",
+    "mirroredFrom": "md3:c3a0ccd781540ea3",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-stabil"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "7b5f55a662628cd20cb517f48d7201213552e36b7fe0cd76549108c336e0a05e"
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { rotationLabel } from '@/lib/rotation-labels';
 import type { ReviewFilter, ReviewItemType, ReviewMedia } from '@/lib/review/review-intent';
 import type { ReviewMode } from './ReviewModeSelector';
 import type { ReviewFeedMode } from './hooks/useReviewFeedMode';
+import { GuestSignInReminder } from './GuestSignInReminder';
 
 interface SessionStats {
   total: number;
@@ -37,6 +38,8 @@ interface SessionEmptyStateProps {
   canBrowseHistory?: boolean;
   /** Guest remediation must preserve its post-sign-in destination. */
   isGuest?: boolean;
+  /** Lifetime deliberate answers recorded for this guest browser. */
+  guestAnswerCount?: number;
   /** Calendar replay: the supplied batch is the whole session. */
   replay?: boolean;
   /** Server explanation for an empty batch, when the rotation is not truly exhausted. */
@@ -55,6 +58,7 @@ interface SessionDebriefProps {
   focusRotation: string | null;
   canChooseFocus: boolean;
   isGuest: boolean;
+  guestAnswerCount: number;
   emptyReason?: string | null;
   onFetch: () => void;
   onFeedModeChange?: (next: ReviewFeedMode) => void;
@@ -69,6 +73,7 @@ function SessionDebrief({
   focusRotation,
   canChooseFocus,
   isGuest,
+  guestAnswerCount,
   emptyReason,
   onFetch,
   onFeedModeChange,
@@ -184,6 +189,12 @@ function SessionDebrief({
             </button>
           )}
         </div>
+
+        <GuestSignInReminder
+          isGuest={isGuest}
+          answerCount={guestAnswerCount}
+          surface="session-end"
+        />
       </div>
     </section>
   );
@@ -245,6 +256,7 @@ export function SessionEmptyState({
   focusRotation = null,
   canChooseFocus = false,
   isGuest = false,
+  guestAnswerCount = 0,
   replay = false,
   emptyReason,
   onFetch,
@@ -253,6 +265,15 @@ export function SessionEmptyState({
   onFocusRotationChange,
 }: SessionEmptyStateProps) {
   const newRemainingTotal = newRemaining ? newRemaining.cards + newRemaining.questions : null;
+  const guestReminder = (
+    <div className="mx-auto max-w-md px-4">
+      <GuestSignInReminder
+        isGuest={isGuest}
+        answerCount={guestAnswerCount}
+        surface="session-end"
+      />
+    </div>
+  );
 
   if (replay && isExhausted) {
     return (
@@ -268,7 +289,8 @@ export function SessionEmptyState({
     if (stats && stats.total > 0) {
       return <SessionDebrief itemType={itemType} canBrowseHistory={canBrowseHistory}
         stats={stats} feedMode={feedMode} focusRotation={focusRotation}
-        canChooseFocus={canChooseFocus} isGuest={isGuest} emptyReason={emptyReason}
+        canChooseFocus={canChooseFocus} isGuest={isGuest} guestAnswerCount={guestAnswerCount}
+        emptyReason={emptyReason}
         onFetch={onFetch} onFeedModeChange={onFeedModeChange}
         onFocusRotationChange={onFocusRotationChange} />;
     }
@@ -280,6 +302,7 @@ export function SessionEmptyState({
           Retry
         </button>
         <EmptyStateEscape focusRotation={focusRotation} onFocusRotationChange={onFocusRotationChange} />
+        {guestReminder}
       </section>
     );
   }
@@ -295,6 +318,7 @@ export function SessionEmptyState({
           className="mt-3 min-h-11 rounded-lg border border-[var(--md-outline-variant)] px-4 text-sm text-[var(--md-primary)]">
           Learn new{topicScoped ? ' in this topic' : ''}
         </button>}
+        {guestReminder}
       </div>
     );
   }
@@ -341,6 +365,7 @@ export function SessionEmptyState({
           </button>{' '}
           to keep going.
         </p>
+        {guestReminder}
       </div>
     );
   }
@@ -356,6 +381,7 @@ export function SessionEmptyState({
         focusRotation={focusRotation}
         canChooseFocus={canChooseFocus}
         isGuest={isGuest}
+        guestAnswerCount={guestAnswerCount}
         onFetch={onFetch}
         onFeedModeChange={onFeedModeChange}
         onFocusRotationChange={onFocusRotationChange}
@@ -407,6 +433,7 @@ export function SessionEmptyState({
             Refresh
           </button>
         )}
+        {guestReminder}
       </div>
     );
   }
@@ -428,6 +455,7 @@ export function SessionEmptyState({
             focusRotation={focusRotation}
             onFocusRotationChange={onFocusRotationChange}
           />
+          {guestReminder}
         </div>
       );
     }
@@ -448,6 +476,7 @@ export function SessionEmptyState({
           focusRotation={focusRotation}
           onFocusRotationChange={onFocusRotationChange}
         />
+        {guestReminder}
       </div>
     );
   }

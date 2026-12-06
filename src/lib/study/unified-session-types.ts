@@ -162,6 +162,13 @@ export interface UnifiedItem {
   /** ServeDecision row id; threaded through cache JSON and echoed back on /record. */
   serveDecisionId?: string;
   /**
+   * Server-set provenance: admitted by the Year 4 Mix relevance selector from an
+   * entitled companion rotation without requiring a `year4` moduleNode tag.
+   * Persisted on ServeDecision.payload so pending-question resume applies the
+   * same entitlement rule as initial hydration.
+   */
+  year4RelevanceAdmitted?: boolean;
+  /**
    * Opaque public Step 1 delivery id. When set, Review grades through
    * `/api/usmle/step1/answer` and must not treat `id` as a raw question id.
    */

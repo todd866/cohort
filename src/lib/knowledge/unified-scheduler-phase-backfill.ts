@@ -348,6 +348,7 @@ export async function topUpFromRotationBank(
             ...conceptThreadPolicyReceipt(),
             variantGroupId: q.variantGroupId,
             variantType: q.variantType,
+            ...(q.year4RelevanceAdmitted ? { year4RelevanceAdmitted: true } : {}),
           });
         }
       } catch (err) {

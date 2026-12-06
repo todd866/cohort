@@ -7,42 +7,48 @@
   "topics": [
     "obs"
   ],
-  "questionType": "management",
+  "questionType": "knowledge",
   "difficulty": "hard",
-  "stem": "An early-pregnancy registrar reviews a woman seven days after a single methotrexate dose for a confirmed 24-mm tubal ectopic pregnancy without cardiac activity. She remains pain-free, haemodynamically stable and able to attend follow-up. Haemoglobin, renal and liver results are normal.\n\n| Time after treatment | Serum hCG |\n|---|---:|\n| Day 1 | 2,000 IU/L |\n| Day 4 | 2,400 IU/L |\n| Day 7 | 2,450 IU/L |\n\nWhat should the registrar arrange now?",
+  "stem": "A 29-year-old with a confirmed tubal ectopic pregnancy meets the criteria for methotrexate and has chosen that treatment. She takes a pregnancy multivitamin, a separate iron tablet, a vitamin D capsule, paracetamol when she needs it, and ibuprofen for period pain. She feels well and asks which of these to stop so that the treatment keeps its effect.\n\nWhich medicine most reduces the effect of methotrexate?",
   "options": [
     {
       "label": "A",
-      "text": "Continue weekly hCG, as the level has now plateaued",
+      "text": "The ibuprofen she uses for period pain",
       "isCorrect": false,
-      "explanation": "A plateau is not reassurance: hCG should fall by at least 15% between days four and seven. Failure to fall is an inadequate response that needs reassessment, not routine weekly surveillance."
+      "explanation": "A non-steroidal anti-inflammatory can increase the side effects of methotrexate. It does not reduce the effect of the treatment in the way a folate-containing vitamin does."
     },
     {
       "label": "B",
-      "text": "Senior reassessment for another methotrexate dose or surgery",
-      "isCorrect": true,
-      "explanation": "The day-four to day-seven rise indicates an inadequate response. Senior assessment, including repeat clinical and ultrasound review, determines whether further methotrexate remains suitable or surgery is preferable."
+      "text": "The separate iron tablet she takes each day",
+      "isCorrect": false,
+      "explanation": "Iron does not oppose methotrexate."
     },
     {
       "label": "C",
-      "text": "Discharge with a home pregnancy test in three weeks",
+      "text": "The paracetamol she takes when she needs it",
       "isCorrect": false,
-      "explanation": "Resolution has not been demonstrated, and persistent ectopic pregnancy can still rupture despite few symptoms."
+      "explanation": "Paracetamol does not reduce the effect of methotrexate."
     },
     {
       "label": "D",
-      "text": "Repeat the hCG in 48 hours before making a decision",
-      "isCorrect": false,
-      "explanation": "The day-four to day-seven trend already shows an inadequate response; waiting another 48 hours for one more level delays the decision on a second dose or surgery."
+      "text": "The pregnancy multivitamin she takes each day",
+      "isCorrect": true,
+      "explanation": "A pregnancy multivitamin contains folic acid. Folate-containing vitamins can decrease the effectiveness of methotrexate and are avoided during treatment."
     },
     {
       "label": "E",
-      "text": "Give folinic acid rescue to complete the single-dose regimen",
+      "text": "The vitamin D capsule she takes each day",
       "isCorrect": false,
-      "explanation": "Folinic acid is not routinely added to finish a single-dose ectopic regimen; giving it does not address the inadequate response and may antagonise methotrexate."
+      "explanation": "Vitamin D does not reduce the effect of methotrexate."
+    },
+    {
+      "label": "F",
+      "text": "Both the iron tablet and the vitamin D capsule together",
+      "isCorrect": false,
+      "explanation": "Neither iron nor vitamin D is the folate antagonist interaction. Stopping them and keeping the multivitamin would keep the problem."
     }
   ],
-  "context": "A plateau or rise in hCG between days four and seven after methotrexate requires reassessment for additional treatment.",
+  "context": "Methotrexate is a folic acid antagonist. Vitamins that contain folic acid, including a pregnancy multivitamin, can reduce its effect and are stopped during treatment.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +60,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "nice-guidance-ng126-chapter-management-of-tubal-ectopic-pregnancy-7ddd17"
+      "sourceId": "qld-health-data-assets-pdf-file-0033-139947-g-epl-e053ea"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "1f1b0e0c6c260e935fb77e84dcc6e9603aaa709542440f8023dbddade6b96212"
+      "contentHash": "ed19509e523ec2180dc49d5644175547c9aedd5c0606587681a8b8b546ecb5be"
     }
   }
 }

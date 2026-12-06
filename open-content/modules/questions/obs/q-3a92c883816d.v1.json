@@ -9,40 +9,46 @@
   ],
   "questionType": "knowledge",
   "difficulty": "medium",
-  "stem": "Twenty-five minutes after a spontaneous vaginal birth, a woman is holding her baby skin-to-skin. She chose active management: intramuscular oxytocin was given at the birth and the cord has been clamped and cut. Controlled cord traction has not yet delivered the placenta. Blood loss is 200 mL, the uterus is contracted and her observations are normal.\n\nWhich statement correctly describes her labour at this point?",
+  "stem": "Twenty-five minutes after a spontaneous vaginal birth, a woman is holding her baby skin to skin. Intramuscular oxytocin was given as the baby was born, and the cord has been clamped and cut. Controlled cord traction has not yet delivered the placenta. Blood loss is 200 mL, the uterus is contracted and her observations are normal.\n\nWhich description of this stage is correct?",
   "options": [
     {
       "label": "A",
-      "text": "Third stage, prolonged if the placenta is still in at 30 minutes",
-      "isCorrect": true,
-      "explanation": "The third stage runs from birth of the baby to delivery of the placenta and membranes. With active management it is prolonged at 30 minutes, so escalation should be planned now if the placenta does not deliver."
+      "text": "The second stage, which ends only when the placenta delivers",
+      "isCorrect": false,
+      "explanation": "The second stage ends with the birth of the baby. The placenta is the third stage."
     },
     {
       "label": "B",
-      "text": "Third stage, prolonged only if the placenta is still in at 60 minutes",
+      "text": "The third stage, prolonged only if the placenta is still in at 60 minutes",
       "isCorrect": false,
-      "explanation": "Sixty minutes is the limit for a physiological third stage. Oxytocin and controlled cord traction shorten the expected interval to 30 minutes."
+      "explanation": "Sixty minutes is the limit used when the third stage is physiological. She has had oxytocin and cord traction, so that limit is not hers."
     },
     {
       "label": "C",
-      "text": "Second stage, which ends once the placenta and membranes deliver",
+      "text": "The fourth stage, because the third stage ended when the baby was born",
       "isCorrect": false,
-      "explanation": "The second stage ends with the birth of the baby, not of the placenta."
+      "explanation": "The fourth stage starts after the placenta. The placenta is still in."
     },
     {
       "label": "D",
-      "text": "Fourth stage, as the third stage ended with the birth of the baby",
-      "isCorrect": false,
-      "explanation": "The third stage ends with delivery of the placenta, not the baby. The observation period after the placenta, sometimes called the fourth stage, has not begun."
+      "text": "The third stage, prolonged if the placenta is still in at 30 minutes",
+      "isCorrect": true,
+      "explanation": "From birth of the baby until the placenta delivers is the third stage. With oxytocin and controlled cord traction it is prolonged at 30 minutes."
     },
     {
       "label": "E",
-      "text": "Third stage, with no time limit while bleeding is light",
+      "text": "The third stage, with no time limit while bleeding stays light",
       "isCorrect": false,
-      "explanation": "Light bleeding does not remove the time limit: a retained placenta can bleed suddenly, and a prolonged third stage needs assessment."
+      "explanation": "Light bleeding does not remove the time limit. The uterus being contracted is reassuring, not a reason to wait without a limit."
+    },
+    {
+      "label": "F",
+      "text": "The third stage, already prolonged because 25 minutes have passed",
+      "isCorrect": false,
+      "explanation": "At 25 minutes the placenta is not yet past the 30-minute mark. Prolonged is from 30 minutes, not before it."
     }
   ],
-  "context": "The third stage lasts from birth of the baby until the placenta and membranes deliver; it is prolonged after 30 minutes with active management and after 60 minutes with physiological management.",
+  "context": "The third stage runs from birth of the baby until the placenta and membranes deliver. It is prolonged after 30 minutes when oxytocin and controlled cord traction are used, and after 60 minutes when management is physiological.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "b2aab15ac392a6de4779af7361152e06acbab85b44c6627b847d7cb28bea5d1f"
+      "contentHash": "6a2d14f30ff0adea2eec6c32a972474343e9e13f869aa457d9e569db01d759a7"
     }
   }
 }

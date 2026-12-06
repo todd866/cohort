@@ -1,0 +1,65 @@
+{
+  "id": "bank:cohort:paeds:q-015e5628e5f2:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/paeds"
+  ],
+  "topics": [
+    "neonatology",
+    "neonatal-respiratory-distress"
+  ],
+  "questionType": "next-step",
+  "difficulty": "hard",
+  "stem": "A neonatal registrar in an NSW special care nursery reviews a 34-week baby at 6 hours of age. CPAP has run at 7 cmH2O for two hours, and work of breathing has increased, with an expiratory grunt, subcostal recession, and repeated apnoeas needing stimulation.\n\n| Measurement | Result | Reference |\n|---|---|---|\n| Preductal saturation | 93% | Preterm target 90–95% |\n| Inspired oxygen fraction | 0.55 | In-unit failure above 0.4, retrieval oxygen requirement above 50% |\n| Capillary pH | 7.18 | In-unit failure below 7.30, retrieval below 7.25 |\n| Base excess | Normal | — |\n| PaCO2 | 68 mmHg | In-unit failure above 55 mmHg, retrieval above 60 mmHg |\n\nWhat next respiratory step should the registrar choose?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Intubate and mechanically ventilate, and contact the higher-level retrieval service, because failure criteria are met.",
+      "isCorrect": true,
+      "explanation": "These values pass both the in-unit failure lines and the stricter retrieval lines. Ongoing care is intubation and ventilation, with retrieval advice, not more time on the same CPAP."
+    },
+    {
+      "label": "B",
+      "text": "Continue CPAP at 7 cmH2O and repeat the gas in four hours, because the saturation sits inside the preterm target.",
+      "isCorrect": false,
+      "explanation": "The saturation is inside range only at an oxygen fraction of 0.55, which is already above both failure lines, and the gas shows respiratory acidosis."
+    },
+    {
+      "label": "C",
+      "text": "Wean the oxygen fraction to 0.21, then reduce the CPAP pressure by 1 cmH2O at a time toward 5 cmH2O.",
+      "isCorrect": false,
+      "explanation": "Weaning starts when the oxygen fraction is 0.21, distress is absent, and recent events are few and self-reverting. This baby has the opposite picture."
+    },
+    {
+      "label": "D",
+      "text": "Cease CPAP at the current pressure, because the preductal saturation of 93% is already inside the preterm target.",
+      "isCorrect": false,
+      "explanation": "CPAP is ceased only after stability in an oxygen fraction of 0.21 at 5 cmH2O. A rising oxygen need with acidosis is deterioration, not a cue to stop."
+    },
+    {
+      "label": "E",
+      "text": "Phone retrieval for advice, but leave the CPAP pressure and oxygen fraction unchanged until the team arrives.",
+      "isCorrect": false,
+      "explanation": "Retrieval contact is required, but unchanged CPAP misses intubation and mechanical ventilation, which is the ongoing airway care once these failure signs are present."
+    }
+  ],
+  "context": "A saturation inside the target can still be CPAP failure when it needs an oxygen fraction above 0.4, or an oxygen requirement above 50% on the retrieval flowchart.\n\nThe in-unit gas line is pH below 7.30 with a normal base excess, or PaCO2 above 55 mmHg. Retrieval uses pH below 7.25 or PaCO2 above 60 mmHg. This baby is past both.\n\nWeaning needs an oxygen fraction of 0.21, no distress, and few self-reverting events. Rising effort and acidosis are the opposite of that picture.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "paeds",
+    "mirroredFrom": "md3:015e5628e5f2c5e9",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "qcg-stabil"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "ee113b0ecc0c895fe097ae60ac4dc9b6d299afbd2e2a535ab3758df3f326aa9c"
+    }
+  }
+}

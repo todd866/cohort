@@ -1,4 +1,11 @@
 import registryJson from './withdrawn-figures.json';
+import {
+  isInternalFigureKey,
+  JS_TRIM_WHITESPACE_CHARS,
+  normalizeImageKey,
+} from './image-key';
+
+export { JS_TRIM_WHITESPACE_CHARS };
 
 /**
  * Figures withdrawn from every learner-facing attachment and export.
@@ -84,21 +91,20 @@ const withdrawalByKey = new Map<string, FigureWithdrawal>(
 export const WITHDRAWN_FIGURE_KEYS: ReadonlySet<string> = new Set(withdrawalByKey.keys());
 
 /**
- * Reduce a stored image reference to its figure key: drop a query or fragment
- * and an absolute origin, so `/figures/x.svg?v=2` cannot slip past the list.
+ * Reduce a stored image reference to its internal `/figures/...` key via the
+ * shared `normalizeImageKey` normaliser (trim, strip query/fragment, rewrite
+ * legacy public-R2 LITFL URLs, and strip absolute origins with tab/LF/CR
+ * removed), returning `null` for empty or external URLs.
  */
 export function figureKeyOf(reference: string | null | undefined): string | null {
-  if (typeof reference !== 'string') return null;
-  let key = reference.trim();
-  const absolute = /^https?:\/\/[^/]+(\/figures\/.*)$/i.exec(key);
-  if (absolute) key = absolute[1];
-  key = key.split(/[?#]/, 1)[0];
-  return key.startsWith('/figures/') ? key : null;
+  const normalized = normalizeImageKey(reference);
+  return normalized && isInternalFigureKey(normalized) ? normalized : null;
 }
 
 export function figureWithdrawal(reference: string | null | undefined): FigureWithdrawal | undefined {
   const key = figureKeyOf(reference);
-  return key ? withdrawalByKey.get(key) : undefined;
+  if (!key) return undefined;
+  return withdrawalByKey.get(key) ?? withdrawalByKey.get(key.toLowerCase());
 }
 
 export function isWithdrawnFigure(reference: string | null | undefined): boolean {

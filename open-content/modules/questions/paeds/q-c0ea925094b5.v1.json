@@ -9,40 +9,40 @@
   ],
   "questionType": "knowledge",
   "difficulty": "medium",
-  "stem": "A well 5-day-old baby has a second 'refer' result in the right ear on the NSW SWISH automated hearing screen; the left ear passed. There is no family history of hearing loss. A diagnostic audiology appointment has been offered for next week. The parents ask whether, with one ear that passed, they can simply wait and see.\n\nHow should the result be explained?",
+  "stem": "A well newborn has a second right-ear 'refer' result on automated hearing screening while the left ear passes. The parents report that she startles to a slammed door and say there is no family history of hearing loss. Otoscopy by the medical team is unremarkable. They ask whether this means the second screening result can be disregarded.\n\nWhich interpretation is most accurate?",
   "options": [
     {
       "label": "A",
-      "text": "It confirms permanent hearing loss in the right ear",
+      "text": "A startle response establishes hearing in both ears, making diagnostic testing unnecessary",
       "isCorrect": false,
-      "explanation": "A screening result cannot diagnose hearing loss. Diagnostic audiology is needed to confirm or exclude it."
+      "explanation": "A sound-field startle is not ear-specific and can be mediated by the ear that passed screening."
     },
     {
       "label": "B",
-      "text": "It probably reflects birth fluid, so rescreen in three months",
+      "text": "Two right-ear refer results establish permanent unilateral sensorineural hearing loss",
       "isCorrect": false,
-      "explanation": "Transient causes are possible, but they cannot be assumed. Delaying diagnostic assessment delays early intervention if there is a true loss."
+      "explanation": "Repeated refer results identify the need for diagnostic assessment; they do not establish permanence, severity or whether any loss is conductive or sensorineural."
     },
     {
       "label": "C",
-      "text": "With a normal left ear, a one-sided refer needs no follow-up",
-      "isCorrect": false,
-      "explanation": "Unilateral hearing loss can affect language and learning, so a one-sided refer still goes to diagnostic audiology."
+      "text": "A startle can come from the left ear; diagnostic audiology must clarify the right-ear result",
+      "isCorrect": true,
+      "explanation": "The normal left-ear screen can explain the observed startle without establishing right-ear hearing. Diagnostic testing is needed to determine whether a loss is present."
     },
     {
       "label": "D",
-      "text": "It means a diagnostic assessment is needed, without confirming loss",
-      "isCorrect": true,
-      "explanation": "A refer result identifies a baby who needs diagnostic audiology. It neither confirms nor excludes hearing loss, and the assessment should go ahead promptly even when only one ear referred."
+      "text": "Repeat automated screening in six weeks, referring to audiology if it fails again",
+      "isCorrect": false,
+      "explanation": "Two refer results in the same ear complete screening. The next step is referral for diagnostic audiology, not a third screen."
     },
     {
       "label": "E",
-      "text": "It means the equipment failed, so the screen should simply be repeated",
+      "text": "Diagnostic audiology after six months, since one normal ear supports speech",
       "isCorrect": false,
-      "explanation": "A refer result reflects the baby's response, not an equipment fault, and after two refer results the next step is diagnostic assessment rather than more screening."
+      "explanation": "A unilateral loss can still affect language and listening, and it needs a prompt diagnosis; the program refers for diagnostic assessment in early infancy rather than waiting."
     }
   ],
-  "context": "A refer on newborn hearing screening, even in one ear, means prompt diagnostic audiology; it is neither a diagnosis nor something to watch.",
+  "context": "A response to sound does not rule out unilateral hearing loss, and a screening refer does not by itself diagnose permanent deafness.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "f4c4adbfe9309a00a44e20d55ebe909936f1910ddd991647a8bc90adb4d5d04d"
+      "contentHash": "ab3f2a3ded63158c4bf2e6c62f3d2d8601561a5af0b9614074fb331c79535a8d"
     }
   }
 }

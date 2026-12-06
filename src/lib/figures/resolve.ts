@@ -14,7 +14,8 @@ import {
   imageKeyIsPromptWithLookup,
   questionImageIsPromptWithLookup,
 } from './prompt-policy';
-import { isLitflFigurePath, rewriteLitflFigureUrl } from './open-figure-access';
+import { isLitflFigurePath } from './open-figure-access';
+import { isInternalFigureKey, normalizeImageKey } from './image-key';
 import { isWithdrawnFigure } from './withdrawn-figures';
 
 const FIGURES_PREFIX = '/figures/';
@@ -52,8 +53,9 @@ export function imageKeyIsPrompt(imageKey: string | null | undefined): boolean {
 export function questionImageIsPrompt(
   imageRole: string | null | undefined,
   imageKey: string | null | undefined,
+  stem?: string | null,
 ): boolean {
-  return questionImageIsPromptWithLookup(imageRole, imageKey, sidecarForKey);
+  return questionImageIsPromptWithLookup(imageRole, imageKey, sidecarForKey, stem);
 }
 
 /**
@@ -85,15 +87,14 @@ export async function resolveImage(
    */
   trustOverride?: AccessTier,
 ): Promise<ResolvedImage | null> {
-  if (!imageKey) return null;
-  if (isWithdrawnFigure(imageKey)) return null;
-
-  const normalizedKey = rewriteLitflFigureUrl(imageKey);
+  const normalizedKey = normalizeImageKey(imageKey);
+  if (!normalizedKey) return null;
+  if (isWithdrawnFigure(normalizedKey)) return null;
   if (isLitflFigurePath(normalizedKey)) {
     return { imageKey: normalizedKey, imageUrl: normalizedKey, imageMeta: undefined };
   }
 
-  if (!normalizedKey.startsWith(FIGURES_PREFIX)) {
+  if (!isInternalFigureKey(normalizedKey)) {
     return { imageKey: normalizedKey, imageUrl: normalizedKey, imageMeta: undefined };
   }
 
@@ -150,11 +151,11 @@ export function resolveImageFailureReason(
   session: ImageSession | null,
   trustOverride?: AccessTier,
 ): ResolveFailureReason {
-  if (!imageKey) return 'no-key';
-  if (isWithdrawnFigure(imageKey)) return 'withdrawn';
-  const normalizedKey = rewriteLitflFigureUrl(imageKey);
+  const normalizedKey = normalizeImageKey(imageKey);
+  if (!normalizedKey) return 'no-key';
+  if (isWithdrawnFigure(normalizedKey)) return 'withdrawn';
   if (isLitflFigurePath(normalizedKey)) return 'resolved-after-all';
-  if (!normalizedKey.startsWith(FIGURES_PREFIX)) return 'not-a-figure-key';
+  if (!isInternalFigureKey(normalizedKey)) return 'not-a-figure-key';
   const sidecar = sidecarForKey(normalizedKey);
   if (!sidecar) return 'missing-sidecar';
   const user = trustOverride ?? userTrust(session);

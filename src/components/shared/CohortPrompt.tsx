@@ -97,6 +97,7 @@ export function CohortPrompt({
         role="dialog"
         tabIndex={-1}
         aria-modal="true"
+        data-review-overlay="open"
         aria-labelledby="cohort-prompt-title"
         className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain rounded-xl bg-[var(--md-surface)] p-5 text-[var(--md-on-surface)] shadow-lg"
       >

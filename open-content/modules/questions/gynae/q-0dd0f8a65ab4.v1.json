@@ -9,40 +9,52 @@
   ],
   "questionType": "management",
   "difficulty": "hard",
-  "stem": "A 38-year-old with two children has heavy, regular periods, a ferritin of 8 µg/L and a haemoglobin of 109 g/L. Pregnancy test, cervical screening and pelvic ultrasound are normal. Five years ago she had a deep vein thrombosis after a leg fracture. She wants effective, reversible contraception and the treatment that most reduces her bleeding; she has started oral iron.\n\nWhich treatment should her GP recommend?",
+  "stem": "A 38-year-old with two children has heavy, regular periods and has started oral iron for iron deficiency. Her pregnancy test, cervical screening and pelvic ultrasound are normal. A fracture-associated deep vein thrombosis five years ago was treated and has not recurred, and she no longer takes an anticoagulant. She wants reversible contraception and the medical treatment most likely to reduce the bleeding.\n\n| Measure | Result | Reference |\n| --- | --- | --- |\n| Haemoglobin | 109 g/L | 120–160 g/L |\n| Ferritin | 8 µg/L | Iron deficiency <30 µg/L |\n\nWhich treatment should her GP recommend?",
   "options": [
     {
       "label": "A",
-      "text": "A combined oral contraceptive pill taken continuously",
+      "text": "A combined oral contraceptive taken continuously",
       "isCorrect": false,
-      "explanation": "Oestrogen-containing contraception is contraindicated after a previous deep vein thrombosis."
+      "explanation": "A combined pill can lighten bleeding but is less effective than the 52 mg levonorgestrel device, and estrogen-containing contraception is avoided after a previous venous thrombosis."
     },
     {
       "label": "B",
-      "text": "A 52 mg levonorgestrel-releasing intrauterine device",
-      "isCorrect": true,
-      "explanation": "The 52 mg levonorgestrel IUD is the most effective medical treatment for heavy menstrual bleeding, provides reversible contraception and can be used after a previous DVT."
+      "text": "Tranexamic acid on heavy days, with condoms for contraception",
+      "isCorrect": false,
+      "explanation": "Tranexamic acid can reduce bleeding but provides no contraception, is less effective than the 52 mg device, and is used cautiously after thrombosis."
     },
     {
       "label": "C",
-      "text": "Tranexamic acid on the heaviest days of each period",
-      "isCorrect": false,
-      "explanation": "Tranexamic acid is used with caution after a venous thrombosis, is less effective than the levonorgestrel device and gives no contraception."
+      "text": "A 52 mg levonorgestrel-releasing intrauterine device",
+      "isCorrect": true,
+      "explanation": "The 52 mg levonorgestrel-releasing intrauterine device is the most effective medical treatment for heavy menstrual bleeding and also provides reversible contraception."
     },
     {
       "label": "D",
-      "text": "Depot medroxyprogesterone injections at 12-weekly intervals",
+      "text": "Oral norethisterone 5 mg three times daily from day 5 to day 26",
       "isCorrect": false,
-      "explanation": "Depot medroxyprogesterone gives contraception but controls bleeding less reliably, often with irregular bleeding at first."
+      "explanation": "Cyclical norethisterone can lighten bleeding but is less effective than the 52 mg device and is not a reliable contraceptive; high doses are partly converted to an estrogen, a concern after thrombosis."
     },
     {
       "label": "E",
-      "text": "Endometrial ablation as a day-surgery procedure",
+      "text": "An etonogestrel implant, as the most effective reversible contraceptive",
       "isCorrect": false,
-      "explanation": "Ablation is a procedure for when medical treatment fails; it gives no contraception and makes a later pregnancy hazardous."
+      "explanation": "The implant is highly effective contraception, but its bleeding pattern is unpredictable and it is not a treatment for heavy menstrual bleeding."
+    },
+    {
+      "label": "F",
+      "text": "Endometrial ablation as day surgery",
+      "isCorrect": false,
+      "explanation": "Ablation is considered when medical treatment has not worked. It provides no contraception and makes a later pregnancy hazardous."
+    },
+    {
+      "label": "G",
+      "text": "A copper intrauterine device for contraception",
+      "isCorrect": false,
+      "explanation": "A copper device provides contraception but can increase menstrual bleeding, which is the opposite of what she needs."
     }
   ],
-  "context": "For heavy menstrual bleeding with a need for contraception, the 52 mg levonorgestrel IUD is the most effective medical option and suits women who cannot take oestrogen.",
+  "context": "The 52 mg levonorgestrel-releasing intrauterine device is the most effective medical treatment for heavy menstrual bleeding and provides reversible contraception.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +70,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "830260edfb29c2edaef7cec951d33735685b09c0af1729f6749a5f0bc4a224cf"
+      "contentHash": "c21fb1cac9152ec90b1fd7e05e6ede0c5c3c02968db355aac40d227e248e6f9f"
     }
   }
 }

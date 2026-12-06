@@ -7,42 +7,42 @@
   "topics": [
     "id"
   ],
-  "questionType": "management",
+  "questionType": "knowledge",
   "difficulty": "hard",
-  "stem": "A 2-year-old boy has had fever and lethargy for 12 hours. He has neck stiffness and a spreading non-blanching rash on his legs. He is mottled with a capillary refill time of 5 seconds, heart rate 180/min and blood pressure 80/40 mmHg, and he responds to voice. IV access has been obtained.\n\nWhat is the most appropriate next step?",
+  "stem": "A 10-month-old boy has had fever and poor feeding for 24 hours and now has a bulging fontanelle. He is irritable but alert and well perfused, with a normal heart rate, blood pressure and pupils for his age. After a blood culture and lumbar puncture, he is given IV dexamethasone immediately followed by IV ceftriaxone, and the CSF results return an hour later. His parents ask why he needed a steroid as well as an antibiotic.\n\n| CSF test | Result | Reference range |\n| --- | --- | --- |\n| Neutrophils | 1,800 × 10⁶/L | 0 |\n| Lymphocytes | 60 × 10⁶/L | ≤ 5 |\n| Protein | 1.9 g/L | < 0.4 |\n| CSF:blood glucose ratio | 0.12 | ≥ 0.6 |\n\nWhich complication is the dexamethasone mainly intended to reduce?",
   "options": [
     {
       "label": "A",
-      "text": "Fluid bolus, then LP once perfusion improves, then antibiotics",
+      "text": "Seizures in the first days of the illness",
       "isCorrect": false,
-      "explanation": "Antibiotics must not wait for perfusion to improve or for an LP; delay in meningococcal sepsis worsens outcome."
+      "explanation": "Seizures are common in bacterial meningitis and are treated straight away with anticonvulsants. Dexamethasone is not given to prevent them."
     },
     {
       "label": "B",
-      "text": "Blood culture, IV ceftriaxone and fluids; LP deferred",
+      "text": "Lasting hearing loss after he recovers",
       "isCorrect": true,
-      "explanation": "Correct. He is shocked with a purpuric rash: take a blood culture, give IV ceftriaxone immediately and resuscitate with fluid. Shock contraindicates LP, which can be done once he is stable."
+      "explanation": "Correct. His CSF shows bacterial meningitis. Given just before or with the first antibiotic dose, dexamethasone damps the inflammation in the meninges, and the evidence, strongest for Haemophilus influenzae type b, suggests it may reduce hearing loss, a common and serious long-term complication."
     },
     {
       "label": "C",
-      "text": "LP straight away, then IV ceftriaxone within the hour",
+      "text": "An allergic reaction to the ceftriaxone",
       "isCorrect": false,
-      "explanation": "LP in a shocked, purpuric child is unsafe and delays antibiotics."
+      "explanation": "Dexamethasone is not premedication against drug allergy. It is timed with the first antibiotic dose to damp the inflammatory response in the meninges."
     },
     {
       "label": "D",
-      "text": "CT brain, then LP and antibiotics if there is no mass effect",
+      "text": "Adrenal failure from bleeding into the adrenals",
       "isCorrect": false,
-      "explanation": "CT does not reliably exclude raised intracranial pressure and delays treatment; antibiotics come first."
+      "explanation": "Bleeding into the adrenal glands occurs in overwhelming meningococcal sepsis with shock, and adjunctive dexamethasone is not given to prevent it. He is alert and well perfused."
     },
     {
       "label": "E",
-      "text": "IV ceftriaxone after an LP done while fluids are running",
+      "text": "Low sodium from excess ADH secretion",
       "isCorrect": false,
-      "explanation": "LP during active resuscitation is contraindicated by shock and could precipitate deterioration, and doing it first delays the antibiotic."
+      "explanation": "Excess ADH secretion is common in meningitis and is managed by limiting IV fluids and monitoring the sodium. Dexamethasone does not prevent it."
     }
   ],
-  "context": "In a shocked child with suspected bacterial meningitis or meningococcal sepsis, take a blood culture, give IV antibiotics immediately and resuscitate; defer LP until he is stable.",
+  "context": "In bacterial meningitis in infants and children (from 2 months at RCH, from 4 weeks at PCH), IV dexamethasone is considered just before or with the first antibiotic dose because it may reduce hearing loss, a common and serious long-term complication; the evidence is strongest for Haemophilus influenzae type b. Steroids are not recommended in neonates. Every child with bacterial meningitis should have audiology, ideally before discharge, and a formal assessment 6–8 weeks later.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -54,11 +54,11 @@
     },
     "evidence": {
       "kind": "reference",
-      "sourceId": "rch-clinicalguide-guideline-index-acute-meningococcal-disease-91afda"
+      "sourceId": "rch-clinicalguide-guideline-index-meningitis-encephalitis-432363"
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "b94dea2f429b467afdfff4a8f9d9e390dc36d13ff16c70fb3848d27968e0b73a"
+      "contentHash": "aac4f0b3c8abb4dff4505d3bff63bea5f3b7a16019de176f5ea6026049903d49"
     }
   }
 }

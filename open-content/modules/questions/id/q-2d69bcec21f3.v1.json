@@ -9,7 +9,7 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "hard",
-  "stem": "A 3-year-old boy is admitted with fever and a liver abscess that grows Staphylococcus aureus. At 14 months he had Serratia osteomyelitis of the tibia, and he has needed drainage of two perianal abscesses. His neutrophil count is normal and his umbilical cord separated at 8 days. A maternal uncle died in childhood from a fungal lung infection. He is growing along the 25th centile and developing normally. What is the most likely diagnosis?",
+  "stem": "A 3-year-old boy is admitted with fever and a liver abscess growing Staphylococcus aureus. He previously had Serratia osteomyelitis at 14 months and drainage of two perianal abscesses. His neutrophil count is normal, his umbilical cord separated at 8 days, and he is growing along the 25th centile with normal development. A maternal uncle died in childhood from a fungal lung infection.\n\nWhat is the most likely diagnosis?",
   "options": [
     {
       "label": "A",
@@ -21,7 +21,7 @@
       "label": "B",
       "text": "Chronic granulomatous disease",
       "isCorrect": true,
-      "explanation": "Correct. Defective NADPH oxidase stops phagocytes killing catalase-positive organisms: S. aureus liver abscess, Serratia osteomyelitis, Aspergillus. Test with DHR or NBT."
+      "explanation": "Defective NADPH oxidase stops phagocytes killing catalase-positive organisms: S. aureus liver abscess, Serratia osteomyelitis, Aspergillus. Test with DHR or NBT."
     },
     {
       "label": "C",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "88ab202cb787a8642c224fe77b849f5b4233fc23a850d2f1a6dd59d2b2604259"
+      "contentHash": "b659724db6c553e8368d6b6c6f47b132f819710f2bae920f1dad3915d920b835"
     }
   }
 }

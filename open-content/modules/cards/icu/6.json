@@ -65,21 +65,6 @@
       "reference": null
     },
     {
-      "id": "cohort:icu:c-626947b45947:v1",
-      "origin": "mdx:87975bd3ce7cebfd21daad3a9c00e531",
-      "discipline": "icu",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Normal magnesium (Mg²⁺) range is [___] mmol/L.",
-      "back": "0.7-1.0",
-      "context": "Mg²⁺ 0.7-1.0 mmol/L. The 'forgotten cation' — Mg deficiency makes hypokalaemia and hypocalcaemia refractory to replacement, because Mg is needed for tubular reabsorption of K and parathyroid hormone secretion.\n\nHypomagnesaemia: alcohol use, diuretics, PPI long-term, GI losses (diarrhoea, ileostomy), refeeding syndrome. Causes torsades, tremor, weakness.",
-      "complexity": 1,
-      "importance": 3,
-      "variantGroup": null,
-      "variantIndex": null,
-      "reference": null
-    },
-    {
       "id": "cohort:icu:c-628b47d588a2:v1",
       "origin": "mdx:979f57755ee673ed4e0edde78ffadd63:blank-2",
       "discipline": "icu",
@@ -197,21 +182,6 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
-      "reference": null
-    },
-    {
-      "id": "cohort:icu:c-65849b57c26b:v1",
-      "origin": "mdx:7b7aaa7e1edf4342e8ba4d83a357b0fe:blank-1",
-      "discipline": "icu",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Digoxin Fab fragments are indicated for life-threatening arrhythmias or potassium >[___] mmol/L.",
-      "back": "5.5",
-      "context": "Digoxin toxicity kills via arrhythmia (VT, VF, CHB, junctional tachycardia) and hyperkalaemia from inhibited Na/K-ATPase shifting K out of cells — both findings drive Fab indication.\n\nFab (Digibind/DigiFab) binds digoxin as inert complexes cleared renally — expensive and limited stock, call pharmacy early.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:icu:g-b6d71881d0d4",
-      "variantIndex": 1,
       "reference": null
     },
     {

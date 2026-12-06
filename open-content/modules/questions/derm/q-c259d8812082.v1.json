@@ -9,7 +9,7 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "medium",
-  "stem": "A 22-month-old girl who attends childcare has had a temperature of 38.2 °C and has been reluctant to eat for 2 days. She has shallow ulcers on her tongue and inside her cheeks, and small oval grey vesicles with a red rim on her palms, soles and buttocks. Her gums are not swollen. She is alert and drinking small amounts. Which diagnosis best explains her illness?",
+  "stem": "A 22-month-old girl who attends childcare has had a temperature of 38.2 °C and poor appetite for 2 days. She has shallow ulcers on her tongue and inner cheeks, with small oval grey vesicles surrounded by red rims on her palms, soles and buttocks. Her gums are not swollen, and she is alert and drinking small amounts.\n\nWhich diagnosis best explains her illness?",
   "options": [
     {
       "label": "A",
@@ -39,7 +39,7 @@
       "label": "E",
       "text": "Hand, foot and mouth disease",
       "isCorrect": true,
-      "explanation": "Correct. Mouth ulcers with oval vesicles on the palms, soles and buttocks in a mildly febrile toddler is hand, foot and mouth disease, from coxsackievirus. Care is supportive."
+      "explanation": "Mouth ulcers with oval vesicles on the palms, soles and buttocks in a mildly febrile toddler is hand, foot and mouth disease, from coxsackievirus. Care is supportive."
     }
   ],
   "context": "Hand, foot and mouth disease: mouth ulcers plus oval vesicles on the palms, soles and buttocks of a young child. Care is supportive; watch fluid intake because the mouth is sore.",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "b5c64e6fd037c353afa793b743f43b545de8322303c54e706c26fac8f8494ffd"
+      "contentHash": "b9076b37e5f8e76f2c36c140f09092fc1f385597f98b6e637ce4da56252c268b"
     }
   }
 }

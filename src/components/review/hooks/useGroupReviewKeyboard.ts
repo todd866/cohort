@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { isTracingType } from '../groupReviewLogic';
 import type { QuestionGroupStep, StepOption } from '@/lib/question-groups/types';
-import { isEditableShortcutTarget, isInteractiveActivationTarget, shortcutNumber } from './keyboardTarget';
+import { hasOpenReviewOverlay, isEditableShortcutTarget, isInteractiveActivationTarget, shortcutNumber } from './keyboardTarget';
 
 interface UseGroupReviewKeyboardOptions {
   currentStep: QuestionGroupStep | undefined;
@@ -47,10 +47,11 @@ export function useGroupReviewKeyboard({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // A held key auto-repeats; that is not a decision (see useReviewKeyboard).
-      if (e.repeat) return;
+      if (e.repeat || hasOpenReviewOverlay(e.target)) return;
       // Don't handle if typing in an input
       if (isEditableShortcutTarget(e.target)) return;
       if ((e.key === ' ' || e.key === 'Enter') && isInteractiveActivationTarget(e.target)) return;
+      const isPlainActivate = !e.shiftKey && (e.key === ' ' || e.key === 'Enter');
 
       const step = currentStep;
       if (!step) return;
@@ -59,7 +60,7 @@ export function useGroupReviewKeyboard({
       if (step.type === 'card') {
         if (!revealed) {
           // Space/Enter to reveal
-          if (e.key === ' ' || e.key === 'Enter') {
+          if (isPlainActivate) {
             e.preventDefault();
             handleReveal();
           }
@@ -67,7 +68,7 @@ export function useGroupReviewKeyboard({
           // 1-4 to grade, space/enter continues without recording confidence
           const grade = shortcutNumber(e.key);
           if (grade >= 1 && grade <= 4) { e.preventDefault(); handleCardGrade(grade); }
-          if (e.key === ' ' || e.key === 'Enter') {
+          if (isPlainActivate) {
             e.preventDefault();
             advanceWithoutRating();
           }
@@ -77,7 +78,7 @@ export function useGroupReviewKeyboard({
       // MCQ type shortcuts
       if (step.type === 'mcq' && displayOptions.length > 0) {
         if (!mcqAnswered) {
-          if (e.key === ' ' || e.key === 'Enter') {
+          if (isPlainActivate) {
             e.preventDefault();
             handleMcqSkip();
             return;
@@ -95,7 +96,7 @@ export function useGroupReviewKeyboard({
           // 1-4 to rate after answering, space/enter continues without confidence
           const grade = shortcutNumber(e.key);
           if (grade >= 1 && grade <= 4) { e.preventDefault(); handleMcqGrade(grade); }
-          if (e.key === ' ' || e.key === 'Enter') {
+          if (isPlainActivate) {
             e.preventDefault();
             handleMcqContinue();
           }

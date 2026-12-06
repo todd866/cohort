@@ -1,0 +1,13 @@
+-- Keep this migration outside an explicit transaction: PostgreSQL requires
+-- CREATE INDEX CONCURRENTLY to run as a top-level statement. Keep it to this
+-- one statement so an interrupted build is recovered the same way.
+--
+-- Supports indexed joins from `"Question"."normalizedImageKey"` to
+-- `"FigureServingPolicy"."imageKey"` without per-request `SELECT DISTINCT` scans.
+--
+-- An interrupted build (lock_timeout or statement_timeout) leaves an INVALID
+-- index and a failed migration row. To recover: drop the index with
+-- `DROP INDEX CONCURRENTLY IF EXISTS "Question_normalizedImageKey_idx"`, mark
+-- the migration rolled back with `prisma migrate resolve --rolled-back`, and
+-- deploy again.
+CREATE INDEX CONCURRENTLY IF NOT EXISTS "Question_normalizedImageKey_idx" ON "Question" ("normalizedImageKey");

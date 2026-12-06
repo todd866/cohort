@@ -201,6 +201,7 @@ function CardImageZoom({ src, alt, regions, focusRegion, open, onClose, triggerR
         <dialog
           ref={dialogRef}
           aria-label="Zoomed image"
+          data-review-overlay={open ? 'open' : undefined}
           onCancel={(event) => { event.preventDefault(); onClose(); }}
           // StrictMode can reopen the dialog before a queued close event fires.
           onClose={(event) => { if (!event.currentTarget.open) onClose(); }}

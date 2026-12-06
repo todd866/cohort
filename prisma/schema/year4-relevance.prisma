@@ -1,0 +1,41 @@
+// Year 4 relevance from existing embeddings (2026-12-02).
+//
+// One row per scored card or question: how close the item sits to the Year 4
+// anchor set, on one scale across every rotation. Written only by
+// `npm run manifold:year4-relevance -- --apply` (scripts/manifold/year4-relevance.ts);
+// read by the Year 4 Mix pack and session (src/lib/study/year4-relevance.server.ts).
+//
+// A side table rather than Card/Question columns: the exam-target tables are
+// immutable, per-rotation Year-3 snapshots behind fail-closed gates, and the
+// existing Card.examRelevance columns hold PWH/PAAM exam scores other readers
+// depend on. No foreign key: a deleted item's row is inert (every reader joins
+// through the live item) and the next run prunes it.
+model ItemYear4Relevance {
+  itemType         String // 'card' | 'question'
+  itemId           String
+  sourceRotation   String
+  // Density-adjusted weighted mean of the item's top-5 similarities to
+  // individual anchors (leave-group-out for anchors).
+  score            Float
+  // Domain-normalised anchor percentile in [0, 1]: fraction of anchors in the
+  // item's nearest domain scoring <= this item (removes inter-domain density bias).
+  percentile       Float
+  // Global anchor percentile in [0, 1]: fraction of ALL Year 4 anchors with
+  // raw top-5 cosine <= this item (eligibility gate keeping far-away items out).
+  globalPercentile Float
+  // Percentile across every scored item.
+  corpusPercentile Float
+  // Nearest anchor domain (k-means over the anchors) and its cosine.
+  domain           Int
+  domainSim        Float
+  isAnchor         Boolean  @default(false)
+  modelVersion     String
+  computedAt       DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([itemType, itemId])
+  @@index([itemType, score(sort: Desc)])
+  @@index([itemType, domain, score(sort: Desc)])
+  @@index([itemType, domain, sourceRotation, score(sort: Desc)], map: "ItemYear4Relevance_type_domain_rot_score_idx")
+  @@index([itemType, domain, sourceRotation, globalPercentile, score(sort: Desc)], map: "ItemYear4Relevance_type_domain_rot_gp_score_idx")
+  @@index([modelVersion])
+}

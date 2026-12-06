@@ -9,40 +9,46 @@
   ],
   "questionType": "diagnosis",
   "difficulty": "medium",
-  "stem": "A patient without known diabetes has a 75 g oral glucose tolerance test at 27 weeks. The service uses the following current Australian thresholds.\n\n| Sample | Patient result | GDM diagnostic range |\n|---|---:|---:|\n| Fasting | 5.4 mmol/L | 5.3–6.9 mmol/L |\n| One hour | 9.9 mmol/L | At least 10.6 mmol/L |\n| Two hours | 8.6 mmol/L | 9.0–11.0 mmol/L |\n\nWhich interpretation is correct?",
+  "stem": "A woman with no known diabetes has a 75 g oral glucose tolerance test at 27 weeks. She feels well and has had no excess thirst. The fasting result is 5.4 mmol/L, the one-hour result is 9.9 mmol/L and the two-hour result is 8.6 mmol/L. A random capillary glucose last week was 6.1 mmol/L.\n\nHow should this tolerance test be read?",
   "options": [
     {
       "label": "A",
-      "text": "The test is normal because both post-load values are below threshold",
+      "text": "Normal, because both results after the glucose load are acceptable",
       "isCorrect": false,
-      "explanation": "A normal post-load response does not cancel a diagnostic fasting value. Each time point is assessed separately."
+      "explanation": "The post-load results sit below the pregnancy cutoffs. The fasting result does not."
     },
     {
       "label": "B",
-      "text": "The result is indeterminate until two samples exceed threshold",
+      "text": "Indeterminate, until two of the three results are abnormal",
       "isCorrect": false,
-      "explanation": "Only one value in the diagnostic range is required; two abnormal samples are not necessary."
+      "explanation": "One result in the gestational-diabetes range is enough. A second abnormal result is not required."
     },
     {
       "label": "C",
-      "text": "The fasting result establishes overt diabetes first detected in pregnancy",
+      "text": "Overt diabetes first detected in pregnancy, from the fasting result",
       "isCorrect": false,
-      "explanation": "A fasting glucose of 5.4 mmol/L lies in the supplied GDM range. The fasting threshold for overt diabetes is at least 7.0 mmol/L."
+      "explanation": "Overt diabetes uses a fasting result of at least 7.0 mmol/L. A fasting result of 5.4 mmol/L is in the gestational-diabetes range, 5.3 to 6.9."
     },
     {
       "label": "D",
-      "text": "An HbA1c is required before gestational diabetes can be diagnosed",
+      "text": "Not diagnostic until an HbA1c is also raised",
       "isCorrect": false,
-      "explanation": "HbA1c does not replace the pregnancy OGTT at this gestation or need to confirm this diagnostic result."
+      "explanation": "HbA1c is not used to diagnose gestational diabetes in the second trimester."
     },
     {
       "label": "E",
-      "text": "The fasting result is sufficient to diagnose gestational diabetes",
+      "text": "Gestational diabetes, from the fasting result alone",
       "isCorrect": true,
-      "explanation": "The fasting concentration exceeds the supplied GDM threshold. The normal one- and two-hour values do not change that classification."
+      "explanation": "A fasting plasma glucose of 5.3 to 6.9 mmol/L on the pregnancy tolerance test diagnoses gestational diabetes. The other two results do not have to be raised."
+    },
+    {
+      "label": "F",
+      "text": "Repeat the test in two weeks, because a single abnormal result is not enough",
+      "isCorrect": false,
+      "explanation": "The test is already diagnostic. Repeating it delays care."
     }
   ],
-  "context": "One diagnostic value on the pregnancy OGTT is sufficient for GDM.",
+  "context": "One value on the pregnancy oral glucose tolerance test is enough for gestational diabetes. A fasting result of 5.3 to 6.9 mmol/L qualifies; 7.0 mmol/L or more is overt diabetes.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "08536511d6dfdad909a3db3dc8834fb889c9f2233e97cbfe2402647d802c2e06"
+      "contentHash": "4397fb72c64d1131a0e8cd47730293091953b7f00f3e21b73f655928432dde18"
     }
   }
 }

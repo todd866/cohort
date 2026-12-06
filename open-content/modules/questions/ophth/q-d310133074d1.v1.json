@@ -9,19 +9,19 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "A 7-year-old girl presents 3 hours after her brother's fingernail caught her left eye. The eye is painful, red and watering, and she is reluctant to open it. Visual acuity is 6/6 in each eye. After fluorescein, examination under blue light shows a single 1 mm area of green uptake on the cornea. There is no foreign body under the everted lids, the anterior chamber is clear and the pupil is round. Which treatment is most appropriate?",
+  "stem": "A 7-year-old girl presents to the emergency department 3 hours after her brother's fingernail caught her left eye. The eye is painful, red and watering, but visual acuity is 6/6 in each eye. Fluorescein under blue light shows a single 1 mm corneal epithelial defect, with no foreign body under the everted lids. The anterior chamber is clear and the pupil is round.\n\nWhich treatment is most appropriate?",
   "options": [
     {
       "label": "A",
-      "text": "Prednisolone 1% eye drops",
+      "text": "Prednisolone eye drops",
       "isCorrect": false,
       "explanation": "Topical steroids slow epithelial healing and raise the risk of infection. They have no role in a simple corneal abrasion."
     },
     {
       "label": "B",
-      "text": "Aciclovir 3% eye ointment",
+      "text": "Aciclovir eye ointment",
       "isCorrect": false,
-      "explanation": "Topical aciclovir treats herpes simplex keratitis, which shows a branching dendritic ulcer without a history of trauma, not a small traumatic abrasion."
+      "explanation": "Topical aciclovir treats herpes simplex keratitis, which shows a branching dendritic ulcer, not a single small abrasion after a scratch."
     },
     {
       "label": "C",
@@ -31,9 +31,9 @@
     },
     {
       "label": "D",
-      "text": "Chloramphenicol 0.5% eye drops",
+      "text": "Topical chloramphenicol",
       "isCorrect": true,
-      "explanation": "Correct. RCH advises chloramphenicol 0.5% drops four times a day for 5-7 days for an abrasion under 2 mm, with review until healed."
+      "explanation": "Topical chloramphenicol is recommended by the cited local guidance for uncomplicated traumatic corneal abrasions. RCH specifies drops for a defect smaller than 2 mm, while other paediatric guidance uses ointment; the shared action is topical antibiotic prophylaxis."
     },
     {
       "label": "E",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "71297cf0457c0f070a2012e0ec255810ca236c908dcbd879d5fb0d0f5e9abe19"
+      "contentHash": "750a660a5bc0cc280a30f6d4c2cde328a464978819c35e9803932f501892a055"
     }
   }
 }

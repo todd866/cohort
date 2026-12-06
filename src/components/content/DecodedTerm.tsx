@@ -1,7 +1,10 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { TOOLTIP_DISMISS_PRIORITY, useDismissLayer } from '@/components/shared/reviewDismissStack';
+
+const INITIAL_TOOLTIP_STYLE = { visibility: 'hidden' } as const;
 
 export function DecodedTerm({ expansion, children }: { expansion: string; children: React.ReactNode }) {
   const id = useId();
@@ -11,12 +14,35 @@ export function DecodedTerm({ expansion, children }: { expansion: string; childr
   const focused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [open, setOpen] = useState(false);
-  const cancelHover = () => {
+  // Only an explicitly opened definition (click/tap or keyboard focus) owns
+  // review shortcuts. A passive hover tooltip never blocks grading or options.
+  const [explicit, setExplicit] = useState(false);
+  const cancelHover = useCallback(() => {
     if (timer.current !== null) clearTimeout(timer.current);
     timer.current = null;
-  };
+  }, []);
 
-  useLayoutEffect(() => () => cancelHover(), []);
+  const dismiss = useCallback(() => {
+    cancelHover();
+    setExplicit(false);
+    setOpen(false);
+  }, [cancelHover]);
+
+  useDismissLayer(open, dismiss, { priority: TOOLTIP_DISMISS_PRIORITY });
+
+  useLayoutEffect(() => () => cancelHover(), [cancelHover]);
+
+  useEffect(() => {
+    if (!open || !explicit) return;
+    const onOutsidePointer = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (anchor.current?.contains(target) || tooltip.current?.contains(target)) return;
+      dismiss();
+    };
+    document.addEventListener('pointerdown', onOutsidePointer);
+    return () => document.removeEventListener('pointerdown', onOutsidePointer);
+  }, [open, explicit, dismiss]);
 
   useLayoutEffect(() => {
     if (!open || !anchor.current || !tooltip.current) return;
@@ -42,26 +68,18 @@ export function DecodedTerm({ expansion, children }: { expansion: string; childr
       bubble.style.top = `${y}px`;
       bubble.style.visibility = 'visible';
     };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        cancelHover();
-        setOpen(false);
-      }
-    };
     place();
     const observer = new ResizeObserver(place);
     observer.observe(tooltip.current);
     observer.observe(anchor.current);
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, true);
-    window.addEventListener('keydown', escape);
     window.visualViewport?.addEventListener('resize', place);
     window.visualViewport?.addEventListener('scroll', place);
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
-      window.removeEventListener('keydown', escape);
       window.visualViewport?.removeEventListener('resize', place);
       window.visualViewport?.removeEventListener('scroll', place);
     };
@@ -84,30 +102,41 @@ export function DecodedTerm({ expansion, children }: { expansion: string; childr
         onMouseLeave={() => {
           hovered.current = false;
           cancelHover();
-          if (!focused.current) timer.current = setTimeout(() => setOpen(false), 120);
+          if (!focused.current) timer.current = setTimeout(() => { setOpen(false); setExplicit(false); }, 120);
         }}
         onFocus={() => {
           focused.current = true;
           cancelHover();
+          setExplicit(true);
           setOpen(true);
         }}
         onBlur={() => {
           focused.current = false;
+          setExplicit(false);
           if (!hovered.current) setOpen(false);
         }}
-        onClick={(event) => { event.currentTarget.focus(); cancelHover(); setOpen(true); }}
+        onClick={(event) => {
+          event.currentTarget.focus();
+          cancelHover();
+          setExplicit(true);
+          setOpen(true);
+        }}
       >
         {children}
       </abbr>
       {open && createPortal(
         <span
-          ref={tooltip} id={id} role="tooltip" className="term-tooltip-bubble"
-          style={{ visibility: 'hidden' }}
+          ref={tooltip}
+          id={id}
+          role="tooltip"
+          data-review-overlay={explicit ? 'open' : undefined}
+          className="term-tooltip-bubble"
+          style={INITIAL_TOOLTIP_STYLE}
           onMouseEnter={() => { hovered.current = true; cancelHover(); }}
           onMouseLeave={() => {
             hovered.current = false;
             cancelHover();
-            if (!focused.current) timer.current = setTimeout(() => setOpen(false), 120);
+            if (!focused.current) timer.current = setTimeout(() => { setOpen(false); setExplicit(false); }, 120);
           }}
         >
           {expansion}

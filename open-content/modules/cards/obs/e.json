@@ -35,6 +35,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-e1f50558afbe:v1",
+      "origin": "mdx:9f7c425dc9ad595842107eb35a11a489:blank-1",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Neonatal resuscitation: chest compressions if HR remains <60 after 30 seconds of effective positive pressure ventilation; ratio is [___]:1 (compressions to breaths).",
+      "back": "3",
+      "context": "Chest compressions added when HR <60 despite 30 sec of effective PPV. 3:1 ratio (3 compressions to 1 ventilation, ~120 events/min) maximises ventilation in the typical respiratory cause of newborn arrest.\n\nTechnique: two-thumb encircling hands (thumbs over lower sternum, fingers around the back), depth ⅓ of AP chest diameter, smooth rhythm. Reassess HR q30 sec.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-ff8e00cfe2ad",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-e299a0df47ac:v1",
       "origin": "mdx:1737747b35e6370e3fe61ad548d57e08",
       "discipline": "obs",
@@ -110,6 +125,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-e4df7871ccbc:v1",
+      "origin": "mdx:d5309d0dcf74c443289ba8e99f34edcd:blank-0",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The Windsor definition of hyperemesis gravidarum requires onset before [___] weeks; the urine finding it no longer requires is ketonuria.",
+      "back": "16",
+      "context": "The Windsor definition is severe nausea or vomiting before 16 weeks, inability to eat or drink normally, and strong limitation of daily activities. Ketonuria is neither required nor a severity marker.\n\nTreat dehydration with IV 0.9% saline, potassium guided by electrolytes, and antiemetics. Consider thromboprophylaxis; reserve parenteral nutrition for severe refractory cases.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-a2193c363c3d",
+      "variantIndex": 0,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-e59bde6b09ff:v1",
       "origin": "mdx:1858c354fa33ec1338b5ab1d12faae76:blank-0",
       "discipline": "obs",
@@ -133,6 +163,21 @@
       "front": "Ulipristal emergency contraception can be taken up to [___] hours after unprotected intercourse, longer than levonorgestrel's 72 hours.",
       "back": "120",
       "context": "Ulipristal 30 mg orally works up to 120 hours after unprotected intercourse and beats levonorgestrel 1.5 mg, which is used to 72 hours and works less well if BMI is over 26.\n\nA copper intrauterine device is the most effective option, up to 5 days after unprotected intercourse.\n\nChoice depends on time elapsed, BMI, breastfeeding and preference; consider an advance levonorgestrel prescription for women at high risk.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-e6ec47371d05:v1",
+      "origin": "mdx:c114d367928d92e5f68db8eb8bfcd1c8",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "When a newborn needs antiretroviral prophylaxis after maternal HIV, the first dose is due within [___] of birth.",
+      "back": "4 hours",
+      "context": "This is the start of the course, not its length. Antibody and PCR results answer a different question and arrive too late to set the first dose.\n\nA United States atlas prefers 6 hours. The Western Australian and British start used here is 4 hours.",
       "complexity": 2,
       "importance": 2,
       "variantGroup": null,
@@ -208,6 +253,21 @@
       "front": "For total hysterectomy, bladder dissection is carried below the level of the [___].",
       "back": "external cervical os",
       "context": "Freeing the bladder below this landmark exposes the cervicovaginal junction for cervical removal. The required dissection differs from leaving the cervix in place.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-e8cb5c6585f8:v1",
+      "origin": "mdx:3462528c6260b4be4b7123db12082174",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The CTG component describing uterine tightenings is [___].",
+      "back": "contractions",
+      "context": "Uterine activity is recorded by the frequency, duration and rest between tightenings.",
       "complexity": 1,
       "importance": 2,
       "variantGroup": null,
@@ -366,6 +426,21 @@
       "importance": 2,
       "variantGroup": "cohort:obs:g-e192d8dc7969",
       "variantIndex": 0,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-efca75f22d7d:v1",
+      "origin": "mdx:8242fcd8db803897fb4f13e62bcec634",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "In a pregnancy of unknown location, a plateauing βhCG level alone cannot establish pregnancy [___].",
+      "back": "viability",
+      "context": "In pregnancy of unknown location, compare serum βhCG about 48 hours apart and repeat transvaginal ultrasound; the trend does not locate the pregnancy by itself.\n\nA rise greater than 63% suggests a developing IUP, while a smaller rise, plateau or fall needs prompt clinical review. A viable pregnancy does not have to double in 48 hours.\n\nNo visible IUP above a locally used discriminatory level raises concern for ectopic pregnancy but does not prove it without the full clinical and imaging picture.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     }
   ]

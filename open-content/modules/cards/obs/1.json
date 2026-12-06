@@ -35,6 +35,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-113809164b76:v1",
+      "origin": "mdx:e7c5d2f8b6a15918660e0fa5fbdc88bf",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A tight feeling behind the sternum, with new hypertension, is recorded as [___].",
+      "back": "chest pain",
+      "context": "Chest pain is a bedside symptom and, with dyspnoea or pulmonary oedema, marks the cardiorespiratory system.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-11a8ed41c9e3:v1",
       "origin": "mdx:ae3b0dc46bfd47fd30e02b0c2b5e059a",
       "discipline": "obs",
@@ -80,21 +95,6 @@
       "reference": null
     },
     {
-      "id": "cohort:obs:c-16b5c727298f:v1",
-      "origin": "mdx:f142962dbb2944761b8df71c596e6086:blank-0",
-      "discipline": "obs",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Normal pregnancy arterial blood gas (ABG) shows a chronic compensated [___] alkalosis with PaCO₂ around 30 mmHg and HCO₃⁻ around 18-22 mmol/L.",
-      "back": "respiratory",
-      "context": "The driver is progesterone, which acts on the central respiratory chemoreceptors to raise tidal volume by ~40% (rate is unchanged). The kidneys then excrete bicarbonate to keep pH near the upper limit of normal.",
-      "complexity": 1,
-      "importance": 2,
-      "variantGroup": "cohort:obs:g-862e7c5092bd",
-      "variantIndex": 0,
-      "reference": null
-    },
-    {
       "id": "cohort:obs:c-16e15ed81e63:v1",
       "origin": "mdx:322405e8d0047d324ce1aca2ac54b4a6",
       "discipline": "obs",
@@ -122,6 +122,21 @@
       "importance": 2,
       "variantGroup": "cohort:obs:g-d5a7cbb2b54a",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-181c7fb92251:v1",
+      "origin": "mdx:92ff16c80829047561b213d2f9d06c79",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "At 34 weeks, an estimated fetal weight on the 2nd centile with normal umbilical artery Doppler still meets criteria for [___] without waiting for Doppler changes.",
+      "back": "fetal growth restriction",
+      "context": "Under international Delphi criteria, estimated weight or abdominal circumference below the 3rd centile proves pathological smallness on its own.\n\nBetween the 3rd and 9th centiles, abnormal Dopplers or falling growth velocity are needed.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-f63efbd9b2b3",
+      "variantIndex": null,
       "reference": null
     },
     {
@@ -170,21 +185,6 @@
       "reference": null
     },
     {
-      "id": "cohort:obs:c-19b0581435a8:v1",
-      "origin": "mdx:49d1e2b8e586b4a6d5d9222c6b008522:blank-1",
-      "discipline": "obs",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Empirical antibiotics for early-onset neonatal sepsis: benzylpenicillin (covers GBS) + [___] (covers Gram-negatives like E. coli); stop at 36-48 hours if cultures negative + well.",
-      "back": "gentamicin",
-      "context": "EONS (<72 h) is dominated by vertically transmitted maternal flora — GBS and E. coli account for ~70%.\n\nEmpirical antibiotics target both: benzylpenicillin (GBS, Listeria, syphilis) + gentamicin (E. coli and other Gram-negatives, synergistic with penicillin against GBS); doses benzylpen 60 mg/kg IV 12-hourly.\n\nLONS (>72 h) more often nosocomial — flucloxacillin (Staph) + gent. Add aciclovir 20 mg/kg IV 8-hourly if HSV suspected (vesicles, focal neurology, maternal active genital herpes).",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:obs:g-55d8235ba86a",
-      "variantIndex": 1,
-      "reference": null
-    },
-    {
       "id": "cohort:obs:c-1a233b5e74ba:v1",
       "origin": "mdx:cea409ebdf7570c79d302f7d74769810:blank-2",
       "discipline": "obs",
@@ -197,6 +197,36 @@
       "importance": 2,
       "variantGroup": "cohort:obs:g-01af21328f2b",
       "variantIndex": 2,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-1ad3c8a8f30c:v1",
+      "origin": "mdx:ecefe9fa47600348550a330530426c3d",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "For eligible asymptomatic women aged 25-74, Australia's routine cervical screening uses [___] testing, generally repeated every five years after a low-risk result.",
+      "back": "HPV DNA",
+      "context": "Routine Australian cervical screening covers asymptomatic women aged 25-74 who have a cervix and have ever had sexual contact. A low-risk HPV result generally means repeat screening in five years.\n\nSymptoms, prior abnormalities or treatment, and some immunosuppressive conditions require a different pathway. HPV negativity does not replace assessment of concerning symptoms.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-1b22f513ac36:v1",
+      "origin": "mdx:54951e4a59c7c3258edcba6f1b7db5aa",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A 53-year-old woman has had 14 months of amenorrhoea with bothersome hot flushes and no hysterectomy. Menopause is diagnosed [___] without routine FSH testing.",
+      "back": "clinically",
+      "context": "Natural menopause is diagnosed retrospectively after 12 months without periods, so routine hormone testing adds little above age 45.\n\nAn intact uterus requires added progestogen whenever systemic estrogen is prescribed.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-69f93dc29986",
+      "variantIndex": null,
       "reference": null
     },
     {
@@ -322,6 +352,40 @@
       "back": "haemolysis",
       "context": "Early jaundice with anaemia and reticulocytosis suggests increased bilirubin production from red-cell breakdown.\n\nAssess for immune and non-immune causes; the pattern alone does not identify a specific cause.",
       "complexity": 2,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-1dff71331943:v1",
+      "origin": "mdx:6db7f7199a78eab22f7867edb4e546e7",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A woman with two previous miscarriages attends an antenatal appointment during the first trimester. A progestogen is recommended only if she also has early pregnancy [___].",
+      "back": "bleeding",
+      "context": "First-trimester progestogens should not be recommended after two or more miscarriages when there is no early pregnancy bleeding.\n\nThere is no evidence they increase the live birth rate in that group.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": {
+        "title": "Miscarriage, Recurrent Miscarriage and Ectopic Pregnancy (C-Gyn 38)",
+        "publisher": "RANZCOG",
+        "url": "https://ranzcog.edu.au/wp-content/uploads/Miscarriage-Ectopic-Pregnancy.pdf"
+      }
+    },
+    {
+      "id": "cohort:obs:c-1f228a4b34ea:v1",
+      "origin": "mdx:556bf5ae911153d18002a416d1812e35",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Obstructed labour can leave a [___] fistula, with constant urine leakage.",
+      "back": "vesicovaginal",
+      "context": "The baby cannot pass, and a hole is left between the bladder and the vagina. Urine then leaks continuously, including at rest, not only with a cough or an urge.\n\nA leak that appears only on coughing is a different problem. Faeces or flatus through the vagina means the opening involves bowel.",
+      "complexity": 1,
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,

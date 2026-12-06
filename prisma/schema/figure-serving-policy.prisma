@@ -1,0 +1,39 @@
+// Materialised serving-policy lookup for `/figures/` keys (2026-12-02).
+//
+// One row per indexed figure (`src/data/image-serving.generated.json`), active
+// reviewed original (`open-content/medical-figures/manifest.json`), or
+// withdrawn figure (`src/lib/figures/withdrawn-figures.json`). Written by
+// `npm run figures:sync-policy -- --apply`
+// (`scripts/images/sync-figure-serving-policy.ts`) and refreshed during
+// `npm run manifold:year4-relevance -- --apply`.
+//
+// Joined by server-side SQL (`src/lib/study/year4-relevance.server.ts`) so
+// per-request queries never bind multi-megabyte figure-key arrays. No foreign
+// key to Card/Question on purpose: items may carry external URLs, same-origin
+// LITFL paths, or unindexed keys.
+model FigureServingPolicy {
+  imageKey          String   @id
+  /// Minimum viewer tier rank: 0 = public, 1 = auth-required, 2 = copyright-required.
+  minTierRank       Int      @db.SmallInt
+  /// True when legacy null-role inference treats this key as a required prompt
+  /// (`class === 'diagnostic' && showWhen !== 'after-reveal'`).
+  isPromptByDefault Boolean  @default(false)
+  /// True when listed in `src/lib/figures/withdrawn-figures.json`.
+  withdrawn         Boolean  @default(false)
+  syncedAt          DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([withdrawn, minTierRank])
+}
+
+// Singleton generation stamp (`id = 'current'`) updated atomically in the same
+// transaction as `FigureServingPolicy` upserts and prunes. Readers require
+// `sourceDigest` and `rowCount` to match the running release's serving index +
+// reviewed originals + withdrawal registry before enabling Year 4 relevance.
+model FigureServingPolicyMeta {
+  id           String   @id
+  /// SHA-256 digest of the canonical sorted `FigureServingPolicy` row set.
+  sourceDigest String
+  /// Number of `FigureServingPolicy` rows written by this sync transaction.
+  rowCount     Int
+  syncedAt     DateTime @default(now()) @db.Timestamptz(3)
+}

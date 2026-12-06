@@ -202,6 +202,8 @@ export interface SessionProgress {
    *  ones in session scope, so the countdown survives focusing a self-paced
    *  deck. Null when nothing is booked. */
   bookedExam: BookedExam | null;
+  /** Lifetime deliberate answers recorded for a guest identity, updated live as this session grades. Null for signed-in users or until loaded. */
+  guestAnswerCount: number | null;
   loading: boolean;
   /** Record one graded item. Pass the item's rotation so the drawer's row for
    *  that rotation can move too; without it only the aggregate does. */
@@ -233,6 +235,7 @@ interface DailyTargetResponse {
   /** Only present in multi-rotation responses. */
   perRotation?: RotationProgressBreakdown[];
   bookedExam?: BookedExam | null;
+  guestAnswerCount?: number | null;
 }
 
 /**
@@ -292,8 +295,11 @@ export function useSessionProgress(
   const [data, setData] = useState<DailyTargetResponse | null>(null);
   const [sessionDelta, setSessionDelta] = useState(0);
   const [firstSightDelta, setFirstSightDelta] = useState(0);
+  const [totalGrades, setTotalGrades] = useState(0);
+  const [guestSnapshot, setGuestSnapshot] = useState<{ base: number; gradesAtStart: number } | null>(null);
   const sessionDeltaRef = useRef(0);
   const firstSightDeltaRef = useRef(0);
+  const totalGradesRef = useRef(0);
   // Totals captured once per rotation key. Later writes of the optimistic
   // count must not feed back into this mount or a grade is counted twice.
   const carriedKeyRef = useRef<string | null>(null);
@@ -358,6 +364,7 @@ export function useSessionProgress(
     const run = () => {
       const queuedAtRequestStart = queuedReviewRequestIds();
       const queueGenerationAtRequestStart = queueGenerationRef.current;
+      const gradesAtRequestStart = totalGradesRef.current;
       fetchWithDeadline(url, {}, sessionProgressRetryDeadlineMs(attempt))
         .then((res) => {
           if (!res.ok) throw new Error(`Failed to fetch (${res.status})`);
@@ -393,6 +400,11 @@ export function useSessionProgress(
               countedRequestIds: previous?.countedRequestIds ?? [],
             });
           }
+          if (typeof resp?.guestAnswerCount === 'number' && Number.isFinite(resp.guestAnswerCount) && resp.guestAnswerCount >= 0) {
+            setGuestSnapshot({ base: Math.floor(resp.guestAnswerCount), gradesAtStart: gradesAtRequestStart });
+          } else {
+            setGuestSnapshot(null);
+          }
           setData(resp);
           setLoading(false);
         })
@@ -414,6 +426,8 @@ export function useSessionProgress(
   }, [disabled, rotationsKey]);
 
   const incrementReviewed = useCallback((rotation?: string | null, firstSight = false) => {
+    totalGradesRef.current += 1;
+    setTotalGrades(totalGradesRef.current);
     if (!rotation || rotation === rotations[0]) {
       sessionDeltaRef.current += 1;
       setSessionDelta(sessionDeltaRef.current);
@@ -521,6 +535,10 @@ export function useSessionProgress(
     });
   }, [queuedIds, rotationsKey]);
 
+  const guestAnswerCount = guestSnapshot
+    ? guestSnapshot.base + Math.max(0, totalGrades - guestSnapshot.gradesAtStart)
+    : null;
+
   if (disabled || loading || !data) {
     return {
       reviewed,
@@ -545,6 +563,7 @@ export function useSessionProgress(
       recentHistory: data?.recentHistory ?? null,
       perRotation: withSessionDelta(data?.perRotation ?? null),
       bookedExam: data?.bookedExam ?? null,
+      guestAnswerCount,
       loading: disabled ? false : loading,
       incrementReviewed,
     };
@@ -586,6 +605,7 @@ export function useSessionProgress(
     recentHistory: data.recentHistory ?? null,
     perRotation: withSessionDelta(data.perRotation ?? null),
     bookedExam: data.bookedExam ?? null,
+    guestAnswerCount,
     loading,
     incrementReviewed,
   };

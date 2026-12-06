@@ -9,40 +9,40 @@
   ],
   "questionType": "knowledge",
   "difficulty": "medium",
-  "stem": "A woman with a history of asthma is being treated for atonic postpartum haemorrhage. Shortly after a further uterotonic injection, she develops wheeze and increased airway resistance. The anaesthetist treats the respiratory deterioration while the team checks which medicine was given.\n\nWhich medicine is most strongly associated with this adverse effect?",
+  "stem": "During treatment of atonic postpartum haemorrhage, a woman receives oxytocin, tranexamic acid and a further injectable uterotonic in close succession. She then develops wheeze and increased airway resistance without urticaria or facial swelling. Her blood pressure remains stable and the anaesthetist treats the respiratory deterioration. At debrief the team considers both drug allergy and a direct pharmacological effect.\n\nWhich explanation most directly accounts for the increased airway resistance?",
   "options": [
     {
       "label": "A",
-      "text": "Oxytocin",
+      "text": "Oxytocin-associated water retention causing pulmonary oedema after the injection",
       "isCorrect": false,
-      "explanation": "Oxytocin can cause cardiovascular effects, particularly with rapid IV dosing. Bronchospasm is more characteristic of the prostaglandin F2α analogue used for refractory atony."
+      "explanation": "Water intoxication is associated with prolonged oxytocin exposure and fluid administration, not an immediate isolated bronchospasm after a uterotonic injection."
     },
     {
       "label": "B",
-      "text": "Ergometrine",
+      "text": "Ergometrine-associated vasoconstriction causing acute hypertensive pulmonary oedema",
       "isCorrect": false,
-      "explanation": "Ergometrine is especially associated with hypertension and vasoconstriction. Those risks are distinct from the prominent bronchospasm risk in this case."
+      "explanation": "Ergometrine can produce severe hypertension and vascular complications, but stable blood pressure and wheeze with raised airway resistance favour a direct bronchoconstrictor effect."
     },
     {
       "label": "C",
-      "text": "Carboprost",
+      "text": "Carboprost causing bronchial smooth-muscle contraction",
       "isCorrect": true,
-      "explanation": "Carboprost is a prostaglandin F2α analogue that can cause bronchospasm and hypoxaemia. A history of asthma is therefore highly relevant when considering it."
+      "explanation": "Carboprost is a prostaglandin F2α analogue that can constrict bronchial smooth muscle, including in someone without a known asthma history. The absence of skin signs alone does not exclude anaphylaxis, which remains a clinical consideration."
     },
     {
       "label": "D",
-      "text": "Misoprostol",
+      "text": "Carboprost raising pulmonary vascular resistance through vasoconstriction",
       "isCorrect": false,
-      "explanation": "Misoprostol commonly causes shivering, fever and gastrointestinal effects. It does not share carboprost’s characteristic bronchospasm concern."
+      "explanation": "Wheeze and raised airway resistance are airway effects. They come from contraction of bronchial smooth muscle, not from a change in the pulmonary vessels."
     },
     {
       "label": "E",
-      "text": "Tranexamic acid",
+      "text": "Anaphylaxis to oxytocin presenting without skin signs",
       "isCorrect": false,
-      "explanation": "Tranexamic acid reduces fibrinolysis and is not a uterotonic. It does not match the specific uterotonic adverse-effect pattern described."
+      "explanation": "Anaphylaxis can occur without skin signs and stays in the differential, but wheeze straight after a further uterotonic, with a stable blood pressure, fits the direct prostaglandin F2α effect better."
     }
   ],
-  "context": "Carboprost can provoke bronchospasm; respiratory disease matters when selecting medicines for PPH.",
+  "context": "Carboprost can cause bronchospasm through its prostaglandin F2α activity; a history of asthma is a risk factor, not a prerequisite.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +58,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "44d5f7bc6609eb7e84a212dedfe280db26f209c20e7d1f5e884eb34c6f6969d7"
+      "contentHash": "d14db22fb10ce6f8e06ac7d9e9a8a8273a679c9c124f1f432d08446ab654e90d"
     }
   }
 }

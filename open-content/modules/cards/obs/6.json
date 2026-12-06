@@ -20,6 +20,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-6017bb746e44:v1",
+      "origin": "mdx:b3290f41d7333a27ed8180328461dcf9",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The drug used to treat and prevent seizures in eclampsia and severe pre-eclampsia is [___].",
+      "back": "magnesium sulfate",
+      "context": "Eclampsia = pre-eclampsia plus a tonic-clonic seizure.\n\nThe drug that both treats the seizure and prevents recurrence (and is used as prophylaxis in severe pre-eclampsia) is magnesium sulfate — NOT a standard anticonvulsant.\n\nMagnesium sulfate antagonises NMDA receptors and stabilises neuronal membranes, raising the seizure threshold.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-6055ba8d3d5a:v1",
       "origin": "mdx:b59e8bbf0a26d5f7ff5d57e642bf9fbf:blank-1",
       "discipline": "obs",
@@ -110,6 +125,21 @@
       "reference": null
     },
     {
+      "id": "cohort:obs:c-622bd65df5ee:v1",
+      "origin": "mdx:ca86dc67bb9c48f84f934c0f9fa87597",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Ovarian cancer has no effective screening programme, partly because [___] is non-specific.",
+      "back": "CA-125",
+      "context": "CA-125 can rise in cancer and non-malignant conditions. Screening with CA-125 and TVUS has not been shown to reduce ovarian cancer deaths.\n\nA pathogenic BRCA1 or BRCA2 variant warrants specialist risk counselling. Risk-reducing surgery and its timing depend on the variant, age, fertility plans and informed preference.\n\nTesting a woman with symptoms is diagnostic assessment, not screening. A normal screening result must not override persistent concerning symptoms.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:obs:c-634b8cd61eba:v1",
       "origin": "mdx:bf4644a99f3d0bad17d865c3db803368",
       "discipline": "obs",
@@ -167,6 +197,21 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-64cecbd3da91:v1",
+      "origin": "mdx:1fb60a04ebaf30a34a1c06b2e5c68ee1:blank-1",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Neonatal resuscitation adrenaline (HR persistently <60 despite PPV + compressions): [___] of 1:10,000 IV via umbilical venous catheter (UVC).",
+      "back": "0.1-0.3 mL/kg",
+      "context": "Adrenaline in neonatal resus is reserved for persistent HR <60 despite effective PPV + chest compressions for ≥30 sec.\n\nVentilation remains the priority — adrenaline without effective ventilation is futile in respiratory-arrest physiology.\n\nVolume expansion (10 mL/kg saline) for hypovolaemia; glucose only if confirmed hypoglycaemia.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-c1107ab4a02d",
+      "variantIndex": 1,
       "reference": null
     },
     {
@@ -260,18 +305,18 @@
       "reference": null
     },
     {
-      "id": "cohort:obs:c-69291b1d49f8:v1",
-      "origin": "mdx:e69580b8cdd4c4d39a301a5da6b9562c:blank-0",
+      "id": "cohort:obs:c-693a751f4f5f:v1",
+      "origin": "mdx:d6577483686ef296784067b1d3041c3c",
       "discipline": "obs",
       "cardType": "cloze",
       "sourceComponent": "KeyPoint",
-      "front": "Routine Australian cervical screening uses [___] testing every 5 years. If the virus is detected on a clinician-collected cervical sample, reflex cytology informs follow-up.",
-      "back": "HPV",
-      "context": "Eligible women with a cervix are screened from 25; an exit test at 70–74 decides whether screening can stop. Symptoms need diagnostic assessment, not the routine interval.\n\nReflex means automatic: when HPV is found on a clinician-collected sample, the lab runs cytology on the same specimen. Self-collected vaginal samples cannot provide cytology.\n\nHPV 16/18 needs colposcopy, where cytology can be taken. Other oncogenic types need a cervical sample and follow cytology and risk-specific pathways.",
+      "front": "The vacuum chignon is observed rather than resuscitated because it is an [___].",
+      "back": "artificial caput",
+      "context": "This swelling is pressure fluid, so it may cross sutures and still be benign. Its size and firmness start to fall within an hour.\n\nThe same baby can bleed later, under the aponeurosis. A shrinking chignon does not retire scalp checks, and the head stays uncovered.",
       "complexity": 1,
       "importance": 2,
-      "variantGroup": "cohort:obs:g-592f8fe56a84",
-      "variantIndex": 0,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {
@@ -303,6 +348,25 @@
       "variantGroup": null,
       "variantIndex": null,
       "reference": null
+    },
+    {
+      "id": "cohort:obs:c-6ad109358f0a:v1",
+      "origin": "mdx:9893838b38c67e79cadf7b4d303e873c:blank-2",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The four Ts of postpartum haemorrhage are tone, trauma, [___] and thrombin.",
+      "back": "tissue",
+      "context": "NSW PPH guidance: the four categories structure cause assessment while resuscitation continues. More than one cause may be present, so finding atony does not end the assessment.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-2e3630f529a2",
+      "variantIndex": 2,
+      "reference": {
+        "title": "Postpartum Haemorrhage (GL2025_013)",
+        "publisher": "NSW Health",
+        "url": "https://www1.health.nsw.gov.au/pds/Pages/doc.aspx?dn=GL2025_013"
+      }
     },
     {
       "id": "cohort:obs:c-6b559da84d0b:v1",
@@ -342,11 +406,41 @@
       "sourceComponent": "KeyPoint",
       "front": "Average expected weight gain in a normal-BMI singleton pregnancy is approximately 12.5 kg, with most gained after [___] weeks.",
       "back": "20",
-      "context": "The 12.5 kg figure is an average for a normal-BMI singleton pregnancy; IOM ranges scale by pre-pregnancy BMI: underweight (BMI <18.5) 12.5-18 kg, normal (18.5-24.9) 11.5-16 kg, overweight (25-29.9) 7-11.5 kg.\n\nBreakdown: only ~3.5 kg is fetus; rest is amniotic fluid (~1.5 kg), uterus (~1 kg), breasts (~1 kg), plasma volume + maternal fat stores (~5 kg).",
+      "context": "The 12.5 kg figure is an average for a normal-BMI singleton pregnancy; IOM ranges scale by pre-pregnancy BMI: underweight (BMI <18.5) 12.5-18 kg, normal (18.5-24.9) 11.5-16 kg, overweight (25-29.9) 7-11.5 kg.\n\nBreakdown: fetus ~3.5 kg, placenta ~0.7, amniotic fluid ~0.8, uterus ~1, breasts ~0.4, blood ~1.5, maternal fat ~3.5 kg; the rest is extracellular fluid.",
       "complexity": 2,
       "importance": 2,
       "variantGroup": "cohort:obs:g-0ac15ebdf5ab",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-6cd0771a2d53:v1",
+      "origin": "mdx:4dee28e7587a73da28e7c9413b2106bf",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "An Rh(D)-negative pregnant woman starts anti-D prophylaxis at [___] gestation.",
+      "back": "28 weeks",
+      "context": "Anti-D starts at 28 weeks gestation, with a second dose 6 weeks later. This prevents maternal sensitisation to the D antigen.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": "cohort:obs:g-58155342ca6a",
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:obs:c-6d451fe79063:v1",
+      "origin": "mdx:48aca1f3853abc5f34ee27cef65161df",
+      "discipline": "obs",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The anticoagulant of choice for venous thromboembolism in pregnancy is [___].",
+      "back": "low-molecular-weight heparin",
+      "context": "Heparins are large molecules that do not cross the placenta, so the fetus is not anticoagulated.\n\nWarfarin crosses the placenta and can cause embryopathy, and direct oral anticoagulants lack pregnancy safety data, so both are avoided.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {

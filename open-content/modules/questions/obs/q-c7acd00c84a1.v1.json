@@ -9,40 +9,46 @@
   ],
   "questionType": "management",
   "difficulty": "medium",
-  "stem": "An experienced obstetrician attempts vacuum-assisted birth for second-stage delay at term. The cervix is fully dilated and the head is engaged; position and cup placement have been checked. Three pulls of moderate traction with contractions have produced no descent of the fetal head. The cup remains attached and the fetal heart rate is currently reassuring.\n\nWhat should the operator do now?",
+  "stem": "A vacuum cup has been correctly applied at a term birth, with the woman fully dilated, the head at station +1 and a reassuring fetal heart rate. Three pulls with the next three contractions have produced no descent, and the cup is still attached. There is a caput, but no more than was present at the start, and eight minutes have passed. The obstetrician is deciding whether to continue.\n\nWhat should be done with the vacuum?",
   "options": [
     {
       "label": "A",
-      "text": "Allow up to three more pulls, because the cup has not detached",
+      "text": "Allow three further pulls, because the cup is still attached",
       "isCorrect": false,
-      "explanation": "The number of pulls is guided by descent: no descent with the first pulls means the attempt should stop, whether or not the cup stays on."
+      "explanation": "No descent after three pulls is a reason to stop, not a reason for three more. The cup still being attached does not change that."
     },
     {
       "label": "B",
-      "text": "Change to a new cup and repeat traction with the next contraction",
+      "text": "Change to a new cup and pull with the next contraction",
       "isCorrect": false,
-      "explanation": "A new cup does not overcome the failure of descent; the problem is the fit of head and pelvis, not the equipment."
+      "explanation": "A new cup does not fix an attempt that has produced no descent."
     },
     {
       "label": "C",
       "text": "Switch to forceps and complete the birth with the next contraction",
       "isCorrect": false,
-      "explanation": "Sequential instruments increase maternal and neonatal trauma and, with no descent at all, are unlikely to succeed."
+      "explanation": "Switching to forceps to finish on the next contraction is a sequential instrument. That choice is not automatic after a vacuum that achieved no descent."
     },
     {
       "label": "D",
-      "text": "Increase traction force, as moderate traction may be insufficient",
+      "text": "Increase the traction, because moderate traction has not worked",
       "isCorrect": false,
-      "explanation": "Greater traction raises the risk of scalp injury and subgaleal haemorrhage without addressing the cause."
+      "explanation": "Increasing traction after failed descent raises the chance of trauma. The attempt is abandoned."
     },
     {
       "label": "E",
-      "text": "Abandon the attempt and reassess the safest route of birth",
+      "text": "Stop the vacuum and reassess the safest route of birth",
       "isCorrect": true,
-      "explanation": "Correctly applied vacuum without any descent after three pulls signals likely disproportion, so the attempt should be abandoned and birth usually completed by caesarean."
+      "explanation": "No descent after three pulls is a reason to abandon the vacuum. The route of birth, including whether a caesarean is safer, is reassessed rather than assumed."
+    },
+    {
+      "label": "F",
+      "text": "Keep pulling until 20 minutes have passed, even without descent",
+      "isCorrect": false,
+      "explanation": "Twenty minutes is an upper limit on the attempt, not permission to continue pulling when descent has already failed at eight minutes."
     }
   ],
-  "context": "No progressive descent despite correct vacuum application and appropriate traction is a reason to discontinue the attempt.",
+  "context": "If a correctly applied vacuum produces no descent after three pulls, abandon it and reassess the route of birth. Do not increase traction, change the cup, or switch to forceps on the next contraction.",
   "publicModule": {
     "schemaVersion": 1,
     "origin": "mirrored",
@@ -58,7 +64,7 @@
     },
     "review": {
       "verdict": "passed",
-      "contentHash": "aeb328fa5a161d1428391bea59dd1332b302e8d41a6359bd840c79a7561531b6"
+      "contentHash": "6e3150476ddd7cd14a437932264b08aa9ec14845d4282b09632d910a6f1b3bc5"
     }
   }
 }

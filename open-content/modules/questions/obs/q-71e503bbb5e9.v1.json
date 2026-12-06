@@ -1,0 +1,66 @@
+{
+  "id": "bank:cohort:obs:q-71e503bbb5e9:v1",
+  "rotation": "cohort-open",
+  "moduleNodes": [
+    "cohort/obs"
+  ],
+  "topics": [
+    "postpartum",
+    "secondary postpartum haemorrhage",
+    "endometritis"
+  ],
+  "questionType": "management",
+  "difficulty": "hard",
+  "stem": "A woman presents to the emergency department 10 days after a vaginal birth with heavier, offensive lochia and fever of 38.4 °C. Her uterus is tender on palpation, her pulse is 104 beats/min and her blood pressure is stable. You are the obstetric resident on call.\n\nWhat is the most appropriate initial management?",
+  "options": [
+    {
+      "label": "A",
+      "text": "Reassure her, because lochia commonly increases at 10 days",
+      "isCorrect": false,
+      "explanation": "Fever, offensive lochia and a tender uterus point to infection, not normal lochia."
+    },
+    {
+      "label": "B",
+      "text": "Immediate suction curettage before any antibiotics",
+      "isCorrect": false,
+      "explanation": "Antibiotics come first; curettage is reserved for retained products seen on ultrasound or bleeding that does not settle."
+    },
+    {
+      "label": "C",
+      "text": "Bloods and cultures, IV antibiotics and pelvic ultrasound",
+      "isCorrect": true,
+      "explanation": "Correct. Secondary PPH with signs of endometritis is treated with antibiotics, with ultrasound to look for retained products."
+    },
+    {
+      "label": "D",
+      "text": "An oxytocin infusion as the only treatment",
+      "isCorrect": false,
+      "explanation": "Uterotonics may help bleeding but do not treat the infection driving it."
+    },
+    {
+      "label": "E",
+      "text": "Urgent hysterectomy, as secondary PPH rarely responds to treatment",
+      "isCorrect": false,
+      "explanation": "Most secondary PPH settles with antibiotics and, if needed, evacuation of retained tissue; hysterectomy is a last resort."
+    }
+  ],
+  "context": "Secondary PPH is bleeding of 500 mL or more between 24 hours and 6 weeks after birth. Endometritis, retained products and subinvolution of the placental bed are the common causes.\n\nFever with a tender uterus points to endometritis: take cultures and give antibiotics, and use ultrasound to decide whether retained tissue needs evacuation.",
+  "publicModule": {
+    "schemaVersion": 1,
+    "origin": "mirrored",
+    "discipline": "obs",
+    "mirroredFrom": "md3:71e503bbb5e9ec90",
+    "itemText": {
+      "licence": "CC-BY-4.0",
+      "attribution": "MD3 contributors"
+    },
+    "evidence": {
+      "kind": "reference",
+      "sourceId": "nswpds-gl2025-013"
+    },
+    "review": {
+      "verdict": "passed",
+      "contentHash": "30293d7162ce19a611df93085f69a8a8f3190e2d4adc04b632c1051840c342b6"
+    }
+  }
+}

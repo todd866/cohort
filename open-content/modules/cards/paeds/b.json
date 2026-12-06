@@ -290,6 +290,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-b483cf587ffa:v1",
+      "origin": "mdx:1114986088b1f4311a712928488da897",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Any abnormal result on the AVPU screen should prompt a formal [___] assessment.",
+      "back": "GCS",
+      "context": "AVPU (Alert / Voice / Pain / Unresponsive) is the first conscious-level screen, especially when a frightened or injured young child will not cooperate with a full score.\n\nAny result below Alert — responding only to voice or pain, or unresponsive — means conscious level is impaired and you need a formal GCS using the age-appropriate verbal and motor descriptors.\n\nAVPU does not replace GCS for imaging thresholds or trend monitoring; it triages who needs the full score next.",
+      "complexity": 1,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-b4e07d5f8aaf:v1",
       "origin": "mdx:64077f16f731ccd9c70ef4687102be96:blank-1",
       "discipline": "paeds",
@@ -302,6 +317,21 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-795d4e700fda",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-b54b909d91cf:v1",
+      "origin": "mdx:23816cb32dc994f8cae88dd5d5153ec7",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A 13-year-old boy with a BMI of 32 has a week of left knee pain and an out-toeing gait. The knee is normal; the hip is irritable and held in external rotation. Do not send him home as a knee sprain — the diagnosis is [___].",
+      "back": "SCFE",
+      "context": "SCFE is an orthopaedic emergency in the overweight 10–14-year-old, and hip disease often presents as knee pain referred along the obturator nerve.\n\nA normal knee examination with an externally rotated hip is the hinge — not 'adolescent knee pain' in general.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {
@@ -452,6 +482,36 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-dc2fe72d55c8",
       "variantIndex": 1,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-b791029e23eb:v1",
+      "origin": "mdx:92d32d16e9bd8783530986bbcfec3018",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "A 7-year-old wets the bed most nights and is dry by day. The first-line treatment with the lowest relapse rate after stopping is a [___].",
+      "back": "bedwetting alarm",
+      "context": "A child who is dry by day and wet at night, past the age when that is normal, starts with a device that sounds when the sheet gets wet.\n\nDesmopressin is for nights away, not the first treatment at home. The device is what teaches waking.",
+      "complexity": 4,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-b79527874bc9:v1",
+      "origin": "mdx:53f3073539e1ac88d5d517796fee8a8d",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "An 8-month-old has asymmetric thigh creases and a positive Galeazzi sign. First imaging is [___], not ultrasound, because the femoral head has ossified.",
+      "back": "X-ray",
+      "context": "Ultrasound images the cartilaginous infant hip best up to about 6 months. After that the ossifying femoral head blocks the view, so an AP pelvis X-ray becomes the first test.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
       "reference": null
     },
     {
