@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
+import { parseYear4Setup } from '@/lib/md4-program';
 import { prisma } from '@/lib/prisma';
 import { loadAiSetupState } from './ai-setup-loader.server';
 import { examDateRows } from './exam-date-rows';
@@ -26,6 +27,7 @@ export default async function ProfileSettingsPage() {
         jurisdiction: true,
         institution: true,
         track: true,
+        feedProfile: true,
         rotations: {
           select: {
             rotation: true,
@@ -46,7 +48,8 @@ export default async function ProfileSettingsPage() {
     rotation.rotation,
     rotation.examDate,
   ]));
-  const rotations: SettingsRotation[] = examDateRows(user.institution, examDates, user.track);
+  const year4FirstBlock = parseYear4Setup(user.feedProfile)?.firstBlock ?? null;
+  const rotations: SettingsRotation[] = examDateRows(user.institution, examDates, user.track, year4FirstBlock);
 
   return (
     <div className="bg-[var(--md-surface)] py-3 sm:py-6">

@@ -1,6 +1,6 @@
 import { isMd1Program, MD1_EXAMS } from '@/lib/md1-program';
 import { isMd2Program, MD2_EXAMS } from '@/lib/md2-program';
-import { isMd4Program, MD4_EXAMS } from '@/lib/md4-program';
+import { isMd4Program, MD4_EXAMS, md4DefaultExamDates, type Year4FirstBlock } from '@/lib/md4-program';
 import { ROTATIONS, defaultExamDateFor } from '@/lib/rotations';
 
 export interface ExamDateRow {
@@ -13,14 +13,16 @@ export interface ExamDateRow {
 /**
  * The exam-date rows Settings offers. A first-year dates KAT4 and the MMCA
  * themselves (no MD1 calendar is on file, so nothing is prefilled); a
- * second-year edits KAT5-8, prefilled from the MD2 planner; everyone else edits
- * the Year 3 blocks, prefilled from the block calendar.
+ * second-year edits KAT5-8, prefilled from the MD2 planner; a fourth-year
+ * gets stream-aware 2027 dates once they pick a first block; everyone else
+ * edits the Year 3 blocks, prefilled from the block calendar.
  */
 export function examDateRows(
   institution: string | null | undefined,
   personal: ReadonlyMap<string, Date | null>,
   /** The learner's stream: block defaults are their own exams, not Track 3's. */
   track: number | null = null,
+  year4FirstBlock: Year4FirstBlock | null = null,
 ): ExamDateRow[] {
   const iso = (date: Date) => date.toISOString().slice(0, 10);
   if (isMd1Program(institution)) {
@@ -38,9 +40,10 @@ export function examDateRows(
     });
   }
   if (isMd4Program(institution)) {
+    const defaults = md4DefaultExamDates(year4FirstBlock);
     return MD4_EXAMS.map((exam) => {
       const date = personal.get(exam.id);
-      return { id: exam.id, shortName: exam.short, examDate: date ? iso(date) : '' };
+      return { id: exam.id, shortName: exam.short, examDate: date ? iso(date) : (defaults.get(exam.id) ?? '') };
     });
   }
   return ROTATIONS.map((rotation) => ({

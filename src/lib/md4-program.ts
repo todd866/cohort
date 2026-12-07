@@ -212,6 +212,49 @@ export const MD4_EXAMS: readonly Md4Exam[] = [
   { id: 'md4-viva', short: 'Viva' },
 ];
 
+/** Official 2027 Year 4 assessment Monday anchors (`FINAL 7/12/2026`). */
+export const MD4_2027_TERM_ASSESSMENTS = ['2027-05-03', '2027-07-05', '2027-09-06'] as const;
+export const MD4_2027_VIVA_DATE = '2027-11-08';
+
+export const MD4_2027_STREAM_ORDER: Readonly<
+  Record<Year4FirstBlock, readonly [Year4FirstBlock, Year4FirstBlock, Year4FirstBlock]>
+> = Object.freeze({
+  medicine: ['medicine', 'surgery', 'gp'], // Stream 1
+  surgery: ['surgery', 'gp', 'medicine'],   // Stream 2
+  gp: ['gp', 'medicine', 'surgery'],        // Stream 3
+});
+
+const STRAND_TO_EXAM_ID: Readonly<Record<Year4FirstBlock, string>> = {
+  gp: 'gp',
+  medicine: 'md4-medicine',
+  surgery: 'md4-surgery',
+};
+
+export function md4StreamNumber(firstBlock: Year4FirstBlock): 1 | 2 | 3 {
+  if (firstBlock === 'medicine') return 1;
+  if (firstBlock === 'surgery') return 2;
+  return 3;
+}
+
+/**
+ * Default 2027 exam anchor dates for a Year 4 learner's chosen starting stream,
+ * or an empty map when no stream is set yet so un-streamed learners stay blank.
+ */
+export function md4DefaultExamDates(
+  firstBlock: Year4FirstBlock | null | undefined,
+): ReadonlyMap<string, string> {
+  if (!firstBlock || !(firstBlock in MD4_2027_STREAM_ORDER)) {
+    return new Map();
+  }
+  const order = MD4_2027_STREAM_ORDER[firstBlock];
+  const entries: Array<[string, string]> = order.map((block, index) => [
+    STRAND_TO_EXAM_ID[block],
+    MD4_2027_TERM_ASSESSMENTS[index],
+  ]);
+  entries.push(['md4-viva', MD4_2027_VIVA_DATE]);
+  return new Map(entries);
+}
+
 export function isMd4Program(institution: string | null | undefined): boolean {
   return institution === MD4_INSTITUTION;
 }

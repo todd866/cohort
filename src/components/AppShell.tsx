@@ -50,7 +50,7 @@ export function AppShell({
     pathname?.endsWith('/study')
   );
 
-  const shell = pathname === '/sim-practice' || pathname === '/onboarding' ? (
+  const shell = pathname === '/sim-practice' || pathname === '/onboarding' || pathname === '/calendar' ? (
     <div className="flex h-[100svh] min-h-0 flex-col">
       <SkipToMainContent /><ConnectionBanner /><Navigation isCohortHost={isCohortHost} googleSignIn={googleSignIn} />
       <main id="main-content" tabIndex={-1} className="min-h-0 flex-1 pb-[var(--md-mobile-nav-height,5rem)] md:pb-0 md:pl-20">{children}</main>

@@ -108,4 +108,11 @@ describe('AppShell accessibility landmarks', () => {
     expect(screen.getByRole('main')).toHaveClass('flex-1', 'min-h-0', 'overflow-auto');
     expect(screen.queryByRole('link', { name: 'Privacy' })).not.toBeInTheDocument();
   });
+
+  it('bounds /calendar to a single viewport height with navigation', () => {
+    mockPathname.mockReturnValue('/calendar');
+    render(<AppShell><p>Academic calendar</p></AppShell>);
+    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveClass('flex-1', 'min-h-0');
+  });
 });
