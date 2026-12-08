@@ -18,6 +18,10 @@ export type ReportTrustState = (typeof REPORT_TRUST_STATES)[number];
 
 const HUMAN_REPORTER_TYPES = new Set(['user', 'external', 'external-anki', 'anonymous']);
 
+export function isHumanReporterType(reporterType: string): boolean {
+  return HUMAN_REPORTER_TYPES.has(reporterType);
+}
+
 export const STRUCTURED_FLAG_REASONS = [
   'Context',
   'Formatting',
@@ -200,7 +204,7 @@ export function agentVisibleFeedback(input: AgentVisibleFeedbackInput): AgentVis
   const reporterType = typeof metadata.reporterType === 'string'
     ? metadata.reporterType
     : 'system';
-  const humanAuthored = HUMAN_REPORTER_TYPES.has(reporterType)
+  const humanAuthored = isHumanReporterType(reporterType)
     || input.reportTrustState !== 'trusted';
 
   if (humanAuthored) {

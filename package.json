@@ -81,7 +81,7 @@
     "sharp": "^0.35.5",
     "swr": "^2.3.8",
     "unist-util-visit": "^5.1.0",
-    "unzipper": "^0.12.3",
+    "unzipper": "^0.12.5",
     "use-debounce": "^10.1.0",
     "zod": "^4.6.7"
   },
@@ -136,6 +136,7 @@
     "js-yaml@>=4 <5": "4.3.0",
     "postcss": "8.5.25",
     "sharp": "$sharp",
+    "unzipper": "$unzipper",
     "ws@>=7 <8": "7.5.14"
   }
 }

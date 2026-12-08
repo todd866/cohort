@@ -144,6 +144,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-226d1d5b3204:v1",
+      "origin": "mdx:869f3c55e9a888774e6e1a17d91cd9fe:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Newborn screening for cystic fibrosis measures IRT, a pancreatic marker. After an abnormal screen, sweat chloride of at least [___] mmol/L supports the diagnosis.",
+      "back": "60",
+      "context": "The newborn bloodspot screen measures immunoreactive trypsinogen (IRT). A raised result prompts further assessment by the cystic fibrosis team. Screening alone does not establish the diagnosis.\n\nSweat chloride of 30–59 mmol/L is intermediate. At 60 mmol/L or higher the result supports cystic fibrosis. The team interprets it alongside the clinical findings and CFTR testing.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-4b5deb655e2e",
+      "variantIndex": 1,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-2279f1b861aa:v1",
       "origin": "mdx:44f55ef334a55d32c43f2f6a4ac2925d",
       "discipline": "paeds",
@@ -681,6 +696,21 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-2a1dab110a1d:v1",
+      "origin": "mdx:b0e738617ea9c474be7e72bf26c78a9e:blank-1",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Cystic fibrosis is an autosomal recessive disease caused by variants in the [___] gene; the most common variant is F508del (about 70% of alleles).",
+      "back": "CFTR",
+      "context": "Recessive inheritance means a child needs two faulty CFTR alleles (one from each carrier parent) to be affected — which is why CF is autosomal recessive and unaffected siblings can still be carriers.\n\nF508del is a three-base deletion losing phenylalanine at position 508. The misfolded protein is degraded before reaching the cell surface.\n\nIt dominates the mutation pool and defines which CFTR modulators a patient can use.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-841e4adeca45",
+      "variantIndex": 1,
       "reference": null
     },
     {

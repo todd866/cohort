@@ -298,21 +298,6 @@
       "reference": null
     },
     {
-      "id": "cohort:paeds:c-340e5d02f701:v1",
-      "origin": "mdx:52146841d6f1d615590747d6f05a40f9:blank-0",
-      "discipline": "paeds",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Cystic fibrosis is an autosomal [___] disease caused by variants in the CFTR gene; the most common variant is F508del (about 70% of alleles).",
-      "back": "recessive",
-      "context": "Recessive inheritance means a child needs two faulty CFTR alleles (one from each carrier parent) to be affected — which is why CF is autosomal recessive and unaffected siblings can still be carriers.\n\nF508del is a three-base deletion losing phenylalanine at position 508. The misfolded protein is degraded before reaching the cell surface.\n\nIt dominates the mutation pool and defines which CFTR modulators a patient can use.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:paeds:g-cb58656a5bae",
-      "variantIndex": 0,
-      "reference": null
-    },
-    {
       "id": "cohort:paeds:c-3439f43d676f:v1",
       "origin": "mdx:93f26ad5deb1f3ca3f894d9191718877",
       "discipline": "paeds",
@@ -888,6 +873,21 @@
       "importance": 2,
       "variantGroup": null,
       "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-3c85d77f5d15:v1",
+      "origin": "mdx:b0e738617ea9c474be7e72bf26c78a9e:blank-0",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Cystic fibrosis is an [___] disease caused by variants in the CFTR gene; the most common variant is F508del (about 70% of alleles).",
+      "back": "autosomal recessive",
+      "context": "Recessive inheritance means a child needs two faulty CFTR alleles (one from each carrier parent) to be affected — which is why CF is autosomal recessive and unaffected siblings can still be carriers.\n\nF508del is a three-base deletion losing phenylalanine at position 508. The misfolded protein is degraded before reaching the cell surface.\n\nIt dominates the mutation pool and defines which CFTR modulators a patient can use.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-841e4adeca45",
+      "variantIndex": 0,
       "reference": null
     },
     {

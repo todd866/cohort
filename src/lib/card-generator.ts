@@ -164,6 +164,8 @@ function inferDefaultCardCite(
   frontmatterCite: unknown,
   fileCitationSection: string
 ): string | undefined {
+  // Mixed-source files can limit citations to components that name their source.
+  if (frontmatterCite === false) return undefined;
   if (typeof frontmatterCite === 'string' && frontmatterCite.trim().length > 0) {
     return toFileLevelCite(frontmatterCite, fileCitationSection);
   }

@@ -80,21 +80,6 @@
       "reference": null
     },
     {
-      "id": "cohort:paeds:c-b214ea87ce82:v1",
-      "origin": "mdx:68795794749c988e28dd50984638b0c4",
-      "discipline": "paeds",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "The first-line empirical antibiotic for paediatric community-acquired pneumonia is [___].",
-      "back": "amoxicillin",
-      "context": "Strep pneumoniae is the dominant bacterial cause of childhood pneumonia, so empirical therapy targets it. Broaden cover only for complications or a specific suspected organism.\n\nDosing varies by local guidance: eTG uses amoxicillin 25 mg/kg (max 1 g) orally 8-hourly for 3 days; RCH uses 30 mg/kg (max 1 g) three times daily for 3–5 days.\n\nFollow local severity assessment and AMS guidance.",
-      "complexity": 1,
-      "importance": 2,
-      "variantGroup": null,
-      "variantIndex": null,
-      "reference": null
-    },
-    {
       "id": "cohort:paeds:c-b232c1230d16:v1",
       "origin": "mdx:d918628cd3b2f74f7dc3e1908d0d7bd1",
       "discipline": "paeds",
@@ -508,6 +493,21 @@
       "front": "An 8-month-old has asymmetric thigh creases and a positive Galeazzi sign. First imaging is [___], not ultrasound, because the femoral head has ossified.",
       "back": "X-ray",
       "context": "Ultrasound images the cartilaginous infant hip best up to about 6 months. After that the ossifying femoral head blocks the view, so an AP pelvis X-ray becomes the first test.",
+      "complexity": 3,
+      "importance": 2,
+      "variantGroup": null,
+      "variantIndex": null,
+      "reference": null
+    },
+    {
+      "id": "cohort:paeds:c-b7d638827d1e:v1",
+      "origin": "mdx:a1e3127e912ccbfd06d5538279ebc129",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "The commonest cause of congenital adrenal hyperplasia is [___].",
+      "back": "21-hydroxylase deficiency",
+      "context": "21-hydroxylase deficiency causes about 95% of cases. Reduced cortisol synthesis diverts precursors towards androgens, which can virilise the external genitalia in affected girls.\n\nIn the severe salt-wasting form, aldosterone deficiency can cause neonatal adrenal crisis.",
       "complexity": 3,
       "importance": 2,
       "variantGroup": null,

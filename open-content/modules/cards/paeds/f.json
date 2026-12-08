@@ -35,6 +35,21 @@
       "reference": null
     },
     {
+      "id": "cohort:paeds:c-f08ba77cd3e3:v1",
+      "origin": "mdx:b0e738617ea9c474be7e72bf26c78a9e:blank-2",
+      "discipline": "paeds",
+      "cardType": "cloze",
+      "sourceComponent": "KeyPoint",
+      "front": "Cystic fibrosis is an autosomal recessive disease caused by variants in the CFTR gene; the most common variant is [___] (about 70% of alleles).",
+      "back": "F508del",
+      "context": "Recessive inheritance means a child needs two faulty CFTR alleles (one from each carrier parent) to be affected — which is why CF is autosomal recessive and unaffected siblings can still be carriers.\n\nF508del is a three-base deletion losing phenylalanine at position 508. The misfolded protein is degraded before reaching the cell surface.\n\nIt dominates the mutation pool and defines which CFTR modulators a patient can use.",
+      "complexity": 2,
+      "importance": 2,
+      "variantGroup": "cohort:paeds:g-841e4adeca45",
+      "variantIndex": 2,
+      "reference": null
+    },
+    {
       "id": "cohort:paeds:c-f0b22e11f158:v1",
       "origin": "mdx:b7f4c99fba39dcab4d8b15de5bdef220:blank-1",
       "discipline": "paeds",
@@ -216,21 +231,6 @@
       "importance": 2,
       "variantGroup": "cohort:paeds:g-100d47faffd0",
       "variantIndex": 0,
-      "reference": null
-    },
-    {
-      "id": "cohort:paeds:c-f305413df5d8:v1",
-      "origin": "mdx:e7ddfdc7961534b93d28c590de4e6238:blank-1",
-      "discipline": "paeds",
-      "cardType": "cloze",
-      "sourceComponent": "KeyPoint",
-      "front": "Newborn screening for cystic fibrosis uses IRT (raised by pancreatic damage); confirm with sweat chloride >[___] mmol/L.",
-      "back": "60",
-      "context": "The CF screening pathway has three steps. Step 1 — newborn heel-prick measures immunoreactive trypsinogen (IRT), raised because early pancreatic damage releases trypsinogen into circulation.\n\nStep 2 — if IRT is elevated, CFTR gene testing screens for common mutations.\n\nStep 3 — sweat chloride confirms the diagnosis. Pilocarpine iontophoresis stimulates sweating and chloride is measured: >60 mmol/L = CF, 30-59 = intermediate (repeat or genetic), <30 = unlikely.",
-      "complexity": 2,
-      "importance": 2,
-      "variantGroup": "cohort:paeds:g-4d95d527e10d",
-      "variantIndex": 1,
       "reference": null
     },
     {
