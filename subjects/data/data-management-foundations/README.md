@@ -12,7 +12,7 @@ The BSAIE *Program Guidebook*, catalog 202607, PDF p. 16, identifies three group
 - [Chapter 4 · Database Design](04-database-design/README.md)
 - [Chapter 5 · Indexes](05-indexes/README.md)
 
-From a section’s SQL directory run `python ../../../practice/lab.py fixture` before your first attempt. `reset` creates the editable local database and `check` evaluates your SQL. Flashcards and exams stay in Knowt.
+For the SQLite exercises, run `python ../../../practice/lab.py fixture` from the section’s SQL directory. `reset` creates the editable local database and `check` evaluates your SQL. For the [AIModel exercise](02-database-management/2.3-tables/README.md#create-the-aimodel-table-in-mysql), run your SQL directly in Devin using MySQL. Flashcards and exams stay in Knowt.
 
 ## Apply SQL to project data
 

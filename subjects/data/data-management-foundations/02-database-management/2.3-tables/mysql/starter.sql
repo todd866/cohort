@@ -1,1 +1,0 @@
--- Write your own statement below. The exercise guide gives the four column requirements.
