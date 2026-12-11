@@ -1,0 +1,6 @@
+{
+  "prompt": "A new queue has five reports: two awaiting review, one confirmed but awaiting action and two actioned with the outcome communicated. What share is closed?",
+  "expected": "2/5",
+  "matched": "Two of five reports are closed. Select the next handoff for the confirmed report.",
+  "retry": "Only cases with a final communicated action meet the stated rule."
+}

@@ -1,0 +1,2 @@
+-- Add a required status attribute to station with default 'online'. Mark Cedar 'offline'.
+-- Write your SQL below. Keep your first prediction in your notebook.

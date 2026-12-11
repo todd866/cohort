@@ -1,0 +1,2 @@
+-- Model a refrigerated station subtype as chilled(id, target) with its ID referencing station. Add only Birch with target 4.
+-- Write your SQL below. Keep your first prediction in your notebook.

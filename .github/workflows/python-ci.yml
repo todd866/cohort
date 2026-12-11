@@ -3,7 +3,7 @@ name: Python CI
 on:
   push:
     paths:
-      - 'python/**'
+      - 'engine/**'
       - 'labs/**'
       - 'subjects/**'
       - 'curriculum/**'
@@ -12,7 +12,7 @@ on:
       - '.github/workflows/python-ci.yml'
   pull_request:
     paths:
-      - 'python/**'
+      - 'engine/**'
       - 'labs/**'
       - 'subjects/**'
       - 'curriculum/**'
@@ -35,22 +35,22 @@ jobs:
         with:
           enable-cache: true
       - name: Sync dependencies
-        working-directory: python
+        working-directory: engine
         # --no-install-project: the scaffold's tests import ebbifold via
         # pytest's pythonpath, so nothing needs building from source.
         run: uv sync --locked --no-install-project --no-build
       - name: Run pytest with coverage
-        working-directory: python
+        working-directory: engine
         run: uv run --no-sync pytest -q --cov=src/ebbifold --cov-report=lcov:coverage/lcov.info --cov-report=term-missing
       - name: Run independent Python lab tests
-        working-directory: python
+        working-directory: engine
         run: uv run --no-sync python -m unittest discover -s ../labs/python/tests -v
       - name: Upload coverage to Qlty
         uses: qltysh/qlty-action/coverage@56bee2d751c94b7bd8de22f64c9b5f398048e13f # v2.8.1
         with:
           oidc: true
-          files: python/coverage/lcov.info
-          add-prefix: python/
+          files: engine/coverage/lcov.info
+          add-prefix: engine/
 
   riemann:
     name: Riemann sums (${{ matrix.language }})
@@ -90,3 +90,69 @@ jobs:
         env:
           CHECK: ${{ matrix.check }}
         run: $CHECK
+
+  sql-course:
+    name: D426 SQLite fixtures
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check every authored SQL fixture and starter contract
+        working-directory: subjects/data/data-management-foundations
+        run: python -m unittest discover -s practice -v
+
+  calculus-sections:
+    name: E078 Julia chapter experiments
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
+        with:
+          version: '1'
+      - name: Load each chapter experiment in its own module
+        working-directory: subjects/mathematics/calculus-ii
+        run: julia --startup-file=no check-sections.jl
+      - name: Check the refinement experiment
+        working-directory: subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/julia
+        run: julia --project=. test/refinement.jl
+
+  applied:
+    name: Applied workspaces
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
+        with:
+          version: '1'
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check applied contracts in their project directories
+        shell: bash
+        run: |
+          for project in subjects/mathematics/{calculus-ii/enrichment/{gpu-energy,single-neuron},probability/enrichment/behavioral-risk}; do
+            (cd "$project/python" && python -m unittest discover -s tests -v)
+            if test -f "$project/julia/test/runtests.jl"; then
+              (cd "$project/julia" && julia --project=. test/runtests.jl)
+            fi
+          done
+          for project in subjects/software-engineering/*/enrichment/course-workspace/csharp; do
+            (cd "$project" && dotnet test tests)
+          done

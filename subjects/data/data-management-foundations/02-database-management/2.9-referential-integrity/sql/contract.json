@@ -1,0 +1,43 @@
+{
+  "query": false,
+  "observe": "SELECT 'station', id, name, parent_id FROM station UNION ALL SELECT 'reading', id, station_id, volts FROM reading",
+  "rows": [
+    [
+      "station",
+      1,
+      "Aster",
+      null
+    ],
+    [
+      "station",
+      2,
+      "Birch",
+      1
+    ],
+    [
+      "reading",
+      11,
+      1,
+      8.0
+    ],
+    [
+      "reading",
+      12,
+      1,
+      null
+    ],
+    [
+      "reading",
+      13,
+      2,
+      12.0
+    ],
+    [
+      "reading",
+      14,
+      2,
+      12.0
+    ]
+  ],
+  "feedback": "Compare the surviving station keys and all original reading IDs, parent keys and measurements."
+}

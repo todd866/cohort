@@ -1,0 +1,35 @@
+name: D276 browser labs
+
+on:
+  pull_request:
+    paths:
+      - 'subjects/software/web-development-foundations/**'
+      - '.github/workflows/d276-browser.yml'
+  push:
+    paths:
+      - 'subjects/software/web-development-foundations/**'
+      - '.github/workflows/d276-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: subjects/software/web-development-foundations
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/playwright/cli.js install --with-deps chromium
+      - run: npm run verify

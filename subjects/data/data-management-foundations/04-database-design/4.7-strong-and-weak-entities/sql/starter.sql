@@ -1,0 +1,2 @@
+-- Create channel(station_id, local_no) whose identity is local to a station. Store channel 1 at both stations 1 and 2.
+-- Write your SQL below. Keep your first prediction in your notebook.

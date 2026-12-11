@@ -1,0 +1,54 @@
+{
+  "query": false,
+  "observe": "select * from calibration",
+  "rows": [
+    [
+      1,
+      "Jo",
+      "T"
+    ],
+    [
+      1,
+      "Jo",
+      "Q"
+    ],
+    [
+      2,
+      "Jo",
+      "T"
+    ]
+  ],
+  "reject": [
+    "insert into calibration values(1,'Jo','T')"
+  ],
+  "feedback": "Check which of the three values can repeat independently.",
+  "probe": {
+    "prepare": [
+      "insert into calibration values(1,'Kay','T')"
+    ],
+    "observe": "select * from calibration",
+    "rows": [
+      [
+        1,
+        "Jo",
+        "T"
+      ],
+      [
+        1,
+        "Jo",
+        "Q"
+      ],
+      [
+        2,
+        "Jo",
+        "T"
+      ],
+      [
+        1,
+        "Kay",
+        "T"
+      ]
+    ],
+    "feedback": "Different technicians can use the same instrument at the same station."
+  }
+}

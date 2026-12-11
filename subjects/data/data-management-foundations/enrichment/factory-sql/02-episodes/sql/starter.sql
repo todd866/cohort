@@ -1,0 +1,1 @@
+-- Sketch episode and step, label their primary and foreign keys, predict the left join row count, then return episode ID and number of recorded steps for every episode.

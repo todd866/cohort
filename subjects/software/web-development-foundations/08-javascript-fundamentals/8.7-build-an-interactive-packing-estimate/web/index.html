@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build an interactive packing estimate</title>
+  <link rel="stylesheet" href="../../../assets/lab.css">
+  <script src="starter.js" defer></script>
+</head>
+<body>
+  <div class="sheet" id="work">
+    <h1>Pack the field samples</h1>
+    <form id="packing"><p><label for="count">Tubes</label> <input id="count" type="number" min="0" step="1" required></p>
+    <p><label for="capacity">Tubes per crate</label> <input id="capacity" type="number" min="1" step="1" required></p>
+    <button type="submit">Estimate crates</button></form>
+    <p>Crates needed <output id="result" aria-live="polite"></output></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* Shared reading surface. Lesson-specific rules belong in the topic's web/ folder. */
+:root {
+  color-scheme: light;
+  background: #ecece6;
+  color: #202f2b;
+  font: 1rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+body { margin: 0; }
+.sheet {
+  background: #fffef8;
+  border-top: .45rem solid #365e4c;
+  margin: clamp(.5rem, 4vw, 3rem) auto;
+  max-width: 48rem;
+  padding: clamp(.8rem, 4vw, 2.25rem);
+}
+a { color: #16533a; }
+:focus-visible { outline: 3px solid #9b471a; outline-offset: 3px; }
+button, input, select, textarea { font: inherit; }

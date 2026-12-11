@@ -5,6 +5,9 @@ or adapted by the learner. LaTeX-free by design so the render pipeline is
 verifiable without a TeX installation; production scenes use MathTex once
 MiKTeX is installed (see the studio README prerequisites).
 """
+import json
+from pathlib import Path
+
 from manim import Create, FadeIn, Scene, Text, Write, DOWN, UP
 
 from ebbifold_studio.components import rectangle_bars, styled_axes
@@ -15,21 +18,29 @@ class DemoRiemann(Scene):
         title = Text("Riemann sums: rectangles under x^2").scale(0.6)
         title.to_edge(UP)
         self.play(Write(title), run_time=0.5)
-        axes = styled_axes([0, 2.2, 0.5], [0, 4.5, 1])
-        curve = axes.plot(lambda x: x * x, color="#4fc3f7")
+        topic = Path(__file__).resolve().parents[3] / (
+            "subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/lesson.json"
+        )
+        lesson = json.loads(topic.read_text(encoding="utf-8"))
+        square = next(case for case in lesson["datasets"] if case["function"] == "x²")
+        start, end = square["interval"]
+        counts = lesson["media_partitions"]
+        axes = styled_axes([start, end + 0.1, 0.25], [0, end**2 + 0.1, 0.25])
+        curve = axes.plot(lambda x: x * x, x_range=[start, end], color="#4fc3f7")
         self.play(FadeIn(axes), run_time=0.8)
         self.play(Create(curve), run_time=1.0)
-        for n in (2, 4, 8):
-            width = 2.0 / n
-            lefts = [i * width for i in range(n)]
+        for n in counts:
+            width = (end - start) / n
+            # The rectangle index counts bars. Scaling and shifting it gives a sample coordinate.
+            lefts = [start + i * width for i in range(n)]
             heights = [x * x for x in lefts]
             bars = rectangle_bars(axes, lefts, heights, [width] * n)
             self.play(Create(bars), run_time=0.9)
             self.wait(0.4)
-            if n != 8:
+            if n != counts[-1]:
                 self.play(bars.animate.set_opacity(0.0), run_time=0.4)
                 self.remove(bars)
-        label = Text("\u222b\u2080\u00b2 x\u00b2 dx = 8/3").scale(0.6)
+        label = Text(f"Exact area on [{start}, {end}]: {square['exact_area']}").scale(0.6)
         label.next_to(title, DOWN)
         self.play(Write(label), run_time=0.8)
         self.wait(0.5)

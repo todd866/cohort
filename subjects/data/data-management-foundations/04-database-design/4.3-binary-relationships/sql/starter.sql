@@ -1,0 +1,2 @@
+-- List the IDs of stations and readings that participate in the records-at binary relationship, station first.
+-- Write your SQL below. Keep your first prediction in your notebook.

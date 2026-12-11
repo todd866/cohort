@@ -46,7 +46,7 @@ class ManifestTests(unittest.TestCase):
         manifest = json.loads((REPOSITORY_ROOT / "labs/manifest.json").read_text())
         pilot = next(e for e in manifest["exercises"] if e["id"] == "E078-SEC2.1-RIEMANN-SUM")
         declared = set(pilot["optional_variants"])
-        variants = [e for e in manifest["exercises"] if "variant_of" in e]
+        variants = [e for e in manifest["exercises"] if e.get("variant_of") == pilot["id"]]
         self.assertEqual(
             declared, {e["workspace"].rstrip("/") for e in variants}
         )
@@ -76,7 +76,7 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(exercise["official_alignment"], "unknown-independent-enrichment")
             self.assertIn("not an official WGU", exercise["alignment_note"])
             self.assertEqual(exercise["reference_solutions"], [])
-            self.assertTrue((REPOSITORY_ROOT / "labs" / exercise["delayed_recall"]).is_file())
+            self.assertTrue((REPOSITORY_ROOT / exercise["delayed_recall"]).is_file())
 
 
 if __name__ == "__main__":

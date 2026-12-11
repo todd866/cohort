@@ -1,0 +1,15 @@
+{
+  "query": false,
+  "observe": "select indexed.seqno,indexed.name from pragma_index_list('reading') as listed join pragma_index_info(listed.name) as indexed where listed.name='by_station_voltage'",
+  "rows": [
+    [
+      0,
+      "station_id"
+    ],
+    [
+      1,
+      "volts"
+    ]
+  ],
+  "feedback": "The sequence number in pragma_index_info describes index-column order."
+}

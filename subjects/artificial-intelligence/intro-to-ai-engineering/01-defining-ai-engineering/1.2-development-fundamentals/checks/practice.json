@@ -1,0 +1,6 @@
+{
+  "prompt": "Five requests receive correct part identifiers. Three arrive within the agreed time, and two arrive late. There were six eligible requests including one unanswered request. What fraction meets both conditions?",
+  "expected": "1/2",
+  "matched": "Three of six eligible requests succeeded. Explain how your card treats the unanswered request.",
+  "retry": "Use all six eligible requests as the denominator, then count only timely, correct results."
+}

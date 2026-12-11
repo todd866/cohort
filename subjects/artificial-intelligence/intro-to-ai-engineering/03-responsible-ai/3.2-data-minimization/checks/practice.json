@@ -1,0 +1,6 @@
+{
+  "prompt": "The permitted audit needs only zone, week and failure count. A proposed export also includes name, seat identifier, and message text. How many proposed fields exceed the specified purpose?",
+  "expected": "3",
+  "matched": "Three extra fields need to be removed or justified under another explicit purpose. Apply the same reasoning to your table.",
+  "retry": "List the permitted columns verbatim, then mark every remaining column."
+}

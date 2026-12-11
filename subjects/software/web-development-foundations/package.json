@@ -1,0 +1,14 @@
+{
+  "name": "ebbifold-d276-browser-labs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "python -m http.server 8027 --bind 127.0.0.1",
+    "test": "node tools/browser.mjs check",
+    "verify": "node tools/browser.mjs verify"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "sirv": "3.0.2"
+  }
+}

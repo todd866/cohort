@@ -1,0 +1,6 @@
+{
+  "prompt": "A new team hands over a signed fixture with a release decision, an unlabeled chart, and a user quote with a named designer and revision decision. The first item also names the release lead. Count complete handoffs.",
+  "expected": "2",
+  "matched": "Two entries identify evidence, a recipient and a decision. Name what the chart needs.",
+  "retry": "Check for a named recipient as well as an artifact and action."
+}

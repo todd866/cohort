@@ -1,0 +1,2 @@
+-- Return the station IDs whose readings contain a missing measurement.
+-- Write your SQL below. Keep your first prediction in your notebook.

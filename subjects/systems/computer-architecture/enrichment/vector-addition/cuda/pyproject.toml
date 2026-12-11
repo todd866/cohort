@@ -1,0 +1,18 @@
+[project]
+name = "ebbifold-cuda-lab"
+version = "0.1.0"
+description = "Isolated Python-first CUDA learning laboratory"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numba-cuda>=0.30",
+    # Numba-CUDA 0.30 imports np.row_stack when it first compiles a kernel.
+    "numpy>=2.1,<2.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

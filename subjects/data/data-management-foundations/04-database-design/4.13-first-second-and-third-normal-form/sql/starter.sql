@@ -1,0 +1,2 @@
+-- Separate unit definitions from channel facts: create unit(code, description) and measurement(id, unit_code). Store ('V','volt') once and link measurements 1 and 2 to it.
+-- Write your SQL below. Keep your first prediction in your notebook.

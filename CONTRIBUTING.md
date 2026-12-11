@@ -26,7 +26,7 @@ before changing behavior intentionally.
 Before opening a pull request, run:
 
 ```bash
-cd python
+cd engine
 uv sync --group dev
 uv run pytest -q
 ```

@@ -1,0 +1,2 @@
+-- Return total reading rows and the number with known voltage, in that order.
+-- Write your SQL below. Keep your first prediction in your notebook.

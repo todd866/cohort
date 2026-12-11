@@ -1,0 +1,2 @@
+-- Use an entity–relationship sketch and then return station ID and reading ID for every association, retaining stations with none.
+-- Write your SQL below. Keep your first prediction in your notebook.

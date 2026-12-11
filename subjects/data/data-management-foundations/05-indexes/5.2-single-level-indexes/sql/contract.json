@@ -1,0 +1,35 @@
+{
+  "query": false,
+  "observe": "select lookup_result.id, indexed.name from lookup_result cross join pragma_index_list('reading') as listed join pragma_index_info(listed.name) as indexed where listed.name='by_volts'",
+  "rows": [
+    [
+      13,
+      "volts"
+    ],
+    [
+      14,
+      "volts"
+    ]
+  ],
+  "feedback": "Inspect the key column with pragma_index_info; check SCAN or SEARCH in the plan. A four-row timing is not a speed benchmark.",
+  "plan": "SELECT id FROM reading WHERE volts = 12",
+  "probe": {
+    "prepare": [
+      "insert into reading values(15,1,12)",
+      "insert into reading values(16,1,3)"
+    ],
+    "observe": "select id from lookup_result",
+    "rows": [
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ]
+    ],
+    "feedback": "The lookup should include new readings at 12 V and exclude the new 3 V reading."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "query": true,
+  "rows": [
+    [
+      "Aster",
+      11
+    ],
+    [
+      "Aster",
+      12
+    ],
+    [
+      "Birch",
+      13
+    ],
+    [
+      "Birch",
+      14
+    ],
+    [
+      "Cedar",
+      null
+    ]
+  ],
+  "feedback": "Predict the join's row count before running SQL."
+}

@@ -1,0 +1,6 @@
+{
+  "prompt": "Four candidate captions include one unsupported date, one source that contradicts the caption and two fully supported descriptions. Give the eligible fraction.",
+  "expected": "1/2",
+  "matched": "Two of four can pass this rule. Explain why contradiction needs a distinct review note.",
+  "retry": "Count only claims whose source supports the exact caption."
+}

@@ -1,0 +1,6 @@
+{
+  "prompt": "Nine eligible visitors request a quiet room. Four receive a bookable room in time, three receive one too late, and two receive no response. Give the timely-success fraction.",
+  "expected": "4/9",
+  "matched": "Four of nine requests meet the stated success criterion. Identify one useful change to the baseline comparison.",
+  "retry": "Retain unanswered requests in the denominator."
+}

@@ -1,0 +1,2 @@
+-- Delete Cedar, the station with no readings. Preserve the referenced stations and all readings.
+-- Write your SQL below. Keep your first prediction in your notebook.

@@ -1,0 +1,2 @@
+-- Return station_id, known voltage count and average voltage for each represented station.
+-- Write your SQL below. Keep your first prediction in your notebook.

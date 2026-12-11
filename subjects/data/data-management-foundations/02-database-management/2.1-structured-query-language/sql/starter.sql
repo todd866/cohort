@@ -1,0 +1,2 @@
+-- Return reading ID and volts for each reading with a known voltage.
+-- Write your SQL below. Keep your first prediction in your notebook.

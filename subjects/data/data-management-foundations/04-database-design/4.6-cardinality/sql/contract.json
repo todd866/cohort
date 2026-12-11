@@ -1,0 +1,18 @@
+{
+  "query": true,
+  "rows": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "feedback": "Count the child ID after an outer self-join."
+}

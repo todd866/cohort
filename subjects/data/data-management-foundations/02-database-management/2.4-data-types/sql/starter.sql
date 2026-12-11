@@ -1,0 +1,2 @@
+-- Return the SQLite storage class of the name and ID values in station 1, in that order.
+-- Write your SQL below. Keep your first prediction in your notebook.

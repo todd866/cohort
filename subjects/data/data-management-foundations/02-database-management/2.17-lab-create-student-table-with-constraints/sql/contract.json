@@ -1,0 +1,17 @@
+{
+  "query": false,
+  "observe": "select code from tag",
+  "rows": [
+    [
+      "A"
+    ],
+    [
+      "B"
+    ]
+  ],
+  "reject": [
+    "insert into tag values('A')",
+    "insert into tag values(null)"
+  ],
+  "feedback": "Check two independent rules: a missing code must be rejected, and two equal known codes must be rejected."
+}

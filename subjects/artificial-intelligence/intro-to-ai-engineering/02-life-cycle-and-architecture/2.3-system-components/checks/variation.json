@@ -1,0 +1,6 @@
+{
+  "prompt": "Eight incoming requests include three cache hits and two rejected misses. Each remaining request calls the model once. Count model calls.",
+  "expected": "3",
+  "matched": "Three calls reach the model. Annotate which edge kept each other request out.",
+  "retry": "Partition the eight requests into mutually exclusive paths."
+}

@@ -1,0 +1,33 @@
+{
+  "query": false,
+  "observe": "select meter.id,nickname,wavelength_nm from meter left join optical on meter.id=optical.id",
+  "rows": [
+    [
+      10,
+      "red",
+      660
+    ],
+    [
+      11,
+      "plain",
+      null
+    ]
+  ],
+  "reject": [
+    "insert into optical values(12,500)",
+    "insert into optical values(10,700)"
+  ],
+  "feedback": "Design a join that still shows the ordinary meter.",
+  "probe": {
+    "prepare": [
+      "insert or ignore into optical(id,wavelength_nm) values(null,500)"
+    ],
+    "observe": "select count(*) from optical left join meter on optical.id=meter.id where meter.id is null",
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "feedback": "Each stored optical reading must have a matching meter, including when an input omits its ID."
+  }
+}

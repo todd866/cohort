@@ -1,0 +1,2 @@
+-- Add a column unit to reading with default 'V' and verify that earlier rows acquire the default on read.
+-- Write your SQL below. Keep your first prediction in your notebook.

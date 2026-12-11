@@ -1,0 +1,6 @@
+{
+  "prompt": "Six reports arrived. Four were reviewed, three received a decision and two decisions were communicated to their reporters. Under a rule requiring communication, how many reports have closed?",
+  "expected": "2",
+  "matched": "Two reports have completed this loop. Identify the next responsible person for the third decided report.",
+  "retry": "The rule defines closure at communication, not initial review."
+}

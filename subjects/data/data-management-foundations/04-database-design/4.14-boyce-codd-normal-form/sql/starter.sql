@@ -1,0 +1,2 @@
+-- A probe determines one owner. Store that fact once in probe_owner(probe,owner) and add ('P','A') and ('Q','A'). Reject a second owner for P.
+-- Write your SQL below. Keep your first prediction in your notebook.

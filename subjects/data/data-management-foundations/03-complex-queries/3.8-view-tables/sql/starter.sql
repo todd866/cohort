@@ -1,0 +1,2 @@
+-- Create a view named known_readings with columns id and volts, omitting unknown observations.
+-- Write your SQL below. Keep your first prediction in your notebook.

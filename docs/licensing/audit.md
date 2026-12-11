@@ -11,8 +11,8 @@ proposed.
 
 | Component | License | Copyright holder (per repo evidence) | Provenance |
 |---|---|---|---|
-| Python engine (`python/src/ebbifold/`) | MIT (`LICENSE`) | 2025–2026 MD3 Contributors | Ported from `todd866/cohort` (MIT); new port work inherits the root grant |
-| Scheduler/manifold golden fixtures (`python/tests/fixtures/`) | MIT (with engine) | MD3 Contributors | Exported from upstream TypeScript for parity; see `docs/typescript-cutover.md` |
+| Python engine (`engine/src/ebbifold/`) | MIT (`LICENSE`) | 2025–2026 MD3 Contributors | Ported from `todd866/cohort` (MIT); new port work inherits the root grant |
+| Scheduler/manifold golden fixtures (`engine/tests/fixtures/`) | MIT (with engine) | MD3 Contributors | Exported from upstream TypeScript for parity; see `docs/typescript-cutover.md` |
 | Root `LICENSE` | MIT | 2025–2026 MD3 Contributors | Inherited upstream notice — **must be preserved verbatim** |
 | `LICENSE-CONTENT.md` | CC BY 4.0 grant text + exceptions | MD3 contributors (attribution string) | Inherited content boundary |
 | E078 calculus corpus (`open-content/calculus/`) | CC BY 4.0 | authored for ebbifold (#32); all 13 provenance envelopes record attribution "ebbifold contributors" | Original work authored in this fork |
@@ -79,9 +79,9 @@ Open questions flagged for the owner:
 
 ## 4. Package metadata and consistency
 
-- `python/pyproject.toml` declares `license = { text = "MIT" }` — consistent
+- `engine/pyproject.toml` declares `license = { text = "MIT" }` — consistent
   with `LICENSE`. No change proposed.
-- `labs/python/pyproject.toml` carries no license field; the MIT root license
+- `labs/engine/pyproject.toml` carries no license field; the MIT root license
   applies. A license field may be added when labs become independently
   distributable — not required now.
 - No per-file license headers exist. **Policy (documented-only):** new files

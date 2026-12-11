@@ -1,0 +1,2 @@
+-- Create supplier(code, name) as a strong entity. Insert ('N','North') before creating any delivery records. Require both fields and a unique code.
+-- Write your SQL below. Keep your first prediction in your notebook.

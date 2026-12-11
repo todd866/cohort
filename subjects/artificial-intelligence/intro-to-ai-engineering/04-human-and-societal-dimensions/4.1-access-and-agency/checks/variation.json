@@ -1,0 +1,6 @@
+{
+  "prompt": "Ten requests enter a new audio-control trial, four complete the whole task, and another three stop at confirmation. Give the overall completion fraction.",
+  "expected": "2/5",
+  "matched": "Four of ten complete the task. Separate the confirmation barrier from entry failures.",
+  "retry": "Use the number completing the full task as numerator."
+}

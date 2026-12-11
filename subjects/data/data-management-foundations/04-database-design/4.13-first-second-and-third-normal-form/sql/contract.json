@@ -1,0 +1,18 @@
+{
+  "query": false,
+  "observe": "select measurement.id,unit.description from measurement join unit on unit.code=measurement.unit_code",
+  "rows": [
+    [
+      1,
+      "volt"
+    ],
+    [
+      2,
+      "volt"
+    ]
+  ],
+  "reject": [
+    "insert into measurement values(3,'BAD')"
+  ],
+  "feedback": "Change one description; identify how many canonical rows would need editing."
+}

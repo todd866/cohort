@@ -1,0 +1,5 @@
+.map { position: relative; height: 8rem; }
+.map span { position: absolute; top: 2rem; width: 5rem; padding: .4rem; }
+.gate { left: 1rem; background: #ddd097; }
+.trail { left: 4rem; background: #bfdbcd; }
+/* Set the intended layer order. */

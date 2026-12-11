@@ -1,0 +1,6 @@
+{
+  "prompt": "In a six-request trace, two requests hit cache, three misses pass validation to a model, and one miss is rejected before the model. How many model calls occurred?",
+  "expected": "3",
+  "matched": "Three requests reached the model. Trace the rejected miss separately.",
+  "retry": "A cache miss is only the start of a path. Count the misses that pass validation."
+}

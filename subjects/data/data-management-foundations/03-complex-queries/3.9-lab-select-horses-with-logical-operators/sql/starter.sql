@@ -1,0 +1,2 @@
+-- Return readings at station 1 with a known voltage OR readings at station 2 with id 14. Return IDs only.
+-- Write your SQL below. Keep your first prediction in your notebook.

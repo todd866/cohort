@@ -42,7 +42,7 @@ The cutover intentionally preserves:
 - `open-content/`, including provenance envelopes, media, licences, and the
   frozen validation corpus;
 - `schemas/` versioned data contracts;
-- all committed golden fixtures under `python/tests/fixtures/`;
+- all committed golden fixtures under `engine/tests/fixtures/`;
 - fixture source metadata inside those JSON artifacts;
 - `LICENSE`, `LICENSE-CONTENT.md`, and upstream attribution;
 - historical design documents as design history, not active operating docs.
@@ -69,7 +69,7 @@ TypeScript implementation into the active tree.
 The active verification commands are Python-only:
 
 ```bash
-cd python
+cd engine
 uv sync --group dev
 uv run pytest -q
 ```

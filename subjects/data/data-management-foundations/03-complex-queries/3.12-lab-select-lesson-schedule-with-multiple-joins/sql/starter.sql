@@ -1,0 +1,2 @@
+-- List reading ID, child station name and parent station name for readings whose station has a parent.
+-- Write your SQL below. Keep your first prediction in your notebook.

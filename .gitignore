@@ -10,7 +10,7 @@ __pycache__/
 .ruff_cache/
 .venv/
 .coverage
-/python/coverage/
+/engine/coverage/
 
 # Environment files
 .env*
@@ -23,7 +23,7 @@ __pycache__/
 
 # Embedding cache / learner memory (runtime artifacts, never committed)
 .ebbifold-cache/
-/python/.cache/
+/engine/.cache/
 
 # Local review runtime databases and private learner attempts
 *.sqlite

@@ -1,0 +1,14 @@
+{
+  "query": false,
+  "observe": "select qty from bin",
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "reject": [
+    "insert into bin values(-1)",
+    "insert into bin values(null)"
+  ],
+  "feedback": "Test zero, negative one and NULL independently."
+}

@@ -1,0 +1,35 @@
+{
+  "query": false,
+  "observe": "select id,unit from reading",
+  "rows": [
+    [
+      11,
+      "V"
+    ],
+    [
+      12,
+      "V"
+    ],
+    [
+      13,
+      "V"
+    ],
+    [
+      14,
+      "V"
+    ]
+  ],
+  "feedback": "Read one row created before the alteration.",
+  "probe": {
+    "prepare": [
+      "INSERT INTO reading (id,station_id,volts) VALUES (15,2,5)"
+    ],
+    "observe": "SELECT unit FROM reading WHERE id=15",
+    "rows": [
+      [
+        "V"
+      ]
+    ],
+    "feedback": "Test a fresh row that omits the unit column. Old values alone cannot demonstrate a default."
+  }
+}

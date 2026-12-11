@@ -1,0 +1,6 @@
+{
+  "prompt": "A repair report permits device family and failure code. Its export adds room number and visitor badge. Count fields outside this purpose.",
+  "expected": "2",
+  "matched": "Two columns exceed the stated scope. Explain how removing them changes the risk.",
+  "retry": "Count the proposed columns absent from the purpose statement."
+}

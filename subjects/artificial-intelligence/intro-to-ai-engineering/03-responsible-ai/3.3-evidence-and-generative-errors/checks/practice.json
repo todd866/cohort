@@ -1,0 +1,6 @@
+{
+  "prompt": "A recording catalog has five proposed statements: two are fully supported, one cites an unrelated card, and two have no evidence. What fraction can be released under a full-support rule?",
+  "expected": "2/5",
+  "matched": "Two of five claims satisfy the stated rule. Propose a fallback for a mismatched card.",
+  "retry": "A valid-looking citation alone does not establish support for the attached claim."
+}

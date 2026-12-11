@@ -1,0 +1,6 @@
+{
+  "prompt": "A new review pool is J, K, L, M, N. K and N were inspected while selecting the threshold. What fraction remains untouched?",
+  "expected": "3/5",
+  "matched": "Three records remain untouched. Explain how you would preserve their status next time.",
+  "retry": "Separate records examined during a decision from records reserved until afterward."
+}

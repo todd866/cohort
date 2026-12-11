@@ -1,0 +1,16 @@
+{
+  "query": true,
+  "rows": [
+    [
+      "id"
+    ],
+    [
+      "station_id"
+    ],
+    [
+      "volts"
+    ]
+  ],
+  "feedback": "Use the name column of pragma_table_info('reading').",
+  "ordered": true
+}

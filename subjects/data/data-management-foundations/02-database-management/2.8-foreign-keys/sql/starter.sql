@@ -1,0 +1,2 @@
+-- Create visit(station_id INTEGER NOT NULL REFERENCES station(id)) and insert one visit for Birch.
+-- Write your SQL below. Keep your first prediction in your notebook.

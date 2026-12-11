@@ -8,7 +8,7 @@ Ownership boundary: this scaffold renders end-to-end with placeholder visual
 logic so the pipeline is verifiable. THE LEARNER writes or adapts the actual
 mathematical animation logic — the emberwheel arithmetic, the expectation
 algebra, the long-run frequency argument — using the numbers verified in the
-casino lab (labs/python/projects/casino). Narration is recorded separately;
+casino lab (subjects/mathematics/probability/enrichment/behavioral-risk). Narration is recorded separately;
 narration infrastructure is deferred under issues #36/#42.
 
 Typesetting note: equations use plain Unicode text so the scaffold renders

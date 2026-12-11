@@ -1,0 +1,2 @@
+-- List IDs of readings above 8 V.
+-- Write your SQL below. Keep your first prediction in your notebook.

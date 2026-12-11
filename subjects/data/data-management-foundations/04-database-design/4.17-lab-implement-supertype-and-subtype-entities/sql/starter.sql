@@ -1,0 +1,2 @@
+-- Create meter(id, nickname) and optical(id, wavelength_nm). Store meter 10 'red', meter 11 'plain', and optical subtype 10 at 660 nm. Reject orphan subtypes.
+-- Write your SQL below. Keep your first prediction in your notebook.

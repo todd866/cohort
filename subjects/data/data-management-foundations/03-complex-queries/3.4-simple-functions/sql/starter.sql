@@ -1,0 +1,2 @@
+-- Return each station name in uppercase alongside its character count.
+-- Write your SQL below. Keep your first prediction in your notebook.

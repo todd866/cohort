@@ -1,0 +1,6 @@
+{
+  "prompt": "Thick labels miss 2 of 8 and thin labels miss 3 of 6. Give the thin-minus-thick gap.",
+  "expected": "1/4",
+  "matched": "The observed gap is one quarter. Choose one safe follow-up measurement.",
+  "retry": "Use the number of labels in each condition as its own denominator."
+}

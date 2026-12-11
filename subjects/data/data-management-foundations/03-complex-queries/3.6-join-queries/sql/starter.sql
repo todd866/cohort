@@ -1,0 +1,2 @@
+-- List every station name and count its readings, including Cedar with zero.
+-- Write your SQL below. Keep your first prediction in your notebook.

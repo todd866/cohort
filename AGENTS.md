@@ -12,15 +12,15 @@ adapters. Do not add a second full policy copy for any agent.
 ## What this repository is
 
 Local-first personal AI-engineering study system. The Python package
-(`python/src/ebbifold/`) is the implementation of record; an upstream
+(`engine/src/ebbifold/`) is the implementation of record; an upstream
 TypeScript application was retired after golden-fixture parity was captured.
-Content under `open-content/` is a frozen corpus; verified records only. Content with unresolved rights (currently `open-content/gamsat/`) is quarantined: it must not be used or redistributed until the owner resolves its license or removal. This repository is a
+The active Calculus II study corpus and synthetic regression fixtures under `open-content/` have separate admission checks. This repository is a
 fork of `todd866/cohort` (MIT software; CC BY 4.0 educational content).
 
 The inherited medical corpus was retired per owner decision (#61):
 `open-content/usmle/` and `open-content/modules/` now hold a small synthetic
 domain-neutral regression corpus (regenerate with
-`python scripts/generate_synthetic_corpus.py` using the python/ venv); it is test
+`python scripts/generate_synthetic_corpus.py` using the engine/ venv); it is test
 infrastructure, not a study path. Provenance record:
 `docs/inventory/medical-retirement.md`. License, copyright, and attribution
 rules are audited in `docs/licensing/audit.md`; preserve every inherited
@@ -29,9 +29,9 @@ notice.
 ## Engineering conventions
 
 - Python 3.12+, managed with `uv`; test with `pytest`; lint with `Ruff`.
-- Commit applicable lockfiles (`python/uv.lock`). Keep lab dependencies out of
+- Commit applicable lockfiles (`engine/uv.lock`). Keep lab dependencies out of
   the core engine.
-- `python/tests/` is the active validation gate. Do not weaken tests to admit
+- `engine/tests/` is the active validation gate. Do not weaken tests to admit
   an invalid record.
 - Immutable raw telemetry, actual timestamps/units/provenance, and committed
   golden fixtures are the data contract. Do not convert or re-author corpus

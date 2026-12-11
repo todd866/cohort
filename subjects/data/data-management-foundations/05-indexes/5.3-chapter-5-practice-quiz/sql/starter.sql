@@ -1,0 +1,2 @@
+-- Create an index named by_station_voltage with station_id first and volts second. Predict which left-prefix lookup it supports.
+-- Write your SQL below. Keep your first prediction in your notebook.

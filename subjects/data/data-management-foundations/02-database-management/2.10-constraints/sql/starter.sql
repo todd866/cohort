@@ -1,0 +1,2 @@
+-- Create bin(qty INTEGER NOT NULL CHECK(qty >= 0)); store an empty bin with quantity zero.
+-- Write your SQL below. Keep your first prediction in your notebook.

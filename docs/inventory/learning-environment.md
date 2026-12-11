@@ -30,3 +30,21 @@ An exercise record can identify its implementation exactly. A study-session reco
 
 From `python/` run `uv sync --locked --group dev` and `uv run --no-sync pytest -q`. The pre-move engine passed 338 tests on Windows. From the repository root run `python -m unittest discover -s labs/python/tests -v` for the lighter independent exercises. An unfinished learner function may skip a contract. Only an executed behavioral check verifies an implementation.
 The pilot and course-shell .NET bin/ and obj/ directories on the starting commit contained generated dependencies, caches and machine paths. Rebuild each from its tracked .csproj with dotnet test. Removed outputs have no independent learner content.
+
+## Where to study after the migration
+
+The [four-course route](../../curriculum/README.md) opens the chapter guides. The [daily study dashboard](../daily-study.md) reads the same topic paths. All 11 starting exercise IDs still resolve. The additional Julia implementations have the IDs `CASINO-PROBABILITY-JULIA` and `NEUROMORPHIC-MATHEMATICS-JULIA`. Changing language preserves the topic. New chapter practice outside those 13 registered implementations lives beside its course guide.
+
+| Starting artifact | Final destination or recovery |
+| --- | --- |
+| Standalone Riemann files and applied exercises | Shared topic/language directories listed above. The upstream Python starter and Julia setup README were rewritten in place at their destination to teach the existing contracts. |
+| Root Python application and tests | [engine](../../engine). Its default review CLI/API locate the synthetic corpus there. The dashboard reader and routes replace the two old dashboard modules under the same import names. |
+| Six language index directories | Lightweight links remain for old bookmarks, manifest workspace names and independent discovery tests. The original private attempt example stays under `labs/python/`. |
+| Original energy README | [Energy lab and private portfolio handoff](../../subjects/mathematics/calculus-ii/enrichment/gpu-energy/README.md). Its Python guide and fixtures are beneath the same topic. |
+| Tracked .NET intermediates | 376 files in `bin/` and 160 in `obj/` were present in the starting tree. The retained project files regenerate binaries and intermediates through `dotnet test`. |
+| Empty `hints-tmp` blob | Removed. The graded hints and deliberately opened reference solutions remain at the topic. |
+| Historical regression data and attributes | The 34 synthetic fixture records regenerate with identical JSON content. License notices, inherited credits and immutable scheduler golden fixtures remain. |
+
+The first Julia session and a legacy SQLite history both lead to the same Riemann topic. A record with an explicit Julia exercise ID opens the Julia starter. An old bank record that identifies only a competency keeps its language unspecified. Synthetic timed checks and disposable learner implementations verify behavior. Actual paper work, explanation and timed retention are private learner evidence.
+
+The [private teaching handoff](../../studio/riemann-handoff.md) runs the interactive window and a Manim preview with the same square function, interval, rule and three partition counts. The silent preview can be reproduced before anyone records narration.

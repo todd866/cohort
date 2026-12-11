@@ -1,0 +1,2 @@
+-- Create service(station_id, day) as a bridge with unique pairs and an enforced station parent. Store (1,3), (2,3), (1,4).
+-- Write your SQL below. Keep your first prediction in your notebook.

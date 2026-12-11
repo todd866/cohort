@@ -39,10 +39,6 @@ results stay reproducible.
 
 ## Projects
 
-- `casino/` — probability and behavioral risk: expected value, house edge,
-  variance, random walks, drawdowns, gambler's ruin (fictional currency,
-  offline only). First target of the Manim studio's premiere video.
-- `gpu_energy/` — numerical integration of gaming GPU power telemetry;
-  E078 Riemann sums on real measured data.
-- `neuromorphic/` — exponential decay, differential equations, leaky
-  integrate-and-fire neurons.
+- [CASINO-PROBABILITY](../../../subjects/mathematics/probability/enrichment/behavioral-risk/README.md)
+- [GPU-ENERGY-INTEGRATION](../../../subjects/mathematics/calculus-ii/enrichment/gpu-energy/README.md)
+- [NEUROMORPHIC-MATHEMATICS](../../../subjects/mathematics/calculus-ii/enrichment/single-neuron/README.md)

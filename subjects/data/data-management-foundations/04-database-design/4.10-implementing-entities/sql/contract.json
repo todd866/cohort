@@ -1,0 +1,32 @@
+{
+  "query": false,
+  "observe": "select * from technician",
+  "rows": [
+    [
+      1,
+      "Kay"
+    ],
+    [
+      2,
+      "Kay"
+    ]
+  ],
+  "reject": [
+    "insert into technician values(2,'May')",
+    "insert into technician values(3,null)",
+    "insert into technician values('not-an-integer','May')"
+  ],
+  "feedback": "A repeated name should survive while a repeated ID should fail.",
+  "probe": {
+    "prepare": [
+      "insert or ignore into technician(id,display_name) values(null,'May')"
+    ],
+    "observe": "select count(*) from technician where id is null or typeof(id) != 'integer'",
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "feedback": "Every stored technician needs an integer identity. SQLite can assign an INTEGER PRIMARY KEY when an insert omits it."
+  }
+}

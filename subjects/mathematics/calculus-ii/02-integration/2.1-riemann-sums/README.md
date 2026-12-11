@@ -55,10 +55,10 @@ An unfinished function skips its check. A failed comparison identifies the input
 From the repository root launch the desktop visualization:
 
 ```sh
-uv run --project python python -m ebbifold.labs.riemann_app
+uv run --project engine python -m ebbifold.labs.riemann_app
 ```
 
-Choose the square function, the left rule and four partitions. Select a rectangle, enter your prediction and use **Reveal estimate and error**. Change only the count to eight, choose **Update**, make the next prediction and reveal. Repeat at sixteen. The [visualization settings](lesson.json) describe the choices. To trace a plotted rectangle, follow `update_experiment` and `draw` in [the desktop window](../../../../../python/src/ebbifold/labs/riemann_app.py) through [the calculation](../../../../../python/src/ebbifold/labs/riemann.py). A rectangle’s ordinal identifies its row. Its left, right and sample coordinates place it on the number line. The [SVG exporter](../../../../../python/src/ebbifold/labs/riemann_svg.py) uses this same geometry.
+Choose the square function, the left rule and four partitions. Select a rectangle, enter your prediction and use **Reveal estimate and error**. Change only the count to eight, choose **Update**, make the next prediction and reveal. Repeat at sixteen. The [visualization settings](lesson.json) describe the choices. To trace a plotted rectangle, follow `update_experiment` and `draw` in [the desktop window](../../../../../engine/src/ebbifold/labs/riemann_app.py) through [the calculation](../../../../../engine/src/ebbifold/labs/riemann.py). A rectangle’s ordinal identifies its row. Its left, right and sample coordinates place it on the number line. The [SVG exporter](../../../../../engine/src/ebbifold/labs/riemann_svg.py) uses this same geometry.
 
 **Teach back.** Point to the part of a single strip that explains your predicted sign. What changes about that patch when the strip is split in two? Save your own explanation, the actual help used, and any dated correction alongside the original.
 
@@ -97,3 +97,5 @@ Try the constant-rate example first in Python and name the units of each interme
 | `riemann_sum` | What are the contributions worth across the entire interval? |
 
 OpenAI Codex (GPT-6.2 Astra), 2026-12-09, authored this original guide, examples, hints and practice prompts. The hand derivation, implementation, observations and teach-back belong to the learner. [Educational language policy](../../../../../docs/policy/educational-languages.md)
+
+After an unaided teach-back, open the [private animation and narration handoff](../../../../../studio/riemann-handoff.md) to review the same plotted example.

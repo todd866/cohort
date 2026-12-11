@@ -1,0 +1,15 @@
+{
+  "query": false,
+  "observe": "SELECT visit.station_id, EXISTS(SELECT 1 FROM pragma_foreign_key_list('visit') WHERE lower(\"table\")='station' AND lower(\"from\")='station_id' AND lower(COALESCE(\"to\",'id'))='id') FROM visit",
+  "rows": [
+    [
+      2,
+      1
+    ]
+  ],
+  "reject": [
+    "insert into visit values(99)",
+    "insert into visit values(null)"
+  ],
+  "feedback": "Check the referenced table and its key."
+}

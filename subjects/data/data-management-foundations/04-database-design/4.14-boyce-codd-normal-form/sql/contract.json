@@ -1,0 +1,18 @@
+{
+  "query": false,
+  "observe": "select * from probe_owner",
+  "rows": [
+    [
+      "P",
+      "A"
+    ],
+    [
+      "Q",
+      "A"
+    ]
+  ],
+  "reject": [
+    "insert into probe_owner values('P','B')"
+  ],
+  "feedback": "Ask whether the determinant identifies the whole row in the new table."
+}

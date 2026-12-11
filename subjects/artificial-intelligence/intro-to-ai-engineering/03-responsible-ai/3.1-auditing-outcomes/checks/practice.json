@@ -1,0 +1,6 @@
+{
+  "prompt": "In bright light the reader misses 2 of 10 labels. In low light it misses 3 of 5. Give low-light miss rate minus bright-light miss rate.",
+  "expected": "2/5",
+  "matched": "The gap is 2/5 on this fixture. State whose experience the aggregate would conceal.",
+  "retry": "Compute 3/5 and 2/10 separately, then take their difference."
+}

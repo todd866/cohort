@@ -34,7 +34,7 @@ coordinate and how monotonicity changes the choice of upper and lower heights.
 One use in AI is approximating integrals of continuous probability densities
 when a closed-form antiderivative is unavailable.
 
-Run from `python/` with `uv run python -m ebbifold.review.learning_cli`.
+Run from `engine/` with `uv run python -m ebbifold.review.learning_cli`.
 Give answer parts in order, separated by commas. Integers, equivalent fractions
 and exact finite decimals are accepted. Prompts for a multiple of π ask you to
 enter its coefficient. The one approximate answer in the mastery check accepts
@@ -46,7 +46,7 @@ numeric parts. Use the oral explanation to check your own reasoning.
 
 ## Consume or verify the release
 
-- Run `uv run python -m ebbifold.review.learning_cli --audit` from `python/`.
+- Run `uv run python -m ebbifold.review.learning_cli --audit` from `engine/`.
   Admission checks the versioned JSON Schema, attribution and rights envelope,
   registry links, distinct IDs and prompts, exact answer fixtures, and item
   digests. The digest is SHA-256 of UTF-8 JSON with recursively sorted keys

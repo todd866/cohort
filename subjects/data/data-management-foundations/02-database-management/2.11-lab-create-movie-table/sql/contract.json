@@ -1,0 +1,18 @@
+{
+  "query": false,
+  "observe": "SELECT id, serial, (SELECT upper(type) || ':' || pk FROM pragma_table_info('instrument') WHERE lower(name)='id'), (SELECT upper(type) FROM pragma_table_info('instrument') WHERE lower(name)='serial') FROM instrument",
+  "rows": [
+    [
+      7,
+      "P7",
+      "INTEGER:1",
+      "TEXT"
+    ]
+  ],
+  "reject": [
+    "insert into instrument values(8,'P7')",
+    "insert into instrument values(7,'P8')",
+    "insert into instrument values(8,null)"
+  ],
+  "feedback": "Try duplicating the serial under a different ID."
+}

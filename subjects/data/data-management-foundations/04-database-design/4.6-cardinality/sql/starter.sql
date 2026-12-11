@@ -1,0 +1,2 @@
+-- Return each station ID and the number of child stations it has, including zero.
+-- Write your SQL below. Keep your first prediction in your notebook.

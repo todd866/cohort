@@ -1,0 +1,26 @@
+{
+  "query": true,
+  "rows": [
+    [
+      11,
+      "Aster",
+      8.0
+    ],
+    [
+      12,
+      "Aster",
+      null
+    ],
+    [
+      13,
+      "Birch",
+      12.0
+    ],
+    [
+      14,
+      "Birch",
+      12.0
+    ]
+  ],
+  "feedback": "Verify that every input reading reappears exactly once."
+}

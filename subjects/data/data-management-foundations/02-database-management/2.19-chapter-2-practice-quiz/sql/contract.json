@@ -1,0 +1,20 @@
+{
+  "query": true,
+  "rows": [
+    [
+      1
+    ]
+  ],
+  "feedback": "Filter before identifying distinct stations.",
+  "probe": {
+    "prepare": [
+      "INSERT INTO reading VALUES(15,1,NULL)"
+    ],
+    "rows": [
+      [
+        1
+      ]
+    ],
+    "feedback": "A second missing reading at the same station should still produce one station ID."
+  }
+}

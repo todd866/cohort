@@ -1,0 +1,2 @@
+-- Delete only unknown voltage observations.
+-- Write your SQL below. Keep your first prediction in your notebook.

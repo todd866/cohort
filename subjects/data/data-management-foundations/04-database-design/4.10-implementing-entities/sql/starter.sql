@@ -1,0 +1,2 @@
+-- Implement technician(id, display_name) with stable integer identity and a required name. Add (1,'Kay') and (2,'Kay').
+-- Write your SQL below. Keep your first prediction in your notebook.

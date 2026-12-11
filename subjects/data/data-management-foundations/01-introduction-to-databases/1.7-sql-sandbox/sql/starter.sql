@@ -1,0 +1,2 @@
+-- Run a scalar expression that converts 2500 millivolts to volts.
+-- Write your SQL below. Keep your first prediction in your notebook.

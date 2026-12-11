@@ -1,0 +1,42 @@
+{
+  "query": false,
+  "observe": "select * from channel",
+  "rows": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "reject": [
+    "insert into channel values(2,1)",
+    "insert into channel values(99,1)",
+    "insert into channel values(null,4)",
+    "insert into channel values(2,null)"
+  ],
+  "feedback": "Make the owner and local number the key together.",
+  "probe": {
+    "prepare": [
+      "insert into channel values(1,2)"
+    ],
+    "observe": "select station_id,local_no from channel",
+    "rows": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "feedback": "One station can own multiple numbered channels."
+  }
+}

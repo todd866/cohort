@@ -1,0 +1,44 @@
+name: CPU and accelerator lab contracts
+on:
+  push:
+    paths:
+      - 'subjects/artificial-intelligence/intro-to-ai-engineering/enrichment/tensor-autograd/**'
+      - 'subjects/systems/computer-architecture/enrichment/vector-addition/**'
+      - '.github/workflows/computing-labs.yml'
+  pull_request:
+    paths:
+      - 'subjects/artificial-intelligence/intro-to-ai-engineering/enrichment/tensor-autograd/**'
+      - 'subjects/systems/computer-architecture/enrichment/vector-addition/**'
+      - '.github/workflows/computing-labs.yml'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - subjects/artificial-intelligence/intro-to-ai-engineering/enrichment/tensor-autograd/pytorch
+          - subjects/systems/computer-architecture/enrichment/vector-addition/cuda
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - name: Run the locked environment on CPU
+        working-directory: ${{ matrix.suite }}
+        run: |
+          uv sync --locked --no-build --python 3.12
+          uv run --no-sync pytest -q -rs
+  indexing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Compile and run the CPU indexing exercise
+        working-directory: subjects/systems/computer-architecture/enrichment/vector-addition/cpp
+        run: |
+          c++ -std=c++17 -Wall -Wextra -pedantic check.cpp -o /tmp/ebbifold-vector-check
+          /tmp/ebbifold-vector-check

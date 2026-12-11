@@ -1,0 +1,2 @@
+-- Find stations with no observations by returning their IDs.
+-- Write your SQL below. Keep your first prediction in your notebook.

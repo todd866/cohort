@@ -1,0 +1,1 @@
+-- Return outcome, recorded replay status and count for each observed pair. Predict all three counts and reconcile their sum to six.

@@ -1,0 +1,2 @@
+-- Return the column names of reading in declaration order.
+-- Write your SQL below. Keep your first prediction in your notebook.

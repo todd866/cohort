@@ -1,0 +1,2 @@
+-- List station names whose average known voltage exceeds 9 V.
+-- Write your SQL below. Keep your first prediction in your notebook.

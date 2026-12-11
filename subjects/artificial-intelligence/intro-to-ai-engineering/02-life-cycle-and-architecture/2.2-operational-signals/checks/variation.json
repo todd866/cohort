@@ -1,0 +1,6 @@
+{
+  "prompt": "The old partial-scan rate was 5/25; the next batch has 3 of 30 partial scans. Give new minus old as a signed fraction.",
+  "expected": "-1/10",
+  "matched": "The observed rate fell by one tenth. Explain why that alone does not certify accuracy.",
+  "retry": "Subtract the baseline fraction from the new fraction, retaining the sign."
+}

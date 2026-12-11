@@ -1,0 +1,1 @@
+-- Load one accepted row per sensor into accepted(sensor,reading). Keep the first complete row per sensor. Predict input, accepted, missing and duplicate counts before writing the INSERT.

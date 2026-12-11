@@ -1,0 +1,28 @@
+{
+  "query": false,
+  "observe": "select chilled.id,station.name,target from chilled join station on chilled.id=station.id",
+  "rows": [
+    [
+      2,
+      "Birch",
+      4.0
+    ]
+  ],
+  "reject": [
+    "insert into chilled values(99,3)",
+    "insert into chilled values(2,7)"
+  ],
+  "feedback": "A separate, unrelated ID would permit a subtype with no parent.",
+  "probe": {
+    "prepare": [
+      "insert or ignore into chilled(id,target) values(null,5)"
+    ],
+    "observe": "select count(*) from chilled left join station on chilled.id=station.id where station.id is null",
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "feedback": "Every stored subtype must identify an existing station, including when the input omits the ID."
+  }
+}

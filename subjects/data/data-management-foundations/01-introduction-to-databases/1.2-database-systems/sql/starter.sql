@@ -1,0 +1,2 @@
+-- Return one row containing both the station count and the reading count.
+-- Write your SQL below. Keep your first prediction in your notebook.

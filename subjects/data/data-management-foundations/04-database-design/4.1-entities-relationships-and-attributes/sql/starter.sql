@@ -1,0 +1,2 @@
+-- Return each observation's identity and the identity of its station, in that column order.
+-- Write your SQL below. Keep your first prediction in your notebook.

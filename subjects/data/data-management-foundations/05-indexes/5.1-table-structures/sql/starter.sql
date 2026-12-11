@@ -1,0 +1,2 @@
+-- Return the rowid and reading ID for all observations. Explain their relationship in this fixture.
+-- Write your SQL below. Keep your first prediction in your notebook.

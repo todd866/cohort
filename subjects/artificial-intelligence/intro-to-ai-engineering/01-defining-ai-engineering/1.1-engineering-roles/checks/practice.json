@@ -1,0 +1,6 @@
+{
+  "prompt": "A release notebook lists five tasks: measure label drift, roll back a release, publish a model hypothesis, validate a runtime interface, and summarize class frequencies. Count the tasks explicitly about operating the release or its interface.",
+  "expected": "2",
+  "matched": "The rollback and interface check are the two operational entries. Point to the handoff in your drawing.",
+  "retry": "Underline tasks whose deliverable directly changes or validates the running service."
+}

@@ -1,0 +1,24 @@
+{
+  "fixture": "repairs",
+  "preview": [
+    "select * from candidate order by source_line"
+  ],
+  "expected": [
+    [
+      "accepted",
+      "replayed",
+      4
+    ],
+    [
+      "accepted",
+      "not_replayed",
+      1
+    ],
+    [
+      "rejected",
+      "not_replayed",
+      1
+    ]
+  ],
+  "hint": "Treat acceptance and replay as two columns. An accepted candidate may never have been replayed."
+}

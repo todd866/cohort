@@ -1,0 +1,44 @@
+{
+  "query": false,
+  "observe": "select id,volts from known_readings",
+  "rows": [
+    [
+      11,
+      8.0
+    ],
+    [
+      13,
+      12.0
+    ],
+    [
+      14,
+      12.0
+    ]
+  ],
+  "feedback": "Put the missing-value predicate inside the view definition.",
+  "probe": {
+    "prepare": [
+      "UPDATE reading SET volts=6 WHERE id=12"
+    ],
+    "observe": "select k.id,k.volts from known_readings k where exists (select 1 from sqlite_schema where type='view' and name='known_readings')",
+    "rows": [
+      [
+        11,
+        8
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        12
+      ]
+    ],
+    "feedback": "Check the object type and how it reflects the changed reading."
+  }
+}

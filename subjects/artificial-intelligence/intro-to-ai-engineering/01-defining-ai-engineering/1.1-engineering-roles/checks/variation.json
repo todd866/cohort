@@ -1,0 +1,6 @@
+{
+  "prompt": "A new team lists collecting interviews, measuring ticket frequency, changing a deployment timeout, and staging a fallback. Count actions on the deployed service.",
+  "expected": "2",
+  "matched": "The timeout and staged fallback are operations. Explain what observation could justify each one.",
+  "retry": "Identify the two entries a person could apply to the service configuration."
+}

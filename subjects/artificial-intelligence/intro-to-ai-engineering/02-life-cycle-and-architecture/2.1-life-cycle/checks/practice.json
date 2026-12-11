@@ -1,0 +1,6 @@
+{
+  "prompt": "A developer used records A, B and D for tuning. The proposed evaluation is C, D, E, F. What fraction of this evaluation is untouched by tuning?",
+  "expected": "3/4",
+  "matched": "C, E and F are untouched in this trace. Show the overlapping record on the timeline.",
+  "retry": "Write the proposed test set and cross out every member seen during tuning."
+}

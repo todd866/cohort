@@ -3,9 +3,11 @@
 From the repository root, open the engine project and start today's route.
 
 ```sh
-cd python
+cd engine
 uv run --locked python -m ebbifold.study daily
 ```
+
+For a browser session, run `uv run --locked python -m ebbifold.dashboard.api` from the same directory and open [the local dashboard](http://127.0.0.1:8765). Choose **Start the calculator-free warm-up**, then **E078 · Riemann sums lesson and Julia starter**. The shared lesson, source ledgers, starter files and checks open locally. Course pages include chapter readings and the optional full degree catalog. Select Rust from the same topic to switch implementations. Browser and terminal submissions use the same private history.
 
 ## Spend three minutes on paper
 
@@ -61,6 +63,19 @@ uv run --locked python -m ebbifold.study history
 ```
 
 The first submitted independent attempt anchors the three calendar dates, including when its numeric answer was incorrect. An assisted submission before that baseline leaves the schedule open. On a due date, `check` opens the oldest outstanding retest. Use `check --day 7` to select a specific due retest. Each receives different givens for the same competency. A missed due date stays visible. The plan records each actual attempt date, outcome, help and whether it was late. A late or assisted attempt keeps the original due dates in place.
+
+## Return to a skill from another course
+
+After the larger lab, choose its course and skill under **Independent review** on the dashboard or run one of these commands. The course page also links to the practice lesson. The terminal `daily` route prints the path to each locally available lesson.
+
+| Course | What to predict on a fresh example | Terminal command |
+| --- | --- | --- |
+| E078 | Draw the rectangles, estimate area and explain the error direction. | `uv run --locked python -m ebbifold.study check` |
+| D276 | Follow the §6.7 navigation lab. Read a small HTML/CSS fragment and predict its visible links, number of rows and keyboard focus destination at a given viewport width. | `uv run --locked python -m ebbifold.study check --course D276` |
+| D426 | Follow the §3.5 and §3.10 labs. Trace a left join between two synthetic tables and predict three counts with repeated and missing values. | `uv run --locked python -m ebbifold.study check --course D426` |
+| E077 | Follow the decision-threshold enrichment lab. Predict false alerts, missed positives and precision after a threshold changes. | `uv run --locked python -m ebbifold.study check --course E077` |
+
+Each of these original practice skills has its own first independent submission and calendar. Use `plan` to see all established dates or `plan --course D426` to inspect one course. Add `--course CODE` to `check --day 7` to choose that course’s due retest. A linked `check --retry ITEM` automatically uses the original course. Your explanation, actual help and each contribution stay attached to the submitted item. The three numeric checks score the requested predictions. Review your reasoning and teach-back separately.
 
 By default, study uses the existing private review database in your user-data directory. To practice the workflow with synthetic data, add `--db path/to/disposable.sqlite3` to each command (after `original`, `correct`, `list` or `export` for paper). The existing spaced-repetition scheduler remains available through `python -m ebbifold.review.learning_cli`. Its practice mode accepts one `hint` at a time. Supply `--worked-feedback` to request worked solutions after submissions.
 

@@ -1,0 +1,2 @@
+-- Reconstruct reading ID, station name and voltage from the normalized station and reading tables.
+-- Write your SQL below. Keep your first prediction in your notebook.

@@ -1,0 +1,1 @@
+-- Using the offline synthetic fallback, return session label, observation count, average GPU watts and known CPU measurement count per session. Predict both groups before querying.

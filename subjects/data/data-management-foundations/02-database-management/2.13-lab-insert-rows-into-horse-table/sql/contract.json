@@ -1,0 +1,32 @@
+{
+  "query": false,
+  "observe": "select id,name,parent_id from station",
+  "rows": [
+    [
+      1,
+      "Aster",
+      null
+    ],
+    [
+      2,
+      "Birch",
+      1
+    ],
+    [
+      3,
+      "Cedar",
+      1
+    ],
+    [
+      4,
+      "Drift",
+      3
+    ],
+    [
+      5,
+      "Elm",
+      3
+    ]
+  ],
+  "feedback": "Use the parent key; the station name is stored separately."
+}

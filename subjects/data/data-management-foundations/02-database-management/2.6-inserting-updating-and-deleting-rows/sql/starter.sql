@@ -1,0 +1,2 @@
+-- Insert reading 15 at Cedar with 5 V, correct reading 11 to 9 V, then delete reading 12.
+-- Write your SQL below. Keep your first prediction in your notebook.

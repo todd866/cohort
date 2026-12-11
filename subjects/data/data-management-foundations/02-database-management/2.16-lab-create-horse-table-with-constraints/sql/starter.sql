@@ -1,0 +1,2 @@
+-- Create dose(value INTEGER NOT NULL CHECK(value BETWEEN 1 AND 3)); store both endpoints.
+-- Write your SQL below. Keep your first prediction in your notebook.

@@ -1,0 +1,16 @@
+{
+  "query": true,
+  "rows": [
+    [
+      "Birch"
+    ]
+  ],
+  "feedback": "A raw-row filter can change the mean itself.",
+  "probe": {
+    "prepare": [
+      "INSERT INTO reading VALUES (19,2,0)"
+    ],
+    "rows": [],
+    "feedback": "Keep the low observation when calculating the station mean."
+  }
+}

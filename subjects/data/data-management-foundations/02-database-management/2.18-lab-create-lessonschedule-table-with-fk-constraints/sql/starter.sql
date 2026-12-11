@@ -1,0 +1,2 @@
+-- Create allocation(station_id, slot) with a foreign key to station and a primary key on both columns. Store (1,2), (2,2). Both columns are required.
+-- Write your SQL below. Keep your first prediction in your notebook.

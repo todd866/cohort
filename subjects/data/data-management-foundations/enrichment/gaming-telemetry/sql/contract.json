@@ -1,0 +1,22 @@
+{
+  "fixture": "telemetry",
+  "preview": [
+    "select * from session",
+    "select * from observation"
+  ],
+  "expected": [
+    [
+      "paper-a",
+      2,
+      77.5,
+      1
+    ],
+    [
+      "paper-b",
+      2,
+      62,
+      0
+    ]
+  ],
+  "hint": "GPU values are milliwatts; CPU values are already watts. Count known CPU values without treating a missing reading as zero."
+}

@@ -1,0 +1,14 @@
+{
+  "query": false,
+  "observe": "select id,label from tray where exists (select 1 from pragma_table_info('tray') where lower(name)='id' and upper(type)='INTEGER' and pk=1) and (select count(*) from pragma_table_info('tray') where pk>0)=1",
+  "rows": [
+    [
+      9,
+      "moss"
+    ]
+  ],
+  "reject": [
+    "insert into tray values(9,'fern')"
+  ],
+  "feedback": "Inspect the ID\u2019s declared type and primary-key position as well as duplicate rejection."
+}

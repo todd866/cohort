@@ -1,0 +1,6 @@
+{
+  "prompt": "Four handoffs list recipient/evidence/decision: technician/photo/clarify label; developer/latency log/change timeout; reviewer/no evidence/approve; analyst/counts/no decision. Count complete handoffs.",
+  "expected": "2",
+  "matched": "Two handoffs carry a recipient, evidence and a decision. Repair one incomplete arrow in your diagram.",
+  "retry": "Check all three fields for each handoff, including the destination decision."
+}

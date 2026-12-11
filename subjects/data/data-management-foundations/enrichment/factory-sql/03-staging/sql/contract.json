@@ -1,0 +1,18 @@
+{
+  "fixture": "ingest",
+  "preview": [
+    "select * from staging order by line"
+  ],
+  "expected": [
+    [
+      "A",
+      8
+    ],
+    [
+      "C",
+      6
+    ]
+  ],
+  "hint": "Work from the original source line order. Classify the missing value before resolving duplicate complete keys.",
+  "observe": "select sensor,reading from accepted"
+}

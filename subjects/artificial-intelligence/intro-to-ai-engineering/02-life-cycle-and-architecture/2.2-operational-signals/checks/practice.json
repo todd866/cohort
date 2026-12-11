@@ -1,0 +1,6 @@
+{
+  "prompt": "Yesterday 2 of 20 requests omitted a code. Today 6 of 30 do. Give today's rate minus yesterday's rate, as a fraction of all requests in one window.",
+  "expected": "1/10",
+  "matched": "The rate rose by one tenth, or ten percentage points. Check one raw request before attributing a cause.",
+  "retry": "Compute each window’s rate independently before subtracting."
+}

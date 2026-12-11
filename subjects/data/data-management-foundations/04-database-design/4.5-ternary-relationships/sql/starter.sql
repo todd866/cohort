@@ -1,0 +1,2 @@
+-- Create calibration(station_id, technician, instrument) and store (1,'Jo','T'), (1,'Jo','Q'), (2,'Jo','T'). Require the full triple to be unique.
+-- Write your SQL below. Keep your first prediction in your notebook.

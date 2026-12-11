@@ -63,5 +63,5 @@ authored project learning dependencies, independent of source-outline order.
    tracks, and competencies require data and tests, not scheduler or engine
    branches.
 
-Run the focused checks from `python/` with `uv run --no-sync pytest -q
+Run the focused checks from `engine/` with `uv run --no-sync pytest -q
 tests/test_learning_registry.py`.

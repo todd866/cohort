@@ -12,4 +12,4 @@ julia --project=. test/runtests.jl
 ```
 
 from this directory. Unimplemented stubs skip; wrong implementations fail.
-Hints live in `hints/level-{1,2,3}.md`.
+Hints live in `hints/level-{1,2,3}.md`. After the first experiment continue to [refinement and error](refinement.md) and the [three-step Julia progression](../../../JULIA-PROGRESSION.md).

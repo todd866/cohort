@@ -1,13 +1,13 @@
 """Generate the synthetic domain-neutral regression corpus replacing the retired medical corpus (#61).
 
-Run from repo root:  python .tmp/gen_synthetic_corpus.py
+Run from repo root:  uv run --project engine python scripts/generate_synthetic_corpus.py
 Writes into open-content/usmle + open-content/modules. All digests computed with the
 library's own fingerprint functions, so the fail-closed gates match by construction.
 """
 import hashlib, json, sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path("python/src").resolve()))
+sys.path.insert(0, str(Path("engine/src").resolve()))
 from ebbifold.corpus.fingerprint import (
     module_item_content_hash, module_source_fingerprint, cohort_card_serving_fingerprint,
     open_usmle_quote_set_sha256, open_usmle_registry_sha256, public_serving_fingerprint,
