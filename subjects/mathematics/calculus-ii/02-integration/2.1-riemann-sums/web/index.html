@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riemann sums — interactive rectangles</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Riemann sums — f(x) = x² on [0, 2]</h1>
+      <p>
+        Implement the functions in <code>src/riemann.js</code> first; this page
+        visualizes your own implementation once the tests pass.
+      </p>
+      <label>
+        rectangles: <input id="n" type="number" value="4" min="1" max="64" />
+      </label>
+      <label>
+        rule:
+        <select id="method">
+          <option>left</option>
+          <option>right</option>
+          <option>midpoint</option>
+        </select>
+      </label>
+      <canvas id="plot" width="640" height="400"></canvas>
+      <output id="result"></output>
+    </main>
+    <script type="module">
+      import { partitionWidth, samplePoint, riemannSum } from "./src/riemann.js";
+
+      const canvas = document.getElementById("plot");
+      const ctx = canvas.getContext("2d");
+      const result = document.getElementById("result");
+
+      function draw() {
+        const n = Number(document.getElementById("n").value);
+        const method = document.getElementById("method").value;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#224";
+        ctx.beginPath();
+        for (let px = 0; px <= canvas.width; px++) {
+          const x = (px / canvas.width) * 2;
+          const py = canvas.height - (x * x / 4) * canvas.height;
+          px === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        try {
+          const total = riemannSum((x) => x * x, 0, 2, n, method);
+          const width = partitionWidth(0, 2, n);
+          ctx.fillStyle = "rgba(240, 163, 94, 0.45)";
+          ctx.strokeStyle = "#a65e2e";
+          for (let i = 0; i < n; i++) {
+            // i counts rectangles. sample is an x-coordinate that determines height.
+            // The left edge stays in place when a different sampling rule is selected.
+            const sample = samplePoint(0, 2, n, i, method);
+            const height = sample * sample;
+            const leftPx = (i * width / 2) * canvas.width;
+            const widthPx = (width / 2) * canvas.width;
+            // Pixels grow downward, so the top edge rises from the bottom of the canvas.
+            const heightPx = (height / 4) * canvas.height;
+            ctx.fillRect(leftPx, canvas.height - heightPx, widthPx, heightPx);
+            ctx.strokeRect(leftPx, canvas.height - heightPx, widthPx, heightPx);
+          }
+          result.value = `sum = ${total}  (exact area = 8/3 ≈ 2.6667)`;
+        } catch (err) {
+          result.value = `implement src/riemann.js first — ${err.message}`;
+        }
+      }
+      document.getElementById("n").addEventListener("input", draw);
+      document.getElementById("method").addEventListener("input", draw);
+      draw();
+    </script>
+  </body>
+</html>

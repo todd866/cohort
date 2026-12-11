@@ -29,3 +29,4 @@ An exercise record can identify its implementation exactly. A study-session reco
 ## Reproduce the baseline
 
 From `python/` run `uv sync --locked --group dev` and `uv run --no-sync pytest -q`. The pre-move engine passed 338 tests on Windows. From the repository root run `python -m unittest discover -s labs/python/tests -v` for the lighter independent exercises. An unfinished learner function may skip a contract. Only an executed behavioral check verifies an implementation.
+The pilot and course-shell .NET bin/ and obj/ directories on the starting commit contained generated dependencies, caches and machine paths. Rebuild each from its tracked .csproj with dotnet test. Removed outputs have no independent learner content.

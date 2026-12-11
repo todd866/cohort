@@ -18,7 +18,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_exercise_artifacts_exist_and_registry_is_not_guessed(self):
         manifest = json.loads((REPOSITORY_ROOT / "labs/manifest.json").read_text())
-        pilot = manifest["exercises"][0]
+        pilot = next(e for e in manifest["exercises"] if e["id"] == "E078-SEC2.1-RIEMANN-SUM")
         self.assertEqual(pilot["course_code"], "E078")
         self.assertEqual(pilot["competency_ids"], ["competency:e078:2.1:riemann-sums"])
         self.assertEqual(pilot["registry_status"], "linked")
@@ -33,17 +33,20 @@ class ManifestTests(unittest.TestCase):
                 paths.append(exercise["attempt_metadata"])
             if "resources" in exercise:
                 paths.append(exercise["resources"])
+            if "working_dir" in exercise:
+                paths.append(exercise["working_dir"])
+            base = REPOSITORY_ROOT if exercise.get("path_base") == "repo" else REPOSITORY_ROOT / "labs"
             for path in paths:
                 self.assertTrue(
-                    (REPOSITORY_ROOT / "labs" / path).exists(),
+                    (base / path).exists(),
                     f"{exercise['id']}: {path}",
                 )
 
     def test_variants_point_back_at_the_pilot(self):
         manifest = json.loads((REPOSITORY_ROOT / "labs/manifest.json").read_text())
-        pilot = manifest["exercises"][0]
+        pilot = next(e for e in manifest["exercises"] if e["id"] == "E078-SEC2.1-RIEMANN-SUM")
         declared = set(pilot["optional_variants"])
-        variants = [e for e in manifest["exercises"][1:] if "variant_of" in e]
+        variants = [e for e in manifest["exercises"] if "variant_of" in e]
         self.assertEqual(
             declared, {e["workspace"].rstrip("/") for e in variants}
         )

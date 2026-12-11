@@ -1,4 +1,0 @@
--- LEARNER-OWNED QUERY — implement this file yourself.
--- Write a single SELECT statement below. While the file contains only
--- comments, the test harness reports it as skipped rather than failed.
--- Hints live in ../hints/level-{1,2,3}.md; reveal one at a time.

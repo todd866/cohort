@@ -13,7 +13,7 @@ surrounding infrastructure.
 Concretely:
 
 - The learner writes the core implementations (e.g. the left/right Riemann sums
-  in `labs/python/`, the neuron update in the neuromorphic lab, the
+  in the Calculus II topic, the neuron update in the neuromorphic lab, the
   expected-value analysis in the gambling lab). Agents do not implement these
   core pieces.
 - Agents may build the scaffolding that supports the learner's own work: test
@@ -25,10 +25,10 @@ Concretely:
 Exercises and solutions marked in the issue/task manifests (and the exercise
 manifests themselves) are protected. Examples:
 
-- `labs/python/exercises/` — starter code and graduated hints only.
-- `labs/python/solutions/` — reference implementations, never imported by the
+- `subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/python/starter.py` — starter code and graduated hints only.
+- `subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/python/solutions/` — reference implementations, never imported by the
   starter and never treated as a solution to hand over.
-- `labs/python/.attempts/` — private local attempts; gitignored.
+- `.attempts/` (any workspace) — private local attempts; gitignored.
 
 Protected boundaries may be overridden only with explicit human authorization,
 and never to produce solutions to official assessments.

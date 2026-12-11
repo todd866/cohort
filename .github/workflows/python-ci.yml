@@ -5,6 +5,8 @@ on:
     paths:
       - 'python/**'
       - 'labs/**'
+      - 'subjects/**'
+      - 'curriculum/**'
       - 'schemas/**'
       - 'open-content/**'
       - '.github/workflows/python-ci.yml'
@@ -12,6 +14,8 @@ on:
     paths:
       - 'python/**'
       - 'labs/**'
+      - 'subjects/**'
+      - 'curriculum/**'
       - 'schemas/**'
       - 'open-content/**'
       - '.github/workflows/python-ci.yml'
@@ -47,3 +51,42 @@ jobs:
           oidc: true
           files: python/coverage/lcov.info
           add-prefix: python/
+
+  riemann:
+    name: Riemann sums (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: python
+            check: python -m unittest discover -s tests -v
+          - language: rust
+            check: cargo test
+          - language: julia
+            check: julia --project=. test/runtests.jl
+          - language: sql
+            check: python tests/run_tests.py
+          - language: web
+            check: npm test
+          - language: csharp
+            check: dotnet test tests/RiemannSums.ContractTests.csproj
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - if: matrix.language == 'julia'
+        uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
+        with:
+          version: '1'
+      - if: matrix.language == 'csharp'
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '8.0.x'
+      - name: Run focused checks
+        working-directory: subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/${{ matrix.language }}
+        env:
+          CHECK: ${{ matrix.check }}
+        run: $CHECK

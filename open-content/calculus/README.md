@@ -39,8 +39,8 @@ Give answer parts in order, separated by commas. Integers, equivalent fractions
 and exact finite decimals are accepted. Prompts for a multiple of π ask you to
 enter its coefficient. The one approximate answer in the mastery check accepts
 absolute error up to `1/20000`. Type `hint` during practice for the next cue.
-Submitting reveals the worked solution. Assisted attempts are identified in the
-local history and excluded from independent recall estimates. Add `--mastery`
+Submitting shows per-part results. Add `--worked-feedback` to request the worked solution. Assisted attempts are identified in the
+local history and excluded from independent recall estimates. Use `--mastery --worked-feedback`
 to run the separate check before viewing its worked solution. The CLI grades the
 numeric parts. Use the oral explanation to check your own reasoning.
 
@@ -56,7 +56,7 @@ numeric parts. Use the oral explanation to check your own reasoning.
   its direct prerequisite IDs, and references to the exact checks in
   `ebbifold.corpus.e078_checks`. Traverse the registry prerequisite graph for
   earlier dependencies.
-- The [Riemann lab manifest](../../labs/python/riemann-sums/lesson.json)
+- The [Riemann lab manifest](../../subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/lesson.json)
   references two of the released items by ID. Lesson and future scene consumers
   can use those same IDs, and choose whether to expose a prompt, hints, or
   the worked solution. Resource references with a fragment address an item

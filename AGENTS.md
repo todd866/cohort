@@ -4,6 +4,7 @@ Canonical, vendor-neutral policy for local/cloud coding agents working in this
 repository. This file is the single source of truth; follow it and the linked
 adapters. Do not add a second full policy copy for any agent.
 
+- **Educational language policy** — see [tool choices](docs/policy/educational-languages.md) and the [lesson template](docs/lesson-template.md).
 - **Human-first learning** — see `docs/policy/human-learning-boundary.md`
 - **Cross-agent compatibility matrix** — see `docs/policy/agent-compatibility.md`
 - **Reproducibility & integrity** — see `docs/policy/integrity.md`

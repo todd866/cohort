@@ -7,12 +7,13 @@ import json
 import sqlite3
 from pathlib import Path
 
+from ebbifold.review import daily_cli
 from ebbifold.review.history import lab_history, review_history
 from ebbifold.review.store import default_store_path
 from ebbifold.workspaces import ExerciseIndex
 
 
-def main(argv: list[str] | None = None) -> int:
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     exercise = commands.add_parser(
@@ -25,20 +26,37 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument(
         "--attempt-file", type=Path, help="existing local lab attempt JSON"
     )
+    daily_cli.add_commands(commands)
+    return parser
+
+
+def _exercise(exercise_id: str, index: ExerciseIndex) -> dict:
+    try:
+        return index.by_id[exercise_id]
+    except KeyError as error:
+        raise ValueError(f"unknown exercise {exercise_id}") from error
+
+
+def _dispatch(args: argparse.Namespace, index: ExerciseIndex):
+    if args.action == "exercise":
+        return _exercise(args.exercise_id, index)
+    if args.action == "history":
+        return lab_history(args.attempt_file, index) if args.attempt_file else review_history(args.db, index)
+    return daily_cli.run(args, index)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _parser()
     args = parser.parse_args(argv)
     try:
-        index = ExerciseIndex()
-        if args.action == "exercise":
-            if args.exercise_id not in index.by_id:
-                parser.error(f"unknown exercise {args.exercise_id}")
-            result = index.by_id[args.exercise_id]
-        elif args.attempt_file is not None:
-            result = lab_history(args.attempt_file, index)
-        else:
-            result = review_history(args.db, index)
+        result = _dispatch(args, ExerciseIndex())
+    except (EOFError, KeyboardInterrupt):
+        print("Session interrupted. Any open check can be resumed.")
+        return 130
     except (OSError, ValueError, TypeError, sqlite3.Error) as error:
         parser.exit(2, f"{error}\n")
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if result is not None:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
 

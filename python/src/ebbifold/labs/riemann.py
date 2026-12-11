@@ -106,6 +106,8 @@ def _rectangles(function, bounds, partition_count, method):
     width = (right_bound - left_bound) / partition_count
     rectangles = []
     for index in range(partition_count):
+        # The index counts rectangles. A coordinate includes the interval origin
+        # and scales each step by the horizontal width.
         left = left_bound + index * width
         right = left + width
         if method == "left":
@@ -141,6 +143,8 @@ def calculate_riemann_sum(
     function, integral = _FUNCTIONS[function_id]
     rectangles = _rectangles(function, (left_bound, right_bound), partition_count, method)
 
+    # Keep rational areas through subtraction so display rounding cannot
+    # change the sign of a small error.
     estimate = sum((rectangle.area for rectangle in rectangles), Fraction(0))
     exact_area = integral(left_bound, right_bound)
     signed_error = estimate - exact_area

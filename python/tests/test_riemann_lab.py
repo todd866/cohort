@@ -18,6 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
     ],
 )
 def test_square_sum_geometry_matches_exact_fixture(method, samples, areas, estimate):
+    # Individual samples and areas catch geometry errors that cancel in a sum.
     result = calculate_riemann_sum("square", (0, 1), 2, method)
 
     assert [rectangle.sample_point for rectangle in result.rectangles] == samples
@@ -77,7 +78,7 @@ def test_riemann_parameters_are_validated(kwargs, message):
 
 
 def test_lesson_spec_declares_canonical_lab_fields_and_matches_view():
-    spec = json.loads((REPO_ROOT / "labs/python/riemann-sums/lesson.json").read_text())
+    spec = json.loads((REPO_ROOT / "subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/lesson.json").read_text())
     view = (REPO_ROOT / "python/src/ebbifold/labs/riemann_app.py").read_text(encoding="utf-8")
 
     assert spec["id"] == "lab:e078:2.1:riemann-sums-python"

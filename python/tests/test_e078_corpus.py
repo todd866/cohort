@@ -52,7 +52,7 @@ def test_e078_release_covers_study_gate_and_reuses_registry_and_lab_ids():
 def test_riemann_lab_and_registry_link_to_admitted_items():
     section = load_registry(ROOT).get_section("section:e078:2.1")
     by_id = {item.id: item for item in load_e078_corpus(ROOT)}
-    lab = json.loads((ROOT / "labs/python/riemann-sums/lesson.json").read_text())
+    lab = json.loads((ROOT / "subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/lesson.json").read_text())
     assert set(lab["corpusExamples"]) <= by_id.keys()
     method_example = by_id[lab["corpusExamples"][0]]
     assert method_example.competency_id in lab["competencyIds"]

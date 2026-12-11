@@ -57,6 +57,7 @@ class RiemannLab(tk.Tk):
     def update_experiment(self):
         try:
             count = self.count.get()
+            # The control labels cells 1..n. Geometry stores them from zero.
             selected = self.rectangle.get() - 1
             result = calculate_riemann_sum(self.function.get(), (0, 1), count, self.method.get())
             if not 0 <= selected < count:
@@ -73,6 +74,8 @@ class RiemannLab(tk.Tk):
     def draw(self):
         self.canvas.delete("all")
         self.canvas.create_line(50, 30, 50, 330, 750, 330, fill="#334155")
+        # Geometry is also shared by the details and SVG. Canvas y increases
+        # downward, so each top edge is the baseline minus its pixel height.
         for item in self.result.rectangles:
             x = 50 + float(item.left) * 700
             width = float(item.width) * 700
@@ -89,6 +92,7 @@ class RiemannLab(tk.Tk):
 
     def select_rectangle(self, event):
         if 50 <= event.x <= 750 and 30 <= event.y <= 330:
+            # A click on the extreme right boundary belongs to the final cell.
             self.selected = min(int((event.x-50)/700*self.result.partition_count), self.result.partition_count-1)
             self.rectangle.set(self.selected+1)
             self.draw()

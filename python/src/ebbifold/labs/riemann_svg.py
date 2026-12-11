@@ -6,6 +6,8 @@ from ebbifold.labs.riemann import evaluate_function
 
 def chart_svg(result, selected):
     rectangles = []
+    # The desktop lab maps [0, 1] into 700 pixels. SVG y grows down, so
+    # positive heights rise from the baseline at 330.
     for item in result.rectangles:
         x = 50 + float(item.left) * 700
         height = float(item.height) * 300

@@ -17,7 +17,7 @@ def _show_hint(item: LearningItem, count: int) -> int:
         print("Hints are hidden during mastery checks.")
         return count
     if count == len(item.hints):
-        print("All hints have been shown. Submit an answer for the worked solution.")
+        print("All hints have been shown. Submit an answer to check it.")
         return count
     print(item.hints[count])
     return count + 1
@@ -55,20 +55,23 @@ def _grade_or_retry(item: LearningItem, answer: str) -> tuple[bool, ...]:
         return ()
 
 
-def _show_feedback(item: LearningItem, correct_parts: tuple[bool, ...]) -> None:
+def _show_feedback(item: LearningItem, correct_parts: tuple[bool, ...], *, worked: bool) -> None:
     for part, correct in zip(item.answers, correct_parts, strict=True):
         print(f"{part.label}: {'correct' if correct else 'incorrect'}")
-    print(item.worked_solution)
+    if not all(correct_parts):
+        first = correct_parts.index(False)
+        print(f"Recheck {item.answers[first].label} against the givens before trying again.")
+    if worked:
+        print(item.worked_solution)
 
 
-def _answer_item(item: LearningItem) -> tuple[bool, int] | None:
+def _answer_item(item: LearningItem) -> tuple[tuple[bool, ...], int] | None:
     print(f"\n{item.stem}")
     print("Answer order:", ", ".join(part.label for part in item.answers))
     for answer, hint_count in _read_responses(item):
         correct_parts = _grade_or_retry(item, answer)
         if correct_parts:
-            _show_feedback(item, correct_parts)
-            return all(correct_parts), hint_count
+            return correct_parts, hint_count
     return None
 
 
@@ -100,14 +103,14 @@ def _run_session(items: tuple[LearningItem, ...], args: argparse.Namespace) -> i
         outcome = _answer_item(item)
         if outcome is None:
             break
-        correct, hint_count = outcome
+        correct_parts, hint_count = outcome
         answered = datetime.now(UTC)
         store.record_attempt(
             AttemptInput(
                 session_id=session_id,
                 item_id=item.id,
                 selected_label="assisted" if hint_count else mode,
-                is_correct=correct,
+                is_correct=all(correct_parts),
                 answered_at=answered,
                 time_to_answer_ms=max(
                     0, int((answered - started).total_seconds() * 1000)
@@ -116,6 +119,7 @@ def _run_session(items: tuple[LearningItem, ...], args: argparse.Namespace) -> i
                 concept_at_attempt=item.competency_id,
             )
         )
+        _show_feedback(item, correct_parts, worked=args.worked_feedback)
         if not hint_count:
             independent_history = _independent_attempts(store)
     store.complete_session(session_id)
@@ -143,6 +147,8 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="verify the full corpus without starting a session",
     )
+    parser.add_argument("--worked-feedback", action="store_true",
+                        help="show the worked solution only after each submitted answer is saved")
     args = parser.parse_args(argv)
     if args.size < 1:
         parser.error("--size must be positive")

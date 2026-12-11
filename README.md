@@ -1,34 +1,17 @@
-# ebbifold
+# Ebbifold
 
-Spaced repetition over an embedding of concepts — not a deck of facts.
+## Start here
 
-The name folds three things together: **Ebbinghaus** (the forgetting curve),
-**e-fold** (the `e` in exponential decay), and **fold** (this is a fold of
-upstream's code into a new stack).
+[Mathematics → Calculus II for Engineers → Chapter 2, Integration → §2.1 Approximating Areas → Riemann sums](subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/README.md)
 
-## What this is
+Sketch four left rectangles for `x²` on `[0, 1]` and predict the direction of the error. Then open the Julia starter from the lesson. The six implementations share the same topic.
 
-ebbifold is a local-first personal AI-engineering study system: a domain-neutral
-spaced-repetition engine, a verified calculus study corpus, independent
-programming laboratories, and a curriculum registry covering a full
-AI-engineering degree. It began as a Python port of
-[todd866/cohort](https://github.com/todd866/cohort); the Python package is now
-the implementation of record and the inherited TypeScript application has been
-retired after golden-fixture parity was captured. ebbifold is not a
-medical-review product; the inherited medical corpus remains only as a frozen
-regression fixture.
-
-- **Python** (`python/src/ebbifold/`) — adaptive scheduling, the concept-space
-  scheduler over embedding vectors, corpus loaders, a CLI, and a local FastAPI
-  app with SQLite persistence.
-- **Julia** (`julia/`, planned) — the math layer for forgetting-curve fitting
-  (`R = e^(−t/S)`), per-concept memory-strength estimation, and half-life
-  regression behind a ZMQ boundary.
-
-The port follows one rule above all: **parity before features**. Golden vectors
-exported from the upstream TypeScript implementation remain committed under
-`python/tests/fixtures/`; Python tests consume those artifacts directly and
-never execute TypeScript or Node.
+- [Browse subjects](subjects/README.md)
+- [Daily practice, private paper records and delayed checks](docs/daily-study.md)
+- [Open a saved exercise](docs/study-history.md)
+- [How to choose a language](docs/policy/educational-languages.md)
+- [Author a lesson](docs/lesson-template.md)
+- [Versioned degree catalog](docs/course-registry.md)
 
 ## Local review app
 
@@ -43,7 +26,7 @@ uv run ebbifold-review-api --help
 The API binds to `127.0.0.1` by default. Learner memory is local runtime data:
 SQLite databases default to the user data directory and are gitignored.
 
-`ebbifold-review` exercises the frozen inherited medical corpus; it is a
+`ebbifold-review` exercises the synthetic regression corpus; it is a
 regression and scheduler-demonstration loop, not a study path. Daily study uses
 the domain-neutral learning CLI below.
 
@@ -84,24 +67,9 @@ Start with the CPU tensor/autograd exercise and the CUDA vector-addition CPU
 reference, then follow the workspace README files for setup, diagnostics,
 PyCharm interpreter selection, tests, and hardware-validation boundaries.
 
-## Educational corpora
+## Study and regression content
 
-|                                                |                                                                                                                                                                                                                    |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **AI Engineering study corpus (active)**       | E078 Calculus II starts the math track with original, verified exercises in the review scheduler, under `open-content/calculus/`                                                                                   |
-| **Inherited medical corpus (regression-only)** | 556 citation-backed USMLE-style questions plus baseline, module, and card banks under `open-content/usmle/` and `open-content/modules/` — frozen upstream validation fixtures, quarantined from normal study paths |
-
-The corpus is frozen: the JSON files under `open-content/` are the data
-contract. Python reads them as-is — no format conversion, no re-authoring.
-Every record carries its provenance envelope, and admission is fail-closed:
-nothing unverified enters the bank.
-
-The inherited medical banks are retained solely as the regression oracle for
-corpus admission and scheduler behavior (#61). They are not a study path and
-not medical advice. The installed CLI and review API still load them as the
-explicit regression/demo surface for that oracle — this is a test fixture
-role, not a product surface. Their proposed retirement tranche is tracked in
-`docs/inventory/medical-retirement.md` pending owner decision.
+The calculus corpus supplies original study items. The legacy-named `open-content/usmle/` and `open-content/modules/` now contain synthetic, domain-neutral regression fixtures. The locked engine suite checks their counts, admission and scheduler parity. The [retirement inventory](docs/inventory/medical-retirement.md) preserves the earlier migration record.
 
 ## TypeScript cutover
 
