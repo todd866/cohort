@@ -1,0 +1,44 @@
+{
+  "dataset": "rmems/agentic-coding-hardware-telemetry",
+  "format": "parquet + json",
+  "schema_version": "1.0.0",
+  "hardware": {
+    "gpu_name": "unknown",
+    "gpu_uuid": "unknown",
+    "gpu_index": 0,
+    "nvml_version": "unknown"
+  },
+  "session": {
+    "task_id": "unknown",
+    "issue": null,
+    "started_at": "2026-11-30T14:14:41.2944475-06:00",
+    "ended_at": "2026-11-30T14:16:41.3116314-06:00",
+    "duration_seconds": 120.0160175,
+    "requested_samples": 120,
+    "rows": 120,
+    "failed_samples": 0,
+    "timezone_id": "Central Standard Time"
+  },
+  "model": {
+    "name": "unknown",
+    "quantization": "unknown",
+    "context": null,
+    "runner": "unknown",
+    "agent": "unknown"
+  },
+  "provenance": "Partial mid-run whole-GPU observation; no workload attribution or idle baseline. Not a full Junie run measurement.",
+  "method": "nvidia-smi one query per scheduled second; no inference requests",
+  "zeus_energy": "Not captured; prioritized immediate raw telemetry",
+  "ollama_ps_before": [
+    "NAME             ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+    "ornith-1.5:9b    e5df7dcdd8a2    15 GB    9%/91% CPU/GPU    262144     llamacpp    4 minutes from now    "
+  ],
+  "ollama_ps_after": [
+    "NAME             ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+    "ornith-1.5:9b    e5df7dcdd8a2    15 GB    9%/91% CPU/GPU    262144     llamacpp    4 minutes from now    "
+  ],
+  "measurement_summary": null,
+  "limitations": null,
+  "generated_by": "Junie (agent-assisted)",
+  "attribution": "Human (Raul/rmems) collected and authored; agent (Junie) converted to Parquet."
+}
