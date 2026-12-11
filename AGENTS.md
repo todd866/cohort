@@ -36,6 +36,9 @@ documented in `docs/licensing/audit.md`.
 - Issue-linked, focused changes. Do not touch unrelated work.
 - No destructive operations without explicit approval. Report blockers and actual test results.
 - Truthful attribution: distinguish human-authored from agent-assisted work; do not imply mastery from agent-generated code.
+- Commit finished agent-written code in a focused Git commit. Identify the agent
+  with its official co-author trailer when available. Keep learner attempts and
+  unrelated user edits outside agent commits.
 - Keep raw telemetry and private prompts out of Git.
 
 ## Verification
