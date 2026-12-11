@@ -6,7 +6,7 @@ WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 2. P
 | --- | ---: | --- | --- | --- |
 | [2.1 · Structured Query Language](2.1-structured-query-language/README.md) | 1 | Mapped | Original task and SQLite contract | Fixture and contract checked |
 | [2.2 · Managing databases](2.2-managing-databases/README.md) | 12 | Mapped | Original task and SQLite contract | Fixture and contract checked |
-| [2.3 · Tables](2.3-tables/README.md) | 17 | Mapped | Original task and SQLite contract | Fixture and contract checked |
+| [2.3 · Tables](2.3-tables/README.md) | 17 | Mapped | SQLite inspection and [MySQL table creation](2.3-tables/mysql/README.md) | SQLite fixture and contract, MySQL schema check |
 | [2.4 · Data types](2.4-data-types/README.md) | 29 | Mapped | Original task and SQLite contract | Fixture and contract checked |
 | [2.5 · Null values](2.5-null-values/README.md) | 36 | Heading only; independent practice | Original task and SQLite contract | Fixture and contract checked |
 | [2.6 · Inserting, updating, and deleting rows](2.6-inserting-updating-and-deleting-rows/README.md) | 37 | Mapped | Original task and SQLite contract | Fixture and contract checked |

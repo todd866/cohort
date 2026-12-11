@@ -1,5 +1,7 @@
 # 2.3 · Tables
 
+[Create the AIModel table in MySQL](mysql/README.md) to practice defining a table from a written specification. The SQLite exercise below practices inspecting an existing table.
+
 **Objective.** Return the column names of reading in declaration order. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 2, §2.3, chapter PDF p. 17. The section locator establishes the topic. The example and task below are original.
 
 **Before you start.** Read the [four-row fixture](../../practice/schema.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL. [SQLite language reference, accessed 2026-12-09](https://sqlite.org/lang.html).
