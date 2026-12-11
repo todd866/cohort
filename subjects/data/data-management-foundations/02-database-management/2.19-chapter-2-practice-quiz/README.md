@@ -1,20 +1,21 @@
 # 2.19 · Chapter 2 Practice Quiz
 
-**Objective.** Return the station IDs whose readings contain a missing measurement. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 2, §2.19, chapter PDF p. 116. Only the heading was available in the printed source. This independent exercise uses SQLite.
+**Objective.** Return the station IDs whose readings contain a missing measurement. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 2, §2.19, chapter PDF p. 116. Only the heading was available in the printed source. This independent exercise uses MySQL.
 
-**Before you start.** Read the [four-row fixture](../../practice/schema.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL. [SQLite language reference, accessed 2026-12-09](https://sqlite.org/lang.html).
+**Before you start.** Read the [four-row MySQL fixture](../../practice/mysql.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL.
 
 **Worked example.** A missing measurement can require a follow-up even if the same station also has a known one.
 
-**Your turn.** Return the station IDs whose readings contain a missing measurement. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in any editor. From its `sql/` directory:
+**Your turn.** Return the station IDs whose readings contain a missing measurement. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in Devin and follow the [MySQL setup and run steps](../../README.md#run-an-exercise-in-devin).
 
-```sh
-python ../../../practice/lab.py fixture
-python ../../../practice/lab.py reset
-python ../../../practice/lab.py check
+**Verify.** Expected `[[1]]` (JSON rows, where null represents SQL NULL).
+For a second check, run the following fixture changes.
+
+```sql
+INSERT INTO reading VALUES(15,1,NULL);
 ```
 
-`fixture` verifies the input. `reset` rebuilds the local disposable database. `check` runs your SQL against fresh input; exit 2 means unfinished. Open `python -m sqlite3 .attempts/practice.sqlite3` for interactive work. At each new SQLite prompt, enter `PRAGMA foreign_keys=ON;`, then `PRAGMA foreign_keys;` and confirm it returns `1`. Exit with `.quit`.
+Run your query again. Expected `[[1]]` (JSON rows, where null represents SQL NULL).
 
 <details><summary>First hint</summary>Filter before identifying distinct stations.<details><summary>One more hint after a retry</summary>Work through the first two relevant rows by hand. Write their keys and the exact output columns before generalizing.</details></details>
 

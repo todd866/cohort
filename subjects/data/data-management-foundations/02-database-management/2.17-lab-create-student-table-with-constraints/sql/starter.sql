@@ -1,2 +1,2 @@
--- Create tag(code TEXT NOT NULL UNIQUE); insert 'A' and 'B'.
+-- Create tag(code VARCHAR(100) NOT NULL UNIQUE); insert 'A' and 'B'.
 -- Write your SQL below. Keep your first prediction in your notebook.

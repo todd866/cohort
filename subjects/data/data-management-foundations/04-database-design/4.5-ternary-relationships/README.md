@@ -2,19 +2,36 @@
 
 **Objective.** Create calibration(station_id, technician, instrument) and store (1,'Jo','T'), (1,'Jo','Q'), (2,'Jo','T'). Require the full triple to be unique. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 4, §4.5, chapter PDF p. 34. The section locator establishes the topic. The example and task below are original.
 
-**Before you start.** Read the [four-row fixture](../../practice/schema.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL. [SQLite language reference, accessed 2026-12-09](https://sqlite.org/lang.html).
+**Before you start.** Read the [four-row MySQL fixture](../../practice/mysql.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL.
 
 **Worked example.** Who used which tool at which bench is one fact; separate pairs can lose the association among all three.
 
-**Your turn.** Create calibration(station_id, technician, instrument) and store (1,'Jo','T'), (1,'Jo','Q'), (2,'Jo','T'). Require the full triple to be unique. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in any editor. From its `sql/` directory:
+**Your turn.** Create calibration(station_id, technician, instrument) and store (1,'Jo','T'), (1,'Jo','Q'), (2,'Jo','T'). Require the full triple to be unique. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in Devin and follow the [MySQL setup and run steps](../../README.md#run-an-exercise-in-devin).
 
-```sh
-python ../../../practice/lab.py fixture
-python ../../../practice/lab.py reset
-python ../../../practice/lab.py check
+**Verify.** Expected `[[1, "Jo", "T"], [1, "Jo", "Q"], [2, "Jo", "T"]]` (JSON rows, where null represents SQL NULL). After running your starter, run this in a query tab connected to the same database.
+
+```sql
+select * from calibration;
 ```
 
-`fixture` verifies the input. `reset` rebuilds the local disposable database. `check` runs your SQL against fresh input; exit 2 means unfinished. Open `python -m sqlite3 .attempts/practice.sqlite3` for interactive work. At each new SQLite prompt, enter `PRAGMA foreign_keys=ON;`, then `PRAGMA foreign_keys;` and confirm it returns `1`. Exit with `.quit`.
+Run each of these separately. Each should fail.
+
+```sql
+insert into calibration values(1,'Jo','T');
+```
+
+For a second check, run the following fixture changes.
+
+```sql
+insert into calibration values(1,'Kay','T');
+```
+
+Then run this observation.
+
+```sql
+select * from calibration;
+```
+Expected `[[1, "Jo", "T"], [1, "Jo", "Q"], [2, "Jo", "T"], [1, "Kay", "T"]]` (JSON rows, where null represents SQL NULL).
 
 <details><summary>First hint</summary>Check which of the three values can repeat independently.<details><summary>One more hint after a retry</summary>Work through the first two relevant rows by hand. Write their keys and the exact output columns before generalizing.</details></details>
 

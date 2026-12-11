@@ -6,7 +6,19 @@ Prerequisites: D426 chapters 1–3, table keys and filtering. With rows P=5, P=7
 
 The Grok card documents CSV/Excel ingestion-repair episodes. Reordered headers, a missing measurement and a duplicate key are original teaching conditions in [readings.csv](sql/readings.csv). Column names determine field mapping. The pinned rights record says research-only, blocked training, unresolved redistribution. [Collection](https://huggingface.co/collections/rmems/synthetic-data-factory-spacexai-grok-46) · [Card](https://huggingface.co/datasets/rmems/csv-excel-ingest-trajectories/blob/387cb25621a75c9d73721775c2bd09a228448035/README.md) · [Example file identified in the release](https://huggingface.co/datasets/rmems/csv-excel-ingest-trajectories/blob/387cb25621a75c9d73721775c2bd09a228448035/data/raw/batch-r01.jsonl) · [Rights](https://huggingface.co/datasets/rmems/csv-excel-ingest-trajectories/blob/387cb25621a75c9d73721775c2bd09a228448035/rights.json)
 
-Open [starter.sql](sql/starter.sql). From its directory run `python ../../../datasets.py preview` to inspect inputs, then `python ../../../datasets.py check`. Every run recreates the in-memory fixture. Exit 2 marks an untouched starter. Exit 1 shows the first failed contract. Tests cover the original miniature and leave your answer unfinished.
+Follow the [Devin setup](../../../README.md#run-an-exercise-in-devin), then run [setup.sql](sql/setup.sql) in the same connection. Open [starter.sql](sql/starter.sql) and select `d426_sandbox`. You can inspect the sample inputs in a query tab.
+
+```sql
+select * from staging order by line;
+```
+
+Run the following after your starter.
+
+```sql
+select sensor,reading from accepted;
+```
+
+**Verify.** Expected rows are `[["A", 8], ["C", 6]]` (where null represents SQL NULL).
 
 <details><summary>Hint 1</summary>Work from the original source line order. Classify the missing value before resolving duplicate complete keys.<details><summary>Hint 2</summary>List the keys represented by each input row and mark the rows that should reach the result.</details></details>
 

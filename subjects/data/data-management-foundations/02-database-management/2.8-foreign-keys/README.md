@@ -1,20 +1,26 @@
 # 2.8 · Foreign keys
 
-**Objective.** Create visit(station_id INTEGER NOT NULL REFERENCES station(id)) and insert one visit for Birch. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 2, §2.8, chapter PDF p. 63. The section locator establishes the topic. The example and task below are original.
+**Objective.** Create visit with a required integer station_id and an enforced foreign key to station.id. Insert one visit for Birch. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 2, §2.8, chapter PDF p. 63. The section locator establishes the topic. The example and task below are original.
 
-**Before you start.** Read the [four-row fixture](../../practice/schema.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL. [SQLite language reference, accessed 2026-12-09](https://sqlite.org/lang.html).
+**Before you start.** Read the [four-row MySQL fixture](../../practice/mysql.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL.
 
 **Worked example.** A ticket can refer to a real seat even if many tickets refer to that seat on different dates.
 
-**Your turn.** Create visit(station_id INTEGER NOT NULL REFERENCES station(id)) and insert one visit for Birch. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in any editor. From its `sql/` directory:
+**Your turn.** Create visit with a required integer station_id and an enforced foreign key to station.id. Insert one visit for Birch. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in Devin and follow the [MySQL setup and run steps](../../README.md#run-an-exercise-in-devin).
 
-```sh
-python ../../../practice/lab.py fixture
-python ../../../practice/lab.py reset
-python ../../../practice/lab.py check
+**Verify.** The visit references station 1. Its foreign key points from station_id to station.id. After running your starter, run this in a query tab connected to the same database.
+
+```sql
+SELECT station_id FROM visit;
+SHOW CREATE TABLE visit;
 ```
 
-`fixture` verifies the input. `reset` rebuilds the local disposable database. `check` runs your SQL against fresh input; exit 2 means unfinished. Open `python -m sqlite3 .attempts/practice.sqlite3` for interactive work. At each new SQLite prompt, enter `PRAGMA foreign_keys=ON;`, then `PRAGMA foreign_keys;` and confirm it returns `1`. Exit with `.quit`.
+Run each of these separately. Each should fail.
+
+```sql
+insert into visit values(99);
+insert into visit values(null);
+```
 
 <details><summary>First hint</summary>Check the referenced table and its key.<details><summary>One more hint after a retry</summary>Work through the first two relevant rows by hand. Write their keys and the exact output columns before generalizing.</details></details>
 

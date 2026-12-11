@@ -2,19 +2,13 @@
 
 **Objective.** List reading ID, child station name and parent station name for readings whose station has a parent. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 3, §3.12, chapter PDF p. 87. The source section is “LAB - Select lesson schedule with multiple joins.” The example and task below are original.
 
-**Before you start.** Read the [four-row fixture](../../practice/schema.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL. [SQLite language reference, accessed 2026-12-09](https://sqlite.org/lang.html).
+**Before you start.** Read the [four-row MySQL fixture](../../practice/mysql.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL.
 
 **Worked example.** Ticket 41 refers to rack 7. Rack 7 belongs to room 2, named North. Following the ticket-to-rack and rack-to-room keys gives ticket 41, rack 7, North. Removing the room match eliminates that row from an inner join.
 
-**Your turn.** List reading ID, child station name and parent station name for readings whose station has a parent. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in any editor. From its `sql/` directory:
+**Your turn.** List reading ID, child station name and parent station name for readings whose station has a parent. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in Devin and follow the [MySQL setup and run steps](../../README.md#run-an-exercise-in-devin).
 
-```sh
-python ../../../practice/lab.py fixture
-python ../../../practice/lab.py reset
-python ../../../practice/lab.py check
-```
-
-`fixture` verifies the input. `reset` rebuilds the local disposable database. `check` runs your SQL against fresh input; exit 2 means unfinished. Use `python -m sqlite3 .attempts/practice.sqlite3` to explore interactively and `.quit` to exit.
+**Verify.** Expected `[[13, "Birch", "Aster"], [14, "Birch", "Aster"]]` (JSON rows, where null represents SQL NULL).
 
 <details><summary>First hint</summary>Draw the two arrows and label both join conditions.<details><summary>One more hint after a retry</summary>Work through the first two relevant rows by hand. Write their keys and the exact output columns before generalizing.</details></details>
 

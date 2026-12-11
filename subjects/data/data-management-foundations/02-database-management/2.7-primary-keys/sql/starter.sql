@@ -1,2 +1,2 @@
--- Create tray(id INTEGER PRIMARY KEY, label TEXT), then insert tray 9 named moss.
+-- Create tray(id INTEGER PRIMARY KEY, label VARCHAR(100)), then insert tray 9 named moss.
 -- Write your SQL below. Keep your first prediction in your notebook.

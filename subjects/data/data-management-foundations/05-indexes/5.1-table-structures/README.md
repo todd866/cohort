@@ -1,20 +1,14 @@
 # 5.1 · Table structures
 
-**Objective.** Return the rowid and reading ID for all observations. Explain their relationship in this fixture. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 5, §5.1, chapter PDF p. 1. The section locator establishes the topic. The example and task below are original.
+**Objective.** Return each reading ID and its station ID. Explain which one identifies the reading uniquely. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 5, §5.1, chapter PDF p. 1. The section locator establishes the topic. The example and task below are original.
 
-**Before you start.** Read the [four-row fixture](../../practice/schema.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL. [SQLite language reference, accessed 2026-12-09](https://sqlite.org/lang.html).
+**Before you start.** Read the [four-row MySQL fixture](../../practice/mysql.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL.
 
-**Worked example.** An SQLite INTEGER PRIMARY KEY aliases the rowid on an ordinary rowid table. A text primary key does not give that same guarantee.
+**Worked example.** InnoDB organizes table rows by the primary key. A foreign key can repeat across several rows.
 
-**Your turn.** Return the rowid and reading ID for all observations. Explain their relationship in this fixture. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in any editor. From its `sql/` directory:
+**Your turn.** Return each reading ID and its station ID. Explain which one identifies the reading uniquely. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in Devin and follow the [MySQL setup and run steps](../../README.md#run-an-exercise-in-devin).
 
-```sh
-python ../../../practice/lab.py fixture
-python ../../../practice/lab.py reset
-python ../../../practice/lab.py check
-```
-
-`fixture` verifies the input. `reset` rebuilds the local disposable database. `check` runs your SQL against fresh input; exit 2 means unfinished. Use `python -m sqlite3 .attempts/practice.sqlite3` to explore interactively and `.quit` to exit.
+**Verify.** The four pairs are (11, 1), (12, 1), (13, 2), (14, 2).
 
 <details><summary>First hint</summary>Compare both columns in one projection.<details><summary>One more hint after a retry</summary>Work through the first two relevant rows by hand. Write their keys and the exact output columns before generalizing.</details></details>
 

@@ -2,19 +2,13 @@
 
 **Objective.** Run a scalar expression that converts 2500 millivolts to volts. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 1, §1.7, chapter PDF p. 45. The section locator establishes the topic. The example and task below are original.
 
-**Before you start.** Read the [four-row fixture](../../practice/schema.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL. [SQLite language reference, accessed 2026-12-09](https://sqlite.org/lang.html).
+**Before you start.** Read the [four-row MySQL fixture](../../practice/mysql.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL.
 
 **Worked example.** A 1500 mV input corresponds to 1.5 V. Integer division can discard a fractional part.
 
-**Your turn.** Run a scalar expression that converts 2500 millivolts to volts. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in any editor. From its `sql/` directory:
+**Your turn.** Run a scalar expression that converts 2500 millivolts to volts. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in Devin and follow the [MySQL setup and run steps](../../README.md#run-an-exercise-in-devin).
 
-```sh
-python ../../../practice/lab.py fixture
-python ../../../practice/lab.py reset
-python ../../../practice/lab.py check
-```
-
-`fixture` verifies the input. `reset` rebuilds the local disposable database. `check` runs your SQL against fresh input; exit 2 means unfinished. Use `python -m sqlite3 .attempts/practice.sqlite3` to explore interactively. Each new SQLite connection starts with its own settings. Enter `PRAGMA foreign_keys=ON;` and confirm `PRAGMA foreign_keys;` prints 1 before testing a relationship. Enter `.quit` to exit.
+**Verify.** Expected `[[2.5]]` (JSON rows, where null represents SQL NULL).
 
 <details><summary>First hint</summary>Give one operand a fractional representation.<details><summary>One more hint after a retry</summary>Work through the first two relevant rows by hand. Write their keys and the exact output columns before generalizing.</details></details>
 

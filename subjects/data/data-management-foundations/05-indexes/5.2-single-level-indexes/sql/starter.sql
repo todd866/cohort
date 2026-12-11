@@ -1,3 +1,3 @@
--- Inspect EXPLAIN QUERY PLAN for a lookup by volts, add an index named by_volts on reading(volts), then compare both plans and verify the result rows.
+-- Inspect EXPLAIN for a lookup by volts, add an index named by_volts on reading(volts), then compare both plans and verify the result rows.
 -- Write your SQL below. Keep your first prediction in your notebook.
 -- Include a one-column view named lookup_result for the IDs of readings at 12 V.

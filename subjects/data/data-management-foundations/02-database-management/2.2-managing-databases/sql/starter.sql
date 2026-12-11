@@ -1,2 +1,2 @@
--- List the names of the two user tables using SQLite's schema catalog.
+-- List the names of the two user tables using MySQL's schema catalog.
 -- Write your SQL below. Keep your first prediction in your notebook.

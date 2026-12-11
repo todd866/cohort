@@ -1,2 +1,3 @@
--- Create visit(station_id INTEGER NOT NULL REFERENCES station(id)) and insert one visit for Birch.
+-- Create visit with a required integer station_id and an enforced foreign key to station.id.
+-- Insert one visit for Birch.
 -- Write your SQL below. Keep your first prediction in your notebook.

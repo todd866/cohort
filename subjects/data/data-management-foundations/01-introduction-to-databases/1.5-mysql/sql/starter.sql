@@ -1,2 +1,2 @@
--- Use the local SQLite engine to return its numeric major version as an integer.
+-- Use the local MySQL server to return its numeric major version as an integer.
 -- Write your SQL below. Keep your first prediction in your notebook.

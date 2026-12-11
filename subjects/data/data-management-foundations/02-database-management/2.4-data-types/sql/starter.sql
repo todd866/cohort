@@ -1,2 +1,2 @@
--- Return the SQLite storage class of the name and ID values in station 1, in that order.
+-- Return the declared MySQL data types of station.name and station.id, in that order.
 -- Write your SQL below. Keep your first prediction in your notebook.

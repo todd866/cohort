@@ -2,19 +2,17 @@
 
 **Objective.** Insert stations Drift (4) and Elm (5), both with parent Cedar. Source of topic order: WGU, *Data Management – Foundations*, zyBooks WGUD426Databasesv3, chapter 2, §2.13, chapter PDF p. 103. The section locator establishes the topic. The example and task below are original.
 
-**Before you start.** Read the [four-row fixture](../../practice/schema.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL. [SQLite language reference, accessed 2026-12-09](https://sqlite.org/lang.html).
+**Before you start.** Read the [four-row MySQL fixture](../../practice/mysql.sql). Draw one box per table and an arrow from each foreign key to its parent. A row represents one station or one reading. Empty measurements are stored as SQL NULL.
 
 **Worked example.** Two inserted records can point at the same existing parent.
 
-**Your turn.** Insert stations Drift (4) and Elm (5), both with parent Cedar. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in any editor. From its `sql/` directory:
+**Your turn.** Insert stations Drift (4) and Elm (5), both with parent Cedar. Predict the affected rows, columns or constraints on paper first. Open [starter.sql](sql/starter.sql) in Devin and follow the [MySQL setup and run steps](../../README.md#run-an-exercise-in-devin).
 
-```sh
-python ../../../practice/lab.py fixture
-python ../../../practice/lab.py reset
-python ../../../practice/lab.py check
+**Verify.** Expected `[[1, "Aster", null], [2, "Birch", 1], [3, "Cedar", 1], [4, "Drift", 3], [5, "Elm", 3]]` (JSON rows, where null represents SQL NULL). After running your starter, run this in a query tab connected to the same database.
+
+```sql
+select id,name,parent_id from station;
 ```
-
-`fixture` verifies the input. `reset` rebuilds the local disposable database. `check` runs your SQL against fresh input; exit 2 means unfinished. Open `python -m sqlite3 .attempts/practice.sqlite3` for interactive work. At each new SQLite prompt, enter `PRAGMA foreign_keys=ON;`, then `PRAGMA foreign_keys;` and confirm it returns `1`. Exit with `.quit`.
 
 <details><summary>First hint</summary>Use the parent key; the station name is stored separately.<details><summary>One more hint after a retry</summary>Work through the first two relevant rows by hand. Write their keys and the exact output columns before generalizing.</details></details>
 

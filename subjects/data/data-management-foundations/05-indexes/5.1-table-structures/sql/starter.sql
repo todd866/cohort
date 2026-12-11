@@ -1,2 +1,2 @@
--- Return the rowid and reading ID for all observations. Explain their relationship in this fixture.
+-- Return each reading ID and its station ID. Explain which one identifies the reading uniquely.
 -- Write your SQL below. Keep your first prediction in your notebook.

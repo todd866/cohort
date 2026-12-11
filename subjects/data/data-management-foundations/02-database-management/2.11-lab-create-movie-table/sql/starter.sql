@@ -1,2 +1,2 @@
--- Create instrument(id INTEGER PRIMARY KEY, serial TEXT NOT NULL UNIQUE) and insert (7, 'P7').
+-- Create instrument(id INTEGER PRIMARY KEY, serial VARCHAR(100) NOT NULL UNIQUE) and insert (7, 'P7').
 -- Write your SQL below. Keep your first prediction in your notebook.

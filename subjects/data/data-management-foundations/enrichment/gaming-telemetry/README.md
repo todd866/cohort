@@ -6,7 +6,14 @@ Prerequisites: D426 chapters 1–3, table keys and filtering. Three independent 
 
 The pinned telemetry card identifies one capture session per configuration with `session_label`, `timestamp_ms`, `power_usage_mw` and nullable `cpu_package_power_w`. The fixture's four synthetic observations are independent of the public measurements. The optional [local import](../datasets.py) projects those four fields from the **first four rows** of the named 2,000-row shard. Codex inspected its Arrow schema and rows on December 9, 2026. The card offers MIT or Apache-2.0. Raw measurements remain local. [Card, Schema and License](https://huggingface.co/datasets/rmems/gaming-telemetry/blob/66b5713ec49a90b82d0faecdeba610657f53c0bc/README.md) · [Pinned Parquet shard](https://huggingface.co/datasets/rmems/gaming-telemetry/blob/66b5713ec49a90b82d0faecdeba610657f53c0bc/cod_mw2/train-0001.parquet) · [Session manifest](https://huggingface.co/datasets/rmems/gaming-telemetry/blob/66b5713ec49a90b82d0faecdeba610657f53c0bc/cod_mw2/session_manifest.json)
 
-Open [starter.sql](sql/starter.sql). From its directory run `python ../../datasets.py preview` to inspect inputs, then `python ../../datasets.py check`. Every run recreates the in-memory fixture. Exit 2 marks an untouched starter. Exit 1 shows the first failed contract. Tests cover the original miniature and leave your answer unfinished.
+Follow the [Devin setup](../../README.md#run-an-exercise-in-devin), then run [setup.sql](sql/setup.sql) in the same connection. Open [starter.sql](sql/starter.sql) and select `d426_sandbox`. You can inspect the sample inputs in a query tab.
+
+```sql
+select * from session;
+select * from observation;
+```
+
+**Verify.** Expected rows are `[["paper-a", 2, 77.5, 1], ["paper-b", 2, 62, 0]]` (where null represents SQL NULL).
 
 <details><summary>Hint 1</summary>GPU values are milliwatts; CPU values are already watts. Count known CPU values without treating a missing reading as zero.<details><summary>Hint 2</summary>List the keys represented by each input row and mark the rows that should reach the result.</details></details>
 
