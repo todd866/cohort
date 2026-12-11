@@ -56,7 +56,7 @@ test_patterns = [
 # positive for the test suite rather than application code.
 [[exclude]]
 plugins = ["bandit"]
-file_patterns = ["engine/tests/**", "labs/python/**/tests/**", "subjects/**/tests/**"]
+file_patterns = ["engine/tests/**", "subjects/**/tests/**"]
 
 [smells]
 mode = "comment"

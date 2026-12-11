@@ -216,7 +216,7 @@ covered by behavior tests.
 The large unified scheduler still needs incremental extraction behind those
 tests, and Card↔Concept attribution still needs a reviewed materialized seam
 before a schema migration is justified. See the current priorities in
-`2026-08-01-usmle-foundation-audit.md`.
+`2026-08-01-upstream-foundation-audit.md`.
 
 ## Test cases
 

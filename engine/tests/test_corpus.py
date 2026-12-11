@@ -23,6 +23,7 @@ from ebbifold.corpus import (
     load_step1_corpus,
 )
 from ebbifold.corpus.fingerprint import BASELINE_MODULE
+from ebbifold.corpus.validation import open_content_root
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -52,6 +53,17 @@ def test_frozen_corpus_loads_with_zero_schema_failures(snapshot) -> None:
     assert snapshot.audit.counts.json_files == 34
     assert snapshot.audit.errors == []
     assert snapshot.audit.ok
+
+
+def test_review_corpus_keeps_checkout_and_legacy_path_entry_points(tmp_path) -> None:
+    packaged = REPO_ROOT / "engine/tests/fixtures/review-corpus/open-content"
+    for root in (None, REPO_ROOT, REPO_ROOT / "open-content", packaged):
+        assert open_content_root(root) == packaged
+    legacy = tmp_path / "open-content"
+    (legacy / "usmle" / "step1").mkdir(parents=True)
+    (legacy / "modules").mkdir()
+    assert open_content_root(tmp_path) == legacy
+    assert open_content_root(legacy) == legacy
 
 
 def test_published_corpus_counts_match_upstream(snapshot) -> None:

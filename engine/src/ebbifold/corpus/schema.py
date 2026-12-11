@@ -11,6 +11,7 @@ import jsonschema
 
 QUESTION_SCHEMA = "question-record-v1.json"
 ATTEMPT_SCHEMA = "attempt-record-v1.json"
+REVIEW_FIXTURE_ROOT = Path("engine/tests/fixtures/review-corpus/open-content")
 
 
 class CorpusSchemaError(ValueError):
@@ -40,6 +41,9 @@ def find_repo_root(start: Path | None = None) -> Path:
 
 def schema_path(name: str, repo_root: Path | None = None) -> Path:
     root = repo_root or find_repo_root()
+    fixture_parts = REVIEW_FIXTURE_ROOT.parent.parts
+    if root.parts[-len(fixture_parts):] == fixture_parts:
+        root = root.parents[len(fixture_parts) - 1]
     path = root / "schemas" / name
     if not path.is_file():
         raise FileNotFoundError(f"schema not found: {path}")

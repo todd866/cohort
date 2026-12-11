@@ -24,7 +24,7 @@ qualified healthcare professionals.
 - (Historical record) The inherited `medical-figures/` and
   `anatomy-scaffolds/` collections carried their own MIT licences while present
   in this tree. They were removed in the medical-corpus retirement (#61); see
-  `docs/inventory/medical-retirement.md` for the provenance record.
+  `docs/inventory/corpus-retirement.md` for the provenance record.
 
 This grant covers contributor-owned MD3 material whether it is used in MD3 or
 later reused by Cohort. The automated public-product boundary remains
@@ -47,7 +47,7 @@ per-item licence and attribution. For example, a `CC-BY-SA-4.0` item is not
 relicensed under MD3's default `CC-BY-4.0` grant, and downstream distributions
 must honor its share-alike terms.
 
-The exact evidence passages in `open-content/usmle/step1/sources.json` retain
+The exact evidence passages in `engine/tests/fixtures/review-corpus/open-content/question-bank/sources.json` retain
 the per-source terms and attribution recorded beside each passage; MD3's CC BY
 grant does not relicense those quotations.
 

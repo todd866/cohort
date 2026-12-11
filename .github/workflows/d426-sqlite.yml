@@ -1,0 +1,29 @@
+name: D426 SQLite fixtures
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'subjects/data/data-management-foundations/**'
+      - '.github/workflows/d426-sqlite.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  sql-course:
+    name: D426 SQLite fixtures
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check every authored SQL fixture and starter contract
+        working-directory: subjects/data/data-management-foundations
+        run: python -m unittest discover -s practice -v

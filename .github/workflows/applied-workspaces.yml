@@ -1,0 +1,46 @@
+name: Applied workspaces
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'subjects/mathematics/calculus-ii/enrichment/**'
+      - 'subjects/mathematics/probability/enrichment/**'
+      - 'subjects/software-engineering/**'
+      - '.github/workflows/applied-workspaces.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  applied:
+    name: Applied workspaces
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
+        with:
+          version: '1'
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check applied contracts in their project directories
+        shell: bash
+        run: |
+          for project in subjects/mathematics/{calculus-ii/enrichment/{gpu-energy,single-neuron},probability/enrichment/behavioral-risk}; do
+            (cd "$project/python" && python -m unittest discover -s tests -v)
+            if test -f "$project/julia/test/runtests.jl"; then
+              (cd "$project/julia" && julia --project=. test/runtests.jl)
+            fi
+          done
+          for project in subjects/software-engineering/*/enrichment/course-workspace/csharp; do
+            (cd "$project" && dotnet test tests)
+          done

@@ -1,0 +1,32 @@
+name: E078 Julia chapter experiments
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'subjects/mathematics/calculus-ii/**'
+      - '.github/workflows/e078-julia.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  calculus-sections:
+    name: E078 Julia chapter experiments
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
+        with:
+          version: '1'
+      - name: Load each chapter experiment in its own module
+        working-directory: subjects/mathematics/calculus-ii
+        run: julia --startup-file=no check-sections.jl
+      - name: Check the refinement experiment
+        working-directory: subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/julia
+        run: julia --project=. test/refinement.jl

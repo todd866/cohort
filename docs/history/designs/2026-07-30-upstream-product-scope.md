@@ -15,7 +15,7 @@ The gate controls dogfooding and abuse exposure, not clinical sign-off.
 Legacy generated/cross-listed material remains ineligible. Code is MIT, and
 cleared original educational content is CC-BY-4.0 under `LICENSE-CONTENT.md`.
 The current holistic debt and release roadmap is
-`docs/designs/2026-08-01-usmle-foundation-audit.md`.
+`docs/designs/2026-08-01-upstream-foundation-audit.md`.
 
 ## The shape of the thing
 

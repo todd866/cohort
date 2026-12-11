@@ -2,9 +2,30 @@
 
 ## Start here
 
-[Mathematics → Calculus II for Engineers → Chapter 2, Integration → §2.1 Approximating Areas → Riemann sums](subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/README.md)
+Open this repository folder in your IDE, or open a starter file in any editor and use a terminal for the checks. Each course guide links to the lesson, editable starter, and command to check your work. The CLI and editor workflow runs directly from this checkout.
 
-Sketch four left rectangles for `x²` on `[0, 1]` and predict the direction of the error. Then open the Julia starter from the lesson. The six implementations share the same topic.
+### First exercise · Riemann sums
+
+Sketch four left rectangles for `x²` on `[0, 1]` and predict the direction of the error. Read the [lesson](subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/README.md), then open [the Julia starter](subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/julia/src/RiemannSums.jl) in your editor.
+
+From the repository root, run this in your IDE terminal or PowerShell:
+
+```sh
+cd subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/julia
+julia --project=. test/runtests.jl
+```
+
+The setup check passes on the untouched starter. The remaining checks report unfinished learner work. Edit one function, save the file, and rerun the command.
+
+### Daily practice from the terminal
+
+From the repository root:
+
+```sh
+uv run --locked --project engine python -m ebbifold.study daily
+```
+
+### Course guides
 
 - [Calculus II for Engineers · seven chapter guides](subjects/mathematics/calculus-ii/README.md)
 - [Data Management Foundations · five SQLite chapters](subjects/data/data-management-foundations/README.md)
@@ -17,31 +38,6 @@ Sketch four left rectangles for `x²` on `[0, 1]` and predict the direction of t
 - [Author a lesson](docs/lesson-template.md)
 - [Current courses, additional selections and reading availability](curriculum/README.md)
 - [Versioned degree catalog](docs/course-registry.md)
-
-## Open the local dashboard
-
-From the repository root run the following command and open [the dashboard](http://127.0.0.1:8765). Choose a course to browse its chapter ledgers, open a starter and find its focused terminal check. Julia and Rust share the Riemann topic. Keep the terminal open while studying and use Ctrl+C to stop the server.
-
-```sh
-uv run --locked --project engine python -m ebbifold.dashboard.api
-```
-
-## Local review app
-
-```bash
-cd engine
-uv sync --group dev
-uv run pytest
-uv run ebbifold-review --help
-uv run ebbifold-review-api --help
-```
-
-The API binds to `127.0.0.1` by default. Learner memory is local runtime data:
-SQLite databases default to the user data directory and are gitignored.
-
-`ebbifold-review` exercises the synthetic regression corpus; it is a
-regression and scheduler-demonstration loop, not a study path. Daily study uses
-the domain-neutral learning CLI below.
 
 ## Calculus II study sessions
 
@@ -70,6 +66,14 @@ This opens a local Python desktop window using Tkinter. No browser or external s
 
 The exact-arithmetic implementation is in `engine/src/ebbifold/labs/riemann.py`. The lesson metadata uses the registry IDs `lab:e078:2.1:riemann-sums-python` and `competency:e078:2.1:riemann-sums`; official course alignment is unknown.
 
+### Optional browser dashboard
+
+The dashboard provides another way to browse lessons and review private practice. Open it from the repository root with the following command, then visit [the local dashboard](http://127.0.0.1:8765). Use Ctrl+C in the terminal to stop it.
+
+```sh
+uv run --locked --project engine python -m ebbifold.dashboard.api
+```
+
 ## PyTorch and CUDA learning laboratories
 
 The isolated PyTorch and CUDA workspaces live under [Intro to AI Engineering · tensor/autograd](subjects/artificial-intelligence/intro-to-ai-engineering/enrichment/tensor-autograd/README.md) and
@@ -80,16 +84,11 @@ Start with the CPU tensor/autograd exercise and the CUDA vector-addition CPU
 reference, then follow the workspace README files for setup, diagnostics,
 PyCharm interpreter selection, tests, and hardware-validation boundaries.
 
-## Study and regression content
+## Study content
 
-The calculus corpus supplies original study items. The legacy-named `open-content/usmle/` and `open-content/modules/` now contain synthetic, domain-neutral regression fixtures. The locked engine suite checks their counts, admission and scheduler parity. The [retirement inventory](docs/inventory/medical-retirement.md) preserves the earlier migration record.
+[Calculus II study items](open-content/calculus/README.md) supplement the exercises under `subjects/`. The engine keeps its [synthetic review fixtures](engine/tests/fixtures/review-corpus/README.md) with its tests.
 
-## TypeScript cutover
-
-The upstream Next.js/PostgreSQL application, Node tooling, Prisma schema, and
-TypeScript-only CI were removed in Phase 4c. The cutover inventory and fixture
-provenance rules are in [docs/typescript-cutover.md](docs/typescript-cutover.md);
-the phase plan is in [docs/python-port-plan.md](docs/python-port-plan.md).
+[Repository history](docs/history/README.md) records the upstream migration and retired content.
 
 ## Upstream
 
@@ -104,12 +103,3 @@ throughout the port. Upstream's live deployment is
 Software: MIT (`LICENSE`). Original educational content: CC BY 4.0
 (`LICENSE-CONTENT.md`). Third-party material keeps its own terms, recorded
 beside it; citing a page does not relicense it.
-
-## Trademark
-
-USMLE® is a registered trademark of the Federation of State Medical Boards and
-the National Board of Medical Examiners. ebbifold is independent and is not
-affiliated with or endorsed by the USMLE program. See
-[About USMLE](https://www.usmle.org/about-usmle) and the
-[exam security guidance](https://www.usmle.org/what-to-know/exam-security-fairness).
-The legacy-named fixture directories now contain synthetic engineering examples. The upstream notices and license history remain available.

@@ -39,7 +39,7 @@ The [four-course route](../../curriculum/README.md) opens the chapter guides. Th
 | --- | --- |
 | Standalone Riemann files and applied exercises | Shared topic/language directories listed above. The upstream Python starter and Julia setup README were rewritten in place at their destination to teach the existing contracts. |
 | Root Python application and tests | [engine](../../engine). Its default review CLI/API locate the synthetic corpus there. The dashboard reader and routes replace the two old dashboard modules under the same import names. |
-| Six language index directories | Lightweight links remain for old bookmarks, manifest workspace names and independent discovery tests. The original private attempt example stays under `labs/python/`. |
+| Six language index directories | The subject and topic guides now replace the old language indexes. The original private attempt example stays under `labs/python/`. |
 | Original energy README | [Energy lab and private portfolio handoff](../../subjects/mathematics/calculus-ii/enrichment/gpu-energy/README.md). Its Python guide and fixtures are beneath the same topic. |
 | Tracked .NET intermediates | 376 files in `bin/` and 160 in `obj/` were present in the starting tree. The retained project files regenerate binaries and intermediates through `dotnet test`. |
 | Empty `hints-tmp` blob | Removed. The graded hints and deliberately opened reference solutions remain at the topic. |

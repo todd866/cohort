@@ -6,12 +6,12 @@
     "note": "Exercises carry canonical competency IDs from curriculum/catalog-202607.json; the manifest test validates them against the registry data."
   },
   "workspaces": {
-    "python": "python/",
-    "rust": "rust/",
-    "julia": "julia/",
-    "sql": "sql/",
-    "csharp": "csharp/",
-    "web": "web/"
+    "python": "../subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/python/",
+    "rust": "../subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/rust/",
+    "julia": "../subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/julia/",
+    "sql": "../subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/sql/",
+    "csharp": "../subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/csharp/",
+    "web": "../subjects/mathematics/calculus-ii/02-integration/2.1-riemann-sums/web/"
   },
   "exercises": [
     {

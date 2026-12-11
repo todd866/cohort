@@ -14,17 +14,10 @@ adapters. Do not add a second full policy copy for any agent.
 Local-first personal AI-engineering study system. The Python package
 (`engine/src/ebbifold/`) is the implementation of record; an upstream
 TypeScript application was retired after golden-fixture parity was captured.
-The active Calculus II study corpus and synthetic regression fixtures under `open-content/` have separate admission checks. This repository is a
-fork of `todd866/cohort` (MIT software; CC BY 4.0 educational content).
-
-The inherited medical corpus was retired per owner decision (#61):
-`open-content/usmle/` and `open-content/modules/` now hold a small synthetic
-domain-neutral regression corpus (regenerate with
-`python scripts/generate_synthetic_corpus.py` using the engine/ venv); it is test
-infrastructure, not a study path. Provenance record:
-`docs/inventory/medical-retirement.md`. License, copyright, and attribution
-rules are audited in `docs/licensing/audit.md`; preserve every inherited
-notice.
+The active Calculus II study corpus is under `open-content/`. The synthetic
+review corpus in `engine/tests/fixtures/review-corpus/` has its own admission
+checks. Preserve upstream attribution to `todd866/cohort` and per-source terms
+documented in `docs/licensing/audit.md`.
 
 ## Engineering conventions
 

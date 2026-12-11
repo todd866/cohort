@@ -143,7 +143,7 @@ def run(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run a local domain-neutral review session")
-    parser.add_argument("--content", help="repository root or open-content directory")
+    parser.add_argument("--content", help="repository root or review corpus directory")
     parser.add_argument("--db", default=str(default_store_path()), help="SQLite review database path")
     parser.add_argument("--session", help="resume an existing session id")
     parser.add_argument("--size", type=int, default=10, help="number of answers this invocation")

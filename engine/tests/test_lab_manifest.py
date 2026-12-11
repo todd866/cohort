@@ -2,8 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-LAB_ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY_ROOT = LAB_ROOT.parents[1]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 
 class ManifestTests(unittest.TestCase):

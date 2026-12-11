@@ -161,7 +161,7 @@ here as a corrected audit trail, not silently propagated. Operator output now
 labels `local-mirror` versus `configured-database` without printing a URL.
 Strict release builds fail whenever the selected target has a non-zero active
 count; the required dry-run, explicit apply, and zero-candidate re-audit
-sequence is recorded in `docs/ops/USMLE_PUBLIC_CORPUS.md`.
+sequence is recorded in `docs/ops/UPSTREAM_CORPUS_RELEASE.md`.
 
 ### Medical-content adjudication
 
@@ -219,7 +219,7 @@ documented evidence check, not a named-person release gate.
   still independently internet-readable until the code quarantine is deployed
   and the bucket's Public Development URL is then disabled; that ordered
   infrastructure debt is recorded in
-  `docs/ops/LEGACY_MEDIA_QUARANTINE.md` in the historical upstream audit (the [retirement inventory](../inventory/medical-retirement.md) describes the current repository).
+  `docs/ops/LEGACY_MEDIA_QUARANTINE.md` in the historical upstream audit (the [retirement inventory](../../inventory/corpus-retirement.md) describes the current repository).
 - Canonical md3.info/cohort.md email and callback origins require an explicit
   deployment trust flag; self-hosted forks trust only their configured HTTPS
   origin, and outbound email has no default credential or sender identity.

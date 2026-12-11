@@ -22,6 +22,7 @@ from .validation import (
     _read_json,
     _read_question_manifest,
     open_content_root,
+    review_bank_root,
 )
 
 
@@ -233,7 +234,7 @@ def _project_step1_questions(
 def load_step1_corpus(root: str | Path | None = None) -> Step1Corpus:
     content_root = open_content_root(root)
     repo_root = content_root.parent
-    step1_root = content_root / "usmle" / "step1"
+    step1_root = review_bank_root(content_root)
     loaded, errors = _load_question_tree(step1_root / "questions", repo_root=repo_root)
 
     baseline_path = step1_root / "baseline-v1.json"

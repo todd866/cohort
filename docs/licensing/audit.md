@@ -7,6 +7,9 @@ human review before merge.** The root software license remains MIT. No
 Apache-2.0 migration, dual licensing, or reassignment of third-party rights is
 proposed.
 
+The inventory records the tree at the audit date. Live synthetic review fixtures
+now live under `engine/tests/fixtures/review-corpus/`.
+
 ## 1. Component inventory
 
 | Component | License | Copyright holder (per repo evidence) | Provenance |
@@ -17,7 +20,7 @@ proposed.
 | `LICENSE-CONTENT.md` | CC BY 4.0 grant text + exceptions | MD3 contributors (attribution string) | Inherited content boundary |
 | E078 calculus corpus (`open-content/calculus/`) | CC BY 4.0 | authored for ebbifold (#32); all 13 provenance envelopes record attribution "ebbifold contributors" | Original work authored in this fork |
 | Inherited USMLE/module/card banks (`open-content/usmle/`, `open-content/modules/`) | CC BY 4.0 (MD3-owned items); per-source terms for evidence quotes | MD3 contributors | Inherited, frozen, regression-only (#61) |
-| `open-content/medical-figures/` | MIT (nested `LICENSE`) | 2025–2026 MD3 Contributors | Inherited; proposed removal tranche in `docs/inventory/medical-retirement.md` |
+| `open-content/medical-figures/` | MIT (nested `LICENSE`) | 2025–2026 MD3 Contributors | Inherited; proposed removal tranche in `docs/inventory/corpus-retirement.md` |
 | `open-content/anatomy-scaffolds/` (except `focus-figures/`) | MIT (nested `LICENSE` files) | 2025–2026 MD3 Contributors | Inherited; proposed removal tranche |
 | `open-content/anatomy-scaffolds/focus-figures/` | CC BY 4.0-style adaptation notice (nested `LICENSE` is not MIT) | adapted from public-domain Gray's Anatomy plates | Inherited; proposed removal tranche — reuse terms differ from the MIT scaffolds |
 | `open-content/gamsat/` structured records | CC BY 4.0 per in-record `licence` metadata | MD3 contributors (inherited) | Project-authored compilations with verified per-record metadata |

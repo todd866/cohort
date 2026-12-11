@@ -6,9 +6,7 @@ on:
       - 'subjects/software/web-development-foundations/**'
       - '.github/workflows/d276-browser.yml'
   push:
-    paths:
-      - 'subjects/software/web-development-foundations/**'
-      - '.github/workflows/d276-browser.yml'
+    branches: [main]
 
 permissions:
   contents: read

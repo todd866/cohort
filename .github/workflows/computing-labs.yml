@@ -1,10 +1,7 @@
 name: CPU and accelerator lab contracts
 on:
   push:
-    paths:
-      - 'subjects/artificial-intelligence/intro-to-ai-engineering/enrichment/tensor-autograd/**'
-      - 'subjects/systems/computer-architecture/enrichment/vector-addition/**'
-      - '.github/workflows/computing-labs.yml'
+    branches: [main]
   pull_request:
     paths:
       - 'subjects/artificial-intelligence/intro-to-ai-engineering/enrichment/tensor-autograd/**'
