@@ -13,6 +13,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+from ebbifold import workspaces
+
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
 DASHBOARD_SECTIONS = (
@@ -31,7 +33,7 @@ def load_catalog(root: Path = REPO_ROOT) -> dict:
 
 
 def load_manifest(root: Path = REPO_ROOT) -> dict:
-    return json.loads((root / "labs" / "manifest.json").read_text(encoding="utf-8"))
+    return workspaces.load_manifest(root)
 
 
 def course_availability(course: dict, textbooks: list) -> str:
@@ -100,24 +102,10 @@ def degree_tree(root: Path = REPO_ROOT) -> dict:
 
 def workspace_index(root: Path = REPO_ROOT) -> dict:
     """Programming workspaces, exercises, and applied projects from the manifest."""
-    manifest = load_manifest(root)
-    entries = []
-    for exercise in manifest["exercises"]:
-        item = {
-            "id": exercise["id"],
-            "title": exercise["title"],
-            "workspace": exercise["workspace"].rstrip("/"),
-            "status": exercise["status"],
-            "test_command": exercise["test_command"],
-            "starter": exercise["starter"],
-            "kind": "project" if exercise["status"] == "project" else "exercise",
-        }
-        if "variant_of" in exercise:
-            item["variant_of"] = exercise["variant_of"]
-        entries.append(item)
+    index = workspaces.ExerciseIndex(root)
     return {
-        "workspaces": sorted(manifest["workspaces"]),
-        "entries": entries,
+        "workspaces": index.workspaces,
+        "entries": list(index.by_id.values()),
     }
 
 
