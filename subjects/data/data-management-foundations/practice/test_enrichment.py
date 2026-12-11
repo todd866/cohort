@@ -14,6 +14,13 @@ MODULE = spec_from_file_location("ebbifold_dataset_fixtures", ENRICHMENT / "data
 datasets = module_from_spec(MODULE)
 MODULE.loader.exec_module(datasets)
 
+LOADER = spec_from_file_location(
+    "import_gaming_telemetry",
+    Path(__file__).resolve().parents[4] / "scripts/import_gaming_telemetry.py",
+)
+telemetry = module_from_spec(LOADER)
+LOADER.loader.exec_module(telemetry)
+
 
 class EnrichmentContracts(unittest.TestCase):
     def test_enrichment_entry_points(self):
@@ -35,12 +42,12 @@ class EnrichmentContracts(unittest.TestCase):
             failure = Mock()
             failure.backup.side_effect = sqlite3.OperationalError("write interrupted")
             with self.assertRaises(sqlite3.OperationalError):
-                datasets.save_measured(failure, target)
+                telemetry.save_measured(failure, target)
             self.assertEqual(list(target.parent.iterdir()), [])
             source.execute("CREATE TABLE marker(id INTEGER)")
-            datasets.save_measured(source, target)
+            telemetry.save_measured(source, target)
             with self.assertRaises(FileExistsError):
-                datasets.save_measured(source, target)
+                telemetry.save_measured(source, target)
             with closing(sqlite3.connect(target)) as saved:
                 self.assertEqual(saved.execute("SELECT count(*) FROM marker").fetchone(), (0,))
             self.assertEqual(list(target.parent.iterdir()), [target])

@@ -1,14 +1,11 @@
 """Create an in-memory teaching dataset from small public facts or original inputs."""
 import argparse
 import csv
-import hashlib
 import json
 import sqlite3
-import tempfile
 from contextlib import closing
 from pathlib import Path
 
-SHARD_SHA = "fc49cc24f9aa26a967c554bd78bc8853364bd8ad72f0f8202282390527c87a2e"
 HERE = Path(__file__).resolve().parent
 
 
@@ -75,41 +72,6 @@ def build(kind, connection):
     fixtures[kind](connection)
 
 
-def save_measured(source, target):
-    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as scratch:
-        temporary = Path(scratch.name)
-    try:
-        with closing(sqlite3.connect(temporary)) as destination:
-            source.backup(destination)
-        # Publish only a complete database and preserve any independently created target.
-        target.hardlink_to(temporary)
-    finally:
-        temporary.unlink(missing_ok=True)
-
-
-def import_measured():
-    import pyarrow.parquet as parquet
-
-    path = Path(".attempts/train-0001.parquet")
-    with path.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    if digest != SHARD_SHA:
-        raise ValueError("The input does not match the documented pinned shard.")
-    columns = ["session_label", "timestamp_ms", "power_usage_mw", "cpu_package_power_w"]
-    table = parquet.read_table(path, columns=columns).slice(0, 4)
-    samples = [tuple(row[k] for k in columns) for row in table.to_pylist()]
-    target = Path(".attempts/measured.sqlite3")
-    if target.exists():
-        raise FileExistsError("Choose a fresh practice folder to preserve your previous measured database.")
-    with closing(sqlite3.connect(":memory:")) as src:
-        src.execute("PRAGMA foreign_keys=ON")
-        make_telemetry(src, samples)
-        src.commit()
-        save_measured(src, target)
-    print(f"Imported {len(samples)} observations in {len(set(row[0] for row in samples))} session(s): {target}")
-    return 0
-
-
 def preview(database, queries):
     for query in queries:
         for row in database.execute(query):
@@ -140,10 +102,8 @@ def check(database, spec, answer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["preview", "check", "measured"])
+    parser.add_argument("action", choices=["preview", "check"])
     args = parser.parse_args()
-    if args.action == "measured":
-        return import_measured()
     spec = json.loads(Path("contract.json").read_text(encoding="utf-8"))
     with closing(sqlite3.connect(":memory:")) as database:
         build(spec["fixture"], database)
