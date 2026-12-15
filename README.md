@@ -10,7 +10,7 @@ the front page is a review loop over the clinical module cards and questions,
 and the Step 1 bank is at [cohort.md/usmle](https://cohort.md/usmle).
 
 Cohort is a learning engine with an open question bank aligned to the USMLE
-curriculum: 556 questions so far, each written for this corpus and carrying the
+curriculum: 484 questions so far, each written for this corpus and carrying the
 source passage behind it. The bank is early and grows every release. Code and
 content are both open, MIT software and CC BY 4.0 content, and the export that
 produces this repository fails closed, so nothing reaches it without
@@ -46,7 +46,7 @@ behind them are at [cohort.md/tech](https://cohort.md/tech).
 
 | | |
 |---|---|
-| Step 1 questions | 556 original, citation-backed items, each with a source and passage pointer |
+| Step 1 questions | 484 original, citation-backed items, each with a source and passage pointer |
 | Baseline set | 25 original items served as the fixed first exposure |
 | Recorded ECGs | 5 de-identified: four PTB-XL (CC BY 4.0), one VTaC (CC BY-SA 4.0) |
 | Clinical module questions | 330 guideline-cited items in 24 disciplines, mirrored from md3, under `open-content/modules/questions/` |

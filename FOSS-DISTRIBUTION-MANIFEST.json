@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "boundaryPolicy": "foss/distribution-policy.json",
-  "boundaryPolicySha256": "3475369e4d35522efc235090204674c44f7904afec1f2aa28f17b27679e71575",
-  "reviewedPathsSha256": "036b4c0ed8e7680886ca248746c7a2e52a4641b0219ca30c664fba716926a568",
-  "fileCount": 2966,
-  "totalBytes": 266922332,
+  "boundaryPolicySha256": "bc193bc965c84181a2a092690d20280bd9b12e015c6bc1574900ed8df8012bc5",
+  "reviewedPathsSha256": "6f52eb566a77875722329619a408cc5d6f364d15e099a1e8766b05829e4e9840",
+  "fileCount": 2895,
+  "totalBytes": 266646669,
   "files": [
     {
       "path": ".env.example",
@@ -120,15 +120,15 @@
     },
     {
       "path": "foss/distribution-paths.txt",
-      "bytes": 157298,
-      "sha256": "036b4c0ed8e7680886ca248746c7a2e52a4641b0219ca30c664fba716926a568",
+      "bytes": 151519,
+      "sha256": "6f52eb566a77875722329619a408cc5d6f364d15e099a1e8766b05829e4e9840",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "foss/distribution-policy.json",
-      "bytes": 372440,
-      "sha256": "3475369e4d35522efc235090204674c44f7904afec1f2aa28f17b27679e71575",
+      "bytes": 366127,
+      "sha256": "bc193bc965c84181a2a092690d20280bd9b12e015c6bc1574900ed8df8012bc5",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -9310,510 +9310,6 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-acetaminophen-liver.v1.json",
-      "bytes": 2206,
-      "sha256": "b4128dc29e3b7934c2a3fefcbb41f8fa3caeb6358d2627db76d98e47b3be2f43",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-acetaminophen-multi-product-liver-risk.v1.json",
-      "bytes": 3075,
-      "sha256": "e78035b7e8b02f3addd3d20cb971357c38dee809804bae1f6d955ec963837186",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-acyclovir-uses.v1.json",
-      "bytes": 2853,
-      "sha256": "55cb90f33b877e1ca00fbb28b2e9603c4ab9c68364e28674979ae13ce612a0de",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-albuterol-asthma-symptom-treatment.v1.json",
-      "bytes": 3431,
-      "sha256": "a2c7d60896c80a7325eafc4552eb17b3f1d20802af43511341aa232544a51ef5",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-albuterol-uses.v1.json",
-      "bytes": 2859,
-      "sha256": "70cba5a81719bdc8dee8ca57e7375938394bb978039a6de34446e8137661017c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-allopurinol-uses.v1.json",
-      "bytes": 2732,
-      "sha256": "37372cd6578766f07c1327c43a62a52bdfd186c94dcb4955397db3852f26d1d4",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-amiodarone-uses.v1.json",
-      "bytes": 2853,
-      "sha256": "666e1ee14be8336d10aff3796fc365a36188f57de49bae86de7dd49c93a41517",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-amlodipine-uses.v1.json",
-      "bytes": 2931,
-      "sha256": "2d9efbadfbcefbc2087cae3bc340baf18a1d2da1450f07935d0d70f265f449f9",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-amoxicillin-uses.v1.json",
-      "bytes": 3003,
-      "sha256": "e7ec9425744f6436a739c78896c765d7cae846ac8213339464a0af9a21af67c5",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-aspirin-antiplatelet.v1.json",
-      "bytes": 2452,
-      "sha256": "e4e5bad2768a7d5c3b3aa468c3f990d009b847e24101480f57efdab1247f856a",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-aspirin-heart-attack-survival.v1.json",
-      "bytes": 3311,
-      "sha256": "b4670f10b068d0f45bc55c13814e983235bb6949f122894b3b29ba3bf83a29de",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-aspirin-reye.v1.json",
-      "bytes": 2172,
-      "sha256": "e2e8189131cbe2e3e969ca0cfdc94a03bbff5fcb77c6ddf758a486aee07804bd",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-atorvastatin-statin.v1.json",
-      "bytes": 2325,
-      "sha256": "7550a7f01a1098f8170130b62dcd11d1aaa53839a30c53da8b08633625d69480",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-azithromycin-uses.v1.json",
-      "bytes": 2529,
-      "sha256": "cc7db62ed7e6a7ccc313c83cbdbbf41adf36c64baf7c6e37f64dc1b9a25a93d8",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-baclofen-uses.v1.json",
-      "bytes": 2793,
-      "sha256": "9e84034dd9c19590dc795ba290d5da7ed218b6b3157579017a87017adf751cff",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-carbamazepine-uses.v1.json",
-      "bytes": 2794,
-      "sha256": "6bbd5bfb95f1635c94565540ecf7f50ad4829188836c3cc738a5f8e7bdc1c052",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-ciprofloxacin-uses.v1.json",
-      "bytes": 3057,
-      "sha256": "8eceadea417fe2c8fab2a10bc7a50ca6c14ab3aade7ecc7acaf9caa3fd6b48af",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-clopidogrel-uses.v1.json",
-      "bytes": 3111,
-      "sha256": "852dff0e6e6931a89b6170513cec627516b083ea53780d775ebe9469c9a98d45",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-clozapine-uses.v1.json",
-      "bytes": 2638,
-      "sha256": "1a0bb266b401ade33bb98e2e54b0ff648879cb8a91b63bd3b37ca0ab98551eb3",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-diazepam-benzo.v1.json",
-      "bytes": 2193,
-      "sha256": "50831f39181b96f1ebe5de3174fb63b579eec10bd6ef997167277b7179908e27",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-digoxin-uses.v1.json",
-      "bytes": 2785,
-      "sha256": "1dc6be9f1bd977e96cbb82fc3093a3aabd4d8442c230eb05ce4914783fd434d6",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-doxycycline-uses.v1.json",
-      "bytes": 2846,
-      "sha256": "3cb668885657eb0f1e05b8b48aaf1230f2c769be6596b1f7dc9f9fe79d6cdb9d",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-epinephrine-anaphylaxis.v1.json",
-      "bytes": 2968,
-      "sha256": "dbc420e8d9f03a3338d2b566084cd53f71cf4b466b699b62662119b23ce02362",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-epinephrine-mechanism.v1.json",
-      "bytes": 2346,
-      "sha256": "b3a86ccddd8869ca4c3c997aaf7117a14468c029de4a558a52a5f6e787780cf6",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-finasteride-uses.v1.json",
-      "bytes": 2836,
-      "sha256": "5cd081e819fc884392496a0d77621ab35cbfe7c01cd44dabe0a995819833ada9",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-fluoxetine-uses.v1.json",
-      "bytes": 2599,
-      "sha256": "3def59700cf47b86b8b6501160525b4f3513462f758d886cbe69f427e1dbf620",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-furosemide-uses.v1.json",
-      "bytes": 2687,
-      "sha256": "09f53af4fdf8ad4ece295ed47e752efaeb688d70c88746ea755aad2e235d6913",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-gabapentin-uses.v1.json",
-      "bytes": 2739,
-      "sha256": "17bc5fe8ea8be2acecef404a3fbd05ca0bb65706734c435604527bb90b18d4d5",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-haloperidol-uses.v1.json",
-      "bytes": 2758,
-      "sha256": "9f891d01c1b3820ae8eb0d7283ee7c244f956bfb848b2ee81cf3adb8ec0d6057",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-hctz-uses.v1.json",
-      "bytes": 2704,
-      "sha256": "c1ac70d5b00985af15764b04d1ee32150040cb3f43f9ddf0e922e3aea80caed7",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-heparin-anticoagulant.v1.json",
-      "bytes": 2861,
-      "sha256": "bbee1deb9a65025c8fc9cad7d217850f836ef82d3a3c4254ef47526e07d437ec",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-heparin-procedural-clot-prevention.v1.json",
-      "bytes": 2864,
-      "sha256": "96d2b9121e02cb61d3ec3d6fc9f23ffc152b75e490e1ef572489eb781fa6c1cb",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-hydroxychloroquine-uses.v1.json",
-      "bytes": 2725,
-      "sha256": "625cff5316d72578ca67496dcba20eb5d34c772a84f1a8b0e5852dfd2dbe49f9",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-ibuprofen-mechanism.v1.json",
-      "bytes": 2806,
-      "sha256": "7fb6f355433d336b05eab73dfd926ecc4149b34d72b776848b1a2ba55f238766",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-ibuprofen-nsaid.v1.json",
-      "bytes": 2323,
-      "sha256": "53750a99500a4792ed2f5f58a0676d6a8165314e261e9085c2cf7793045b609a",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-insulin-type1.v1.json",
-      "bytes": 2790,
-      "sha256": "5427519aec5e8e6f7375f1f95a424fa82d89c6cf9d1bd0ee1e9526c358f4fe41",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-isoniazid-uses.v1.json",
-      "bytes": 2758,
-      "sha256": "4f689733edc1b77c4c1da89043e28c42dbf3c63418bdd6fd28cc15f99176e7ae",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-lamotrigine-uses.v1.json",
-      "bytes": 2851,
-      "sha256": "82eec3fc93c370d4d12d39a1467fe68b653c46a62047b61a30f8de54e1f9c4f6",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-levofloxacin-uses.v1.json",
-      "bytes": 3041,
-      "sha256": "b3378ee4243ff9e09e7b161079f6c10d4f85a382401b3948114f413c0cabc33d",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-levothyroxine-hypothyroid.v1.json",
-      "bytes": 2734,
-      "sha256": "1309b0c5bc1db84ecc96fd5e909965a90ceac79606120260f2e41e91c7f0cd0e",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-lisinopril-ace.v1.json",
-      "bytes": 2681,
-      "sha256": "a242ab1052cd46e8eac8560ade7a5c0f6e2077c3a53e2e85dfe4784ccb00ebda",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-lithium-uses.v1.json",
-      "bytes": 2546,
-      "sha256": "d9de3cadf3fa36bb6a7b632ac7b4fc03e8da9f6bd0c1fca8feb63324d5e2f049",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-lorazepam-benzo.v1.json",
-      "bytes": 2676,
-      "sha256": "a0715608427f0b9114aa28838d2e0149e94ced106011118d1ca186a219d79904",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-metformin-not-type1.v1.json",
-      "bytes": 2179,
-      "sha256": "d0854c55bcb333cbf4f5cc4fd82eb696b8722f07b9ae748c48e69542bce622af",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-metformin-type2.v1.json",
-      "bytes": 2392,
-      "sha256": "7be0fd90e77fe5223d0b27857178c82b03c44a1770c31bb1b8d4a3a0b08ccf21",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-methotrexate-uses.v1.json",
-      "bytes": 2688,
-      "sha256": "8b76504ef3635a2e13b02e3b9a7eea14880f6cbc1e60bed945cadd965f7d7ddc",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-metoprolol-uses.v1.json",
-      "bytes": 2968,
-      "sha256": "c591cce1b058113626daffcb58b3940f2e554e97afb1930acf78f11611673728",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-metronidazole-uses.v1.json",
-      "bytes": 2816,
-      "sha256": "4da99211a367cd63c1a210e69a9ea6bff063eb692ba4e4dd0391a34b8878622e",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-montelukast-uses.v1.json",
-      "bytes": 2909,
-      "sha256": "4330494e6a6ff9955a55d6aa4f5b8f5524c1ee31afa9889b0877ebc3118c66c1",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-morphine-opiate.v1.json",
-      "bytes": 2280,
-      "sha256": "9769e6f1ed1545e2fc9520dda0c2fe1364710b1a346fa903053a039d8d941378",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-nitroglycerin-uses.v1.json",
-      "bytes": 2852,
-      "sha256": "59fb4f3e6ba343800392f8b30f40d2220f6eb4899579482e4be22118ff9a0a7b",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-olanzapine-uses.v1.json",
-      "bytes": 2779,
-      "sha256": "4818a5a903e57243ae6aa3eac98b4bfb36581f5931e44ddd73d54a5207cbfeea",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-omeprazole-gerd.v1.json",
-      "bytes": 2878,
-      "sha256": "6316131c3e7e0f0c606200986374473019592560953e60dae87412202bb55fc2",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-ondansetron-uses.v1.json",
-      "bytes": 2839,
-      "sha256": "e8261fdbdf9653ca0e6f1171f69e520d81bbf3c046ddc7506e6f00b0640e1fda",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-oseltamivir-two-day-next-step.v1.json",
-      "bytes": 3103,
-      "sha256": "7c78aa2b5817917d27e1a5d90609007f4e10a01d910658e443fb7160bfff7f82",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-oseltamivir-uses.v1.json",
-      "bytes": 2793,
-      "sha256": "3b233d31473f7810ae423e3dce064445617ae67b9c41c3e05cacc1f98589aae4",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-phenytoin-uses.v1.json",
-      "bytes": 2801,
-      "sha256": "27ebdf3010120fcb1df0a31019429d074217a59ed36071d7ad5a0d52930a7f6f",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-prednisone-uses.v1.json",
-      "bytes": 2789,
-      "sha256": "f03ede9db84b81fec62fafc55effe86864f29ebce3157cd7bd3adc874b2ecec4",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-propranolol-uses.v1.json",
-      "bytes": 2697,
-      "sha256": "dc3dbf35d855abe8637cc19db07b5e063243d07e0da91b416b1ab6f83b96020f",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-rifampin-uses.v1.json",
-      "bytes": 2731,
-      "sha256": "ef67b2962e521492188aaac81dc9a327ab5014d9500c36523bec1bb7509cb1b9",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-risperidone-uses.v1.json",
-      "bytes": 2543,
-      "sha256": "23a1f03fd3ee2ab6c52fbf752cf015046c3b67ac625e60b17aada01fa537c481",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-sertraline-uses.v1.json",
-      "bytes": 2692,
-      "sha256": "9bf3e4ff35bb23d0d361f5b0592881ec9987517c012e878fb70ef42443a9ba7c",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-sildenafil-uses.v1.json",
-      "bytes": 2582,
-      "sha256": "cf65e1939fed556d1e182dbceeba78146260277c5b437c87cd218ddfe82fd815",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-spironolactone-uses.v1.json",
-      "bytes": 2798,
-      "sha256": "6da5a90eda2a642b63bb8ab7f510bd671a03add417e3f0bae4fcb81cec8545bf",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-sumatriptan-uses.v1.json",
-      "bytes": 2753,
-      "sha256": "b8d20ac036d2a65ebd720a4c5ead43331c7d519538a90264527c8bdb6e9fe8b0",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-tamsulosin-uses.v1.json",
-      "bytes": 2649,
-      "sha256": "e11e190d73c59ca24944e6a899157ec472e2976e702d79a3911b3496f0d87a9d",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-topiramate-migraine-prevention.v1.json",
-      "bytes": 3441,
-      "sha256": "4e7a78f424682fa3d81cb831005c768c39e90bbaeefedca6c29b2cd614399740",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-topiramate-uses.v1.json",
-      "bytes": 2721,
-      "sha256": "a0b66f413cdc5ad1949775fdb266b9bbf483d981a66614a662c9a8e8f3130ae5",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-valproate-uses.v1.json",
-      "bytes": 2678,
-      "sha256": "3405b2d5feceb3dde87a9406324eb00fb0113554d17eada2f51c9a7d0b7f744a",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-vancomycin-uses.v1.json",
-      "bytes": 3009,
-      "sha256": "cff418a023eb86c70a14cf6365539d4451b50a3521522b27a0c0da50e181a87a",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-warfarin-mechanical-valve-clot-prevention.v1.json",
-      "bytes": 3340,
-      "sha256": "490346a62ca819866bd69c5e52de730e430743217a4f168d997a527eacd8f5c9",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
-      "path": "open-content/usmle/step1/questions/pharmacology/pharm-warfarin-vitk.v1.json",
-      "bytes": 2228,
-      "sha256": "fb497f0bec851b77144c93a772c6469ce5ff265ae602b237071ede123595fc0b",
-      "mode": "0644",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "path": "open-content/usmle/step1/questions/physiology/phys-anemia-low-rbc.v1.json",
       "bytes": 2884,
       "sha256": "2d1790afe09e3a7355f6fc4cf8932f463da10305f58a7ee51214e7c3fc9d4ea2",
@@ -10648,15 +10144,15 @@
     },
     {
       "path": "open-content/usmle/step1/release-v1.json",
-      "bytes": 100120,
-      "sha256": "1e0741b988a9eeab0b0827d6321fd0a971cc2d71f556a2985dfa960561713881",
+      "bytes": 87782,
+      "sha256": "eb227bb9486f4f94d9e259b7b5543456c16ca4b4c90936f9dafa612b2380eda0",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
     {
       "path": "open-content/usmle/step1/sources.json",
-      "bytes": 255430,
-      "sha256": "d532c7588d908047216fd04b5ee9f94cfcdf40e5db57a59776425cceb661dc56",
+      "bytes": 198826,
+      "sha256": "7f1d63629dbce36dc61f4fd2773a1f57f5fdf050a482d67371087fe26d7d45a0",
       "mode": "0644",
       "licence": "MIXED-PER-SOURCE"
     },
@@ -11384,7 +10880,7 @@
     {
       "path": "README.md",
       "bytes": 8160,
-      "sha256": "45fe925ffe017eeb22c23912c590f3ced637a2755ce86ecb0fed9606182ed90f",
+      "sha256": "1c4c8f760d2f9fa5d7ec09dc259dff27139a66e264a5faa0784e83a1c2395f86",
       "mode": "0644",
       "licence": "CC-BY-4.0"
     },
@@ -11565,15 +11061,15 @@
     },
     {
       "path": "scripts/foss/distribution.test.ts",
-      "bytes": 79945,
-      "sha256": "864dd1c4bdd94f374374c612d6f79d06c3eb65824459a8819dd8f94089e2cb74",
+      "bytes": 80640,
+      "sha256": "6e81011fd3f9fe230ef4fdf69da4947d060ab31ff802199817596628f21ef1ea",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "scripts/foss/distribution.ts",
-      "bytes": 112494,
-      "sha256": "ecc16dc50c7856250bb0ba5d0d146597a99f2233484337f880d85fc9bb840d4e",
+      "bytes": 113282,
+      "sha256": "ec6e46a4fd8363f3181c56417d0e48a633b41db4d71048f85e870c8e329ac9f6",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20280,15 +19776,15 @@
     },
     {
       "path": "src/lib/usmle/open-source-registry.test.ts",
-      "bytes": 7286,
-      "sha256": "be0e5bbfb61e8d81c77e6a103aff074b871ab4d92cd385d5f130c9ea838b41e3",
+      "bytes": 8480,
+      "sha256": "44d50847a881a918ab2f07c1dc9f34371b675c485dbe4f1ca2c0b29820eb9ce3",
       "mode": "0644",
       "licence": "MIT"
     },
     {
       "path": "src/lib/usmle/open-source-registry.ts",
-      "bytes": 8787,
-      "sha256": "7575dd9b83f81b54c663879037408c4550c581d55e8762df8a58ff6fca9d3b91",
+      "bytes": 9024,
+      "sha256": "0974bb8276714f516e15ee70d1a939bf2a1e8a6824eb67f272586fadc5a65637",
       "mode": "0644",
       "licence": "MIT"
     },
@@ -20457,6 +19953,13 @@
       "path": "src/lib/usmle/reinforcement-card-egress-contract.test.ts",
       "bytes": 6729,
       "sha256": "505f9b2cdc7c4861059f69e71538bfb08072904196378c2aa2b0b56be8ca77bc",
+      "mode": "0644",
+      "licence": "MIT"
+    },
+    {
+      "path": "src/lib/usmle/source-reuse.ts",
+      "bytes": 627,
+      "sha256": "dedb7a83e49eb2601ae3abed8e6f6f4a192f64dbaa262dead26c94715dc38fb8",
       "mode": "0644",
       "licence": "MIT"
     },

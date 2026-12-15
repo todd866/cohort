@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { requiresMedlinePlusRightsReview } from './source-reuse';
 
 const MAX_URL_LENGTH = 2_048;
 const MILLISECONDS_PER_DAY = 86_400_000;
@@ -166,7 +167,11 @@ export function parseOpenUsmleSourceRegistry(input: unknown): OpenUsmleSourceReg
     if (sourceById.has(source.id)) {
       throw new Error(`Duplicate source id ${source.id}`);
     }
-    const hostname = new URL(source.canonicalUrl).hostname.toLowerCase();
+    const url = new URL(source.canonicalUrl);
+    if (requiresMedlinePlusRightsReview(url)) {
+      throw new Error(`MedlinePlus redistribution rights need review for source ${source.id}`);
+    }
+    const hostname = url.hostname.toLowerCase();
     if (hostname === 'cdc.gov' || hostname.endsWith('.cdc.gov')) {
       const attribution = source.attribution.toLowerCase();
       if (

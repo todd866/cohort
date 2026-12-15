@@ -200,3 +200,27 @@ describe('open USMLE source registry', () => {
     })).toEqual([expect.stringMatching(/no checked-in quote/i)]);
   });
 });
+
+it.each([
+  'https://medlineplus.gov/druginfo/meds/example.html',
+  'https://MEDLINEPLUS.gov./spanish/druginfo/meds/example.html',
+  'https://medlineplus.gov/ency/article/000000.htm',
+  'https://www.medlineplus.gov/%64ruginfo/meds/example.html',
+  'https://medlineplus.gov/lab-tests/../druginfo/meds/example.html',
+])('rejects a third-party MedlinePlus source even with fresh digests (%s)', canonicalUrl => {
+  const sources = [{ ...sourceFixture, canonicalUrl }];
+  expect(() => parseOpenUsmleSourceRegistry({
+    ...registryInput, sources,
+    quoteSetSha256: computeOpenUsmleQuoteSetSha256(sources),
+    registrySha256: computeOpenUsmleRegistrySha256(registryInput.verifiedAt, sources),
+  })).toThrow(/MedlinePlus redistribution rights/);
+});
+
+it('retains a MedlinePlus medical test after the usual registry checks', () => {
+  const sources = [{ ...sourceFixture, canonicalUrl: 'https://medlineplus.gov/lab-tests/aldosterone-test/' }];
+  expect(parseOpenUsmleSourceRegistry({
+    ...registryInput, sources,
+    quoteSetSha256: computeOpenUsmleQuoteSetSha256(sources),
+    registrySha256: computeOpenUsmleRegistrySha256(registryInput.verifiedAt, sources),
+  }).sources).toHaveLength(1);
+});

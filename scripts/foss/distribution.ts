@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { requiresMedlinePlusRightsReview } from '../../src/lib/usmle/source-reuse';
 
 const POLICY_PATH = 'foss/distribution-policy.json';
 const NORMALIZED_MTIME = new Date('2000-01-01T00:00:00.000Z');
@@ -402,7 +403,8 @@ export const PROTECTED_PUBLIC_FALLBACKS: ReadonlyArray<Readonly<{
     // 2026-11-15: module card count 1,994 -> 2,136 (mirror regenerated); no other change.
     // 2026-12-02: cards 2,136 -> 2,267 and questions 392 -> 330 (cards and questions refreshes); no other change.
     // 2026-12-06: module card count 2,267 -> 2,269 (mirror regenerated); no other change.
-    sha256: '45fe925ffe017eeb22c23912c590f3ced637a2755ce86ecb0fed9606182ed90f',
+    // Withdraw questions that depend on third-party drug monographs.
+    sha256: '1c4c8f760d2f9fa5d7ec09dc259dff27139a66e264a5faa0784e83a1c2395f86',
   },
   {
     // MD3 preference persistence is excluded from the public build.
@@ -1646,7 +1648,7 @@ function openContentCrossReferenceIssues(
   const questionPaths = [...inspected.keys()].filter((filePath) => (
     /^open-content\/usmle\/step1\/questions\/.+\.json$/.test(filePath)
   ));
-  if (questionPaths.length === 0) return [];
+  if (!registryFile && questionPaths.length === 0) return [];
   if (!registryFile) {
     return [issue(
       'invalid-open-content-rights',
@@ -1659,9 +1661,11 @@ function openContentCrossReferenceIssues(
   try {
     registry = JSON.parse(registryFile.buffer.toString('utf8')) as unknown;
   } catch {
-    return [];
+    return [issue('invalid-open-content-rights', registryPath, 'source registry is not valid JSON')];
   }
-  if (!isRecord(registry) || !Array.isArray(registry.sources)) return [];
+  if (!isRecord(registry) || !Array.isArray(registry.sources)) {
+    return [issue('invalid-open-content-rights', registryPath, 'missing source inventory')];
+  }
 
   const sources = new Map<string, {
     licenceClass: unknown;
@@ -1669,8 +1673,13 @@ function openContentCrossReferenceIssues(
     passages: Set<string>;
   }>();
   for (const source of registry.sources) {
-    if (!isRecord(source) || typeof source.id !== 'string' || !isRecord(source.licence)) {
-      continue;
+    if (!isRecord(source) || typeof source.id !== 'string' || !isRecord(source.licence)
+      || typeof source.canonicalUrl !== 'string' || !URL.canParse(source.canonicalUrl)) {
+      return [issue('invalid-open-content-rights', registryPath, 'incomplete source record')];
+    }
+    // The full registry ships, even if no released question cites this passage.
+    if (requiresMedlinePlusRightsReview(new URL(source.canonicalUrl))) {
+      return [issue('invalid-open-content-rights', registryPath, 'MedlinePlus redistribution rights need review')];
     }
     const passages = new Set<string>();
     if (Array.isArray(source.passages)) {

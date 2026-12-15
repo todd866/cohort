@@ -670,6 +670,19 @@ describe('FOSS distribution boundary', () => {
     expect(report.licenseCounts['CC-BY-4.0']).toBe(2);
   });
 
+  it('rejects licensed monographs even when the export includes no dependent questions', () => {
+    const root = fixture();
+    const policy = loadDistributionPolicy(root);
+    writeReviewedPathManifest(root, policy);
+    const file = 'open-content/usmle/step1/sources.json';
+    const registry = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+    registry.sources[0].canonicalUrl = 'https://medlineplus.gov/druginfo/meds/example.html';
+    fs.writeFileSync(path.join(root, file), JSON.stringify(registry));
+    expect(auditDistributionBoundary(root, policy).issues).toContainEqual(
+      expect.objectContaining({ code: 'invalid-open-content-rights', path: file }),
+    );
+  });
+
   it('requires every exported question to resolve to the exact registered passage and licence', () => {
     const root = fixture();
     const questionPath = path.join(
